@@ -2,7 +2,7 @@
 title: This week in AI
 description: A short weekly issue, posted every Monday, on what changed in Claude, ChatGPT and Gemini that practical users should know, with what to do about it.
 seoTitle: "This week in AI: Claude, ChatGPT, Gemini updates"
-lastVerified: 2026-11-23
+lastVerified: 2026-11-30
 ---
 
 One short issue every Monday. Each item says what changed, what to do about it, and where to read more: the site's tutorials and the official source. The newest issue is on top, and older issues stay below as an archive.
@@ -13,6 +13,58 @@ How this page differs from the others:
 - [Recent updates](/updates/) lists which tutorials on this site were re-checked or changed. This page covers changes in the tools themselves.
 
 You can also follow along with the [RSS feed](/rss.xml).
+
+## Week of 2026-11-23 – 2026-11-29
+
+All dates below are "as of" the time each official page was read. Check the linked source before you rely on a detail.
+
+### Claude artifacts install as apps, and connectors can move files (beta)
+
+On Nov 24, two betas started rolling out. You can install an artifact Claude made as an app on Mac or Windows (Claude 6.28899.0 or later): open it in Claude Desktop and choose "Install as app" from its title menu. Claude can also send a file to a connected app or save a file from it, on Pro, Max and Ultra, and on Team and Enterprise once an owner turns it on in Organization settings > Connectors. Only directory connectors whose developer added file support work, not custom connectors. The same day, the monthly recap (Reflect, in Settings) left beta on Free, Pro, Max and Ultra.
+
+**What to do:** Give an installed app full access to your computer only if you trust whoever made it, because Anthropic doesn't review apps. If you run a Team or Enterprise organization, decide whether to turn on file transfers. See [Artifacts](/claude/c06-artifacts/) and [Connectors](/claude/c07-connectors/). Sources: [Install an artifact as an app](https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app), [Send files to connected apps](https://support.claude.com/en/articles/18534325), [Claude release notes](https://support.claude.com/en/articles/12138966-release-notes).
+
+### Gemini Gems are read-only now: move to skills before December 17
+
+Google's help says that on personal Google accounts (18+), Gems became read-only on November 17, 2026, are scheduled to be removed on December 17, 2026, and are converted to skills automatically. Workspace business, enterprise and non-profit accounts follow in March 2027, and education accounts in June 2027 (as of 2026-11-28). Skills have a 100 MB file limit, and some file types, such as audio, video and archives, don't carry over.
+
+**What to do:** Check your converted skills under Customize > Skills, and download any files you need from your Gems before December 17. See [Build a Customer FAQ and Reply Templates with AI](/automation/52-customer-faq/) for the new skill steps. Source: [About the transition from Gems to skills](https://support.google.com/gemini/answer/18560919).
+
+### Claude Code 2.1.331–2.1.332: VS Code quick fixes, new model aliases on other clouds
+
+Version 2.1.331 (Nov 23) adds "Fix with Claude Code" and "Resolve Merge Conflicts" to VS Code. Version 2.1.332 (Nov 25) makes `sonnet` mean Sonnet 5.5 on Google Cloud's Agent Platform and Microsoft Foundry (on Bedrock it stays Sonnet 4.5), adds skills from MCP servers in beta, and lets tap-mode voice dictation run up to 10 minutes. A skill or command of your own named `computer-use` stops loading on Macs with computer use on. A notice for admins: in a release on or after November 30, 2026, marketplaces in managed `extraKnownMarketplaces` will auto-update by default.
+
+**What to do:** If you use Claude Code on another cloud, check which model `sonnet` and `opus` now pick. Rename any skill called `computer-use`. Admins who don't want marketplace auto-updates should set `"autoUpdate": false` now. See [Claude News](/claude-news/) and [Package skills and plugins for your team](/dev/06-plugins-skills-team/). Source: [Claude Code changelog](https://code.claude.com/docs/en/changelog).
+
+### Claude computer use: generally available on Pro, Max and Ultra
+
+As of 2026-11-28, Anthropic's help lists computer use as a regular feature on Pro, Max and Ultra. It's still a beta on Team and Enterprise, off until an Owner turns it on and rolling out to organizations gradually. We corrected the tutorials that still called it a beta on every plan.
+
+**What to do:** On Pro, Max or Ultra, try it for a task that connectors and the browser can't do, and allow only the apps it needs. See [Claude in Chrome and computer use](/claude/c11-chrome-computer-use/) and, for admins, [Computer use for Team and Enterprise](/claude/c31-computer-use-team/). Source: [Let Claude use your computer](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork).
+
+### ChatGPT: Free includes limited image generation, and Dots reaches some Plus users
+
+As of 2026-11-28, OpenAI's pricing page lists limited image creation and limited voice chats on ChatGPT Free, so Free can make images. The same page lists the Instant model's context window as 27K on Free, 54K on Go and Plus, and 128K on Pro, and says Go can show ads. Dots is rolling out to select Plus users (18 or older, outside the EEA, UK and Switzerland), and Business Standard members can create one personal dot. The pricing table still shows Dots as "No" for Plus, so the two official pages differ.
+
+**What to do:** If you avoided ChatGPT Free for images, try it, and expect a limit. If you're on Plus and don't see Dots yet, wait for the rollout. See [Prices and free limits at a glance](/basics/22-ai-pricing-free-limits/), [Free AI tools](/basics/23-free-ai-tools/) and [Getting Started with ChatGPT Dots](/agents/04-openai-dots/). Sources: [ChatGPT pricing](https://chatgpt.com/pricing), [Dots docs](https://learn.chatgpt.com/docs/dots).
+
+### Recent: Meta Muse in Australia (Nov 17)
+
+Meta announced that Muse is available in Australia on iOS, Android, muse.ai and a Mac app. Meta's official posts now list the US, Canada, Japan, Singapore and Australia. A Korea launch date isn't officially confirmed (as of 2026-11-28).
+
+**What to do:** If you're in one of those countries, you can try Muse now. Elsewhere, there's nothing to do yet. See [Getting to Know Meta Muse](/agents/02-meta-muse/). Source: [Muse is now available in Australia](https://about.fb.com/news/2026/11/muse-is-now-available-in-australia/).
+
+### For developers: Opus 4.5 deprecated, and two Nov 30 deadlines
+
+- **Opus 4.5 (Nov 23):** `claude-opus-4-5-20251101` is deprecated and retires on the Claude API on January 22, 2027. Anthropic recommends Opus 5.5. **What to do:** Plan the move now. See [Claude at a Glance](/claude/c01-overview/). Source: [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations).
+- **Nov 30, the start of this week:** Claude Sonnet 4.5 retires on the Claude API on 2026-11-30, and fast mode for Opus 4.8 is removed the same day, so the API rejects Opus 4.8 requests with fast mode on. **What to do:** Switch Sonnet 4.5 calls to Sonnet 5.5. In Claude Code, use `/model` to move to Opus 5.5 for fast mode, or `/fast off` to stay on Opus 4.8. See [Claude Code cloud sessions](/claude/c13-cloud-sessions/). Sources: [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations), [Fast mode docs](https://code.claude.com/docs/en/fast-mode).
+
+### New on the site this week
+
+- [Make Short AI Videos with Google's Video Tools](/media/34-ai-video-generation/): now published. Covers Gemini Omni in the Gemini app and Google Flow.
+- [Learning paths by level](/levels/): a new page with beginner, practitioner and advanced paths.
+- A new look and simpler navigation: a top menu by Topics, Roles and Levels, a tab bar on phones, a home dashboard for returning visitors (continue where you left off, your path, this week's changes), and a calmer green design.
+- Fact fixes across the site on Nov 28: Gems to skills, ChatGPT Free images, Dots on Plus, Muse in Australia, and computer use plans. Price tables now point to [Prices and free limits at a glance](/basics/22-ai-pricing-free-limits/).
 
 ## Week of 2026-11-16 – 2026-11-22
 

@@ -2,7 +2,7 @@
 title: 이번 주 AI 변경점
 description: 매주 월요일에 올리는 짧은 소식지예요. Claude, ChatGPT, Gemini에서 실무자가 알아야 할 변화와 해야 할 일을 정리해요.
 seoTitle: "이번 주 AI 변경점: Claude·ChatGPT·Gemini 소식"
-lastVerified: 2026-11-23
+lastVerified: 2026-11-30
 ---
 
 매주 월요일에 한 호씩 올려요. 각 항목은 무엇이 바뀌었는지, 그래서 무엇을 하면 되는지, 더 읽을 곳(사이트 튜토리얼과 공식 출처)을 알려 줘요. 최신 호가 맨 위에 있고, 지난 호는 아래에 보관해요.
@@ -13,6 +13,58 @@ lastVerified: 2026-11-23
 - [최근 업데이트](/ko/updates/)는 이 사이트의 튜토리얼이 언제 다시 확인되고 바뀌었는지 보여 줘요. 이 페이지는 도구 자체의 변화를 다뤄요.
 
 [RSS 피드](/ko/rss.xml)로도 받아볼 수 있어요.
+
+## 2026년 11월 23일~29일
+
+아래 날짜는 각 공식 페이지를 읽은 시점 기준("as of")이에요. 세부 내용은 링크한 출처를 확인한 뒤 따라 주세요.
+
+### Claude 아티팩트를 앱으로 설치하고, 커넥터로 파일을 주고받아요(베타)
+
+11월 24일에 베타 두 가지가 순차 배포되기 시작했어요. Claude가 만든 아티팩트를 Mac이나 Windows에 앱으로 설치할 수 있어요(Claude 6.28899.0 이상). Claude Desktop에서 아티팩트를 열고 제목 메뉴에서 "Install as app"을 고르면 돼요. 또 Claude가 연결해 둔 앱으로 파일을 보내거나 그 앱의 파일을 저장할 수 있어요. Pro, Max, Ultra에 제공되고, Team과 Enterprise는 Owner가 Organization settings > Connectors에서 켜야 해요. 커넥터 디렉터리에 있고 개발사가 파일 지원을 추가한 앱만 되고, 커스텀 커넥터는 안 돼요. 같은 날 월간 요약(Settings의 Reflect)이 Free, Pro, Max, Ultra에서 베타를 벗어났어요.
+
+**할 일:** Anthropic은 앱을 검토하지 않으니, 설치한 앱에 컴퓨터 전체 접근(full access)은 만든 사람을 믿을 수 있을 때만 허용해요. Team·Enterprise 관리자라면 파일 전송을 켤지 정해요. [아티팩트](/ko/claude/c06-artifacts/)와 [커넥터](/ko/claude/c07-connectors/)를 참고해요. 출처: [Install an artifact as an app](https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app), [Send files to connected apps](https://support.claude.com/en/articles/18534325), [Claude 릴리스 노트](https://support.claude.com/en/articles/12138966-release-notes).
+
+### Gemini Gem은 이제 읽기 전용: 12월 17일 전에 스킬로 옮겨요
+
+Google 도움말에 따르면 개인 Google 계정(만 18세 이상)의 Gem은 2026년 11월 17일에 읽기 전용이 됐고, 2026년 12월 17일에 삭제될 예정이며, 기존 Gem은 스킬로 자동 변환돼요. Workspace 비즈니스·엔터프라이즈·비영리 계정은 2027년 3월, 교육 계정은 2027년 6월이에요(2026-11-28 기준). 스킬의 파일 한도는 100MB이고, 오디오·동영상·압축 파일 같은 일부 파일 형식은 옮겨지지 않아요.
+
+**할 일:** Customize > Skills에서 변환된 스킬을 확인하고, 필요한 파일은 12월 17일 전에 Gem에서 내려받아 둬요. 새 스킬 만드는 단계는 [AI로 고객 FAQ·답변 템플릿 만들기](/ko/automation/52-customer-faq/)를 참고해요. 출처: [Gem에서 스킬로의 전환 안내](https://support.google.com/gemini/answer/18560919).
+
+### Claude Code 2.1.331~2.1.332: VS Code 빠른 수정, 다른 클라우드의 모델 별칭 변경
+
+2.1.331(11월 23일)은 VS Code에 "Fix with Claude Code"와 "Resolve Merge Conflicts"를 추가했어요. 2.1.332(11월 25일)는 Google Cloud Agent Platform과 Microsoft Foundry에서 `sonnet`을 Sonnet 5.5로 바꾸고(Bedrock은 Sonnet 4.5 그대로), MCP 서버의 스킬을 베타로 추가하고, 탭 방식 음성 받아쓰기를 최대 10분까지 늘렸어요. 컴퓨터 사용이 켜진 Mac에서는 내가 만든 `computer-use`라는 이름의 스킬이나 명령이 더 이상 로드되지 않아요. 관리자를 위한 예고도 있어요. 2026년 11월 30일 이후의 릴리스부터 관리 설정 `extraKnownMarketplaces`의 마켓플레이스가 기본으로 자동 업데이트돼요.
+
+**할 일:** 다른 클라우드에서 Claude Code를 쓴다면 `sonnet`과 `opus`가 이제 어떤 모델을 고르는지 확인해요. `computer-use`라는 스킬이 있다면 이름을 바꿔요. 마켓플레이스 자동 업데이트를 원하지 않는 관리자는 지금 `"autoUpdate": false`를 설정해요. [Claude 최신 소식](/ko/claude-news/)과 [스킬·플러그인 패키지로 만들어 팀에 배포하기](/ko/dev/06-plugins-skills-team/)를 참고해요. 출처: [Claude Code 변경 이력](https://code.claude.com/docs/en/changelog).
+
+### Claude 컴퓨터 사용: Pro·Max·Ultra에서 정식 제공
+
+2026-11-28 기준 Anthropic 도움말은 컴퓨터 사용을 Pro, Max, Ultra의 정식 기능으로 안내해요. Team과 Enterprise에서는 아직 베타이고, Owner가 켜기 전까지 꺼져 있으며 조직에 순차 배포돼요. 모든 플랜에서 베타라고 적었던 튜토리얼을 고쳤어요.
+
+**할 일:** Pro, Max, Ultra라면 커넥터나 브라우저로 안 되는 작업에 써 보고, 꼭 필요한 앱만 허용해요. [Claude in Chrome과 컴퓨터 사용](/ko/claude/c11-chrome-computer-use/)을, 관리자는 [Team·Enterprise용 컴퓨터 사용](/ko/claude/c31-computer-use-team/)을 참고해요. 출처: [Let Claude use your computer](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork).
+
+### ChatGPT: Free에도 이미지 생성(제한), 일부 Plus 사용자에게 Dots
+
+2026-11-28 기준 OpenAI 요금 페이지는 ChatGPT Free에 제한된 이미지 생성과 제한된 음성 대화를 적고 있어요. 그러니 Free에서도 이미지를 만들 수 있어요. 같은 페이지에 Instant 모델의 컨텍스트는 Free 27K, Go·Plus 54K, Pro 128K이고, Go에는 광고가 붙을 수 있다고 나와요. Dots는 일부 Plus 사용자(만 18세 이상, EEA·영국·스위스 제외)에게 순차 제공 중이고, Business Standard 구성원은 개인 dot을 1개 만들 수 있어요. 요금 페이지 표에는 아직 Plus의 Dots가 "No"로 나와 두 공식 페이지가 달라요.
+
+**할 일:** 이미지 때문에 ChatGPT Free를 피했다면 써 보고, 한도가 있다는 점은 기억해요. Plus인데 Dots가 아직 안 보이면 순차 제공을 기다려요. [요금과 무료 한도 한눈에 보기](/ko/basics/22-ai-pricing-free-limits/), [무료 AI 총정리](/ko/basics/23-free-ai-tools/), [ChatGPT Dots 시작하기](/ko/agents/04-openai-dots/)를 참고해요. 출처: [ChatGPT 요금](https://chatgpt.com/pricing), [Dots 문서](https://learn.chatgpt.com/docs/dots).
+
+### 최근 소식: Meta Muse 호주 출시(11월 17일)
+
+Meta가 호주에서 Muse를 iOS, Android, muse.ai, Mac 앱으로 쓸 수 있다고 발표했어요. 이제 Meta 공식 글에 나온 제공 국가는 미국, 캐나다, 일본, 싱가포르, 호주예요. 한국 출시 일정은 공식 확인되지 않았어요(2026-11-28 기준).
+
+**할 일:** 이 나라들에 있다면 지금 써 볼 수 있어요. 그 밖의 지역에서는 아직 할 일이 없어요. [Meta Muse 알아보기](/ko/agents/02-meta-muse/)를 참고해요. 출처: [Muse is now available in Australia](https://about.fb.com/news/2026/11/muse-is-now-available-in-australia/).
+
+### 개발자용: Opus 4.5 지원 중단 예고, 11월 30일 마감 두 가지
+
+- **Opus 4.5(11월 23일):** `claude-opus-4-5-20251101`의 지원 중단이 예고됐고, Claude API에서 2027년 1월 22일에 퇴역해요. Anthropic은 Opus 5.5를 권해요. **할 일:** 지금 이전 계획을 세워요. [Claude 한눈에 보기](/ko/claude/c01-overview/)를 참고해요. 출처: [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations).
+- **이번 주 시작일인 11월 30일:** Claude Sonnet 4.5가 2026-11-30에 Claude API에서 퇴역하고, 같은 날 Opus 4.8의 fast mode가 제거돼 fast mode를 켠 Opus 4.8 요청은 API가 거부해요. **할 일:** Sonnet 4.5 호출은 Sonnet 5.5로 바꿔요. Claude Code에서는 fast mode를 계속 쓰려면 `/model`로 Opus 5.5로 옮기고, Opus 4.8을 계속 쓰려면 `/fast off`를 실행해요. [Claude Code 클라우드 세션](/ko/claude/c13-cloud-sessions/)을 참고해요. 출처: [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations), [fast mode 문서](https://code.claude.com/docs/en/fast-mode).
+
+### 이번 주 사이트에 새로 올라온 글
+
+- [구글 영상 생성 도구로 짧은 AI 영상 만들기](/ko/media/34-ai-video-generation/): 공개했어요. Gemini 앱의 Gemini Omni와 Google Flow를 다뤄요.
+- [수준별 학습 경로](/ko/levels/): 입문·실무·고급 경로를 모은 새 페이지예요.
+- 새 디자인과 더 단순한 메뉴: 주제·역할·수준으로 고르는 상단 메뉴, 휴대폰 하단 탭, 다시 온 방문자를 위한 홈 대시보드(이어 보기, 내 경로, 이번 주 변경점), 차분한 초록색 디자인으로 바꿨어요.
+- 11월 28일 사이트 전체 사실 수정: Gem에서 스킬로, ChatGPT Free 이미지, Plus의 Dots, 호주의 Muse, 컴퓨터 사용 플랜. 요금표는 이제 [요금과 무료 한도 한눈에 보기](/ko/basics/22-ai-pricing-free-limits/)로 연결해요.
 
 ## 2026년 11월 16일~22일
 
