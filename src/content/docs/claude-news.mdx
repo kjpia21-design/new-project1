@@ -7,7 +7,7 @@ import NewsItem from '../../components/NewsItem.astro';
 
 This collects Claude updates from Anthropic's official channels, newest first. We picked only what matters to people who actually use Claude, such as model releases, pricing, and new features in Claude Code and the app, and left out minor bug fixes. We keep checking the official channels and updating this page.
 
-**Last updated: 2026-12-01**
+**Last updated: 2026-12-02**
 
 See also: [This week in AI](/weekly/), a weekly summary across all tools with what to do about each change.
 
@@ -18,6 +18,20 @@ See also: [This week in AI](/weekly/), a weekly summary across all tools with wh
 - [Claude Code CHANGELOG.md (raw source)](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md)
 - [Claude app release notes](https://support.claude.com/en/articles/12138966-release-notes): claude.ai, desktop, Cowork, plans
 - [Anthropic News](https://www.anthropic.com/news): policy, partnerships, model announcements
+
+## December 2026
+
+<NewsItem date="Dec 1" channel="Claude app" href="https://support.claude.com/en/articles/12138966-release-notes" tutorial="/claude/c26-mobile-app/" tutorialLabel="C26 Mobile app">
+Claude for Apple Watch is here: you can have voice conversations with Claude from your wrist, start a new session or continue a recent chat, and approve tool actions (such as sending a message) with "Allow once", "Always allow" or "Decline". It's on every plan (Free, Pro, Max, Ultra, Team and Enterprise) but off by default on Enterprise until an owner turns it on, and it isn't available in Claude for Intune or to organizations with HIPAA, customer-managed encryption keys or FERPA set up, or that turned off Chat or blocked Claude Mobile. You need watchOS 26 or later and a paired iPhone with the latest Claude for iOS. See [Use Claude for Apple Watch](https://support.claude.com/en/articles/18637277). Separately, the monthly recap on the Reflect page in Settings now estimates your time with Claude for days from November 22, 2026 on (Free, Pro, Max and Ultra with memory on; [See your monthly recap](https://support.claude.com/en/articles/15672559)).
+</NewsItem>
+
+<NewsItem date="Dec 1" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/dev/04-managed-agents/" tutorialLabel="4. Claude Managed Agents">
+Claude Managed Agents is now in beta on Amazon Bedrock. AWS operates and bills it, you sign requests with your AWS credentials, and AWS IAM controls access; the agent's built-in tools run in your own AWS account or on your own machine. The listed AWS regions include Seoul (`ap-northeast-2`). Setup is in AWS's documentation, which also lists where it differs from Anthropic's own service. See [Claude in Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#claude-managed-agents).
+</NewsItem>
+
+<NewsItem date="Dec 1" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/coding/42-code-review-ai/" tutorialLabel="42. AI code review">
+Version 2.1.334: `/model` gets a search box when it lists more than 25 models, `/code-review` also follows `REVIEW.md` files in folders above a committed change, `/config` gains an Auto-compact window row, and `/desktop` now works on Windows Arm computers. Two behavior changes: on most current 1M-token models, auto-compact now kicks in near 400K tokens by default, including `-p` and SDK runs (rolling out; check or change it with `/autocompact`), and Grep applies fewer ignore files in some sessions, so it can show files it used to hide. The VS Code extension's new look gets many additions, such as a Try again button for failed replies, Mermaid diagrams, editing queued messages and a "Review Session Changes" diff, along with many fixes.
+</NewsItem>
 
 ## November 2026
 
