@@ -47,7 +47,7 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 - **Codex** is OpenAI's coding agent. According to the official docs (2026-11-02), you can use it in four ways: **terminal (CLI), editor extension (IDE), desktop app, and cloud**.
 - You log in with a **ChatGPT account** or an **API key**. The cloud requires a ChatGPT login. Plans include Free, Go, Plus, and Pro, and cloud integrations and the CLI and IDE extension are listed on the Plus card.
 - The default safeguards are the **sandbox (restricting the scope of access) and approval policy**. Locally, the network is off, and edits outside the working folder ask for approval.
-- With Claude Code ([Tutorial 6](/coding/06-claude-code-start/)) and Cursor ([Tutorial 9](/coding/09-cursor/)), we **compare facts only, in a table**. We don't write any ranking of which is better.
+- With Claude Code ([Tutorial 1](/coding/06-claude-code-start/)) and Cursor ([Tutorial 4](/coding/09-cursor/)), we **compare facts only, in a table**. We don't write any ranking of which is better.
 - Whether it's offered in Korea, Korean language support, and KRW prices weren't in the documents we checked. Check directly on the sign-up screen.
 </Summary>
 
@@ -106,8 +106,8 @@ The table below only lists facts confirmed in each tool's official docs. **We ha
 
 | | Codex (OpenAI) | Claude Code (Anthropic) | Cursor |
 | --- | --- | --- | --- |
-| **Forms offered** | CLI, IDE extension, desktop app, cloud | Terminal, IDE extension, desktop app, web ([C12](/claude/c12-claude-code-overview/)) | Code editor (desktop app), with a CLI for the terminal too ([Tutorial 9](/coding/09-cursor/)) |
-| **Account / plan** | ChatGPT account (Free to Pro, Business, etc.) or API key | Claude paid plan (Pro, Max, Ultra), or a Console account ([C2](/claude/c02-plans-limits/)) | Free, paid Plus from $8/month (as of 2026-11-02, [Tutorial 9](/coding/09-cursor/)) |
+| **Forms offered** | CLI, IDE extension, desktop app, cloud | Terminal, IDE extension, desktop app, web ([C12](/claude/c12-claude-code-overview/)) | Code editor (desktop app), with a CLI for the terminal too ([Tutorial 4](/coding/09-cursor/)) |
+| **Account / plan** | ChatGPT account (Free to Pro, Business, etc.) or API key | Claude paid plan (Pro, Max, Ultra), or a Console account ([C2](/claude/c02-plans-limits/)) | Free, paid Plus from $8/month (as of 2026-11-02, [Tutorial 4](/coding/09-cursor/)) |
 | **Project instructions file** | AGENTS.md | CLAUDE.md ([C14](/claude/c14-claude-code-features/)) | Rules (`.cursor/rules`); AGENTS.md also usable |
 | **Undoing work** | The official docs recommend Git checkpoints before and after a task | Checkpoints and `/rewind` (files changed by commands excluded) | Restore Checkpoint |
 | **Working in the cloud** | Codex Cloud (ChatGPT login required) | Cloud sessions ([C13](/claude/c13-cloud-sessions/)) | Cloud agents on Premium ($30/month) and above |
@@ -218,7 +218,7 @@ When choosing a tool, it's more realistic to base it not on rankings but on **th
    Create an AGENTS.md in this project's root. Keep it short, with just 3 rules: (1) write explanations and comments in English (2) don't modify files I didn't ask about (3) when a task is done, list the files you changed.
    </PromptBox>
 
-   We confirmed in [Tutorial 9](/coding/09-cursor/) that Cursor can read the same AGENTS.md. That's useful when you want to give the same rules to several tools with one file. Claude Code's CLAUDE.md is a separate file, so see [C14](/claude/c14-claude-code-features/).
+   We confirmed in [Tutorial 4](/coding/09-cursor/) that Cursor can read the same AGENTS.md. That's useful when you want to give the same rules to several tools with one file. Claude Code's CLAUDE.md is a separate file, so see [C14](/claude/c14-claude-code-features/).
 
 8. **(Optional) Hand off work in the cloud**
 
@@ -290,12 +290,12 @@ When choosing a tool, it's more realistic to base it not on rankings but on **th
 - **Start read-only.** For unfamiliar code, understand it in read-only first, then hand off edits afterward; it's the safer order.
 - **Don't keep secrets.** By default, don't keep passwords or API keys in conversations or folders. Whether you may upload company code to an outside service is a company policy question first. See [Privacy and safety](/basics/05-privacy-safety/).
 - **Data policy differs by login method.** The policies that apply differ between ChatGPT login and an API key, so for work use, check with your administrator.
-- **If you want to start without knowing code**, [Tutorial 27](/coding/27-first-app-with-claude-code/) or [Tutorial 7](/coding/07-no-code-web-tools/), which build things with Claude Code, may be easier. This tutorial is written for people who can read code.
+- **If you want to start without knowing code**, [Tutorial 6](/coding/27-first-app-with-claude-code/) or [Tutorial 2](/coding/07-no-code-web-tools/), which build things with Claude Code, may be easier. This tutorial is written for people who can read code.
 
 ## Next tutorials
 
 - [1. Getting started with Claude Code](/coding/06-claude-code-start/) — the same kind of terminal agent, with Claude
-- [9. Understanding and fixing code with Cursor](/coding/09-cursor/) — an editor-style tool
-- [28. Getting started with GitHub Copilot](/coding/28-github-copilot/) — another tool you use in VS Code
+- [4. Understanding and fixing code with Cursor](/coding/09-cursor/) — an editor-style tool
+- [7. Getting started with GitHub Copilot](/coding/28-github-copilot/) — another tool you use in VS Code
 - [C14. Claude Code core features](/claude/c14-claude-code-features/) — permission modes, CLAUDE.md
 - [Developer guide](/roles/developer/) · [Student guide](/roles/student/) — how to use it by role
