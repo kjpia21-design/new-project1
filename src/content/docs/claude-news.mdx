@@ -7,7 +7,7 @@ import NewsItem from '../../components/NewsItem.astro';
 
 This collects Claude updates from Anthropic's official channels, newest first. We picked only what matters to people who actually use Claude, such as model releases, pricing, and new features in Claude Code and the app, and left out minor bug fixes. We keep checking the official channels and updating this page.
 
-**Last updated: 2026-12-02**
+**Last updated: 2026-12-04**
 
 See also: [This week in AI](/weekly/), a weekly summary across all tools with what to do about each change.
 
@@ -20,6 +20,22 @@ See also: [This week in AI](/weekly/), a weekly summary across all tools with wh
 - [Anthropic News](https://www.anthropic.com/news): policy, partnerships, model announcements
 
 ## December 2026
+
+<NewsItem date="Dec 3" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/claude/c14-claude-code-features/" tutorialLabel="C14 Claude Code core features">
+Versions 2.1.335 and 2.1.336 (both December 3). New: `claude mcp add --web` adds a remote MCP server as a claude.ai connector from your terminal (paid plans), `/desktop` now works on Linux desktops, Tab completes arguments for `/model`, `/effort`, `/mcp` and a few other commands, `/access` shows the verification programs your claude.ai account is in, a new `Interrupt` hook event fires when a turn is stopped, and `/help` gets search. Behavior changes to know: `/model` no longer lists retired models (except the one you're using), WebFetch gives up after 30 seconds with no data from a site (`CLAUDE_CODE_WEBFETCH_SILENCE_MS` changes it), auto mode reviews more Bash and PowerShell commands, and computer use on macOS follows stricter safety rules, with approvals ending after 2 hours without use. Organizations managed in Anthropic's Enterprise Admin Console get several new admin options, such as managed hooks and a status line.
+</NewsItem>
+
+<NewsItem date="Dec 3" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/dev/22-admin-api/" tutorialLabel="22. Admin API">
+An official Terraform provider is now in beta, so you can manage Claude Platform resources as code: organization resources such as workspaces, service accounts and Workload Identity Federation settings, plus Claude Managed Agents resources such as agents, environments, vaults and skills. Install it from the Terraform Registry with the source address `anthropics/anthropic`. On Claude Managed Agents on Amazon Bedrock it covers agents, memory stores and memories only.
+</NewsItem>
+
+<NewsItem date="Dec 2" channel="Claude app" href="https://support.claude.com/en/articles/12138966-release-notes" tutorial="/claude/c29-team-admin-basics/" tutorialLabel="C29 Team admin basics">
+Three changes, mostly for admins. Owners on Team and Enterprise can now choose whether members reach the organization from the Claude mobile apps: No restriction (the default), Block unmanaged apps (only Claude for Intune on Enterprise), or Block all mobile apps; it doesn't affect the web, including a phone's browser, or Claude Desktop ([Restrict access to Claude mobile apps](https://support.claude.com/en/articles/18704443-restrict-access-to-claude-mobile-apps)). On Enterprise, blocking files and email by Microsoft Purview sensitivity label is now generally available for the Microsoft 365 connector and Claude for Word, Excel, PowerPoint and Outlook; it's off by default and a best-effort filter, not a replacement for your own access controls ([how to set it up](https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label)). And Claude Science (beta) is moving into Claude on the web and desktop once you add the Claude Science plugin, rolling out to Pro, Max and Ultra first; the standalone Claude Science app keeps working until December 16, 2026 (January 8, 2027 on Enterprise), and its chats, projects and artifacts don't move over on their own ([changelog](https://claude.com/changelog/claude-science-moving-into-claude)). Separately, on December 1 Claude auto-connect became generally available on eligible Team and Enterprise plans: once an admin turns it on for a connector, members with a matching account are connected on first use with no sign-in screen ([Auto-connect your organization's apps](https://support.claude.com/en/articles/15537633-auto-connect-your-organization-s-apps-to-claude)).
+</NewsItem>
+
+<NewsItem date="Dec 1" channel="Claude app" href="https://claude.com/changelog/claude-design-has-moved-into-claude" tutorial="/claude/c20-claude-design/" tutorialLabel="C20 Claude Design">
+Claude Design now lives inside Claude as an artifact type on every plan, and the standalone site at claude.ai/design closes on December 14, 2026. To keep a project, its owner chooses Move to Claude in that project or downloads it as a ZIP; chats and comments don't come along either way, a move can't be undone, and the original becomes read-only. Move to Claude is rolling out to paid plans in stages. Move design systems from the Artifacts page in Claude. See [Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude).
+</NewsItem>
 
 <NewsItem date="Dec 1" channel="Claude app" href="https://support.claude.com/en/articles/12138966-release-notes" tutorial="/claude/c26-mobile-app/" tutorialLabel="C26 Mobile app">
 Claude for Apple Watch is here: you can have voice conversations with Claude from your wrist, start a new session or continue a recent chat, and approve tool actions (such as sending a message) with "Allow once", "Always allow" or "Decline". It's on every plan (Free, Pro, Max, Ultra, Team and Enterprise) but off by default on Enterprise until an owner turns it on, and it isn't available in Claude for Intune or to organizations with HIPAA, customer-managed encryption keys or FERPA set up, or that turned off Chat or blocked Claude Mobile. You need watchOS 26 or later and a paired iPhone with the latest Claude for iOS. See [Use Claude for Apple Watch](https://support.claude.com/en/articles/18637277). Separately, the monthly recap on the Reflect page in Settings now estimates your time with Claude for days from November 22, 2026 on (Free, Pro, Max and Ultra with memory on; [See your monthly recap](https://support.claude.com/en/articles/15672559)).
