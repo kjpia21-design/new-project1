@@ -7,7 +7,7 @@ import NewsItem from '../../../components/NewsItem.astro';
 
 Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 모았어요. 모델 출시, 가격, Claude Code와 앱의 새 기능처럼 실제로 쓰는 분에게 의미 있는 것만 골랐고, 사소한 버그 수정은 뺐어요. 공식 채널을 점검해 계속 갱신해요.
 
-**마지막 업데이트: 2026-11-26**
+**마지막 업데이트: 2026-12-04**
 
 함께 보기: [이번 주 AI 변경점](/ko/weekly/), 모든 도구의 변화를 매주 정리하고 할 일을 알려 줘요.
 
@@ -19,7 +19,49 @@ Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 �
 - [Claude 앱 릴리스 노트](https://support.claude.com/en/articles/12138966-release-notes): claude.ai, 데스크톱, Cowork, 플랜
 - [Anthropic 뉴스](https://www.anthropic.com/news): 정책, 파트너십, 모델 발표
 
+## 2026년 12월
+
+<NewsItem date="12월 3일" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/ko/claude/c14-claude-code-features/" tutorialLabel="C14 Claude Code 핵심 기능">
+2.1.335와 2.1.336 버전이 나왔어요(둘 다 12월 3일). 새 기능: `claude mcp add --web`으로 터미널에서 원격 MCP 서버를 claude.ai 커넥터로 추가할 수 있고(유료 플랜), `/desktop`이 Linux 데스크톱에서도 동작하며, `/model`·`/effort`·`/mcp` 등 몇몇 명령의 인수를 Tab으로 자동 완성할 수 있어요. `/access`로 내 claude.ai 계정이 속한 인증 프로그램을 볼 수 있고, 턴이 중단될 때 실행되는 `Interrupt` 훅 이벤트가 생겼고, `/help`에 검색이 붙었어요. 알아 둘 동작 변화: `/model`은 은퇴한 모델을 더 이상 보여 주지 않고(지금 쓰는 모델은 예외), WebFetch는 사이트에서 30초 동안 데이터가 오지 않으면 포기하며(`CLAUDE_CODE_WEBFETCH_SILENCE_MS`로 바꿀 수 있어요), 자동 모드가 더 많은 Bash·PowerShell 명령을 검토하고, macOS 컴퓨터 사용은 더 엄격한 안전 규칙을 따르며 2시간 동안 쓰지 않으면 승인이 끝나요. Anthropic Enterprise Admin Console에서 관리하는 조직에는 관리형 훅과 상태 표시줄 같은 관리 옵션이 여럿 추가됐어요.
+</NewsItem>
+
+<NewsItem date="12월 3일" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/ko/dev/22-admin-api/" tutorialLabel="22. Admin API">
+공식 Terraform provider가 베타로 나와서 Claude Platform 리소스를 코드로 관리할 수 있어요. 워크스페이스, 서비스 계정, Workload Identity Federation 설정 같은 조직 리소스와 에이전트, 환경, vault, 스킬 같은 Claude Managed Agents 리소스를 다뤄요. Terraform Registry에서 source 주소 `anthropics/anthropic`으로 설치해요. Amazon Bedrock의 Claude Managed Agents에서는 에이전트, 메모리 저장소, 메모리만 관리할 수 있어요.
+</NewsItem>
+
+<NewsItem date="12월 2일" channel="Claude 앱" href="https://support.claude.com/en/articles/12138966-release-notes" tutorial="/ko/claude/c29-team-admin-basics/" tutorialLabel="C29 팀 관리 기초">
+주로 관리자용 변경 세 가지예요. Team·Enterprise의 Owner는 이제 구성원이 Claude 모바일 앱으로 조직에 들어올 수 있는지 고를 수 있어요. 제한 없음(기본값), 관리되지 않는 앱 차단(Enterprise의 Claude for Intune만 허용), 모든 모바일 앱 차단 중 하나이고, 휴대폰 브라우저를 포함한 웹과 Claude Desktop에는 영향이 없어요([Restrict access to Claude mobile apps](https://support.claude.com/en/articles/18704443-restrict-access-to-claude-mobile-apps)). Enterprise에서는 Microsoft Purview 민감도 레이블로 파일과 이메일을 막는 기능이 정식 출시됐어요. Microsoft 365 커넥터와 Word·Excel·PowerPoint·Outlook용 Claude에 적용되고, 기본은 꺼져 있으며, 최선을 다하는 필터일 뿐 조직 자체의 접근 통제를 대신하지는 않아요([설정 방법](https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label)). 또 Claude Science(베타)가 Claude Science 플러그인을 추가하면 웹과 데스크톱의 Claude 안에서 쓸 수 있게 바뀌고 있어요. Pro·Max·Ultra부터 순차 적용되고, 독립 Claude Science 앱은 2026년 12월 16일(Enterprise는 2027년 1월 8일)까지 쓸 수 있으며, 그 앱의 채팅·프로젝트·아티팩트는 자동으로 옮겨지지 않아요([변경 이력](https://claude.com/changelog/claude-science-moving-into-claude)). 이와 별도로 12월 1일에는 Claude 자동 연결(auto-connect)이 조건에 맞는 Team·Enterprise 플랜에서 정식 출시됐어요. 관리자가 커넥터별로 켜면, 계정이 일치하는 구성원은 처음 쓸 때 로그인 화면 없이 바로 연결돼요([Auto-connect your organization's apps](https://support.claude.com/en/articles/15537633-auto-connect-your-organization-s-apps-to-claude)).
+</NewsItem>
+
+<NewsItem date="12월 1일" channel="Claude 앱" href="https://claude.com/changelog/claude-design-has-moved-into-claude" tutorial="/ko/claude/c20-claude-design/" tutorialLabel="C20 Claude Design">
+Claude Design이 이제 모든 플랜에서 Claude 안의 아티팩트 유형으로 들어왔고, 독립 사이트 claude.ai/design은 2026년 12월 14일에 닫혀요. 프로젝트를 남기려면 소유자가 그 프로젝트에서 Move to Claude를 고르거나 ZIP으로 내려받으세요. 어느 쪽이든 채팅과 댓글은 따라오지 않고, 옮기기는 되돌릴 수 없으며, 원본은 읽기 전용이 돼요. Move to Claude는 유료 플랜부터 단계적으로 열리고 있어요. 디자인 시스템은 Claude의 Artifacts 페이지에서 옮겨요. [Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude)를 보세요.
+</NewsItem>
+
+<NewsItem date="12월 1일" channel="Claude 앱" href="https://support.claude.com/en/articles/12138966-release-notes" tutorial="/ko/claude/c26-mobile-app/" tutorialLabel="C26 모바일 앱">
+Apple Watch용 Claude가 나왔어요. 손목에서 Claude와 음성으로 대화하고, 새 세션을 시작하거나 최근 채팅을 이어 갈 수 있으며, 메시지 보내기 같은 도구 작업을 "Allow once", "Always allow", "Decline"으로 승인할 수 있어요. 모든 플랜(Free, Pro, Max, Ultra, Team, Enterprise)에서 쓸 수 있지만 Enterprise는 Owner가 켜기 전까지 꺼져 있고, Claude for Intune이나 HIPAA·고객 관리 암호화 키(CMEK)·FERPA를 설정한 조직, Chat을 끄거나 Claude Mobile을 막은 조직에서는 쓸 수 없어요. watchOS 26 이상과 최신 Claude iOS 앱이 깔린 iPhone이 필요해요. [Use Claude for Apple Watch](https://support.claude.com/en/articles/18637277)를 참고하세요. 이와 별도로, 설정의 Reflect 페이지에 있는 월간 요약(monthly recap)이 2026년 11월 22일 이후 날짜부터 Claude와 보낸 시간을 추정해 보여 줘요(메모리를 켠 Free·Pro·Max·Ultra, [See your monthly recap](https://support.claude.com/en/articles/15672559)).
+</NewsItem>
+
+<NewsItem date="12월 1일" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/ko/dev/04-managed-agents/" tutorialLabel="4. Claude Managed Agents">
+Claude Managed Agents가 Amazon Bedrock에서 베타로 나왔어요. AWS가 운영하고 요금을 청구하며, 요청은 AWS 자격 증명으로 서명하고 접근은 AWS IAM으로 관리해요. 에이전트의 내장 도구는 내 AWS 계정이나 내 컴퓨터에서 실행돼요. 안내된 AWS 리전에는 서울(`ap-northeast-2`)도 있어요. 설정 방법과 Anthropic 직접 서비스와의 차이는 AWS 문서에 있어요. [Claude in Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#claude-managed-agents)을 참고하세요.
+</NewsItem>
+
+<NewsItem date="12월 1일" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/ko/coding/42-code-review-ai/" tutorialLabel="42. AI 코드 리뷰">
+2.1.334 버전이에요. 모델이 25개를 넘으면 `/model`에 검색창이 생기고, `/code-review`는 커밋된 변경보다 위쪽 폴더에 있는 `REVIEW.md`도 따르며, `/config`에 Auto-compact window 행이 추가되고, Windows Arm 컴퓨터에서도 `/desktop`을 쓸 수 있어요. 동작이 바뀐 점 두 가지: 지금 쓰는 대부분의 100만 토큰 모델에서 자동 압축(auto-compact)이 기본적으로 40만 토큰 근처에서 시작돼요(`-p`·SDK 실행 포함, 순차 적용 중, `/autocompact`로 확인·변경). 또 일부 세션에서 Grep이 무시 파일을 덜 적용해서, 예전에 숨겨지던 파일이 보일 수 있어요. VS Code 확장의 새 화면(new look)에는 실패한 답변의 Try again 버튼, Mermaid 다이어그램, 대기 중 메시지 편집, "Review Session Changes" 비교 화면 등이 추가되고 수정도 많아요.
+</NewsItem>
+
 ## 2026년 11월
+
+<NewsItem date="11월 30일" channel="Claude 앱" href="https://support.claude.com/en/articles/12138966-release-notes" tutorial="/ko/claude/c05-projects/" tutorialLabel="C5 프로젝트">
+새 버전 프로젝트가 Team·Enterprise 플랜에서 공개 베타로 나왔어요. 대화 하나에 할 일을 설명하면 Claude가 작업을 여러 스레드로 나눠 동시에 진행하고, 확인이 필요한 곳에서 물어봐요. Owner가 Organization settings > Projects에서 **Project coordinator**를 켜면 돼요(Chat and Cowork unified와 Claude Code 클라우드 세션이 먼저 켜져 있어야 해요). 대상 Team 조직은 Owner가 그 전에 "Keep disabled"를 누르지 않으면 2026년 12월 9일부터 기본으로 켜지기 시작하고, Enterprise 조직은 누군가 켜기 전까지 꺼져 있어요. 기존 프로젝트는 같은 목록에 그대로 있고, 업그레이드는 선택 사항이며 프로젝트마다 따로 해요. HIPAA, 데이터 무보존(ZDR), 고객 관리 암호화 키를 쓰는 조직 등은 아직 쓸 수 없어요. 자세한 내용은 [새 버전 프로젝트 켜기(영문)](https://support.claude.com/en/articles/18672918)를 참고하세요.
+</NewsItem>
+
+<NewsItem date="11월 30일" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/ko/claude/c01-overview/" tutorialLabel="C1 Claude 한눈에 보기">
+Claude Sonnet 4.5(`claude-sonnet-4-5-20250929`, `claude-sonnet-4-5`)가 Claude API에서 퇴역해 이제 모든 요청이 오류를 돌려줘요. Claude Sonnet 5.5(`claude-sonnet-5-5`)로 옮기세요. 다른 플랫폼은 날짜가 다를 수 있으니 [모델 지원 중단 안내](https://platform.claude.com/docs/en/about-claude/model-deprecations)를 확인하세요. 같은 날 Claude Opus 4.8의 fast mode도 제거돼, `claude-opus-4-8`에 `speed: "fast"`를 붙인 요청은 실패해요. Opus 4.8 자체는 계속 쓸 수 있으니 요청에서 `speed`를 빼거나, Claude Opus 5.5로 옮겨 `speed: "fast"`를 유지하세요. Claude Code에서는 `/model`로 Opus 5.5로 바꾸거나 `/fast off`를 쓰면 돼요. Opus 4.8에 fast mode를 설정한 Managed Agents도 고쳐야 해요. Enterprise 관리자용으로는 Analytics API와 Compliance API가 새 프로젝트 베타를 지원하게 됐어요.
+</NewsItem>
+
+<NewsItem date="11월 30일" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/ko/claude/c14-claude-code-features/" tutorialLabel="C14 Claude Code 핵심 기능">
+2.1.333 버전이에요. `/code-review`가 저장소 기본 브랜치 루트의 `REVIEW.md`를 따르고, 워크플로의 에이전트 하나만 멈추고 나머지는 계속 돌릴 수 있게 됐어요. 동작이 바뀐 점도 확인하세요. 대화 압축(compaction) 뒤에는 올린 파일, 다운로드, 저장된 도구 결과를 다시 붙이지 않아요(필요하면 Claude가 다시 읽어요). `--allowedTools`와 `--tools` 목록을 여러 값으로 나눠 주면 실행이 멈출 수 있으니 `--allowedTools "Read,Edit,Write"`처럼 한 값으로 주세요. SDK 세션은 호스트가 사라지면 백그라운드 명령을 끝내요(`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0`으로 끌 수 있어요). `/radio`, `/stickers`, 스피너 팁 같은 부가 기능은 `/plugin`에서 끌 수 있는 내장 플러그인이 됐어요. VS Code에서는 `claudeCode.newLook` 설정으로 새 패널 모양을 미리 볼 수 있어요. 멈춤, 메모리 누수, 높은 CPU 사용 문제도 많이 고쳤어요.
+</NewsItem>
 
 <NewsItem date="11월 25일" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/ko/claude/c15-model-division/" tutorialLabel="C15 모델 분담 전략">
 2.1.332 버전에서 다른 클라우드의 짧은 모델 이름(별칭)이 가리키는 모델이 바뀌었어요. Google Cloud의 Agent Platform과 Microsoft Foundry에서 `sonnet` 별칭은 이제 Claude Sonnet 5.5이고, Foundry의 `opus` 별칭은 Opus 5.5예요. Foundry의 기본 모델도 Sonnet 5.5가 됐어요(`claude-sonnet-5-5`를 배포하거나, `ANTHROPIC_DEFAULT_SONNET_MODEL`에 배포해 둔 모델을 지정하세요). Amazon Bedrock의 `sonnet`은 Sonnet 4.5 그대로예요. 이 클라우드들에서 Sonnet 5나 5.5로 옮겨진 터미널·VS Code 세션은 모드를 정해 두지 않았으면 auto 모드로 시작해요(막으려면 `disableAutoMode`를 `"disable"`로 설정). `--model default`는 기본 모델을 쓸 수 없을 때 오류로 멈추지 않고 더 이전 모델로 넘어가요. MCP 서버가 제공하는 스킬이 베타로 추가돼 `/` 메뉴에 `server:skill` 형태로 보이고, 새 `PreSkillShellCommand` 훅으로 스킬이나 명령에 들어 있는 셸 명령을 불러오는 시점에 거부할 수 있어요. 탭 방식 음성 받아쓰기는 새 단어 없이 60초가 지나거나 전체 10분이 될 때까지 마이크를 켜 둬요(이전에는 15초와 2분). `/schedule`과 관련 안내 문구는 "routine" 대신 "cloud scheduled task"라고 표시해요(`/routines`는 그대로 동작해요). 업데이트 뒤 확인할 점은 세 가지예요. 컴퓨터 사용이 켜진 Mac에서는 직접 만든 스킬이나 명령의 이름이 `computer-use`이면 더는 불러오지 않으니 이름을 바꾸세요. macOS의 컴퓨터 사용에 새 안전 규칙이 적용돼 일부 동작이 거부되고 입력이 느려질 수 있어요. 데스크톱 Code 탭 세션의 OpenTelemetry `service.name`이 `claude-code-desktop`으로 바뀌었으니 `claude-code`로 걸어 둔 필터를 고치세요. 훅이나 로컬 MCP 서버가 출력을 끝없이 내보낼 때 멈추던 문제를 비롯해 멈춤 현상도 많이 고쳐졌어요.
