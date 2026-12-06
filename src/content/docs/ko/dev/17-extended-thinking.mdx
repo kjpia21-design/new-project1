@@ -12,8 +12,10 @@ prerequisites:
   - "Python 3.10 이상, pip install anthropic"
   - "개발 2(비용 기초)와 개발 15(스트리밍)를 읽은 상태"
 requires: ["claude/c16-api", "dev/02-cost-optimization", "dev/15-streaming"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-06
 sources:
+  - title: "Model deprecations (Claude API docs)"
+    url: "https://platform.claude.com/docs/en/about-claude/model-deprecations"
   - title: "Thinking"
     url: "https://platform.claude.com/docs/en/build-with-claude/thinking"
   - title: "Steering thinking"
@@ -91,7 +93,7 @@ thinking 블록에서 읽는 내용은 **날것의 사고 과정이 아니에요
    | Haiku 5.5 | 적응형 사고 | 적응형 사고 | 400 오류 | `high` effort 이하에서 thinking 꺼짐 |
    | Opus 4.8 / 4.7 | thinking 꺼짐 | 적응형 사고 | 400 오류 | thinking 꺼짐 |
    | Opus 4.6 / Sonnet 4.6 | thinking 꺼짐 | 적응형 사고 | 확장 사고(지원 중단) | thinking 꺼짐 |
-   | Opus 4.5 / Sonnet 4.5 / Haiku 4.5 | thinking 꺼짐 | 400 오류 | 확장 사고 | thinking 꺼짐 |
+   | Opus 4.5 / Sonnet 4.5 (2026-11-30 API 퇴역) / Haiku 4.5 | thinking 꺼짐 | 400 오류 | 확장 사고 | thinking 꺼짐 |
 
    읽는 법: Claude 5.5 모델은 아무 설정 없이도 thinking이 켜지고, 예전 예산 문법은 거부돼요. 지원 중단 표시 없이 `budget_tokens`를 받는 쪽은 4.5 세대뿐이고, 그 모델들에서는 거꾸로 `"adaptive"`가 오류예요. Sonnet 5.5의 가장 낮은 설정은 `thinking: {"type": "between_tools"}`로, 요청 앞부분의 생각을 끄는 설정이에요(`high` effort 이하에서 가능). 문서는 보내기 전에 Models API의 `capabilities.thinking.types`로 지원 여부를 확인할 수 있다고도 해요. 그 페이지는 열어 보지 않았어요(세부 내용 확인하지 못함).
 

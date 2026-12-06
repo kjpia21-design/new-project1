@@ -8,11 +8,13 @@ category: agents
 tools: ["ChatGPT Dots", "ChatGPT"]
 duration: "25 min"
 prerequisites:
-  - "A ChatGPT Pro (from $100/month), Business Premium or Business Standard, or Enterprise account (a select Plus account may also have it); on workplace plans an admin may need to turn on Dots"
+  - "A ChatGPT Plus (rolling out gradually), Pro (from $100/month), Business Premium or Business Standard, or Enterprise account; on workplace plans the workspace may have opted out of Dots"
   - "18 or older (for Pro)"
   - "The latest ChatGPT mobile app, the desktop app, or a desktop browser"
-lastVerified: 2026-12-01
+lastVerified: 2026-12-06
 sources:
+  - title: "ChatGPT and OpenAI API supported countries and territories (OpenAI Help)"
+    url: "https://help.openai.com/en/articles/7947663-chatgpt-supported-countries"
   - title: "Meet dots (OpenAI developer docs)"
     url: "https://learn.chatgpt.com/docs/dots"
   - title: "Get started with your dot"
@@ -44,9 +46,9 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 
 <Summary>
 - **Dots** is an **always-on personal agent** inside ChatGPT. When you create one, it becomes your "dot," and it works on its own cloud computer and browser even when your computer is off.
-- Press reports say it was announced at DevDay on 2026-09-29 (the date comes from press coverage), the official docs describe a **gradual rollout**, and the enterprise admin docs call the current period a "preview" (as of 2026-11-09).
-- Eligible plans are **ChatGPT Pro** ($100, $200, $500/month), **Business Premium**, and **Enterprise, Edu, and Healthcare** (during the admin preview admins enable it for selected roles; since 2026-11-18 members have access by default unless the workspace opts out; as of 2026-12-01). Pro requires **age 18 or older and excludes the EEA, UK, and Switzerland**. **Plus** is rolling out only to select users (18 or older, outside the EEA, UK, and Switzerland), and **Business Standard** members can create one personal dot (as of 2026-11-28). The two official pages disagree: the dots page lists Plus access, while the ChatGPT pricing page's table still shows Dots as "No" for Plus.
-- **Korea** isn't on the official list of excluded regions, but we couldn't find an official statement confirming availability in Korea. You'll need to check in the app whether it shows up for your account. We also couldn't get official confirmation of Korean language support for Dots.
+- Press reports say it was announced at DevDay on 2026-09-29 (the date comes from press coverage), the official docs describe a **gradual rollout**, and the enterprise admin docs call the current period a "preview" (as of 2026-12-06).
+- Eligible plans are **ChatGPT Pro** ($100, $200, $500/month), **Business Premium**, and **Enterprise, Edu, and Healthcare** (during the admin preview admins enable it for selected roles; since 2026-11-18 members have access by default unless the workspace opts out; as of 2026-12-06). Pro requires **age 18 or older in supported ChatGPT regions, now including the EEA, UK, and Switzerland**. **Plus** is rolling out gradually (18 or older, same regions), and **Business Standard** members can create one personal dot (as of 2026-12-06). The ChatGPT pricing page now also shows Dots as "Yes" for Plus.
+- **Korea**: the dots docs say Pro is available in supported ChatGPT regions, and South Korea is on OpenAI's list of supported countries (as of 2026-12-06). Because the rollout is gradual, check in the app whether it shows up for your account. We also couldn't get official confirmation of Korean language support for Dots.
 - Actions like sending and payments go through **automatic review**, and you can set "ask, then act" with custom rules. At first, start with "only make drafts, don't send."
 </Summary>
 
@@ -57,7 +59,7 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 - Connect apps (plugins), Slack/Teams, and your own computer only as much as you need.
 - Know how to hand off tasks, schedule them, stop them, and delete them.
 
-This guide is based on OpenAI's developer docs (in English). openai.com and the Help Center block automated access, so we couldn't open them. What we confirmed and what we couldn't are separated below.
+This guide is based on OpenAI's developer docs (in English), plus the OpenAI Help Center pages we could open on 2026-12-06. What we confirmed and what we couldn't are separated below.
 
 ## Concepts to know first
 
@@ -76,7 +78,7 @@ Boiled down, the official docs say this: use **chat** when you need an answer or
 
 ### Who made it, and when?
 
-It was made by OpenAI, and several outlets reported it was revealed at DevDay on 2026-09-29 (based on press reports). The official docs carry no date and say only that it's "rolling out gradually." The enterprise admin guide calls the permission "Use dots" and describes the current period as a "preview" (as of 2026-11-09). The underlying model, per the official docs, is GPT-6 Astra.
+It was made by OpenAI, and several outlets reported it was revealed at DevDay on 2026-09-29 (based on press reports). The official docs carry no date and say only that it's "rolling out gradually." The enterprise admin guide calls the permission "Use dots" and describes the current period as a "preview" (as of 2026-12-06). The underlying model, per the official docs, is GPT-6 Astra.
 
 ### What it can do
 
@@ -94,11 +96,11 @@ Sources word this differently, so we've summarized them.
 
 | Source | Details |
 | --- | --- |
-| OpenAI developer docs (official) | Pro is 18 or older, **excluding the EEA, UK, and Switzerland**. Plus is rolling out to select users, Business Standard members get one personal dot, Business Premium is available in supported ChatGPT regions, and Enterprise, Edu, and Healthcare are generally available in eligible workspaces (workspaces with UAE data or inference residency are ineligible). Korea isn't mentioned separately. |
+| OpenAI developer docs (official) | Pro is 18 or older in supported ChatGPT regions, **including the EEA, UK, and Switzerland** (as of 2026-12-06). Plus is rolling out gradually, Business Standard members get one personal dot, Business Premium is available in supported ChatGPT regions, and Enterprise, Edu, and Healthcare are generally available in eligible workspaces (workspaces with UAE data or inference residency are ineligible). Korea isn't mentioned separately, but South Korea is on OpenAI's supported-countries list (OpenAI Help). |
 | Korean press reports | Report that it's being rolled out in phases in Korea (based on press reports). |
 | English-language outlet summaries | Say only "applicable markets" apart from the excluded regions and don't mention Korea. |
 
-**In short**, Korea isn't on the official exclusion list, so if you're on an eligible plan, you may be able to use it. But we couldn't find an official statement confirming "available in Korea," and because the rollout is gradual, it may not show up right away even on an eligible plan. The Korean App Store listing for the ChatGPT app also had only "bug fixes and minor improvements" in its latest release notes, so it didn't serve as evidence for Dots.
+**In short**, Korea is a supported ChatGPT region and Pro is offered in supported regions, so if you're on an eligible plan, you should be able to use it. Because the rollout is gradual, it may not show up right away even on an eligible plan. The Korean App Store listing for the ChatGPT app also had only "bug fixes and minor improvements" in its latest release notes, so it didn't serve as evidence for Dots.
 </Aside>
 
 **What about Korean?** The ChatGPT app is listed on the Korean App Store in Korean, and Korean is among the supported languages. But we couldn't confirm Korean support for **Dots itself** (conversation quality, voice calls, UI text) in the official docs. A user review quoted in Korean press said the Korean voice still sounds awkward. Try it yourself and judge.
@@ -111,16 +113,16 @@ The official docs have no separate pricing for Dots. It's included in the plans 
 
 | Plan | Access |
 | --- | --- |
-| Pro 100 / 200 / 500 | 18 or older, excluding the EEA, UK, and Switzerland |
-| Plus | Rolling out gradually to select users, 18 or older, outside the EEA, UK, and Switzerland (as of 2026-11-28). The pricing page still shows "No" for Plus, so the two official pages differ |
+| Pro 100 / 200 / 500 | 18 or older, supported ChatGPT regions including the EEA, UK, and Switzerland (as of 2026-12-06) |
+| Plus | Rolling out gradually, 18 or older, supported ChatGPT regions including the EEA, UK, and Switzerland; eligible accounts may not have access yet. The pricing page shows "Yes" for Plus (as of 2026-12-06) |
 | Business Standard | Available to eligible members in supported regions; each member can create one personal dot in their Business workspace, and usage limits apply (as of 2026-11-28) |
-| Business Premium | Available in supported ChatGPT regions, subject to workspace eligibility (as of 2026-11-09) |
+| Business Premium | Available in supported ChatGPT regions, subject to workspace eligibility (as of 2026-12-06) |
 | Enterprise, Edu, Healthcare | Eligible workspaces only (UAE data/inference residency excluded). Since 2026-11-18, members have access by default unless the workspace opts out. The admin guide says the preview is free; eligible Enterprise workspaces can pay a flat rate or by consumption, and tasks a dot hands to ChatGPT Work or Codex are charged separately (as of 2026-12-01) |
 
-- Pro pricing per OpenAI's official pricing page is **$100, $200, $500**/month (USD). In the in-app purchase list for the ChatGPT app on the Korean App Store, Pro 100 shows as ₩159,000, Pro 200 as ₩299,000, and Pro 500 as ₩790,000 (KRW, as of 2026-10-12; based on the store screen, so it may change).
+- Pro pricing per OpenAI's official pricing page is **$100, $200, $500**/month (USD). In the in-app purchase list for the ChatGPT app on the Korean App Store, Pro 100 shows as ₩159,000, Pro 200 as ₩299,000, and Pro 500 as ₩790,000 (KRW, as of 2026-12-06; based on the store screen, so it may change).
 - **Conversations with your dot don't count against your ChatGPT usage limits.** But **Work and Codex tasks that the dot starts or manages count against those products' limits.**
-- The plan includes an allowance for deeper work, and limits are expanded in the first month after launch.
-- Free and Go aren't in the docs' access list, and the pricing page marks Dots "No" for Free, Go and Plus. The dots page, however, says Plus is rolling out to select users.
+- The plan includes an allowance for deeper work, and the pricing page says Dots include extended usage for a limited time (as of 2026-12-06).
+- Free and Go aren't in the docs' access list, and the pricing page marks Dots "No" for Free and Go and "Yes" for Plus and Pro (as of 2026-12-06).
 
 ## Step by step
 
@@ -139,7 +141,7 @@ The official docs have no separate pricing for Dots. It's included in the plans 
 
 1. **Check whether your account has Dots**
 
-   Look for the Dots menu in the ChatGPT mobile app (updated to the latest version), the desktop app, or a desktop browser. **Mobile web browsers aren't supported.** If you don't see it, your account isn't eligible or the rollout hasn't reached you yet. For Enterprise, an admin has to turn it on.
+   Look for the Dots menu in the ChatGPT mobile app (updated to the latest version), the desktop app, or a desktop browser. **Mobile web browsers aren't supported.** If you don't see it, your account isn't eligible or the rollout hasn't reached you yet. On Enterprise, Edu, and Healthcare it's on by default since 2026-11-18 unless your workspace opts out.
 
    <ScreenshotPlaceholder caption="Opening Dots in the ChatGPT app" officialUrl="https://learn.chatgpt.com/docs/dots/getting-started" officialLabel="View in the official OpenAI docs" />
 
@@ -259,8 +261,8 @@ On Enterprise, admins control by role the use of Dots, adding to Slack, local co
 
 ### I don't see the Dots menu
 
-- **Cause**: Your plan isn't eligible (free, Go, or a Plus account the rollout hasn't reached), your region is excluded (EEA, UK, Switzerland), you're under 18, the rollout hasn't reached you, or on Enterprise the admin hasn't turned it on.
-- **Fix**: Update the app to the latest version, and use the app or a desktop browser, not mobile web. If you're on an eligible plan and still don't see it, wait a few days. On Enterprise, ask your admin for the Use dots permission.
+- **Cause**: Your plan isn't eligible (free, Go, or a Plus account the rollout hasn't reached), you're outside a supported ChatGPT region, you're under 18, the rollout hasn't reached you, or on Enterprise, Edu, or Healthcare your workspace opted out (access is on by default since 2026-11-18) or your role doesn't include the Use dots permission.
+- **Fix**: Update the app to the latest version, and use the app or a desktop browser, not mobile web. If you're on an eligible plan and still don't see it, wait a few days. On a workplace plan, ask your admin whether the workspace opted out or whether your role has the Use dots permission.
 
 ### I can't use files on my computer
 
@@ -288,7 +290,7 @@ On Enterprise, admins control by role the use of Dots, adding to Slack, local co
 - **Make "draft only, don't send" a habit.** Have it send email, messages, and document shares only after you've checked.
 - **Tell it your notification criteria.** If you define changes worth a notification, like "only tell me when a deadline is at risk," notifications get less noisy.
 - **For schedules, give a time zone and a time span, and get confirmation.** Something like "weekdays at 9 AM Korea time, for 4 weeks." Ask the dot to read back what was saved.
-- **First-month limits.** Per the official docs, the allowance for deep work is expanded in the first month after launch. Limits may change afterward, so keep an eye on your usage.
+- **Extended usage for a limited time.** The pricing page says Dots include extended usage for a limited time (as of 2026-12-06). Limits may change afterward, so keep an eye on your usage.
 - **Always review the first results.** The first time you hand off a given responsibility, check the sources and anything missing yourself.
 
 ## How it differs from other agents
@@ -301,10 +303,9 @@ On Enterprise, admins control by role the use of Dots, adding to Slack, local co
 
 ## What this guide couldn't confirm
 
-- Official Korean-language guidance on openai.com and the Help Center (automated access is blocked)
-- An official statement confirming availability in Korea, and a help page on supported regions
+- Official Korean-language guidance on openai.com and the Help Center
 - The level of Korean conversation and voice support in Dots
-- Which Plus accounts get Dots (the pricing page and the dots page differ)
+- Which Plus accounts already have Dots (the rollout is gradual)
 - Prices in KRW, and whether payment or purchase features exist
 - The exact launch date (not in the official docs)
 
