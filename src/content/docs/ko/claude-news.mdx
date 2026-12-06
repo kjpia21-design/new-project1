@@ -7,7 +7,7 @@ import NewsItem from '../../../components/NewsItem.astro';
 
 Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 모았어요. 모델 출시, 가격, Claude Code와 앱의 새 기능처럼 실제로 쓰는 분에게 의미 있는 것만 골랐고, 사소한 버그 수정은 뺐어요. 공식 채널을 점검해 계속 갱신해요.
 
-**마지막 업데이트: 2026-12-04**
+**마지막 업데이트: 2026-12-07**
 
 함께 보기: [이번 주 AI 변경점](/ko/weekly/), 모든 도구의 변화를 매주 정리하고 할 일을 알려 줘요.
 
@@ -20,6 +20,14 @@ Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 �
 - [Anthropic 뉴스](https://www.anthropic.com/news): 정책, 파트너십, 모델 발표
 
 ## 2026년 12월
+
+<NewsItem date="12월 4일" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/ko/claude/c14-claude-code-features/" tutorialLabel="C14 Claude Code 핵심 기능">
+2.1.337 버전이에요(12월 4일). 새 기능: `/plugin install`에 git 주소(`git@…`, `https://…`, `owner/repo`)를 넣으면 플러그인을 설치해 바로 쓸 수 있고, Desktop·클라우드·Remote Control 세션에서는 실행 중인 스킬을 "Run in background"로 백그라운드에 보낼 수 있어요(스킬 frontmatter에 `background: false`를 두면 대화 안에 남아요). 알아 둘 동작 변화: 대화에 나오는 경고·오류·알림 대부분이 ∷ 표시로 시작해요. `claude -p`와 SDK 실행은 자동 모드가 어떤 작업을 검사하지 못하면 `is_error: true`와 종료 코드 1로 끝나요(`CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1`로 끌 수 있어요). `allowedMcpServers`가 더 이상 Claude Code 자체의 Artifacts 서버를 막지 않아요. 메모리 사용도 개선됐고, Mac에서 한국어 키보드를 켠 채 컴퓨터 사용을 하면 붙여넣기 대신 전체 선택이 되던 문제, 클라우드 세션이 이름에 영어가 아닌 글자가 들어간 첨부 파일을 알아보지 못하던 문제 등 많은 버그가 고쳐졌어요.
+</NewsItem>
+
+<NewsItem date="12월 4일" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/ko/claude/c29-team-admin-basics/" tutorialLabel="C29 팀 관리 기초">
+Claude Enterprise용 소식이에요. 추론 훅(Inference hooks)이 이제 구성원이 claude.ai에 올리는 파일도 검사할 수 있어요(베타, 기본 꺼짐). 조직의 AI 보안 서버가 파일 정보와 민감도 레이블을 받아(파일 전체는 "Send file content"를 켰을 때만) Anthropic이 저장하기 전에 업로드를 허용하거나 거부해요. Owner가 Organization settings > Data and privacy > Inference hooks에서 **Check files**를 켜면 돼요. 채팅과 기존(클래식) 프로젝트의 업로드에 적용되고 Claude Desktop과 모바일 앱도 포함되지만, Claude Code, Cowork, 클라우드 세션, 새 버전 프로젝트, Files API, 앱이 일반 텍스트·코드 파일을 직접 읽어 글로 보내는 경우는 해당되지 않으니 프롬프트 검사도 켜 두세요. HIPAA 대응 Enterprise 플랜을 쓰는 조직 등은 쓸 수 없어요. [File checks (beta)](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks)를 참고하세요.
+</NewsItem>
 
 <NewsItem date="12월 3일" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/ko/claude/c14-claude-code-features/" tutorialLabel="C14 Claude Code 핵심 기능">
 2.1.335와 2.1.336 버전이 나왔어요(둘 다 12월 3일). 새 기능: `claude mcp add --web`으로 터미널에서 원격 MCP 서버를 claude.ai 커넥터로 추가할 수 있고(유료 플랜), `/desktop`이 Linux 데스크톱에서도 동작하며, `/model`·`/effort`·`/mcp` 등 몇몇 명령의 인수를 Tab으로 자동 완성할 수 있어요. `/access`로 내 claude.ai 계정이 속한 인증 프로그램을 볼 수 있고, 턴이 중단될 때 실행되는 `Interrupt` 훅 이벤트가 생겼고, `/help`에 검색이 붙었어요. 알아 둘 동작 변화: `/model`은 은퇴한 모델을 더 이상 보여 주지 않고(지금 쓰는 모델은 예외), WebFetch는 사이트에서 30초 동안 데이터가 오지 않으면 포기하며(`CLAUDE_CODE_WEBFETCH_SILENCE_MS`로 바꿀 수 있어요), 자동 모드가 더 많은 Bash·PowerShell 명령을 검토하고, macOS 컴퓨터 사용은 더 엄격한 안전 규칙을 따르며 2시간 동안 쓰지 않으면 승인이 끝나요. Anthropic Enterprise Admin Console에서 관리하는 조직에는 관리형 훅과 상태 표시줄 같은 관리 옵션이 여럿 추가됐어요.

@@ -7,7 +7,7 @@ import NewsItem from '../../components/NewsItem.astro';
 
 This collects Claude updates from Anthropic's official channels, newest first. We picked only what matters to people who actually use Claude, such as model releases, pricing, and new features in Claude Code and the app, and left out minor bug fixes. We keep checking the official channels and updating this page.
 
-**Last updated: 2026-12-04**
+**Last updated: 2026-12-07**
 
 See also: [This week in AI](/weekly/), a weekly summary across all tools with what to do about each change.
 
@@ -20,6 +20,14 @@ See also: [This week in AI](/weekly/), a weekly summary across all tools with wh
 - [Anthropic News](https://www.anthropic.com/news): policy, partnerships, model announcements
 
 ## December 2026
+
+<NewsItem date="Dec 4" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/claude/c14-claude-code-features/" tutorialLabel="C14 Claude Code core features">
+Version 2.1.337 (December 4). New: `/plugin install` now takes a git address (`git@…`, `https://…` or `owner/repo`) and installs the plugin so you can use it right away, and a running skill can be sent to the background with "Run in background" in Desktop, cloud and Remote Control sessions (`background: false` in the skill's frontmatter keeps it in the conversation). Behavior changes to know: most warnings, errors and notices in the conversation now start with a ∷ mark; `claude -p` and SDK runs now end with `is_error: true` and exit code 1 when auto mode couldn't check an action (set `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` to opt out); and `allowedMcpServers` no longer blocks Claude Code's own Artifacts server. The release also improves memory use and fixes many bugs, including computer use on a Mac selecting all text instead of pasting when a Korean keyboard is on, and cloud sessions not recognizing attached files with non-English names.
+</NewsItem>
+
+<NewsItem date="Dec 4" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/claude/c29-team-admin-basics/" tutorialLabel="C29 Team admin basics">
+For Claude Enterprise: Inference hooks can now check files that members upload on claude.ai (beta, off by default). Your organization's AI security server receives the file's details and sensitivity labels (and the whole file only if you turn on "Send file content") and allows or denies the upload before Anthropic stores it. An Owner turns it on under Organization settings > Data and privacy > Inference hooks > Check files. It covers uploads in chats and classic projects, including Claude Desktop and the mobile apps, but not Claude Code, Cowork, cloud sessions, the new version of projects, the Files API, or text the app reads from a plain text or code file itself, so keep prompt checks on too. Some organizations, such as those on a HIPAA-ready Enterprise plan, can't use it. See [File checks (beta)](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks).
+</NewsItem>
 
 <NewsItem date="Dec 3" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/claude/c14-claude-code-features/" tutorialLabel="C14 Claude Code core features">
 Versions 2.1.335 and 2.1.336 (both December 3). New: `claude mcp add --web` adds a remote MCP server as a claude.ai connector from your terminal (paid plans), `/desktop` now works on Linux desktops, Tab completes arguments for `/model`, `/effort`, `/mcp` and a few other commands, `/access` shows the verification programs your claude.ai account is in, a new `Interrupt` hook event fires when a turn is stopped, and `/help` gets search. Behavior changes to know: `/model` no longer lists retired models (except the one you're using), WebFetch gives up after 30 seconds with no data from a site (`CLAUDE_CODE_WEBFETCH_SILENCE_MS` changes it), auto mode reviews more Bash and PowerShell commands, and computer use on macOS follows stricter safety rules, with approvals ending after 2 hours without use. Organizations managed in Anthropic's Enterprise Admin Console get several new admin options, such as managed hooks and a status line.
