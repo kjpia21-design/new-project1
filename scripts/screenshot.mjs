@@ -29,7 +29,7 @@ const step1Shots = [
   ['claude-index', '/claude/', false],
   ['coming-soon', '/claude/c01-overview/', false],
   ['start-practical', '/start/practical/', false],
-  ['components-preview', '/components-preview/', false],
+  ['components-preview', '/ko/components-preview/', false],
 ];
 const step7Shots = [
   ['home', '/', false],

@@ -10,8 +10,14 @@ category: chat
 tools: ["Claude", "ChatGPT", "Gemini"]
 duration: "25 min"
 prerequisites: ["An account for the chat AI you plan to use", "Meeting notes or a document to summarize (with personal information masked)"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-06
 sources:
+  - title: "Uploading files and audio to ChatGPT (OpenAI Help)"
+    url: "https://help.openai.com/en/articles/8555545-file-uploads-faq"
+  - title: "How large is the context window on paid Claude plans?"
+    url: "https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans"
+  - title: "Models overview (Claude API docs)"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
   - title: "Upload files to Claude"
     url: "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
   - title: "How do usage and length limits work?"
@@ -45,7 +51,7 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 - Don't just ask for a summary. Give it a structure: **decisions, action items (owner and deadline), and open issues.**
 - If an owner or deadline isn't in the document, tell the AI to **write "needs confirmation" instead of making one up.**
 - Ask for **quoted supporting sentences** with the results, and check them against the source.
-- For Claude, chat uploads are limited to 500MB per file, 20 files per chat, and PDFs up to 1,000 pages (as of 2026-10-10). Gemini apps allow up to 10 files per prompt and 100MB per non-video file (per Gemini Help). We couldn't find the ChatGPT app's file count and size limits in OpenAI's published docs (learn.chatgpt.com, developers.openai.com), so we haven't listed numbers. Follow the guidance shown on screen.
+- For Claude, chat uploads are limited to 500MB per file, 20 files per chat, and PDFs up to 1,000 pages (as of 2026-12-06). Gemini apps allow up to 10 files per prompt and 100MB per non-video file (per Gemini Help). OpenAI Help says ChatGPT documents can be up to 512MB per file (2 million tokens for text files), with up to 80 uploads every 3 hours (Free: 3 per day). Follow the guidance shown on screen.
 - Splitting a long chat into a new one also saves usage.
 </Summary>
 
@@ -65,7 +71,7 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 | **Source quote** | Getting the sentence from the original along with each item in the summary, so you can see where it came from. |
 | **Project** | Claude's workspace for reusing the same material and instructions across multiple chats. |
 
-Claude's context window varies by model. The official help pages say the latest models on paid plans support up to 1M tokens, and others support 500K or 200K tokens (as of 2026-10-10). Part of it is reserved for the response, so the amount you can actually use is a little smaller.
+Claude's context window varies by model. The official help pages say the latest models on paid plans support up to 1M tokens, and others support 500K or 200K tokens (as of 2026-12-06). This range is for chatting in the Claude app; on the API, the four current models (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5) all have a 1M-token window ([Claude overview](/claude/c01-overview/)). Part of it is reserved for the response, so the amount you can actually use is a little smaller.
 
 <Aside type="note" title="Uploaded files and limits">
 The official help pages don't explain how uploaded files count toward context or usage. It's safer to assume that bigger files use more of your allowance and to use them sparingly.
@@ -155,15 +161,15 @@ The official help pages don't explain how uploaded files count toward context or
 
 ## Quick reference
 
-| Item | Claude (2026-10-10) | Gemini (2026-10-10) | ChatGPT (2026-10-10) |
+| Item | Claude (2026-12-06) | Gemini (2026-12-06) | ChatGPT (2026-12-06) |
 | --- | --- | --- | --- |
-| Uploads per chat | 20 files, 500MB per file | 10 files per prompt, 100MB per non-video file, 2GB for video | We couldn't find the app limits in public docs. For reference, API input is 50MB per file and 50MB total per request (may differ from the app limits) |
+| Uploads per chat | 20 files, 500MB per file | 10 files per prompt, 100MB per non-video file, 2GB for video | 512MB per document, 2 million tokens per text file, about 50MB per spreadsheet, 20MB per image; up to 80 uploads every 3 hours (Free: 3 per day) |
 | PDF | Up to 1,000 pages; text only beyond 100 pages | We couldn't confirm a page limit | We couldn't find a page limit for the app |
-| Project files | 30MB per file, no limit on count (the content must fit in the context) | We couldn't confirm this | Files uploaded to a project's Sources are shared across its chats, and project instructions apply to every chat. We couldn't find count or size limits |
-| Context | 200K to 1M tokens, depending on the model | No plan 32K, AI Plus 128K, AI Pro and Ultra 1M tokens (about 1,500 pages) | We couldn't find figures for the app |
+| Project files | 30MB per file, no limit on count (the content must fit in the context) | We couldn't confirm this | Files uploaded to a project's Sources are shared across its chats, and project instructions apply to every chat. Free 5, Go and Plus 25, Edu, Pro, Business and Enterprise 40 files per project |
+| Context | 200K to 1M tokens, depending on the model (Claude app; API models are all 1M) | No plan 32K, AI Plus 128K, AI Pro and Ultra 1M tokens (about 1,500 pages) | We couldn't find figures for the app |
 | Long chats | With code execution on, earlier messages are automatically summarized near the limit | We couldn't confirm this | We couldn't find this |
 
-The ChatGPT column is based on OpenAI's ChatGPT docs (learn.chatgpt.com) and API docs. They describe the flow of uploading files for summarizing and analysis and how projects are structured, but they don't list the app's upload numbers. If the numbers matter, check the guidance shown when you upload, or OpenAI's help pages directly.
+The ChatGPT column is based on OpenAI's ChatGPT docs (learn.chatgpt.com) and the OpenAI Help article on file uploads (as of 2026-12-06). OpenAI says it may lower upload limits during peak hours, and we couldn't find a PDF page limit or a context figure for the app.
 
 ## Common sticking points
 

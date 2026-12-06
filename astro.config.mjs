@@ -113,7 +113,7 @@ export default defineConfig({
           label: "What's new", translations: { ko: '새 소식' },
           items: [
             { label: 'This week in AI', translations: { ko: '이번 주 AI 변경점' }, slug: 'weekly' },
-            { label: 'Claude news', translations: { ko: 'Claude 소식' }, slug: 'claude-news' },
+            { label: 'Claude news', translations: { ko: 'Claude 최신 소식' }, slug: 'claude-news' },
             { label: 'Site changelog', translations: { ko: '사이트 수정 기록' }, slug: 'updates' },
           ],
         },

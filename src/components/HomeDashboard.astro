@@ -11,6 +11,7 @@ import { url, getTutorials, tutorialSlug, getRecentlyVerified, entryUrl, getCate
 import { getPath, formatMinutes } from '../lib/paths';
 import { paths } from '../data/paths';
 import { getLang } from '../lib/i18n';
+import { groupClaude } from '../data/topic-groups.mjs';
 
 const lang = getLang(Astro);
 const ko = lang === 'ko';
@@ -71,7 +72,13 @@ const all = (await getTutorials({ lang })).filter((e) => e.data.status === 'publ
 const total = all.length;
 const titles = Object.fromEntries(all.map((e) => [tutorialSlug(e.id), e.data.title]));
 const cats = ['basics', 'claude', 'chat', 'agents', 'media', 'automation', 'coding', 'dev'] as Category[];
-const series = Object.fromEntries(cats.map((c) => [c, { label: getCategoryLabel(c, lang), slugs: all.filter((e) => e.data.category === c).map((e) => tutorialSlug(e.id)) }]));
+// 시리즈 순서는 사이드바(= 튜토리얼 위 SeriesBar)와 같게: Claude는 하위 그룹(topic-groups.mjs) 순서 + 기타, 나머지는 파일 순서(자동 생성 사이드바).
+const sidebarSlugs = (c: Category) => {
+  const slugs = all.filter((e) => e.data.category === c).map((e) => tutorialSlug(e.id));
+  if (c !== 'claude') return slugs;
+  return groupClaude(slugs.map((s) => s.replace(/^claude\//, ''))).flatMap((g) => g.slugs.map((s) => `claude/${s}`));
+};
+const series = Object.fromEntries(cats.map((c) => [c, { label: getCategoryLabel(c, lang), slugs: sidebarSlugs(c) }]));
 const json = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');
 
 // 학습 경로 3개
