@@ -45,7 +45,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 - **Codex**는 OpenAI의 코딩 에이전트예요. 공식 문서 기준(2026-11-02)으로 **터미널(CLI), 에디터 확장(IDE), 데스크톱 앱, 클라우드** 네 가지 방식으로 쓸 수 있어요.
 - 로그인은 **ChatGPT 계정** 또는 **API 키**예요. 클라우드는 ChatGPT 로그인이 필요해요. 플랜은 Free·Go·Plus·Pro 등이 있고, 클라우드 연동과 CLI·IDE 확장은 Plus 카드에 적혀 있어요.
 - 기본 안전장치는 **샌드박스(접근 범위 제한)와 승인 정책**이에요. 로컬에서는 네트워크가 꺼져 있고, 작업 폴더 밖 편집은 승인을 물어요.
-- Claude Code([6편](/ko/coding/06-claude-code-start/))·Cursor([9편](/ko/coding/09-cursor/))와는 **사실만 표로 비교**해요. 어느 쪽이 더 낫다는 순위는 쓰지 않아요.
+- Claude Code([1편](/ko/coding/06-claude-code-start/))·Cursor([4편](/ko/coding/09-cursor/))와는 **사실만 표로 비교**해요. 어느 쪽이 더 낫다는 순위는 쓰지 않아요.
 - 한국 제공 여부, 한국어 지원, 원화 가격은 확인한 문서에 없었어요. 가입 화면에서 직접 확인하세요.
 </Summary>
 
@@ -104,8 +104,8 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 
 | | Codex (OpenAI) | Claude Code (Anthropic) | Cursor |
 | --- | --- | --- | --- |
-| **제공 형태** | CLI, IDE 확장, 데스크톱 앱, 클라우드 | 터미널, IDE 확장, 데스크톱 앱, 웹 ([C12](/ko/claude/c12-claude-code-overview/)) | 코드 편집기(데스크톱 앱), 터미널용 CLI도 있음 ([9편](/ko/coding/09-cursor/)) |
-| **계정·플랜** | ChatGPT 계정(Free~Pro, Business 등) 또는 API 키 | Claude Pro·Max·Ultra 등 유료 플랜 또는 Console 계정 ([C2](/ko/claude/c02-plans-limits/)) | 무료 Free, 유료 Plus 월 $8부터 (2026-11-02 기준, [9편](/ko/coding/09-cursor/)) |
+| **제공 형태** | CLI, IDE 확장, 데스크톱 앱, 클라우드 | 터미널, IDE 확장, 데스크톱 앱, 웹 ([C12](/ko/claude/c12-claude-code-overview/)) | 코드 편집기(데스크톱 앱), 터미널용 CLI도 있음 ([4편](/ko/coding/09-cursor/)) |
+| **계정·플랜** | ChatGPT 계정(Free~Pro, Business 등) 또는 API 키 | Claude Pro·Max·Ultra 등 유료 플랜 또는 Console 계정 ([C2](/ko/claude/c02-plans-limits/)) | 무료 Free, 유료 Plus 월 $8부터 (2026-11-02 기준, [4편](/ko/coding/09-cursor/)) |
 | **프로젝트 지침 파일** | AGENTS.md | CLAUDE.md ([C14](/ko/claude/c14-claude-code-features/)) | Rules(`.cursor/rules`), AGENTS.md도 사용 가능 |
 | **작업 되돌리기** | 공식 문서가 작업 전후 Git 체크포인트를 권장 | 체크포인트와 `/rewind` (명령으로 바뀐 파일은 제외) | Restore Checkpoint |
 | **클라우드에서 작업** | Codex Cloud (ChatGPT 로그인 필요) | 클라우드 세션 ([C13](/ko/claude/c13-cloud-sessions/)) | Premium(월 $30) 이상에 클라우드 에이전트 |
@@ -216,7 +216,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
    이 프로젝트 루트에 AGENTS.md를 만들어 줘. 내용은 (1) 설명과 주석은 한국어로 쓴다 (2) 요청하지 않은 파일은 수정하지 않는다 (3) 작업이 끝나면 바꾼 파일 목록을 정리한다는 규칙 3개만 짧게 넣어 줘.
    </PromptBox>
 
-   같은 AGENTS.md를 Cursor도 읽을 수 있다고 [9편](/ko/coding/09-cursor/)에서 확인했어요. 한 파일로 여러 도구에 같은 규칙을 주고 싶을 때 쓸 수 있는 점이에요. Claude Code의 CLAUDE.md는 별도 파일이니 [C14](/ko/claude/c14-claude-code-features/)를 참고하세요.
+   같은 AGENTS.md를 Cursor도 읽을 수 있다고 [4편](/ko/coding/09-cursor/)에서 확인했어요. 한 파일로 여러 도구에 같은 규칙을 주고 싶을 때 쓸 수 있는 점이에요. Claude Code의 CLAUDE.md는 별도 파일이니 [C14](/ko/claude/c14-claude-code-features/)를 참고하세요.
 
 8. **(선택) 클라우드에서 작업 맡기기**
 
@@ -288,12 +288,12 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 - **먼저 읽기 전용으로.** 낯선 코드는 읽기 전용에서 이해하고, 수정은 그다음에 맡기는 순서가 안전해요.
 - **비밀 정보는 두지 마세요.** 비밀번호, API 키는 대화에도 폴더에도 두지 않는 게 기본이에요. 회사 코드를 외부 서비스에 올려도 되는지는 회사 정책이 먼저예요. [개인정보와 안전](/ko/basics/05-privacy-safety/)을 참고하세요.
 - **로그인 방식에 따라 데이터 정책이 달라져요.** ChatGPT 로그인과 API 키는 적용되는 정책이 달라서, 업무 용도라면 관리자에게 확인하세요.
-- **코드를 몰라도 시작하려면** Claude Code로 만드는 [27편](/ko/coding/27-first-app-with-claude-code/)이나 [7편](/ko/coding/07-no-code-web-tools/)이 더 쉬울 수 있어요. 이 편은 코드를 읽을 수 있는 분께 맞춰 썼어요.
+- **코드를 몰라도 시작하려면** Claude Code로 만드는 [6편](/ko/coding/27-first-app-with-claude-code/)이나 [2편](/ko/coding/07-no-code-web-tools/)이 더 쉬울 수 있어요. 이 편은 코드를 읽을 수 있는 분께 맞춰 썼어요.
 
 ## 다음에 볼 튜토리얼
 
 - [1. Claude Code 시작하기](/ko/coding/06-claude-code-start/) — 같은 터미널형 에이전트를 Claude로
-- [9. Cursor로 코드 이해하고 고치기](/ko/coding/09-cursor/) — 에디터형 도구
-- [28. GitHub Copilot 시작하기](/ko/coding/28-github-copilot/) — VS Code에서 쓰는 또 다른 도구
+- [4. Cursor로 코드 이해하고 고치기](/ko/coding/09-cursor/) — 에디터형 도구
+- [7. GitHub Copilot 시작하기](/ko/coding/28-github-copilot/) — VS Code에서 쓰는 또 다른 도구
 - [C14. Claude Code 핵심 기능](/ko/claude/c14-claude-code-features/) — 권한 모드, CLAUDE.md
 - [개발자 가이드](/ko/roles/developer/) · [학생 가이드](/ko/roles/student/) — 직무별 활용법

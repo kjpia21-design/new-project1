@@ -32,7 +32,7 @@ import FlowSteps from '../../../components/FlowSteps.astro';
 import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.astro';
 
 <Summary>
-- This tutorial is the next step after [Tutorial 6](/coding/06-claude-code-start/). If Tutorial 6 was a "one-page page", here you build **a small expense tracker web app where you enter data and it gets saved**.
+- This tutorial is the next step after [Tutorial 1](/coding/06-claude-code-start/). If Tutorial 1 was a "one-page page", here you build **a small expense tracker web app where you enter data and it gets saved**.
 - Installation and login are covered in [C12](/claude/c12-claude-code-overview/). This tutorial doesn't repeat them.
 - There are three tricks. **Skeleton first → one feature at a time → check with your own eyes every time.** Several small requests work much better than one big one.
 - You'll also learn safety habits: check the changes, never put in secrets (passwords, API keys), undo when needed, and don't touch anything outside your working folder.
@@ -83,7 +83,7 @@ The folder name `gaegebu` below is Korean for "household ledger". You can name y
 
 1. **Start in an empty folder**
 
-   Create an empty folder named `gaegebu` on your desktop or somewhere similar, open a terminal in that folder, and run `claude`. If the terminal is new to you, read [Tutorial 6](/coding/06-claude-code-start/) and [C12](/claude/c12-claude-code-overview/) first. Tutorial 6 also explains the permission mode shown on the start screen.
+   Create an empty folder named `gaegebu` on your desktop or somewhere similar, open a terminal in that folder, and run `claude`. If the terminal is new to you, read [Tutorial 1](/coding/06-claude-code-start/) and [C12](/claude/c12-claude-code-overview/) first. Tutorial 1 also explains the permission mode shown on the start screen.
 
    ```sh
    cd ~/Desktop/gaegebu
@@ -104,7 +104,7 @@ The folder name `gaegebu` below is Korean for "household ledger". You can name y
 
 3. **Approve and build the skeleton**
 
-   If the plan looks good, approve it to run. When the screen asking you to confirm changes appears, just look at **which file is being created**. If it's `index.html` in your folder, choose Yes. How to read the approval screen is in step 3 of [Tutorial 6](/coding/06-claude-code-start/).
+   If the plan looks good, approve it to run. When the screen asking you to confirm changes appears, just look at **which file is being created**. If it's `index.html` in your folder, choose Yes. How to read the approval screen is in step 3 of [Tutorial 1](/coding/06-claude-code-start/).
 
    <ScreenshotPlaceholder caption="The screen where Claude Code asks you to approve file changes" officialUrl="https://code.claude.com/docs/en/quickstart#step-4-make-your-first-code-change" />
 
@@ -164,7 +164,7 @@ The folder name `gaegebu` below is Korean for "household ledger". You can name y
    ]} />
 
    <Aside type="caution" title="Limits of undoing">
-   Checkpoints only record what was changed by Claude's file-editing tools. Changes made by terminal commands or outside processes aren't recorded, and the official docs also say it doesn't replace Git. Copy important results into a separate folder. Using Git is covered in [Tutorial 8](/coding/08-cloud-github/).
+   Checkpoints only record what was changed by Claude's file-editing tools. Changes made by terminal commands or outside processes aren't recorded, and the official docs also say it doesn't replace Git. Copy important results into a separate folder. Using Git is covered in [Tutorial 3](/coding/08-cloud-github/).
    </Aside>
 
 8. **Do a safety check and wrap up**
@@ -175,7 +175,7 @@ The folder name `gaegebu` below is Korean for "household ledger". You can name y
    Look through all the files in this folder and tell me the following. (1) Whether anything looks like passwords, API keys, or personal information (2) Whether any code sends data over the internet (3) A list of the files and what each one does. Don't change anything yet; just report.
    </PromptBox>
 
-   To pick this up tomorrow, use `claude -c` (continue the most recent conversation) or `claude -r` (pick one) in the same folder. For how to create the guide note (CLAUDE.md), see step 7 of [Tutorial 6](/coding/06-claude-code-start/).
+   To pick this up tomorrow, use `claude -c` (continue the most recent conversation) or `claude -r` (pick one) in the same folder. For how to create the guide note (CLAUDE.md), see step 7 of [Tutorial 1](/coding/06-claude-code-start/).
 
 </Steps>
 
@@ -189,7 +189,7 @@ Not knowing code isn't what's dangerous; the most dangerous habit is **assuming 
 | **Small requests, frequent checks** | Change just one or two things at a time and check in the browser. The official docs also say that if you've corrected the same problem more than twice, start fresh with `/clear` and ask more specifically. |
 | **Don't put in secrets** | Don't keep passwords, API keys, card or account numbers, or national ID numbers in the conversation or in files in the folder. Claude Code can read files in your working folder. |
 | **Go slowly with auto-approval** | Use edit auto-approval or auto mode only after you're comfortable, and only in folders where you can undo changes. How permissions are evaluated is explained below. |
-| **Check before publishing** | Anything you put on the web can be seen by anyone. Be sure it doesn't contain personal records. See [Tutorial 8](/coding/08-cloud-github/) for how to publish. |
+| **Check before publishing** | Anything you put on the web can be seen by anyone. Be sure it doesn't contain personal records. See [Tutorial 3](/coding/08-cloud-github/) for how to publish. |
 
 ### Blocking files that shouldn't be read (optional)
 
@@ -264,14 +264,14 @@ If you choose this option, an allow rule is saved and the same kind of action ru
 
 - **Start small and grow it.** After the expense tracker, add one thing at a time, like a monthly view or totals by category.
 - **Describe the result you want with numbers and examples.** Instead of "the total should be right", say "if I enter 9000 and 3500, the total should be 12500". That makes it easy for both Claude and you to check.
-- **Don't explain the same thing twice.** Rules you'd keep telling it go in CLAUDE.md, which it reads again in the next session ([Tutorial 6](/coding/06-claude-code-start/), [C14](/claude/c14-claude-code-features/)).
+- **Don't explain the same thing twice.** Rules you'd keep telling it go in CLAUDE.md, which it reads again in the next session ([Tutorial 1](/coding/06-claude-code-start/), [C14](/claude/c14-claude-code-features/)).
 - **If you're worried about how much you're using**, see the usage guide in [C2](/claude/c02-plans-limits/) first.
-- **If you want to put what you made out into the world**, remove the personal records and then follow the GitHub Pages publishing exercise in [Tutorial 8](/coding/08-cloud-github/). Check costs and conditions there.
+- **If you want to put what you made out into the world**, remove the personal records and then follow the GitHub Pages publishing exercise in [Tutorial 3](/coding/08-cloud-github/). Check costs and conditions there.
 
 ## Next tutorials
 
 - [1. Getting started with Claude Code](/coding/06-claude-code-start/) — the step right before this one
-- [7. Building work web tools without coding](/coding/07-no-code-web-tools/) — a work calculator
-- [8. Handing off work to cloud sessions](/coding/08-cloud-github/) — Git and publishing on the web
+- [2. Building work web tools without coding](/coding/07-no-code-web-tools/) — a work calculator
+- [3. Handing off work to cloud sessions](/coding/08-cloud-github/) — Git and publishing on the web
 - [C14. Claude Code core features](/claude/c14-claude-code-features/) — permission modes, CLAUDE.md, undoing
 - [Office worker guide](/roles/office/) · [Solo business owner guide](/roles/solo-business/) · [Student guide](/roles/student/) — how to use it by role

@@ -42,7 +42,7 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 - This is an exercise in handing monthly chores like "merge twelve Excel files" and "fix file names one by one" to Claude Code in plain words. You don't need to write or read code.
 - **The very first thing to do is back up by copying the folder.** File renames and deletions may not come back with `/rewind` (the reason is explained below).
 - The order is **check the plan in plan mode → test with 3 files → read the approval screen → open the result yourself → run on everything**.
-- Installation and login are in [C12](/claude/c12-claude-code-overview/), the first-exercise flow is in [Tutorial 6](/coding/06-claude-code-start/), and general safety habits are in [Tutorial 27](/coding/27-first-app-with-claude-code/). This tutorial doesn't repeat them.
+- Installation and login are in [C12](/claude/c12-claude-code-overview/), the first-exercise flow is in [Tutorial 1](/coding/06-claude-code-start/), and general safety habits are in [Tutorial 6](/coding/27-first-app-with-claude-code/). This tutorial doesn't repeat them.
 - Claude Code is available on paid plans (Pro or higher) ([C2](/claude/c02-plans-limits/), as of 2026-11-02).
 </Summary>
 
@@ -79,7 +79,7 @@ We couldn't confirm in official documentation how Claude Code reads and writes E
 
 ### Why is backup first?
 
-[Tutorial 27](/coding/27-first-app-with-claude-code/) introduced `/rewind`, but for file-organizing work you need to know its limits. According to the official checkpointing docs (checked 2026-11-02):
+[Tutorial 6](/coding/27-first-app-with-claude-code/) introduced `/rewind`, but for file-organizing work you need to know its limits. According to the official checkpointing docs (checked 2026-11-02):
 
 - Things changed by Claude's **file-editing tools** are tracked and can be undone.
 - However, **files changed only by commands** like `rm` (delete), `mv` (move or rename), and `cp` (copy) **aren't tracked and can't be undone with `/rewind`.** (If a file was already edited by Claude's editing tools, changes made by commands afterward are said to be undone along with it.) Bulk file renaming is usually done only by commands, so it isn't covered by undo.
@@ -108,11 +108,11 @@ So for file work, **copying the folder before you start is a more reliable safeg
 
    In File Explorer (Windows) or Finder (Mac), **copy the whole folder you'll work on and paste it in a different location.** Adding `_backup` to the end of the name keeps you from getting confused. Next, create a new folder called `practice`, and **copy** 3 to 5 Excel files of the same format into it. Don't use sensitive material like real payroll or customer contact details; start with practice sample data.
 
-   If the folder is managed with Git, Git is also a good safeguard, but if you're a beginner, copying the folder is easiest. Git is covered in [Tutorial 8](/coding/08-cloud-github/).
+   If the folder is managed with Git, Git is also a good safeguard, but if you're a beginner, copying the folder is easiest. Git is covered in [Tutorial 3](/coding/08-cloud-github/).
 
 2. **Start Claude Code in the practice folder and switch to plan mode**
 
-   Open a terminal in the `practice` folder and run `claude`. If the terminal is new to you, read [Tutorial 6](/coding/06-claude-code-start/) first. Start in the default mode that asks for confirmation on every change, then press `Shift+Tab` to switch to **plan mode**. According to the official permission modes docs (checked 2026-11-02), the default (Manual) mode runs reads without asking, and plan mode investigates files and proposes a plan but doesn't edit source until you approve.
+   Open a terminal in the `practice` folder and run `claude`. If the terminal is new to you, read [Tutorial 1](/coding/06-claude-code-start/) first. Start in the default mode that asks for confirmation on every change, then press `Shift+Tab` to switch to **plan mode**. According to the official permission modes docs (checked 2026-11-02), the default (Manual) mode runs reads without asking, and plan mode investigates files and proposes a plan but doesn't edit source until you approve.
 
    ```sh
    cd ~/Desktop/practice
@@ -196,7 +196,7 @@ So for file work, **copying the folder before you start is a more reliable safeg
    List every file you just created, changed, or deleted in this folder. Also tell me whether any of the files that count as originals were modified. Don't change anything yet.
    </PromptBox>
 
-   If you'll do the same job next month, write down the request sentences you used, or put "Don't modify the originals; save to a new file" in a guide note (CLAUDE.md). CLAUDE.md is covered in step 7 of [Tutorial 6](/coding/06-claude-code-start/) and in [C14](/claude/c14-claude-code-features/).
+   If you'll do the same job next month, write down the request sentences you used, or put "Don't modify the originals; save to a new file" in a guide note (CLAUDE.md). CLAUDE.md is covered in step 7 of [Tutorial 1](/coding/06-claude-code-start/) and in [C14](/claude/c14-claude-code-features/).
 
 </Steps>
 
@@ -269,14 +269,14 @@ The many approval questions can be frustrating. According to the official permis
 - **Describe rules with numbers and examples.** Instead of "neat", give one example like "in the form 2026-10-01_HanbitTrading_quote.xlsx" and mistakes drop.
 - **Ask for one thing at a time.** If you ask for merging, renaming, and CSV cleanup all at once, it's hard to find where it went wrong.
 - **Go back to plan mode when it gets complicated.** For jobs with lots of files, it's better to get a plan first.
-- **You can also solve it inside Excel.** For calculation and analysis inside a file, the AI features built into Excel and Google Sheets, as in [Tutorial 23](/automation/23-spreadsheet-ai/), may be better. This tutorial suits work that "handles multiple files".
+- **You can also solve it inside Excel.** For calculation and analysis inside a file, the AI features built into Excel and Google Sheets, as in [Automation tutorial 6](/automation/23-spreadsheet-ai/), may be better. This tutorial suits work that "handles multiple files".
 - **If you're worried about how much you're using**, see the usage guide in [C2](/claude/c02-plans-limits/) first.
 
 ## Next tutorials
 
 - [1. Getting started with Claude Code](/coding/06-claude-code-start/) — plan mode, the approval screen, CLAUDE.md
-- [27. Build your first web app, no coding needed](/coding/27-first-app-with-claude-code/) — safety habits and `/rewind`
+- [6. Build your first web app, no coding needed](/coding/27-first-app-with-claude-code/) — safety habits and `/rewind`
 - [C14. Claude Code core features](/claude/c14-claude-code-features/) — permission modes, hooks, CLAUDE.md
-- [23. Adding AI to Excel and Google Sheets](/automation/23-spreadsheet-ai/) — calculation and analysis inside files
+- [Adding AI to Excel and Google Sheets](/automation/23-spreadsheet-ai/) — calculation and analysis inside files
 - [5. Privacy and safety](/basics/05-privacy-safety/) — basic principles for handling sensitive material
 - [Office worker guide](/roles/office/) · [Solo business owner guide](/roles/solo-business/) — how to use it by role

@@ -11,7 +11,7 @@ duration: "60 min"
 prerequisites:
   - "A paid Claude plan (routines are on Pro, Max, Ultra, Team, and Enterprise)"
   - "A GitHub account and one practice repository"
-  - "Experience with Tutorials 6 and 8 (or C12 and C13)"
+  - "Experience with Tutorials 1 and 3 (or C12 and C13)"
 requires: ["coding/06-claude-code-start", "coding/08-cloud-github"]
 lastVerified: 2026-11-16
 sources:
@@ -104,7 +104,7 @@ This scenario is **"Every Friday afternoon, gather the week's notes and make a w
 
 2. **Do it by hand once**
 
-   Before turning it into a routine, run it directly once in Claude Code (Tutorial 6) and see whether the result is usable. What you don't like here becomes the instructions to put in the skill.
+   Before turning it into a routine, run it directly once in Claude Code (Tutorial 1) and see whether the result is usable. What you don't like here becomes the instructions to put in the skill.
 
    <PromptBox>
    Read this week's notes (Mon-Fri) in the notes folder and create a weekly report draft as drafts/weekly-2026-10-09.md. Use three parts: "What I did this week, Plans for next week, Blockers". Don't make up anything that isn't in the notes, and if you don't know, write "needs confirmation". Before writing, first show me a list of which notes you'll read.
@@ -169,7 +169,7 @@ This scenario is **"Every Friday afternoon, gather the week's notes and make a w
 
 5. **Push it to the repository**
 
-   A routine clones the repository in the cloud and runs there. For the skill and subagent files to be visible to the cloud session, **they must be committed and pushed to the repository.** Ask Claude Code, "Commit the new `.claude` folder and `notes/` and push them," or use the approach from Tutorial 8. The official docs explain that routines use skills committed to the repository, and that skills in your computer's personal skills folder (`~/.claude/skills`) show up as "not found" in cloud scheduled tasks (desktop scheduled tasks do read them). For subagents, the cloud sessions docs say they "automatically recognize subagents defined in the repository's `.claude/agents/`", and routines run as cloud sessions. Even so, check that it works locally first, then look at the routine's run history to see whether they were actually used.
+   A routine clones the repository in the cloud and runs there. For the skill and subagent files to be visible to the cloud session, **they must be committed and pushed to the repository.** Ask Claude Code, "Commit the new `.claude` folder and `notes/` and push them," or use the approach from Tutorial 3. The official docs explain that routines use skills committed to the repository, and that skills in your computer's personal skills folder (`~/.claude/skills`) show up as "not found" in cloud scheduled tasks (desktop scheduled tasks do read them). For subagents, the cloud sessions docs say they "automatically recognize subagents defined in the repository's `.claude/agents/`", and routines run as cloud sessions. Even so, check that it works locally first, then look at the routine's run history to see whether they were actually used.
 
 6. **Create a scheduled routine**
 
