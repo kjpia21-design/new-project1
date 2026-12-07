@@ -41,3 +41,9 @@
 
 ## 2026-10-19 점검 반영
 - 모델 개요·Model deprecations·Claude Code model-config를 다시 읽음. 모델 ID, 가격, 기본 effort, 퇴역 약속, Sonnet 4.5 퇴역(2026-11-30) 변동 없음. Haiku 4.5는 퇴역 'not sooner than 2026-10-15'로 표기됨(본문 미반영). 플랫폼 릴리스 노트 2026-10-15: Opus 5.5 fast mode가 research preview에서 벗어남(본문 미반영).
+
+## 2026-12-07 재확인
+- 다시 읽음: claude.com/pricing, Models overview, Model deprecations, Claude Code model-config, Claude Platform release notes, claude.com/changelog(지원 센터 release-notes 주소가 여기로 302 리다이렉트).
+- 모델 4종 ID·가격·기본 effort·컨텍스트·퇴역 약속, Fable 5.1 퇴역 약속(2027-09-01), Opus 4.5 퇴역 예정(2027-01-22), model-config의 최소 버전(Fable 5.1 v2.1.257 등) 변동 없음.
+- 반영: Sonnet 4.5는 2026-11-30에 Claude API에서 퇴역 완료(과거형으로 수정). changelog 2026-11-24: Free·Pro·Max·Ultra 앱 모델 선택기에서 Sonnet 4.6이 2026-12-08에 빠짐 → 본문 추가, 출처에 Claude changelog 추가.
+- 미반영 참고: 플랫폼 릴리스 노트 2026-11-30 Opus 4.8 fast mode 제거(본문이 다루지 않음). Bedrock ID 중 Fable 5.2는 `global.anthropic.claude-fable-5-2`(본문은 Opus 예시만 사용).

@@ -46,6 +46,12 @@ sources:
     url: "https://claude.com/pricing"
   - title: "Release notes (Claude Help Center)"
     url: "https://support.claude.com/en/articles/12138966-release-notes"
+  - title: "Restrict access to Claude mobile apps"
+    url: "https://support.claude.com/en/articles/18704443-restrict-access-to-claude-mobile-apps"
+  - title: "Block files and email from Claude by sensitivity label"
+    url: "https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label"
+  - title: "Auto-connect your organization's apps to Claude"
+    url: "https://support.claude.com/en/articles/15537633-auto-connect-your-organization-s-apps-to-claude"
 status: published
 ---
 
@@ -121,9 +127,13 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
    Enterprise에서는 Admin 이상이 Organization settings > Organization and access에서 **Shortened session length**를 켤 수 있어요(페이지의 선택지는 1, 7, 14, 28일). 선택한 기간보다 오래된 세션은 바로 만료돼요. 기기를 잃어버렸다면 구성원 페이지의 **Sign out everywhere**(베타)가 있어요. 구성원을 제거하지 않고 모든 기기의 세션을 끝내며, 세션은 개인 계정에 속하므로 다른 조직에서도 로그아웃돼요. IdP에서 제거해 주지는 않아요. Enterprise에는 공개 베타의 IP 허용 목록도 있어요. 도움말은 설정 방법을 API 문서로 안내하고, 조직 밖으로 공유한 아티팩트는 허용 목록의 제한을 받지 않는다고 적어요.
 
+   **모바일 앱 접근**(Team·Enterprise, 2026-12-02 정식 출시): Owner나 Primary Owner가 Organization settings > Capabilities > Claude mobile apps에서 No restriction, Block unmanaged apps(iOS용 Claude for Intune만 계속 쓸 수 있고 미리 설정해야 해요), Block all mobile apps 중 하나를 골라요. Enterprise에서는 사용자 지정 역할(Organization settings > Roles > Restrictions)로 특정 사람만 제한할 수도 있어요. 휴대폰 브라우저를 포함한 웹의 Claude와 Claude Desktop에는 영향이 없어요. 기본값은 No restriction이지만, 2026-12-02 이후 처음 HIPAA를 켠 조직은 Block all mobile apps로 시작해요. 변경이 반영되기까지 최대 15분이 걸리고, 이미 열린 일부 세션은 조금 더 이어질 수 있어요(공식 도움말, 2026-12-07 기준).
+
 6. **데이터 보관 설정과 감사 로그 위치 알기**
 
-   Enterprise에서 Owner는 Organization settings > Data and Privacy에서 사용자 지정 보관 기간을 설정할 수 있어요(최소 30일, 마지막 활동 기준이며 기본은 무기한 보관). 기간을 줄이면 저장하는 즉시 오래된 데이터가 영구 삭제 대상이 되고 복구할 수 없어요. 페이지에 따르면 claude.ai/design의 Claude Design, Claude Tag, Claude Managed Agents, 클라우드에서 Claude Code를 실행하는 기능에는 적용되지 않아요. 감사 로그는 Enterprise 전용이에요. Owner가 Data and Privacy의 Export logs로 최근 180일치를 이메일로 받고, 다운로드 링크는 24시간 유효해요. 채팅 제목과 내용은 감사 로그에 없고 식별자만 있어요.
+   Enterprise에서 Owner는 Organization settings > Data and Privacy에서 사용자 지정 보관 기간을 설정할 수 있어요(최소 30일, 마지막 활동 기준이며 기본은 무기한 보관). 기간을 줄이면 저장하는 즉시 오래된 데이터가 영구 삭제 대상이 되고 복구할 수 없어요. 페이지에 따르면 claude.ai/design의 독립형 Claude Design, Claude Tag, Claude Managed Agents, 클라우드에서 Claude Code를 실행하는 기능에는 적용되지 않아요. Claude로 옮긴 Claude Design 프로젝트는 아티팩트가 되고, 그때부터 아티팩트 보관 기간이 적용될 수 있어요(2026-12-07 기준). 독립형 claude.ai/design은 2026-12-14에 닫혀요. 자세한 내용은 [C20](/ko/claude/c20-claude-design/)을 보세요. 감사 로그는 Enterprise 전용이에요. Owner가 Data and Privacy의 Export logs로 최근 180일치를 이메일로 받고, 다운로드 링크는 24시간 유효해요. 채팅 제목과 내용은 감사 로그에 없고 식별자만 있어요.
+
+   회사에서 Microsoft Purview로 파일에 레이블을 붙인다면, Enterprise Owner는 Organization settings > Data and privacy > Blocked sensitivity labels에서 고른 민감도 레이블을 차단할 수도 있어요(2026-12-02 정식 출시). 그러면 Claude가 Microsoft 365 커넥터와 Word·Excel·PowerPoint·Outlook용 Claude에서 그 레이블이 붙은 파일과 메일을 읽지 않아요. 공식 페이지는 모든 파일과 화면을 막지는 못하는 최선 노력(best-effort) 필터라고 설명하고, HIPAA를 켠 조직에서는 쓸 수 없어요(2026-12-07 기준).
 
 7. **보안 센터를 열고 안내를 읽기**
 
@@ -135,7 +145,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 8. **조직 전체 지침은 마지막에**
 
-   Team·Enterprise Owner는 모든 대화에 적용되는 조직 지침을 설정할 수 있어요(최대 3,000자, 반영까지 최대 1시간). 구성원의 개인 지침과 충돌하면 Claude는 조직 지침을 우선해요. 짧게 쓰고 테스트하세요. 큰 규모의 Enterprise 설정에는 추론 훅(모든 프롬프트와 도구 호출을 직접 운영하는 서버가 확인한 뒤에 Claude가 진행하며 Owner·Primary Owner가 관리)과 중앙 관리(베타, admin.claude.com의 상위 조직 콘솔)도 있어요. 계획하기 전에 보안팀과 함께 해당 페이지를 읽으세요.
+   Team·Enterprise Owner는 모든 대화에 적용되는 조직 지침을 설정할 수 있어요(최대 3,000자, 반영까지 최대 1시간). 구성원의 개인 지침과 충돌하면 Claude는 조직 지침을 우선해요. 짧게 쓰고 테스트하세요. 큰 규모의 Enterprise 설정에는 추론 훅(모든 프롬프트와 도구 호출을 직접 운영하는 서버가 확인한 뒤에 Claude가 진행하며 Owner·Primary Owner가 관리)과 중앙 관리(베타, admin.claude.com의 상위 조직 콘솔)도 있어요. 계획하기 전에 보안팀과 함께 해당 페이지를 읽으세요. 커넥터를 관리한다면 Team·Enterprise 관리자는 Organization settings > Connectors > 커넥터 선택 > Configuration에서 **자동 연결(auto-connect)** 기능도 켤 수 있어요(2026-12-01 정식 출시). 계정이 일치하는 구성원은 처음 쓸 때 로그인 화면 없이 바로 연결돼요(커넥터 전반은 [C7](/ko/claude/c07-connectors/) 참고).
 
 </Steps>
 
@@ -183,6 +193,8 @@ SSO를 필수로 하면 IdP에 배정되지 않은 사람이 잠길 수 있어�
 | 감사 로그 내보내기(Enterprise) | Data and Privacy > Export logs |
 | 보안 센터 열기(Enterprise, 베타) | Organization settings > Security posture |
 | 조직 지침 설정 | Organization and access > Organization instructions |
+| 모바일 앱 접근 제한 | Organization settings > Capabilities > Claude mobile apps |
+| Purview 민감도 레이블 차단(Enterprise) | Data and privacy > Blocked sensitivity labels |
 
 ## 자주 막히는 부분
 

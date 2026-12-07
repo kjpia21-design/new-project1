@@ -12,7 +12,7 @@ duration: "15분"
 prerequisites:
   - "준비물 없음: 플랜을 고르기 위한 읽을거리예요"
 requires: ["claude/c12-claude-code-overview"]
-lastVerified: 2026-11-28
+lastVerified: 2026-12-07
 sources:
   - title: "Plans & pricing (claude.com)"
     url: "https://claude.com/pricing"
@@ -82,7 +82,7 @@ Claude Code는 Pro·Max·Ultra에 포함되고 Free에는 없어요. 이 표는 
 
 - Claude Code 문서는 Claude Code가 API 토큰 소비량으로 과금되고, 구독자의 사용량은 플랜에 포함된다고 해요.
 - 같은 페이지는 기업 도입 사례 전체에서 평균 비용이 개발자 1인당 활성 일 기준 약 $13, 월 $150~250이며, 사용자의 90%는 활성 일 기준 $30 미만이라고 해요. 기업 평균이지 내 견적이 아니에요. 문서는 작은 시범 그룹으로 먼저 기준선을 잡으라고 권해요.
-- **설정 하나를 조심하세요.** 도움말은 `ANTHROPIC_API_KEY` 환경 변수가 있으면 Claude Code가 구독 대신 그 키를 써서, 플랜 사용량이 아니라 API 사용료가 청구된다고 경고해요.
+- **설정 하나를 조심하세요.** 도움말은 `ANTHROPIC_API_KEY` 환경 변수가 있으면 Claude Code가 구독 대신 그 키를 써서, 플랜 사용량이 아니라 API 사용료가 청구된다고 경고해요. Claude Code Authentication 문서에 따르면 대화형 모드에서는 처음 한 번 그 키를 쓸지 묻고 답을 기억하며, 비대화형 모드(`-p`)에서는 키가 있으면 항상 써요(2026-12-07 기준).
 - **월 API 크레딧으로는 못 써요.** Max·Ultra·Team에 포함된 API 크레딧은 Claude Code나 Claude 앱에서 쓸 수 없어요.
 - 백만 토큰당 API 가격은 [요금 페이지](https://claude.com/pricing)에 있어요. 에이전트 작업이 사용량을 빨리 쓰는 이유는 [에이전트 비용과 사용량 한도](/ko/agents/09-agent-usage-limits/)를 보세요.
 
@@ -128,7 +128,7 @@ Claude Code를 써 보려고 해요. 제가 얼마나 자주 어떤 일에 쓸�
 
 ### 로그인했는데 API 사용료가 청구돼요
 
-- **원인**: `ANTHROPIC_API_KEY` 환경 변수가 구독보다 우선해요.
+- **원인**: `ANTHROPIC_API_KEY` 환경 변수를 승인하면(`-p` 모드에서는 항상) 구독보다 우선해요.
 - **해결**: 변수를 지운 뒤 도움말대로 Claude 계정으로 다시 로그인하세요.
 
 ### 구독 로그인 선택지가 안 보여요

@@ -20,3 +20,7 @@
 - Plan condition for Claude Code on the web beyond the general statement.
 - KRW prices; free trial; suitability for non-developers (pages give no audience statement).
 - Nothing was installed or run.
+
+## 2026-12-07 재확인 (C33)
+- 다시 읽음: claude.com/pricing, Claude Code Pro/Max·Team/Enterprise 도움말, Authentication, Overview, Costs 문서. 가격·좌석·HIPAA 안내·평균 비용($13/활성일, $150-250/월, 90%는 $30 미만) 변동 없음.
+- 반영: Authentication 문서상 `ANTHROPIC_API_KEY`는 대화형 모드에서 한 번 승인을 묻고 기억, `-p`에서는 항상 사용 → 본문·문제 해결 원인 문구 보강.

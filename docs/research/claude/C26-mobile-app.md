@@ -23,3 +23,8 @@
 - iOS용 "앱 연동"(캘린더·메시지·건강) 문서: 읽은 범위에서 없음. 본문에서 주장하지 않음.
 - 한국어 음성 모드 품질, 목소리 개수, 한국 내 Health 지원: 확인하지 못함.
 - 직접 설치·실행하지 않음(공식 문서 기반). basics/07, C22, C7, C23, basics/05는 사이트 내 기존 글, 재조사하지 않음.
+
+## 2026-12-07 재확인 (부분)
+- 읽음: Install Claude for iOS(iOS/iPadOS 18.0+, Claude for Intune), Install Claude for Android(8.0+), Restrict access to Claude mobile apps, changelog "Claude is now available on Apple Watch"(2026-12-01 GA, 모든 플랜, Enterprise는 Owner가 켜야 함, HIPAA 조직 등 불가). 
+- 반영: "한계와 알아둘 점"에 회사 계정 모바일 차단 가능성과 Apple Watch 항목 추가, 출처 2건 추가.
+- Apple Watch 도움말 문서(18637277)는 읽지 않음. 음성·받아쓰기·iOS 위젯·Android 앱 연동 페이지는 다시 읽지 않아 lastVerified 유지.
