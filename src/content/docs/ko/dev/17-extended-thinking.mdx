@@ -33,8 +33,8 @@ import Checklist from '../../../../components/Checklist.astro';
 import PromptBox from '../../../../components/PromptBox.astro';
 
 <Summary>
-- "확장 사고(extended thinking)"는 Claude가 답하기 전에 먼저 추론하게 하는 기능의 예전 이름이에요. 지금 공식 문서는 현재 방식을 **적응형 사고(adaptive thinking)**라고 불러요. `thinking: {"type": "adaptive"}`를 쓰면 Claude가 요청마다 생각할지, 얼마나 생각할지 스스로 정해요.
-- 예전 수동 방식 `thinking: {"type": "enabled", "budget_tokens": N}`은 **레거시이며 지원 중단(deprecated)**으로 표시돼 있어요. 문서에 따르면 Claude 4.7 이후 모델은 이 방식을 **400 오류**로 거부해요. Opus 5.5, Sonnet 5.5, Haiku 5.5도 포함돼요.
+- "확장 사고(extended thinking)"는 Claude가 답하기 전에 먼저 추론하게 하는 기능의 예전 이름이에요. 지금 공식 문서는 현재 방식을 <strong>적응형 사고(adaptive thinking)</strong>라고 불러요. `thinking: {"type": "adaptive"}`를 쓰면 Claude가 요청마다 생각할지, 얼마나 생각할지 스스로 정해요.
+- 예전 수동 방식 `thinking: {"type": "enabled", "budget_tokens": N}`은 <strong>레거시이며 지원 중단(deprecated)</strong>으로 표시돼 있어요. 문서에 따르면 Claude 4.7 이후 모델은 이 방식을 **400 오류**로 거부해요. Opus 5.5, Sonnet 5.5, Haiku 5.5도 포함돼요.
 - Claude 5 계열(Opus 5.5, Sonnet 5.5, Haiku 5.5 포함)은 thinking이 **기본으로 켜져** 있어요. 생각 텍스트는 `display: "summarized"`로 설정하지 않으면 숨겨져요. 숨기면 스트리밍이 빨라질 뿐 **요금은 줄지 않아요**.
 - 생각의 깊이는 토큰 예산이 아니라 `output_config.effort`(`low`, `medium`, `high`, `xhigh`, `max`)로 조절해요. 기본값은 Opus 5.5·Haiku 5.5가 `medium`, 대부분의 다른 모델은 `high`예요. effort는 부드러운 안내이고, 확실한 상한은 `max_tokens`예요.
 - 생각 토큰은 **출력 토큰으로 과금**되고 `max_tokens`에 포함돼요. 응답의 `usage.output_tokens_details.thinking_tokens`로 생각에 쓴 토큰 수를 볼 수 있어요.

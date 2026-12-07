@@ -1,0 +1,234 @@
+---
+title: "AI로 한 해 사진 정리하고 추억 영상 만들기"
+description: "Google 포토의 검색·Ask Photos·추억·Recap·Video maker와 iPhone 사진 앱의 추억·중복 항목·사람 및 반려동물 기능으로 한 해 휴대폰 사진을 정리하고, 가족 앨범·추억 영상을 만들고, 공유 전에 개인정보·초상권·클라우드 용량을 확인하는 법을 알려드려요"
+seoTitle: "AI로 한 해 사진 정리하고 추억 영상 만들기 (Google 포토·iPhone)"
+seoDescription: "Google 포토와 iPhone 사진 앱으로 한 해 사진을 정리하고 추억 영상·콜라주를 만들고, 공유 전에 개인정보·초상권·저장 용량을 확인하는 법이에요."
+sidebar:
+  label: "21. 사진 정리·추억 영상"
+level: beginner
+category: media
+tools: ["Google Photos", "iPhone Photos"]
+duration: "40분"
+prerequisites:
+  - "한 해 사진이 들어 있는 휴대폰(Google 포토 앱을 쓰는 Android·iPhone, 또는 iPhone 사진 앱)"
+  - "클라우드 기능을 쓰려면 Google 포토 또는 iCloud 사진에 백업된 사진"
+lastVerified: 2026-12-07
+sources:
+  - title: "Use Ask Photos to search, edit & get assistance (Google 포토 고객센터)"
+    url: "https://support.google.com/photos/answer/15318661?hl=en"
+  - title: "Search by people, things & places in your photos (Google 포토 고객센터)"
+    url: "https://support.google.com/photos/answer/15235862?hl=en"
+  - title: "Find & manage your featured memories (Google 포토 고객센터)"
+    url: "https://support.google.com/photos/answer/9454489?hl=en"
+  - title: "Find your new Google Photos Recap at the end of the year (Google 포토 고객센터)"
+    url: "https://support.google.com/photos/answer/15706520?hl=en"
+  - title: "Make creations with Google Photos (Google 포토 고객센터)"
+    url: "https://support.google.com/photos/answer/6128862?hl=en&co=GENIE.Platform%3DAndroid"
+  - title: "Use AI to create with Google Photos (Google 포토 고객센터)"
+    url: "https://support.google.com/photos/answer/16763021?hl=en"
+  - title: "Set up & manage your face groups (Google 포토 고객센터)"
+    url: "https://support.google.com/photos/answer/6128838?hl=en&co=GENIE.Platform%3DAndroid"
+  - title: "Gemini features in Photos privacy hub (Google 포토 고객센터)"
+    url: "https://support.google.com/photos/answer/15344015?hl=en"
+  - title: "Manage your storage (Google 포토 고객센터)"
+    url: "https://support.google.com/photos/answer/9284827?hl=en"
+  - title: "Choose the backup quality of your photos & videos (Google 포토 고객센터)"
+    url: "https://support.google.com/photos/answer/6220791?hl=en"
+  - title: "Play memory movies in Photos on iPhone (Apple 지원)"
+    url: "https://support.apple.com/guide/iphone/play-memory-movies-iphee2ee53fe/ios"
+  - title: "Personalize your memory movies in Photos on iPhone (Apple 지원)"
+    url: "https://support.apple.com/guide/iphone/personalize-your-memory-movies-iph1a5832438/ios"
+  - title: "Merge duplicate photos and videos on iPhone (Apple 지원)"
+    url: "https://support.apple.com/guide/iphone/merge-duplicate-photos-and-videos-iph1978d9c23/ios"
+  - title: "Find and name people and pets in Photos on iPhone (Apple 지원)"
+    url: "https://support.apple.com/guide/iphone/find-and-name-people-and-pets-iph9c7ee918c/ios"
+  - title: "Set up and use iCloud Photos (Apple 지원)"
+    url: "https://support.apple.com/en-us/108782"
+  - title: "Get started with the next generation of Apple Intelligence (Apple 지원)"
+    url: "https://support.apple.com/en-us/121115"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../../components/Summary.astro';
+import Checklist from '../../../../components/Checklist.astro';
+import PromptBox from '../../../../components/PromptBox.astro';
+import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.astro';
+
+<Summary>
+- **먼저 백업하고, 지우는 건 나중에 해요.** Google 포토와 iCloud 사진 모두 지운 항목은 휴지통이나 최근 삭제된 항목에 30일 동안 남는다고 안내해요. 정리하기 전에 백업부터 확인하세요.
+- **한 해의 좋은 순간은 검색으로 찾아요.** Google 포토 검색은 "colorful sunsets" 같은 문장도 알아들어요. Ask Photos(Gemini)는 문장으로 물어볼 수 있지만 일부 국가에만 순차 제공 중이에요. 한국에서 되는지는 확인하지 못했어요.
+- **영상 초안은 앱에 맡기고, 마무리는 직접 해요.** Google 포토에는 만들기(Create) 탭의 Video maker·콜라주와 연말 Recap이 있어요. iPhone 사진 앱은 고칠 수 있는 추억 영상을 만들어 주고, Apple Intelligence가 있으면 설명을 입력해 새 추억을 만들 수 있어요.
+- **중복 사진은 기본 기능으로 정리해요.** iPhone 사진 앱에는 유틸리티 > 중복 항목의 병합(Merge)이 있어요. Google 포토의 저장용량 관리는 흐린 사진, 스크린샷, 큰 동영상 같은 정리 후보를 보여 줘요.
+- **얼굴을 공유하기 전에 한 번 더 생각해요.** 얼굴 그룹과 이름표는 나만 보지만, 공유한 앨범·영상에는 찍힌 사람이 모두 보여요. 널리 올리기 전에 당사자, 특히 다른 집 아이라면 부모에게 먼저 물어보세요.
+</Summary>
+
+<Aside type="caution" title="기능 이름과 제공 여부는 나라마다 달라요">
+Google 도움말은 Ask Photos, 포토의 Gemini 기능, 얼굴 그룹, AI 만들기 도구가 모든 지역에서 제공되지는 않는다고 안내해요. Photo remix와 Video remix는 쓸 수 있는 나라를 나열하는데, 2026-12-07 기준 그 목록에 한국은 없어요. Apple은 Apple Intelligence가 모든 언어·지역에서 제공되지는 않는다고 하지만, 시작 안내 페이지의 지원 언어에는 한국어가 있어요. 계획을 세우기 전에 내 앱에 실제로 그 기능이 보이는지 확인하세요.
+</Aside>
+
+## 이 튜토리얼을 마치면 할 수 있는 것
+
+- 한 해 사진이 안전하게 백업됐는지, 클라우드 용량을 얼마나 쓰는지 확인해요.
+- 검색으로, 그리고 쓸 수 있다면 Ask Photos로 한 해의 좋은 사진을 찾아요.
+- 남기려던 사진을 잃지 않고 중복·불필요한 사진을 정리해요.
+- Google 포토나 iPhone 사진 앱으로 추억 영상·콜라주를 만들고 고쳐요.
+- 가족 앨범을 공유하기 전에 얼굴, 위치, 공유 대상을 점검해요.
+
+이 글은 내 사진을 정리하고 엮는 법을 다뤄요. 사진 한 장을 보정하는 법은 [AI로 사진 보정·편집하기](/ko/media/36-photo-editing/)를, 프롬프트로 새 영상을 만드는 법은 [구글 영상 생성 도구로 짧은 AI 영상 만들기](/ko/media/34-ai-video-generation/)를 보세요.
+
+## 먼저 알아둘 개념
+
+| 용어 | 뜻 |
+| --- | --- |
+| **백업** | 클라우드(Google 포토, iCloud 사진)에 있는 내 사진 사본 |
+| **추억(featured memories / Memories)** | 여행, 1년 전 오늘처럼 앱이 자동으로 묶어 주는 사진 모음 |
+| **추억 영상 / Video maker** | 사진으로 만든 음악 있는 짧은 영상. 직접 고칠 수 있어요 |
+| **얼굴 그룹 / 사람 및 반려동물** | 앱이 얼굴별로 사진을 묶어 주는 기능. 이름을 붙이면 이름으로 검색할 수 있어요 |
+| **Ask Photos** | Gemini 기반의 실험 기능. 문장으로 사진을 찾고 물어봐요 |
+| **초상권** | 사람의 얼굴·모습에 대한 권리. 공유하려면 동의가 필요할 수 있어요 |
+
+### 공식 페이지에서 확인한 것과 확인하지 못한 것 (2026-12-07 기준)
+
+| 주제 | 읽은 페이지에서 확인한 내용 |
+| --- | --- |
+| Google 포토 검색 | 컴퓨터에서는 photos.google.com/search에서 문장으로 검색해요. 이름 검색은 얼굴 그룹에 이름표를 붙인 뒤에만 돼요. 따옴표를 쓰면 파일 이름, 설명, 사진 속 글자에서 정확히 일치하는 것을 찾아요 |
+| Ask Photos | 사진을 찾고, 묻고, 편집하는 Gemini 실험 기능이에요. 모바일 앱에서만 돼요. 일부 국가·지역에 순차 제공 중이에요. Photos settings > Preferences > Gemini features in Photos에서 켜고, 내 얼굴 그룹을 확인해야 해요. 백업된 사진에서만 돼요 |
+| Ask Photos 개인정보 | 개인정보 안내는 Google 포토의 개인 데이터를 광고에 쓰지 않고, Google 포토 밖의 생성형 AI 모델 학습에 쓰지 않는다고 해요. 포토 개선을 위해 질문을 사람이 검토할 수 있고, 거부(opt out)할 수 있어요 |
+| 추억(featured memories) | 사진 탭 위쪽에 보여요. 제목 수정, 공유, 사람·반려동물·날짜 숨기기, 배경 음악 끄기가 돼요 |
+| Recap | 연말 Recap이 추억 캐러셀에 나타나고, 공유용 짧은 영상과 콜라주가 들어 있어요. 사진이 충분하고, 얼굴 그룹을 켜고 내 얼굴을 고르고, 최신 앱과 올해 백업이 켜져 있어야 해요. 데스크톱에서는 안 돼요. 미국에서는 "향상된 경험"이 있다고 해요 |
+| 만들기(Create) 탭 | Android 앱 아래쪽의 Create를 눌러요. Animation, Collage, Video maker, Photo to video, Photo remix, Video remix 등이 있어요. Video maker는 템플릿으로 시작하고 Help me select로 사진을 골라 줄 수 있어요 |
+| AI 만들기 제한 | Photo to video, Photo remix, Video remix는 개인 계정이 필요하고 하루 생성 횟수 제한이 있으며, remix는 18세 이상만 돼요. Photo remix·Video remix는 12개 나라를 나열하는데 한국은 없어요 |
+| Google 저장용량 | Google 계정마다 최대 15GB를 Gmail·Drive·포토가 함께 써요. 저장용량 관리(Manage storage)는 흐린 사진, 스크린샷, 큰 동영상 같은 정리 후보를 보여 줘요 |
+| iPhone 추억 | 사진 > 모음(Collections) > 추억(Memories). 재생(Play)을 누르고 화면을 탭한 뒤 사용자화(Customize)로 룩, 음악, 길이, 전환 효과를 바꿔요. 둘러보기(Browse)로 사진을 넣고 빼요 |
+| iPhone Apple Intelligence 추억 | 모음 > 추억 > 만들기(Create)에서 원하는 영상을 설명하고 완료(Done)를 눌러요. Apple Intelligence 지원 iPhone(안내서 기준 iPhone 15 Pro 이후)이 필요하고 사용 한도가 있을 수 있어요 |
+| iPhone 중복 항목 | 사진 > 모음 > 유틸리티(Utilities) > 중복 항목(Duplicates)에서 병합(Merge) |
+| iCloud 사진 | 원본을 원래 해상도로 저장해요. 한 기기에서 지우면 모든 기기에서 지워져요. 최근 삭제된 항목은 30일간 남아요. 저장 공간 최적화는 휴대폰에 작은 사본만 남겨요 |
+
+Apple 공식 문서는 영어판을 읽었어요. 괄호 안 영어는 공식 문서에 나온 메뉴 이름이고, 한국어 화면의 메뉴 이름은 확인하지 못했어요. 그 밖에 확인하지 **못한** 것: Ask Photos, 포토의 Gemini 기능, Recap이 한국·한국어에서 되는지, 얼굴 그룹이 한국에서 되는지, Photo to video가 한국에서 되는지, Apple의 "설명으로 추억 만들기"에 한국어로 입력해도 되는지, iPhone에서 추억 영상을 파일로 내보내는 단계(Apple의 "Share or delete memories" 페이지는 요청 제한 때문에 읽지 못했어요). 내 앱에서 직접 확인하세요.
+
+## 따라 하기
+
+예시는 가상 인물 "지수"예요. 한 해 가족 영상 2분짜리와 부모님께 드릴 작은 앨범을 만들려고 해요.
+
+<Checklist items={[
+  "사진이 백업됐고 남은 용량을 알고 있어요",
+  "무언가 만들기 전에 한 해의 좋은 사진을 앨범 하나에 모았어요",
+  "중복·불필요한 사진을 지우고, 휴지통이 비워지기 전에 확인했어요",
+  "영상을 끝까지 보고, 공유되면 싫어할 사진을 뺐어요",
+  "얼굴, 위치, 공유 대상을 확인했어요",
+  "다른 집 아이 사진은 공유하기 전에 부모에게 물어봤어요",
+]} />
+
+<Steps>
+
+1. **백업과 저장 공간 확인하기**
+
+   - **Google 포토(Android)**: 프로필 사진을 누르고 Photos settings > Backup > Manage storage에서 사용량을 봐요. Google은 계정마다 최대 15GB를 Gmail·Drive와 함께 쓰고, 원본 화질(Original quality) 사진은 그 용량을 쓴다고 안내해요.
+   - **iPhone**: 설정에서 내 이름 > iCloud > 사진으로 가서 이 기기 동기화(Sync this device)가 켜져 있는지 확인해요. Apple은 삭제가 모든 기기에 동기화된다고 안내하니, 동기화는 별도 사본이 아니에요. 또 iCloud 사진의 사진은 iCloud 백업에 중복 저장되지 않으니 라이브러리 사본을 따로 두라고 해요.
+   - 용량이 거의 찼다면 지금 정하세요. 저장 공간을 더 사거나, 지우기 전에 한 해 사진을 컴퓨터나 외장 드라이브에 내려받아 두세요.
+
+2. **한 해의 좋은 사진을 앨범 하나에 모으기**
+
+   스크롤하지 말고 검색하세요. Google 포토에서는 "생일 케이크", "바다" 같은 말로 찾을 수 있고, 얼굴 그룹에 이름표를 붙이면 사람 이름으로도 찾을 수 있어요. 앱에 Ask Photos가 보이면(검색 탭 이름이 Ask로 바뀌어요) 문장으로 물어볼 수 있어요.
+
+   <PromptBox>
+   올해 우리 가족이 나온 좋은 사진을 달마다 한두 장씩 보여 줘. 스크린샷과 흔들린 사진은 빼 줘.
+   </PromptBox>
+
+   Google 도움말은 Ask Photos가 실험 기능이라 결과가 부정확할 수 있다고 해요. 결과는 직접 훑어보세요. 마음에 드는 사진을 "2026 가족" 같은 새 앨범에 넣어요. iPhone에서는 사진 앱의 검색과 모음 > 사람 및 반려동물(People & Pets)로 찾아 앨범에 넣어요.
+
+3. **중복·불필요한 사진 정리하기**
+
+   - **iPhone**: 사진 > 모음 > 유틸리티 > 중복 항목에서 묶음마다 병합(Merge)을 눌러요. Apple은 병합으로 공간을 아끼고 라이브러리를 정리할 수 있다고 안내해요.
+   - **Google 포토**: Photos settings > Backup > Manage storage에서 흐린 사진, 스크린샷, 큰 동영상 같은 정리 후보를 보여 줘요. Select를 누르고 항목을 골라 지워요.
+   - 지우기 전에 하나씩 보세요. "흐린" 사진이 그 순간의 유일한 사진일 수도 있어요. 지운 항목은 휴지통이나 최근 삭제된 항목에 30일 동안 남으니, 마음이 바뀌면 거기서 찾으세요.
+
+4. **앱이 이미 만들어 둔 것 보기**
+
+   - **Google 포토**: 사진 탭 위쪽에 추억(featured memories)이 있어요. 연말에는 짧은 영상과 콜라주가 담긴 Recap이 나타날 수 있어요. Google은 얼굴 그룹 켜기, 백업 켜기 같은 조건을 안내하고, 데스크톱에서는 Recap이 안 된다고 해요.
+   - **iPhone**: 사진 > 모음에서 추억 아래를 옆으로 넘기거나 추억을 눌러 전부 봐요.
+
+   원하는 것과 비슷한 게 있으면 새로 만들지 말고 그걸 고치세요.
+
+5. **내 추억 영상 만들기**
+
+   - **Google 포토(Android)**: 아래쪽 Create > Video maker를 눌러요. 템플릿을 고르고 Use template을 누른 다음, 사진을 직접 고르거나 Help me select를 눌러요. 영상을 보고 클립, 음악, 글자를 바꾼 뒤 Save를 눌러요.
+   - **iPhone 추억 영상**: 추억을 열고 재생을 누른 뒤 화면을 탭하고 사용자화(Customize)를 눌러요. Customize Look, 음악(Music), 전환 효과 및 길이(Transition and Duration, 짧게·보통·길게)를 바꿔요. 둘러보기(Browse) 버튼으로 사진을 넣고 빼요.
+   - **iPhone + Apple Intelligence**: 모음 > 추억 > 만들기(Create)에서 원하는 영상을 설명하고 완료를 눌러요. 예를 들면 이렇게요.
+
+   <PromptBox>
+   우리 가족의 2026년: 봄 소풍, 여름 바다 여행, 할머니 생신, 첫눈 순서로, 따뜻하고 차분한 분위기로.
+   </PromptBox>
+
+   <ScreenshotPlaceholder caption="iPhone 사진 앱: 모음 > 추억 > 만들기에서 추억 영상 설명 입력" officialUrl="https://support.apple.com/guide/iphone/play-memory-movies-iphee2ee53fe/ios" />
+
+6. **콜라주나 인쇄 앨범 만들기**
+
+   Google 포토에서는 Create 탭에 Collage가 있어요. 부모님 앨범이라면 한 쪽에 4~9장 정도만 넣고 얼굴을 크게 보이게 해요. 인쇄하려면 원본을 남겨 두세요. Google은 절약 화질(Storage saver)이 16MP보다 큰 사진을 줄이고, 큰 인쇄에는 원본 화질을 권한다고 안내해요.
+
+7. **공유하기 전에 끝까지 보기**
+
+   영상을 처음부터 끝까지 재생해요. 화면·서류·집 번호·차 번호판이 보이는 사진, 수영복 차림 아이 사진은 빼요. 앱이 제안한 제목도 확인하세요. Google은 Ask Photos와 제목 제안이 부정확할 수 있다고 해요.
+
+8. **조심해서 공유하기**
+
+   - **얼굴과 이름**: Google은 얼굴 이름표는 사진을 공유해도 나만 본다고 안내하지만, 영상이나 앨범을 받은 사람은 찍힌 얼굴을 모두 봐요.
+   - **먼저 물어보기**: SNS나 큰 단체방에 올리기 전에 사진 속 어른과 다른 집 아이의 부모에게 물어보세요. [AI 결과물, 써도 될까? 저작권·윤리 기초](/ko/basics/09-ai-copyright-ethics/)도 참고하세요.
+   - **사람·날짜 숨기기**: Google 포토의 Photos settings > Preferences > Memories에서 특정 얼굴이나 날짜를 추억에서 숨길 수 있어요. 이별이나 상실 뒤에 쓸 수 있어요.
+   - **위치**: 사진에 위치 정보가 들어 있을 수 있어요. 애매하면 공개 게시보다 가족끼리 비공개로 공유하세요.
+   - **AI 편집**: Photo remix 같은 생성형 편집을 썼다면 손대지 않은 사진인 것처럼 보내지 마세요. [AI 사기·딥페이크 피하는 법: 목소리 복제 보이스피싱부터 가짜 영상까지](/ko/basics/10-ai-scams-deepfakes/)를 보세요.
+
+</Steps>
+
+## 한눈에 보기
+
+| 목표 | Google 포토 | iPhone 사진 |
+| --- | --- | --- |
+| 사진 찾기 | 검색 탭, Ask Photos를 켰다면 Ask | 검색, 모음 > 사람 및 반려동물 |
+| 자동 추억 | 사진 탭 위쪽 추억, 연말 Recap | 모음 > 추억 |
+| 영상 만들기 | Create > Video maker | 추억 > 재생 > 사용자화, 또는 추억 > 만들기(Apple Intelligence) |
+| 중복·불필요한 사진 | Photos settings > Backup > Manage storage | 모음 > 유틸리티 > 중복 항목 |
+| 저장 공간 | Google 계정당 최대 15GB(공유) | iCloud 저장 공간, 휴대폰은 저장 공간 최적화 |
+| 휴지통 | 30일 | 최근 삭제된 항목, 30일 |
+
+## 자주 막히는 부분
+
+### Ask Photos, Recap, Photo remix가 안 보여요
+
+- **원인**: Google은 이 기능들이 모든 지역·계정 유형에서 제공되지는 않는다고 안내해요. Photo remix와 Video remix의 제공 국가 목록에 2026-12-07 기준 한국은 없어요.
+- **해결**: 일반 검색, 추억, Video maker를 쓰세요. VPN이나 지역 우회로 기능을 쓰려고 하지 마세요.
+
+### 사람 및 반려동물(얼굴 그룹)이 없어요
+
+- **원인**: Google은 얼굴 그룹이 모든 지역에서 제공되지는 않거나, 설정에서 꺼져 있거나, 아직 그룹이 만들어지지 않았을 수 있다고 안내해요.
+- **해결**: Photos settings > Privacy 또는 Preferences > Group similar faces를 확인하세요. 없으면 장소·날짜·사물로 검색하세요.
+
+### 실수로 사진을 지웠어요
+
+- **원인**: 동기화가 켜진 상태에서 지우면 모든 곳에서 지워져요.
+- **해결**: 30일 안에 Google 포토 휴지통이나 iPhone의 최근 삭제된 항목을 확인하세요.
+
+### 추억 영상의 사진이나 제목이 엉뚱해요
+
+- **원인**: 자동 선택과 AI 제안은 틀릴 수 있어요.
+- **해결**: 사진을 빼거나 넣고(iPhone은 둘러보기, Google 포토는 Edit), 제목은 직접 바꾸세요.
+
+### 저장 공간이 꽉 찼어요
+
+- **원인**: 원본 화질 사진과 긴 동영상이 공간을 가장 많이 써요.
+- **해결**: 큰 동영상과 중복 사진부터 정리하고, 그다음 저장 공간을 살지 정하세요. 한 해 사진을 컴퓨터나 외장 드라이브에 복사해 두 번째 백업으로 두세요.
+
+## 실전 팁
+
+- **해마다 앨범 하나.** "2026 베스트" 앨범이 있으면 내년 영상이 훨씬 빨라요.
+- **짧을수록 좋아요.** 1~3분짜리 가족 영상이 끝까지 보게 돼요.
+- **음악은 조심해서.** 영상을 공개로 올린다면 그 플랫폼에서 음악을 써도 되는지 확인하세요.
+- **정리는 매달.** 12월 주말 하루보다 한 달에 10분이 나아요.
+
+## 다음에 읽을 글
+
+- [AI로 사진 보정·편집하기](/ko/media/36-photo-editing/) — 사진 한 장 보정하기
+- [AI로 연하장·새해 카드 만들기](/ko/media/43-new-year-cards/) — 좋아하는 사진으로 카드 만들기
+- [내 대화가 AI 학습에 쓰이지 않게: Claude·ChatGPT·Gemini 개인정보 설정](/ko/basics/12-privacy-settings/) — AI 서비스 개인정보 설정
+- [AI 사기·딥페이크 피하는 법: 목소리 복제 보이스피싱부터 가짜 영상까지](/ko/basics/10-ai-scams-deepfakes/) — 공유한 얼굴이 왜 중요한지
