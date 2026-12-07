@@ -61,3 +61,10 @@
 - 대상: Claude Code를 쓰기 시작한 사람. 플러그인과 마켓플레이스가 무엇인지, `/plugin`으로 찾기·설치·끄기·지우기, git 주소로 바로 설치(2.1.337), 팀에서 마켓플레이스 공유, 플러그인이 넣는 것(명령·에이전트·훅·MCP·스킬)과 보안 주의(믿을 수 있는 출처만, 훅·MCP가 실행하는 것 확인).
 - 근거: https://code.claude.com/docs/en/ 의 plugins·plugin marketplaces 문서와 changelog. 명령·옵션 이름은 문서 그대로. c14·coding/37(훅)·coding/41(MCP)·coding/39(서브에이전트)와 겹치는 설명은 링크로.
 - 새 파일만 만든다(c14는 고치지 않는다).
+
+## 추가 4 — N9
+### N9 — chat/56: 음성으로 AI와 대화하기 (ChatGPT·Gemini Live·Claude)
+- 사이드바 "27." (chat 마지막 label이 26).
+- 대상: 타자보다 말이 편한 사람, 운전·요리 중 손이 바쁜 사람, 어르신(basics/20 링크).
+- 다룰 것: 세 서비스의 음성 대화 켜는 법(앱·웹), 무료에서 되는지와 한도(basics/22 링크), 한국어 지원, 대화 중 끊기·자막·기록 남는지, 카메라·화면 공유가 있으면 공식 문서 범위에서만, 주변 사람 목소리·민감 정보 주의, 운전 중 사용은 법규를 따르라는 안내.
+- 근거: help.openai.com·learn.chatgpt.com 음성 문서, support.google.com/gemini Gemini Live 문서, support.claude.com voice mode 문서. 메뉴 이름은 문서 그대로.
