@@ -21,3 +21,7 @@ Each page opened one at a time with plain `curl -s -o <file> <url>.md` (default 
 
 ## Code check
 - `python3 -I -m py_compile` passed. Ran build_block/main against a local stub of `anthropic` with a 1x1 PNG and a fake PDF: blocks were text label, image, text label, document, text question; `visual_tokens` gave 1296 / 1521 / 64 for 1000 / 1092 / 200 px squares, matching the docs' table. Does not test the real API.
+
+## 2026-12-07 재확인
+- 다시 읽은 페이지: vision, pdf-support. 이미지 형식, 10MB(Claude API)/5MB(Bedrock), 8000x8000, 600/100장, 20장 초과 시 더 엄격한 크기 제한, 28x28 패치, 2,576px/4,784 vs 1,568px/1,568, PDF 600쪽(1M 미만 컨텍스트 100쪽), 128MB, 쪽당 1,500~3,000토큰 모두 일치. 변경 없음. lastVerified 2026-12-07.
+- 참고: vision 페이지 frontmatter는 Google managed도 5MB라고 적었지만 본문은 "10MB on the Claude API and Google managed"로 서로 다름. 본문은 Bedrock 5MB만 적고 있어 그대로 둠(소유자 확인 필요할 수 있음).

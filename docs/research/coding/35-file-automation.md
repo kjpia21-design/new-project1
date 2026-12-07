@@ -37,3 +37,9 @@
 - checkpointing, permission-modes, overview, quickstart, best-practices, permissions 재열람.
 - 변경: 체크포인트 한계 서술을 현재 문서에 맞게 정밀화. "명령으로만 바뀐 파일은 추적 안 됨"이고, Claude가 편집 도구로 이미 고친 파일이면 뒤따른 Bash 변경도 되돌려진다는 문장 추가. 세션당 최근 100개 체크포인트, 기본 약 30일 후 스냅샷 삭제(cleanupPeriodDays) 추가. 결론(작업 전 폴더 복사가 가장 확실)은 그대로.
 - 여전히 확인 못 함: Claude Code가 엑셀(.xlsx)을 읽고 쓰는 방식.
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- 다시 읽음: permission-modes, checkpointing, overview, best-practices.
+- 그대로: acceptEdits 자동 승인 명령(mkdir, touch, rm, rmdir, mv, cp, sed, 작업 폴더 안), 체크포인트 100개·약 30일, Bash 변경 미추적.
+- changelog 2.1.326 "some cp and mv commands to ask first"는 일부 경우에 대한 변경이고 문서 목록은 그대로라 손대지 않음.

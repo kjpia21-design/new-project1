@@ -27,3 +27,6 @@ Opened one page at a time with `curl -sL -m 30 -A "Mozilla/5.0" <url>.md`.
 
 ## Code check
 - `python3 -m py_compile` passed. The `estimate()` function was run with a stub `anthropic` module and made-up token counts (1,200 in / 300 out): Opus 5.5 $108.00, Sonnet 5.5 $54.00, Haiku 5.5 $2.70 per 10,000 calls; half with batch. No real count_tokens call was made.
+
+## 2026-12-07 재확인
+- 다시 읽은 페이지: token-counting, count_tokens API 참조, pricing. 무료, 티어별 RPM(5,000/10,000/20,000), advisor 외 서버 도구 오류, 4.7+ 토크나이저 약 30%, 예시 비용($108.00/$54.00/$2.70) 모두 일치. 변경 없음. lastVerified 2026-12-07.

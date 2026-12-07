@@ -35,3 +35,10 @@
 - support.claude.com 17153992, 9547008, code.claude.com overview 재열람. 기존 서술과 일치(Settings > Capabilities의 Cloud code execution and file creation, 20MB 텍스트 저장, 레거시 Publish는 2026-09-16 이전, 템플릿 Export, 이메일 초대 베타). 변경 없음.
 - 새로 확인(미반영): Dashboards(beta)·Motion(beta) 템플릿, Free에서도 아티팩트 사용 가능(Dashboards 제외), 공유 불가 유형에 Docs 문서와 외부 사이트 연결 아티팩트 명시. GitHub 문서 4곳(Pages 게시 소스 포함)은 200 응답 확인.
 - 여전히 확인 못 함: 직접 만든 계산기를 단일 HTML로 내려받는 정확한 메뉴.
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- 다시 읽음: support 17153992(아티팩트), 9547008(공유, "Updated this week"로 개편), GitHub Pages raw.
+- 바뀐 것: 접근 수준 이름 Can view / Commenter / Can edit → Viewer / Commenter / Editor (본문 단계 5·참조표). 근거: https://support.claude.com/en/articles/9547008-publish-and-share-artifacts ("Choose an access level: Viewer / Commenter / Editor").
+- 바뀐 것: '링크를 받은 사람이 대개 로그인해야' → 조직 공유·이메일 초대는 로그인 필요, "Anyone with the link"는 대부분 계정 없이 열림, Docs·시트는 로그인한 사람만, 일부는 로그인 뒤에만 내용 표시. 같은 출처 "Who can open a shared artifact".
+- 그대로: 저장 100MB·25,000개, 레거시 20MB 텍스트(레거시 = 2026-09-16 이전 채팅 아티팩트), 링크 공유 불가 대상 2종, 링크 공유 표의 체크 5개(Free 제외), 이메일 초대 베타.

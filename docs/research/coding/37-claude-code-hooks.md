@@ -20,3 +20,9 @@
 ## 확인하지 못한 것
 - 훅 레퍼런스 전체(약 28만 자) 중 보안 절 외에는 읽지 않음. 이벤트별 exit 2 동작 표, 비동기 훅, MCP 도구 훅은 본문에서 링크만 함.
 - Linux/Windows 알림 명령(가이드에 있으나 본문에 옮기지 않음).
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- 다시 읽음: hooks-guide, hooks(일부).
+- 바뀐 것: agent 훅 기본 시간 제한 '60초' → '60초(UserPromptSubmit에서는 30초)', SessionEnd 훅 1.5초 공용 예산(훅별 timeout이 더 길면 최대 60초까지) 추가. 근거: https://code.claude.com/docs/en/hooks-guide (Limitations: "agent: 60 seconds, or 30 on UserPromptSubmit", "SessionEnd hooks of any type share a 1.5-second budget...up to 60 seconds").
+- 그대로: command·http·mcp_tool 10분(UserPromptSubmit·PreModelSwitch·PostModelSwitch 30초, MessageDisplay 10초), prompt 30초. 가이드 이벤트 표에 PreSkillShellCommand·UserPromptExpansion 등이 있으나 본문은 '더 많은 이벤트가 있다'로 안내해 표는 그대로 둠. changelog 2.1.335의 Interrupt 이벤트는 가이드 표에 아직 없음.

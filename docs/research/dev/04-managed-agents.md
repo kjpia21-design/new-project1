@@ -74,3 +74,10 @@
 - 변경 1: 릴리스 노트 2026-10-20 + tools-web-restrictions 페이지: 조직 Console > Capabilities의 웹 검색/가져오기 설정(끄기, 도메인 제한)이 세션의 web_search/web_fetch에도 적용됨. 트러블슈팅 "원인 3" 추가, sources에 해당 페이지 추가.
 - 변경 2('확인 못 함' 해소): permission-policies 페이지: 에이전트 도구 묶음 기본 `always_allow`, MCP 도구 묶음 기본 `always_ask`. 실전 팁 문장 갱신, sources 추가.
 - 참고: 2026-10-21 SDK 메이저 업(Python 2.0.0 등, API 버전 2026-10-21). 본문 예제는 설치본 Python 1.13.0 기준으로 검증했고 v2에서 재실행은 못 함. 변경 없음.
+
+## 2026-12-07 재확인
+- 다시 읽은 페이지: overview, managed-agents/amazon-bedrock(신규), claude-in-amazon-bedrock, pricing, release notes, Terraform provider(신규). quickstart/budgets/reference/workflow-runs 등은 이번에 다시 읽지 않아 lastVerified는 2026-12-02 그대로 둠.
+- 변경 1: overview 지원 플랫폼이 Claude API, Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud(Anthropic managed) 모두 베타. 본문의 "Google Cloud에서는 제공되지 않아요"를 고침(Foundry와 Google managed는 목록에 없음).
+- 변경 2: Bedrock 전용 문서(managed-agents/amazon-bedrock) 링크로 교체, 전용 클라이언트 `AnthropicBedrock` 언급. 리전 목록에 서울(ap-northeast-2) 포함 재확인.
+- 변경 3: self-hosted의 ZDR 예외는 "Legacy ZDR" 아래라는 표현 추가.
+- 변경 4: 2026-12-03 Terraform provider(베타, `anthropics/anthropic`, Terraform 1.11+, `ant` 로그인) 한 줄 추가. sources에 두 페이지 추가.

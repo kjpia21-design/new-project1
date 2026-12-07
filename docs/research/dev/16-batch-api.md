@@ -32,3 +32,6 @@ Opened one page with plain `curl -sSL -m 60 <url>.md` (default options, no heade
 ## Code check
 - `python3 -I -m py_compile` passed for the tutorial script.
 - Ran the script's logic against a local stub of `anthropic` that returns results in reversed order: labels were matched by custom_id correctly. This does not test the real API.
+
+## 2026-12-07 재확인
+- 다시 읽은 페이지: batch-processing. 50% 할인, 100,000건/256MB, 24시간 만료, 29일 보관, custom_id 1~64자, errored/canceled/expired 비과금, 금지 매개변수(stream, speed, fallbacks, max_tokens 0), 지원 플랫폼 모두 일치. 변경 없음. lastVerified 2026-12-07.

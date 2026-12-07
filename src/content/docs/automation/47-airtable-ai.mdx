@@ -54,7 +54,8 @@ import FlowSteps from '../../../components/FlowSteps.astro';
 
 <Aside type="note" title="Things to keep in mind (as of 2026-11-02)">
 - This guide is based on three Airtable help pages. We did not check the Airtable pricing page, other AI pages (for example, Airtable AI in Slack or the Airtable MCP server), or the privacy and model-training terms, so this guide makes no claims about them.
-- On the billing page, the "Plan availability" box lists Team, Business, and Enterprise Scale, but the text says all Airtable plans include AI with free monthly credits, and it lists 500 credits per Editor-or-above user on the Free plan. The Omni page says "All plan types", and the fields page says "All paid plans". We could not tell which is current, so check your own workspace.
+- As of 2026-12-07, the billing page's "Plan availability" box says "All plan types" and lists 500 credits per Editor-or-above user on the Free plan, and the Omni page also says "All plan types". The fields page still says "All paid plans", so field agents may not be available on the Free plan. Check your own workspace.
+- The billing page no longer gives a fixed credit cost per action. It marks Omni questions and field agent runs as "Consumes AI credits", and says field agent use depends on input size, model, and output (for example, about 200 credits for a 10-page contract analysis). Use the Preview window to estimate before running at scale (as of 2026-12-07).
 - Credit amounts, menu names, and available models change often. Check them on screen.
 - We did not run these steps in a real Airtable account while writing this. Menu names come from the official help text.
 </Aside>
@@ -130,13 +131,13 @@ Practice on a base of made-up data. A list of 10 to 20 pieces of fake customer f
 
 | Job | Suggested tool | Why |
 | --- | --- | --- |
-| Categorize, summarize, or tag text | Field agent | It interprets text, and a small categorization run costs about 1 credit |
+| Categorize, summarize, or tag text | Field agent | It interprets text; credit use depends on input and output length and the model (check the Preview window) |
 | Total, count, or exact math | Rollup or formula field | Exact results with no AI credits |
 | Compare or rank many records | Automation with Find records and Generate with AI | A field agent sees only its own record |
-| Build tables, ask about your data | Omni | Building with Omni is free; a question costs about 10 credits |
+| Build tables, ask about your data | Omni | Building with Omni is free; questions consume credits (no fixed number given) |
 | Read an attachment | Field agent with Analyze attachment | PDF, DOCX, PPTX, JPG, PNG, TIFF, BMP, XLSX, and WEBP formats are supported, with limits |
 
-### Credits (Airtable AI billing page, as of 2026-11-02)
+### Credits (Airtable AI billing page, as of 2026-12-07)
 
 | Item | Details |
 | --- | --- |

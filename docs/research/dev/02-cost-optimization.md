@@ -80,3 +80,8 @@
 - pricing, prompt-caching(최소 512토큰), batch-processing(100,000건/256MB, 29일, expired 비과금), rate-limits(Start $500/Build $1,000/Scale $200,000, Spend limits 절차), effort(기본값 Opus 5.5 medium, Sonnet 5.5 high) 재확인: 본문과 일치. Haiku 5.5 10만 토큰 기준 가격표도 일치. SWE-bench Pro 수치(medium -2.5점/70%, low -8점/약 1/3, xhigh +1.4/2.5배)도 현재 표(92.8/95.3/87.4/96.7, $0.21/$0.29/$0.11/$0.74)와 일치.
 - 변경: optimizing-for-cost 페이지에 Opus 5.5 `low`가 DRACO에서 `medium`보다 13.3점 낮다는 측정이 있어, "연구형 벤치마크에서 low는 1~3점"이 Fable 5 측정임을 명시하고 모델별로 다르다는 불릿 추가.
 - 릴리스 노트 2026-10-15: Opus 5.5 fast mode 연구 프리뷰 종료(본문에 fast mode 언급 없음, 변경 없음). 2026-10-21 SDK 메이저 업은 본문 예제(`pip install anthropic`)에 영향 없음.
+
+## 2026-12-07 재확인
+- 다시 읽은 페이지: pricing, rate-limits, usage-cost-api(legacy). 나머지 출처(prompt-caching 외 4곳)는 이번에 다시 읽지 않아 lastVerified는 그대로 둠.
+- 가격(Opus 5.5 $4/$20, 캐시 읽기 0.05x, 배치 50%)과 예시 계산($88.00/$12.10/$44.00/$6.05), 티어 상한(Start $500/Build $1,000/Scale $200,000)은 일치.
+- 변경: 지출 한도 설정 위치가 "Settings > Billing"이 아니라 Console **Spend limits** 페이지(`platform.claude.com/spending/spend-limits`)에서 **Monthly spend limit** 옆 Adjust limit/Set limit으로 바뀜(rate-limits 페이지). 영/한 모두 수정.

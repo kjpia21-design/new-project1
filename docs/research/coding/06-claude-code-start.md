@@ -35,3 +35,8 @@
 ## 2026-10-26 재점검
 - overview, quickstart, commands, permission-modes, claude.com/pricing 재열람(permission-modes는 앞 10만 자만 읽음). 기존 서술과 일치: Pro·Max·Team·Enterprise 또는 Console 계정(Free는 Claude Code 미포함), v2.1.283 이상 터미널·VS Code 기본 시작 모드 auto, 계획 승인 선택지 3종, 설치 명령. 변경 없음. lastVerified만 갱신.
 - 새로 확인(본문 미반영): overview에 "cloud scheduled tasks(예전 이름 routines)" 표기.
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- 다시 읽음: quickstart, overview, permission-modes, best-practices, claude.com/pricing. v2.1.283 이상 auto 기본 시작, 계획 승인 선택지 3개, Pro $17(연간)/$20·Max $100·Ultra $200, Claude Code는 Pro부터 그대로. quickstart #step-2·#step-4 제목 그대로.
+- 바뀐 것 없음.

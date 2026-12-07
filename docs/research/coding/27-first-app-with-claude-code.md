@@ -35,3 +35,9 @@
 ## 2026-10-26 재점검
 - quickstart, best-practices, permissions(저장 파일로 키워드 확인), checkpointing 재열람. 기존 서술과 일치: Pro 이상 또는 Console, Esc 두 번·/rewind 메뉴(대화만·코드만·둘 다), /permissions 규칙 출처 표시, Bash 규칙의 한계(인자 변형 우회). 변경 없음.
 - 새로 확인(미반영): 체크포인트는 세션당 최근 100개, 기본 약 30일 후 스냅샷 삭제(35편에 반영). best-practices에 /goal, Stop 훅 등 검증 장치 설명 추가됨.
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- 다시 읽음: best-practices, checkpointing, permissions, permission-modes, quickstart.
+- 바뀐 것: '같은 문제를 두 번 넘게 고쳤다면 /clear' → '같은 것을 두 번 고쳤는데 여전히 틀리면 세 번째로 고치지 말고 /clear + 새 요청 하나'. 근거: https://code.claude.com/docs/en/best-practices ("If you've corrected the same thing twice and it's still wrong, a third correction mostly adds...", "after two failed corrections run /clear").
+- 그대로: 되돌리기 3종(코드와 대화/대화/코드), deny→ask→allow, 증거 요청.

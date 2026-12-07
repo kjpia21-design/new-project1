@@ -28,3 +28,8 @@
 - PostgreSQL 외 DB(MySQL 등)의 읽기 전용 계정·EXPLAIN 형식은 확인하지 않음.
 - 함정 세 가지가 다른 DB 엔진에서 동일하게 동작하는지는 SQLite 외 실행하지 못함(본문에 "내 환경에서 테스트"로 명시). NOT IN과 NULL 동작은 일반 SQL 지식.
 - "한계 행수 LIMIT", "한 행이 무엇을 뜻하나요 질문", 비밀번호 보관 조언은 우리 조언이며 공식 문구가 아님.
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- 다시 읽음: mcp(DBHub 예시, "use a read-only database user"), PostgreSQL SET TRANSACTION(READ ONLY), sqlite.org SELECT.
+- 바뀐 것 없음.

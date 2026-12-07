@@ -20,3 +20,9 @@
 - `git switch -c`, `git revert`, `git restore`, `git commit -am`, 브랜치 삭제는 일반 Git 사용법(Claude Code 문서 출처 아님).
 - Plan mode 페이지(승인 흐름, 계획 편집), Work with tests 세부, 대규모 마이그레이션 블로그 글은 읽지 않음.
 - 최신 버전과의 일치 여부, 단축키 변동 가능성.
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- 다시 읽음: common-workflows, best-practices, permission-modes.
+- 그대로: 리팩터링 레시피 4단계("find deprecated API usage", "maintaining the same behavior"), 작고 테스트 가능한 단위, Ctrl+G로 계획 편집.
+- 바뀐 것 없음.

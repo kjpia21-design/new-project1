@@ -39,3 +39,8 @@ No contradiction found. dev/02 numbers (multipliers, 512-token minimum for Opus/
 - `python3 -I -m py_compile` passed for `cache_demo.py` and `cache_breakeven.py`.
 - `cache_breakeven.py` run for real: Opus 5.5, 20,000 tokens, requests 1/2/3/5/10: none $0.08/0.16/0.24/0.40/0.80; 5m $0.10/0.104/0.108/0.116/0.136; 1h $0.16/0.164/0.168/0.176/0.196.
 - `cache_demo.py` run against a stub `anthropic` module (breakpoint asserted on last system block): printed write then read. Does not test the real API.
+
+## 2026-12-07 재확인
+- 다시 읽은 페이지: prompt-caching, cache-diagnostics, pricing. 최소 길이(512/1,024/2,048/4,096), 브레이크포인트 4개, 20블록 lookback, 배율(1.25x/2x/0.1x, Opus·Sonnet 5.5 0.05x, Fable 5.2/5.1 0.025x), max_tokens 0 사전 준비 제약 모두 일치.
+- 변경: cache diagnostics 지원 플랫폼이 Claude API에 더해 Claude Models on Google Cloud(Anthropic managed)도 포함. "Claude API에서만" 문장 수정(영/한).
+- 참고: 프롬프트 캐싱 페이지에 대화 중간 `role: "system"` 메시지(캐시 유지)가 새로 언급됨 → 개발 21에 반영. lastVerified 2026-12-07.

@@ -12,3 +12,8 @@
 - 가격, 요금, 지원 규모, 계정 담당자 요청 절차의 상세, GA/베타 상태 표기: 읽은 페이지에 없었음(미확인).
 - 릴리스 아카이브가 없어 서버를 띄우거나 명령을 실행하지 않음. 모든 YAML·명령은 문서의 형태를 옮긴 것이고 키는 자리표시자.
 - 퀵스타트의 에이전트 파일은 요약만 적음(문서 원문은 name, model: claude-opus-5-5, agent_toolset_20260401, 시스템 프롬프트).
+
+## 2026-12-07 재확인
+- 다시 읽은 페이지: self-hosted, self-hosted/differences, self-hosted/inference-provider. quickstart와 self-hosted-data-and-access는 이번에 다시 읽지 않아 lastVerified는 2026-11-22 그대로 둠.
+- 일치: 접근은 account team 요청, PostgreSQL 16+, 5개 inference.provider 값과 자격 증명, 게이트웨이 형식(anthropic-messages/bedrock-invoke/vertex-raw-predict), 기능 차이 표.
+- 변경(추가): 빠른 모드 모델 카탈로그 기본값(Opus 5.5, Opus 5, Opus 4.6; foundry는 Opus 5.5만; vertex·vertex-raw-predict 없음), Claude API의 Opus 4.8 빠른 모드 제거(2026-11-30)로 서버 0.16.0 이하에서 해당 에이전트 턴이 오류 → 서버 업그레이드 또는 `speed` 제거. 큰 커스텀 도구 결과는 200 후 `session.error`, `rescheduling` 상태 미표시도 추가(영/한).

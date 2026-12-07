@@ -40,3 +40,9 @@
 - 대화형 UI 동작(`/permissions` 탭, 프롬프트 모양)은 실행하지 않고 문서 기준으로만 서술.
 - sandboxing, managed-settings, auto-mode-config, security 문서는 읽지 않음(링크만).
 - Windows 경로 정규화, PowerShell 규칙은 본문에서 다루지 않음.
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- 다시 읽음: settings, permissions, permission-modes(settings-reference는 다운로드만).
+- 그대로: deny→ask→allow, Read deny가 Edit·Write도 막음, 인식하는 파일 명령(cat, head, tail, sed, tee)과 리다이렉션, `.claudeignore` 무효, `⏸ manual mode on`, v2.1.283 auto 기본, 스키마가 최신 릴리스보다 늦을 수 있음, `--setting-sources user`.
+- 바뀐 것 없음.

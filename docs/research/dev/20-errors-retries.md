@@ -34,3 +34,10 @@ Pages opened one at a time with plain `curl -sL <url>.md` (default options, `-L`
 - `decide()` run with a stub `anthropic` module: spend-cap 429 -> stop; 429 with retry-after -> wait; 429 without -> stop; 529 -> wait; 400 -> fix; 413 with empty body -> fix.
 - The example disables SDK retries (`max_retries=0`) so only the script loop retries (max 3 attempts). The "3 x 5 = 15" figure in the page is our arithmetic for what stacking both layers would give, shown as what to avoid.
 - "Jitter" and "idempotency" advice are labeled in the lesson as general practice, not from the docs.
+
+## 2026-12-07 재확인
+- 다시 읽은 페이지: errors, rate-limits, Python SDK.
+- 변경 1: 2026-11-04 SDK 업데이트로 오류 코드별 예외 클래스가 생김. Python 표에 413 `ContentTooLargeError`, 504 `GatewayTimeoutError`, 529 `OverloadedError`, `EnforcedSpendLimitReachedError`(`RateLimitError` 하위), 그 밖(예: 402)은 `APIStatusError`로 비교 추가.
+- 변경 2: SDK가 `x-should-retry` 헤더를 따르고, 없으면 연결 오류·타임아웃·408·409·429·5xx 재시도, `retry-after` 없으면 0.5~8초 백오프, 스트림 내 오류는 재시도 안 함(오류 페이지). 기존 "미확인: 백오프 길이" 해소.
+- 변경 3: "acceleration limits" → 공식 명칭 **ramp limit**, `error.details.error_code` = `ramp_limit_exceeded`, `retry-after` 있음, 1분에 한 단계씩 증가(rate-limits 페이지).
+- 변경 4: Managed Agents의 지출 한도 429에는 error_code가 붙지 않음(오류 페이지) 문장 추가. Console 한도 페이지 경로 `platform.claude.com/spending/rate-limits`로 수정. lastVerified 2026-12-07.
