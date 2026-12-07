@@ -1,0 +1,240 @@
+---
+title: "Prepare for Model Retirement and Move to a New Claude Model"
+description: "Where to check deprecation and retirement dates, how to find model IDs in your code and usage, what pinned IDs and aliases mean, what the official migration guide says can change, and how to compare results and cost before you switch, based on the official docs"
+seoTitle: "Claude Model Retirement and Migration Guide"
+seoDescription: "Check Claude model retirement dates, find model IDs in code and usage, understand pinned IDs, and migrate to a new model with evals and cost checks."
+sidebar:
+  label: "25. Model retirement and migration"
+level: advanced
+category: dev
+tools: ["Claude API", "Messages API", "Claude Console", "Python"]
+duration: "40 min"
+prerequisites:
+  - "You've finished C16. Getting started with the Claude API (API key, first call)"
+  - "You have code or a service that calls the Claude API with a fixed model ID"
+  - "It helps to have read Dev 8 (evals) and Dev 20 (errors and retries)"
+requires: ["claude/c16-api", "dev/20-errors-retries"]
+lastVerified: 2026-12-07
+sources:
+  - title: "Model deprecations"
+    url: "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  - title: "Model IDs and versioning"
+    url: "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
+  - title: "Migration guides"
+    url: "https://platform.claude.com/docs/en/about-claude/models/migration-guide"
+  - title: "Claude Sonnet 5.5 migration guide"
+    url: "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../components/Summary.astro';
+import Checklist from '../../../components/Checklist.astro';
+import PromptBox from '../../../components/PromptBox.astro';
+
+<Summary>
+- The official lifecycle has four states: **Active**, **Legacy**, **Deprecated** (still works, has a retirement date) and **Retired** (requests fail). On the Claude API, a request to a retired model returns a **404 `not_found_error`**.
+- As of 2026-12-07: **Sonnet 4.5 (`claude-sonnet-4-5-20250929`) retired on 2026-11-30** on Anthropic-operated platforms (replacement `claude-sonnet-5-5`). **Opus 4.5 (`claude-opus-4-5-20251101`) retires on 2027-01-22** (replacement `claude-opus-5-5`). Both retirements include the dateless alias (`claude-sonnet-4-5`, `claude-opus-4-5`).
+- Check dates on the **Model deprecations** page. Anthropic emails customers with active deployments on the Claude API and gives at least 60 days' notice for publicly released models. Amazon Bedrock and Google Cloud (Google managed) set their own schedules.
+- Find where an old model is still used: search your code and config for model IDs, and export the CSV from the **Usage** page in the Console (broken down by API key and model).
+- From the 4.6 generation on, a dateless ID such as `claude-sonnet-4-6` is a **pinned snapshot**, not a pointer to the latest model. Every ID has its own retirement schedule.
+- Changing the model ID is not the whole job. The Sonnet 5.5 migration guide lists breaking changes such as thinking on by default, no assistant prefill, no forced tool choice, removed sampling parameters, and about 30 percent more tokens than Sonnet 4.5. Test with evals and recount cost before you switch.
+- I read the official pages on 2026-12-07. **I did not call the API**, so the commands and code here are untested against a real account.
+</Summary>
+
+## What you'll be able to do after this tutorial
+
+- Check when the model you use will retire, and what replaces it.
+- Find every place your code and your API keys still use an old model ID.
+- Explain the difference between a pinned model ID and an alias.
+- Plan a migration with the official guide, compare quality with evals and compare cost before switching.
+- Recognize the error you get after a model has retired.
+
+## Concepts to know first
+
+| Term | Meaning (official docs) |
+| --- | --- |
+| **Active** | Fully supported and recommended for use. |
+| **Legacy** | No longer receives updates and might be deprecated in the future. |
+| **Deprecated** | Still works but is no longer recommended. Has a recommended replacement and a retirement date. |
+| **Retired** | No longer available. Requests fail. |
+| **Model ID** | The `model` value you send, such as `claude-sonnet-5-5`. The docs say the underlying model stays the same for the lifetime of that ID. |
+| **Alias** | For models before the 4.6 generation, the Claude API also accepts shorter names such as `claude-haiku-4-5` that point to the most recent dated snapshot for that minor version. |
+
+<Aside type="note" title="What this lesson did and did not verify">
+Model IDs and dates come from the five official pages in the front matter, read on 2026-12-07. Dates apply to Anthropic-operated platforms (the Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed) and Microsoft Foundry). I did **not** send any request, so I did not see a real 404 from a retired model. The search command was run only on this site's own files. Values match [C1](/claude/c01-overview/) and [C16](/claude/c16-api/) as of this date.
+</Aside>
+
+## Step-by-step guide
+
+<Checklist items={[
+  'I know the retirement date of every model ID my code uses',
+  'I searched code, config files and environment variables for model IDs',
+  'I exported the Usage CSV and checked which API keys still call old models',
+  'I read the migration guide section for my current model',
+  'I ran my evals on the old and new model with the same inputs',
+  'I recounted tokens and estimated the new monthly cost',
+  'My error handling alerts a person on a 404 not_found_error instead of retrying',
+]} />
+
+<Steps>
+
+1. **Check the retirement schedule**
+
+   Open **Model deprecations** in the Claude Platform docs. The **Model status** table lists each API model name with its current state, deprecation date and tentative retirement date. The **Deprecation history** section lists each announcement with the recommended replacement.
+
+   Rows that matter most right now (as of 2026-12-07):
+
+   | Model ID | State | Deprecated | Retirement | Replacement |
+   | --- | --- | --- | --- | --- |
+   | `claude-sonnet-4-5-20250929` | Retired | 2026-09-30 | 2026-11-30 | `claude-sonnet-5-5` |
+   | `claude-opus-4-5-20251101` | Deprecated | 2026-11-23 | 2027-01-22 | `claude-opus-5-5` |
+   | `claude-opus-4-1-20250805` | Retired | 2026-06-05 | 2026-08-05 | `claude-opus-4-8` |
+   | `claude-sonnet-4-20250514`, `claude-opus-4-20250514` | Retired | 2026-04-14 | 2026-06-15 | `claude-sonnet-5-5`, `claude-opus-4-8` |
+
+   For current models the table gives a "not sooner than" date instead: Opus 5.5 not sooner than 2027-09-22, Sonnet 5.5 not sooner than 2027-09-28, Haiku 5.5 not sooner than 2027-10-07, Fable 5.2 not sooner than 2027-11-09. These are commitments, not retirement dates.
+
+   The page also notes that Sonnet 4.5 is still available as a deprecated model on Amazon Bedrock (`bedrock-runtime`). If you call Claude through Bedrock or Google Cloud (Google managed), check that platform's model table; its dates can differ.
+
+2. **Find every model ID in your code**
+
+   Search code, config files, environment variable files and infrastructure files, not only `.py` files. From the root of your project:
+
+   ```bash
+   grep -rnoE "claude-[a-z0-9.@-]+" . --exclude-dir=node_modules --exclude-dir=.git | sort | uniq -c
+   ```
+
+   This prints each model-like string with the file and line. It also catches Bedrock IDs such as `anthropic.claude-...` and Google managed IDs with `@`. It will not find an ID that is built at runtime from parts, or one stored in a database or a secret manager, so check those by hand.
+
+   Tip: keep the model ID in one place (a config value or environment variable) so the next migration is a one-line change.
+
+3. **Find old models in your actual usage**
+
+   Code search shows what your code *could* call. The docs give a way to see what it *did* call:
+
+   1. Go to the **Usage** page in Claude Console.
+   2. Click **Export**.
+   3. Review the downloaded CSV, which breaks usage down by API key and model.
+
+   Any API key that still shows a deprecated model is a service to update. To do this with code instead, see the usage report in [Dev 11](/dev/11-usage-cost-api/); organization-wide key management is in [Dev 22](/dev/22-admin-api/).
+
+4. **Understand pinned IDs and aliases**
+
+   The **Model IDs and versioning** page explains two formats:
+
+   | Generation | Format | Example |
+   | --- | --- | --- |
+   | 4.6 and later | `claude-name-major[-minor]` (no date) | `claude-sonnet-4-6`, `claude-sonnet-5-5` |
+   | Before 4.6 | `claude-name-major-minor-YYYYMMDD` | `claude-haiku-4-5-20251001` |
+
+   Points the docs stress:
+
+   - A dateless ID from 4.6 on **is the snapshot**. It does not move to a newer model. A newer version ships under a new ID, so you must change your code to get it.
+   - The shorter names for 4.5 models (such as `claude-sonnet-4-5`) are aliases. The pinned-model guarantee covers model IDs, not these aliases. When a model retires, its alias retires with it.
+   - Weights are fixed for an ID, but the serving infrastructure around it (router, safety classifiers, sampling logic) can change, so small behavior differences on the same ID are possible.
+   - Other platforms use other strings: Bedrock adds `anthropic.` and an inference profile prefix such as `global.`, and Google Cloud (Google managed) separates the date with `@` for older models.
+
+5. **Read the migration guide for your starting model**
+
+   The **Migration guides** page links one guide per current model (Fable 5.2 and Mythos 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5). Each guide has a **checklist by starting model**. Work down the groups and stop after the one that names your model.
+
+   For example, moving from Sonnet 4.5 to Sonnet 5.5, the guide lists these, among others:
+
+   | Change | What the guide says |
+   | --- | --- |
+   | Model ID | Change to `claude-sonnet-5-5` (no date suffix). |
+   | Thinking on by default | A request with no `thinking` field now runs adaptive thinking. Read content blocks by `type` (code that reads `content[0].text` breaks), pass `thinking` blocks back unchanged in tool loops, and revisit `max_tokens`, which covers thinking plus text. |
+   | Turning thinking off | Send `thinking: {"type": "between_tools"}`. `{"type": "disabled"}` returns a 400 on Sonnet 5.5. |
+   | Thinking budgets and sampling | Replace thinking budgets with an effort level. Remove `temperature`, `top_p` and `top_k`. |
+   | Assistant prefill | A prefilled last assistant turn returns a 400. Use structured outputs, the system prompt or the user message instead. |
+   | Forced tool use | `tool_choice` of type `any` or `tool` returns a 400. Use `auto` with `strict: true` tools. |
+   | Other Sonnet 4.5 items | Parse tool input with a standard JSON parser, set `output_config.effort` explicitly, move `output_format` to `output_config.format`, remove some beta headers. |
+   | Tokens | About 30 percent more tokens for the same text than Sonnet 4.5. Images use a higher-resolution tier and can cost more tokens. |
+   | Refusals | More decline categories; a decline returns `stop_reason: "refusal"`. |
+
+   This is a summary, not the whole list. Read the guide section for your model; the Opus 5.5 and Haiku 5.5 guides have their own lists. Related lessons: [Dev 17](/dev/17-extended-thinking/) (thinking and effort) and [Dev 13](/dev/13-structured-outputs/) (structured outputs). The deprecations page also lists parameter deprecations: `temperature`, `top_p` and `top_k` were removed in API version 2026-10-21.
+
+   <PromptBox>
+   I am moving my Claude API code from the old model ID I use now to a new model. Read the official migration guide for the new model at platform.claude.com and list, for my code only, every line that needs to change: model ID, thinking settings, temperature or top_p or top_k, assistant prefill, tool_choice, max_tokens, and code that reads the first content block as text. For each item, quote the rule from the guide and say whether my code is affected. Do not change any code yet and do not guess rules that are not in the guide. Here is my code with the API key removed: (paste your code)
+   </PromptBox>
+
+   The migration guide also shows a `/claude-api migrate this project to ...` command for the Claude API skill, and a "list what breaks ... Don't edit code" variant. I did not run it.
+
+6. **Compare quality with evals**
+
+   The deprecations page recommends thorough testing with the new model well before the retirement date. Reuse the eval set from [Dev 8](/dev/08-evals/): run the same inputs on the old model and the new one, and compare scores side by side. Include cases that hit the breaking changes above, such as long outputs (thinking now counts toward `max_tokens`), tool calls and anything that used prefill.
+
+   If the old model is already retired, you cannot run it any more. Compare the new model against saved outputs from your logs instead, or against your eval's expected answers.
+
+   The Sonnet 5.5 guide also recommends re-running your effort sweep: levels are recalibrated, and the default on the Claude API is `high`.
+
+7. **Re-check cost**
+
+   A new model can change cost three ways: price per token, number of tokens for the same text, and thinking tokens (billed as output tokens).
+
+   - Count tokens for real requests on both models with the token counting API in [Dev 14](/dev/14-token-counting/).
+   - Look up prices on the official Pricing page and in [C16](/claude/c16-api/). Do not reuse old numbers.
+   - Re-baseline caching: on Sonnet 5.5 the minimum cacheable prompt is 512 tokens (1,024 on Sonnet 4.5). Cost levers are in [Dev 2](/dev/02-cost-optimization/).
+   - After switching, watch the real numbers with [Dev 11](/dev/11-usage-cost-api/).
+
+8. **Know what failure looks like**
+
+   After retirement, the docs say requests to the model fail, and on the Claude API the Messages API returns a **404 `not_found_error`**. Retrying will not help. In [Dev 20](/dev/20-errors-retries/), 404 is in the "fix the request, then resend" group, which is the right handling here: alert a person and change the model ID.
+
+   Do not "fix" it by quietly falling back to another model in code without telling anyone. Evaluate the new model first, then change it on purpose.
+
+</Steps>
+
+## Quick reference
+
+| Item | Value (official docs, as of 2026-12-07) |
+| --- | --- |
+| Where to check dates | Model deprecations page (Model status table, Deprecation history) |
+| Notice | At least 60 days for publicly released models; email to customers with active deployments on the Claude API |
+| Error after retirement | Messages API returns 404 `not_found_error` |
+| Sonnet 4.5 | Retired 2026-11-30, replacement `claude-sonnet-5-5` |
+| Opus 4.5 | Retires 2027-01-22, replacement `claude-opus-5-5` |
+| Find usage | Console Usage page, Export, CSV by API key and model |
+| ID format (4.6 and later) | Dateless and pinned, e.g. `claude-sonnet-5-5` |
+| ID format (before 4.6) | Dated, e.g. `claude-haiku-4-5-20251001`; 4.5 models also have aliases |
+| Other platforms | Bedrock and Google Cloud (Google managed) set their own retirement schedules |
+
+## Common sticking points
+
+### Everything worked yesterday and now every call returns 404
+
+- **Cause**: The model ID you use has retired. Sonnet 4.5 retired on 2026-11-30, including the `claude-sonnet-4-5` alias.
+- **Fix**: Check the Model deprecations page, switch to the recommended replacement, and work through its migration guide. A 404 can also mean a typo in the ID or the wrong endpoint path, so compare the ID with the Models overview.
+
+### I changed only the model ID and now I get 400 errors
+
+- **Cause**: The new model rejects settings the old one accepted, for example `temperature`, a thinking budget, assistant prefill or `tool_choice` of type `any`.
+- **Fix**: Read the 400 message and the checklist for your starting model in the migration guide.
+
+### Responses stop early or my parser crashes
+
+- **Cause**: Thinking runs by default on newer models, so the first content block can be a `thinking` block, and thinking counts toward `max_tokens`.
+- **Fix**: Read content blocks by `type`, and raise `max_tokens` or set thinking as the guide describes. See [Dev 17](/dev/17-extended-thinking/).
+
+### I use Bedrock and the dates don't match this page
+
+- **Cause**: Partner-operated platforms set their own retirement schedules.
+- **Fix**: Check that platform's model table. The deprecations page links them.
+
+## Practical tips
+
+- Put the next retirement date of each model you use in your team calendar, a month before the date.
+- Keep the model ID in one config value per service, and log it with every request so you can see which version produced an answer.
+- Keep a small eval set ready all the time; a migration is much faster when you only have to press run.
+- Change one service at a time, and keep a way to roll back to the old model until it retires.
+- Ask the support team if you need help, as the deprecations page suggests.
+
+## Next tutorials
+
+- [8. Evals](/dev/08-evals/) — compare old and new models on the same cases
+- [14. Token counting API (estimate costs first)](/dev/14-token-counting/) — recount tokens for the new model
+- [17. Adaptive thinking and effort](/dev/17-extended-thinking/) — thinking defaults and effort levels
+- [20. Errors and retries](/dev/20-errors-retries/) — what a 404 means and why not to retry it
+- [C1. At a glance](/claude/c01-overview/) — current models and retirement commitments

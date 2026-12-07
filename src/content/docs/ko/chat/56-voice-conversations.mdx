@@ -1,0 +1,158 @@
+---
+title: "음성으로 AI와 대화하기: 챗GPT 음성, Gemini Live, Claude 음성 모드"
+description: "ChatGPT, Gemini Live, Claude와 말로 대화를 시작하고 멈추고 끝내는 방법을 각 서비스 공식 도움말 기준으로 정리했어요. 무료 사용 여부와 한도, 한국어 지원, 자막과 대화 기록, 카메라·화면 공유, 저장되는 것, 운전 중 안전까지 다루고 확인하지 못한 부분도 함께 밝혀요"
+seoTitle: "챗GPT 음성·Gemini Live·Claude 음성 모드 사용법"
+seoDescription: "ChatGPT, Gemini Live, Claude와 음성으로 대화하는 법을 정리했어요. 버튼 이름, 무료 한도, 한국어, 자막, 저장되는 것, 운전 중 주의. 공식 도움말 2026-12-07 확인."
+sidebar:
+  label: "27. 음성 대화"
+level: beginner
+category: chat
+tools: ["Claude", "ChatGPT", "Gemini"]
+duration: "15분"
+prerequisites:
+  - "ChatGPT, Gemini, Claude 앱 중 하나가 있는 휴대폰, 또는 브라우저가 있는 컴퓨터"
+  - "앱이나 브라우저가 마이크를 쓰도록 허용한 상태"
+lastVerified: 2026-12-07
+sources:
+  - title: "Voice Mode FAQ (OpenAI 도움말)"
+    url: "https://help.openai.com/en/articles/8400625-voice-mode"
+  - title: "Talk naturally with Gemini Live, Android (Gemini 앱 고객센터)"
+    url: "https://support.google.com/gemini/answer/15274899?hl=en&co=GENIE.Platform%3DAndroid"
+  - title: "Talk naturally with Gemini Live, iPhone & iPad (Gemini 앱 고객센터)"
+    url: "https://support.google.com/gemini/answer/15274899?hl=en&co=GENIE.Platform%3DiOS"
+  - title: "Go Live with Gemini in Chrome (Gemini 앱 고객센터)"
+    url: "https://support.google.com/gemini/answer/16363185?hl=en"
+  - title: "Gemini mobile app availability (Gemini 앱 고객센터)"
+    url: "https://support.google.com/gemini/answer/14579026?hl=en&co=GENIE.Platform%3DAndroid"
+  - title: "Gemini Apps Privacy Hub (Gemini 앱 고객센터)"
+    url: "https://support.google.com/gemini/answer/13594961?hl=en"
+  - title: "Use voice mode (Claude 고객센터)"
+    url: "https://support.claude.com/en/articles/11101966-use-voice-mode"
+status: published
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Summary from '../../../../components/Summary.astro';
+import Checklist from '../../../../components/Checklist.astro';
+import PromptBox from '../../../../components/PromptBox.astro';
+
+<Summary>
+- **세 서비스 모두 타자 대신 말로 대화할 수 있어요.** ChatGPT는 **Voice**, Google은 **Gemini Live**, Claude는 **voice mode**(음성 모드)라고 불러요. (2026-12-07 기준)
+- **쓸 수 있는 곳:** ChatGPT 음성은 웹, iOS, 안드로이드에서 돼요. Gemini Live는 안드로이드·아이폰·아이패드의 Gemini 앱에서 되고 **Gemini 웹 앱에서는 안 돼요.** 컴퓨터에서는 Chrome의 Gemini에 따로 **Go Live** 기능이 있어요. Claude 음성 모드는 Claude 모바일 앱, Claude Desktop, 웹에서 되고 휴대폰에서 가장 잘 동작하도록 만들어졌다고 해요.
+- **무료 플랜:** Claude는 무료를 포함한 모든 플랜에서 음성 모드를 쓸 수 있고 사용 한도에 포함된다고 해요. OpenAI는 무료 플랜에 "제한된 이용(limited access)"이라고 적어요. Google은 구독 페이지에서 Gemini Live를 무료 플랜 기능으로 적어요([요금과 무료 한도](/ko/basics/22-ai-pricing-free-limits/) 참고).
+- **한국어:** OpenAI는 한국어 Live 음성을 따로 안내해요. Google은 Gemini 앱 지원 언어에 한국어를 넣어 두었어요. Claude는 영어 외 언어가 베타라고 해요.
+- **세 서비스 모두 글로 된 기록이 남아요.** 대화 기록에 녹취록(transcript)이 추가돼요. OpenAI는 Live·Advanced 음성 클립을 30일 보관하고, Claude는 기본적으로 음성을 보관하지 않으며, Google은 기록(History)이 켜져 있으면 Live 음성을 Gemini 기록에 저장해요.
+- **운전 중:** 사는 곳의 도로교통 법규를 따르세요. OpenAI 도움말은 법이 허용하는 경우에만 기기를 쓰고 운전 전에 앱을 설정해 두라고 안내해요.
+</Summary>
+
+## 이 글을 마치면
+
+- ChatGPT, Gemini, Claude에서 음성 대화를 시작하고 잠시 멈추고 끝낼 수 있어요.
+- 자막을 켜거나 끝난 뒤 녹취록을 찾을 수 있어요.
+- 음성 대화에서 무엇이 저장되는지 알고, 주변 사람 목소리와 개인 정보가 들어가지 않게 할 수 있어요.
+
+부모님이나 어르신이 처음 쓰시도록 도와드리는 중이라면 [부모님·어르신 AI 첫걸음 도와드리기](/ko/basics/20-ai-for-seniors/)를 먼저 읽어 보세요. 무료·유료 비교는 [요금과 무료 한도](/ko/basics/22-ai-pricing-free-limits/)에 있어요.
+
+## 먼저 알아 둘 말
+
+| 용어 | 뜻 |
+| --- | --- |
+| **음성 대화** | 내가 말하면 AI가 소리로 답하고, 전화처럼 주고받아요. |
+| **받아쓰기(dictation)** | 말이 입력창의 글자로만 바뀌어요. 전송을 누르고 답은 글로 읽어요. Claude와 OpenAI 도움말은 별도 기능으로 다뤄요. |
+| **끼어들기** | AI가 말하는 중에 말해서 멈추거나 방향을 바꾸는 것. 세 도움말 모두 설명해요. |
+| **눌러서 말하기(push-to-talk)** | 말하는 동안 버튼을 누르고 있는 방식(Claude). 시끄러운 곳에서 좋아요. |
+| **녹취록(transcript)** | 음성 대화를 글로 옮긴 것. 대화 기록에 저장돼요. |
+
+## 1단계: 음성 대화 시작하기
+
+<Aside type="note" title="메뉴 이름은 바뀔 수 있어요">
+2026-12-07 기준 공식 도움말에 나온 버튼 이름이에요. 화면이 다르면 연결된 공식 페이지를 따르세요.
+</Aside>
+
+### ChatGPT
+
+[OpenAI Voice 도움말](https://help.openai.com/en/articles/8400625-voice-mode) 기준:
+
+- **아이폰·안드로이드:** 메시지 입력줄의 **Voice** 아이콘을 누르고, 마이크 접근을 허용하고, 처음이면 목소리를 고른 뒤 말하면 돼요.
+- **웹(chatgpt.com):** 메시지 상자의 **Start Voice**를 눌러요. 옆의 **Dictate** 버튼은 받아쓰기만 해요.
+- **모드:** 플랜·지역·설정에 따라 **Live**, **Advanced**, **Standard**가 있다고 해요. Advanced와 Standard는 2026년 12월 11일에 종료되고 그 사용자는 자동으로 Live로 바뀐다고 안내해요.
+- **언어:** 설정(Settings) → **Voice** → **Language**에서 바꾸거나, 대화 중에 언어를 바꿔 달라고 말하면 돼요. 한국어를 포함한 몇몇 언어용 Live 음성이 따로 있고, 지역과 계정에 따라 다르다고 해요.
+- **끝내기:** 마이크 버튼으로 음소거·해제, 나가기 버튼으로 통화를 끝내요. 사용 한도, 최대 세션 길이, 문맥 한도에 닿아도 끝날 수 있어요.
+
+### Gemini Live
+
+[Gemini Live 도움말(안드로이드)](https://support.google.com/gemini/answer/15274899?hl=en&co=GENIE.Platform%3DAndroid)과 [아이폰·아이패드판](https://support.google.com/gemini/answer/15274899?hl=en&co=GENIE.Platform%3DiOS) 기준:
+
+- **시작:** Gemini 앱을 열고 아래쪽 **Live**를 누르거나 왼쪽으로 밀어요. 안드로이드에서는 "Hey Google, let's talk Live"라고 말해도 돼요.
+- **Hold(대기):** Live를 멈추고 마이크를 꺼요. **Live**를 누르면 이어져요.
+- **Mute(음소거):** 내 마이크만 끄고 Gemini는 계속 말할 수 있어요. **Unmute**로 다시 켜요.
+- **End(종료):** 세션을 닫고 녹취록을 보여 주며 채팅이 글 모드로 바뀌어요.
+- **조건:** 개인 Google 계정, 또는 Gemini를 쓸 수 있는 직장·학교 계정으로 로그인해야 해요. Gemini 웹 앱에서는 Live를 쓸 수 없고, Gem은 Live와 함께 쓸 수 없어요.
+- **컴퓨터에서는:** [Chrome의 Go Live](https://support.google.com/gemini/answer/16363185?hl=en)가 따로 있어요. Chrome 위쪽의 **Ask Gemini**를 누르고 입력창에서 **Go Live**를 눌러요. **Switch to text mode**를 누르면 글로 이어서 대화해요.
+
+### Claude
+
+[Claude 음성 모드 도움말](https://support.claude.com/en/articles/11101966-use-voice-mode) 기준:
+
+- **웹·Claude Desktop:** 새 채팅을 열고 오른쪽 아래 음파 모양 아이콘을 눌러요. 오른쪽 아래 **Stop**을 누를 때까지 음성 모드가 이어져요.
+- **아이폰·안드로이드:** 입력창의 음성 모드 아이콘(마이크 옆 음파 모양)을 누르고, 목소리를 고른 뒤 말하면 돼요.
+- **Hands-free**(기본)는 말이 자연스럽게 멈출 때 답해요. **Push-to-talk**는 말하는 동안 버튼을 누르고 있는 방식이고, 시끄러운 곳에서 권해요.
+- **언어:** 설정(Settings) → **Capabilities** → **Voice** → **Spoken language**(Capabilities에 Voice가 없으면 Settings → **General** → **Voice** → **Language**). 앱 표시 언어를 바꿔도 음성 언어는 안 바뀌어요. 영어 외 언어는 베타예요.
+- 같은 대화에서 글과 음성을 오갈 수 있고 앞의 맥락이 이어져요.
+
+## 2단계: 자막, 녹취록, 저장되는 것
+
+| | ChatGPT | Gemini Live | Claude |
+| --- | --- | --- | --- |
+| **대화 중 자막** | Live에서는 말하는 동안 답이 채팅에 글로 나와요. iOS·안드로이드 Advanced에서는 **cc** 버튼 | 오른쪽 위 **Turn captions on**, 끌 때까지 모든 Live 대화에 유지 | 도움말에 실시간 자막 설명 없음 |
+| **끝난 뒤 녹취록** | 대화 기록에 추가, 실제와 조금 다를 수 있음 | **End**를 누르면 보여 줌 | 대화 기록에 저장 |
+| **음성 파일** | Live·Advanced 음성 클립을 녹취록과 함께 30일 보관, Standard는 글로 바꾼 뒤 삭제 | 기록(History)이 켜져 있으면 Gemini 기록에 저장, 기본값으로는 모델 학습에 안 씀 | 기본적으로 보관 안 함, 글로 바꾼 뒤 녹음 삭제 |
+
+(2026-12-07 기준. 출처: [OpenAI](https://help.openai.com/en/articles/8400625-voice-mode), [Gemini Live](https://support.google.com/gemini/answer/15274899?hl=en&co=GENIE.Platform%3DAndroid), [Gemini 개인정보 보호 허브](https://support.google.com/gemini/answer/13594961?hl=en), [Claude](https://support.claude.com/en/articles/11101966-use-voice-mode))
+
+Google 개인정보 보호 허브는 설정에 따라 Live 대화 녹취록과 공유한 첨부 파일이 모델 학습에 쓰일 수 있다고도 적어요. OpenAI는 채팅을 지우면 클립이 30일 안에 지워지고, 보관(archive)만 하면 지워지지 않는다고 해요. Claude는 Free·Pro·Max·Ultra에서 음성 모드 개선을 위해 녹음을 공유할지 직접 고를 수 있다고 해요.
+
+## 3단계: 카메라·화면 공유 (있는 곳만)
+
+- **ChatGPT:** Live는 영상·화면 공유를 지원하지 않는다고 해요. iOS·안드로이드에서 해당하는 사용자는 **Advanced**에서 카메라 버튼으로 영상을, **•••** 메뉴 → **Share Screen**으로 화면을 공유할 수 있어요. 같은 페이지가 Advanced가 2026년 12월 11일에 종료된다고 하니, 그 뒤에는 공식 페이지를 다시 확인하세요.
+- **Gemini Live:** **Camera**를 누르면 카메라를 공유해요. 화면 공유는 먼저 Gemini Live 알림을 켜고 화면 공유 버튼을 눌러요. 화면 전체가 공유돼요. Live가 대기(Hold) 상태가 되거나 화면이 잠기면 카메라와 화면 공유가 꺼지고 저절로 다시 켜지지 않아요.
+- **Claude:** 음성 모드 도움말에는 카메라·화면 공유 이야기가 없어요.
+
+<Aside type="caution" title="카메라·화면을 공유하기 전에">
+낯선 사람에게 보여 주기 싫은 메시지, 은행 앱, 알림은 먼저 닫아 두세요. 화면 전체 공유에는 갑자기 뜨는 알림도 다 들어가요.
+</Aside>
+
+## 4단계: 안전하게 쓰기
+
+- **주변 사람 목소리.** Google 도움말은 다른 사람을 Live 대화에 녹음하거나 넣기 전에 허락을 받으라고 해요. 여러 사람이 있는 방에서는 핸즈프리가 다른 사람 말까지 들을 수 있어요. Claude는 눌러서 말하기나 조용한 곳을 권해요.
+- **민감한 정보.** 카드 번호, 주민등록번호, 비밀번호, 다른 사람의 건강 정보는 어떤 AI에게도 소리 내어 말하지 마세요. 말한 내용은 녹취록으로 남아요.
+- **운전 중.** 사는 곳의 도로교통 법규를 따르세요. OpenAI 도움말은 "Only use your mobile device when allowed by law and when conditions permit safe use"라고 적고, 운전 전에 앱을 설정해 두고 차가 움직이는 동안에는 기기를 만지지 말라고 안내해요. 화면을 봐야 하면 먼저 안전한 곳에 차를 세우세요.
+- **답 확인.** 소리로 들은 답은 그냥 믿기 쉬워요. 가격, 날짜, 약, 법에 관한 것은 출처를 물어보고 나중에 녹취록을 읽어 보세요. OpenAI는 "오늘" 같은 말을 기기의 시간대로 해석한다고 해요.
+
+## 해 보기: 첫 음성 대화
+
+<PromptBox label="음성 연습 프롬프트">
+음성 대화를 처음 해 봐요. 답은 두세 문장으로 짧게 하고 제 말을 기다려 주세요. 집에 있는 재료로 오늘 저녁 메뉴를 같이 정하고 싶어요. 냉장고에 뭐가 있는지 한 번에 하나씩 물어봐 주세요. 마지막에 짧은 장보기 목록을 읽어 주세요.
+</PromptBox>
+
+글로 치지 말고 소리 내어 말해 보세요. 답하는 중에 한 번 끼어들어 보고, 통화를 끝낸 뒤 대화 기록에서 녹취록을 찾아보세요.
+
+## 체크리스트
+
+<Checklist items={[
+  '마이크 접근을 허용하고 앱 하나에서 음성 대화를 시작했어요',
+  '잠시 멈추기·음소거와 통화 끝내기를 할 줄 알아요',
+  '자막을 켜거나 끝난 뒤 녹취록을 찾았어요',
+  '내가 쓰는 서비스가 음성 대화에서 무엇을 저장하는지 확인했어요',
+  '주변 사람에게 먼저 물어봤고, 개인 번호는 말하지 않았어요',
+  '도로교통 법규가 허용하지 않는 방식으로 음성 대화를 쓰지 않을 거예요',
+]} />
+
+## 확인하지 못한 것
+
+- **Gemini Live의 무료 한도와 Live 자체의 한국어 지원.** Google은 Gemini 앱 언어에 한국어를, 무료 플랜 기능에 Gemini Live를 적어 두었지만, Gemini Live 지원 언어 목록이나 시간 한도를 적은 페이지는 찾지 못했어요.
+- **Claude 음성 모드가 지원하는 언어 목록(한국어 포함).** 영어 외 언어가 베타라고만 되어 있고 목록은 읽지 못했어요.
+- **ChatGPT 무료 플랜의 정확한 한도.** "제한된 이용"이고 한도는 바뀔 수 있다고만 해요.
+- **아이폰에서 "Hey Google"로 Gemini Live 시작하기.** 이 문구는 안드로이드 페이지에만 있었어요.
+- **Chrome Go Live를 끝내는 버튼.** 도움말은 **Switch to text mode**와 새 채팅 시작만 설명해요.
+- 실제 계정으로 직접 시험하지는 않았어요. 버튼은 플랜, 국가, 앱 버전에 따라 다를 수 있어요.
