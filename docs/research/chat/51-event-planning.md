@@ -19,3 +19,6 @@
 ## 본문 반영
 - 6단계(개요→아이디어→체크리스트·예산→일정표→초대 문구→확인 목록·전날 점검)와 용어는 필자(사이트) 제안이며 공식 확인 사실이 아님.
 - 연결: chat/45·50, automation/48, basics/03·04·05. 참석자 개인정보 주의, 장소·가격은 공식 사이트 재확인 강조.
+
+## 2026-12-07 재확인
+- 다시 읽음: learn.chatgpt.com/docs/prompting.md("Keep approved dates and budget figures unchanged", "Prepare the message as a draft. Don't send it."), Gemini 15216790(Brainstorm ideas), Claude 10684626. 변경 없음.

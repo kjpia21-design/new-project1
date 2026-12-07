@@ -11,3 +11,6 @@
 ## 확인 못 함
 - ChatGPT·Claude의 이메일 전용 기능, Outlook Copilot Draft(automation/38 노트 참고, 이번에 재확인 안 함).
 - Gmail 지원 언어 목록(한국어 포함 여부)은 이번에 읽지 않음 → 본문에 언급하지 않음.
+
+## 2026-12-07 재확인
+- 다시 읽음: Claude 8114491, Gmail 13955415(Help me write: 자격 있는 Workspace·Google AI 플랜은 전 세계, 개인 계정은 미국만). 변경 없음.

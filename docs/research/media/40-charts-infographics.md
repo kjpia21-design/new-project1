@@ -8,3 +8,7 @@ Fetched one page at a time with plain curl (default options, -L, no UA change).
 - Not confirmed: whether any service checks that a chart matches the data; chart types supported by each service; file-size/row limits for data uploads (not read here); ChatGPT or Gemini chart-from-spreadsheet features; accuracy of AI-rendered text inside generated images (page only advises review); exact current UI labels. Nothing was generated or run; no screenshots.
 - Advice on axes (zero baseline, consistent scale, honest ratios), cross-checking numbers against source data and pie-chart limits is this site's own practical guidance, not an official claim.
 - Links: claude/c06-artifacts, chat/03-data-analysis, automation/23-spreadsheet-ai, media/38, basics/09. Build: npx astro build --outDir /tmp/build-c4.
+
+## 2026-12-07 재확인
+- 다시 연 출처: Claude 아티팩트(17153992), 게시·공유(9547008), Gemini Canvas(16047321, curl 원문 대조), learn.chatgpt.com image-generation.
+- 변경(EN/KO): Canvas 시작 경로가 '입력창 아래 Add Files > Canvas'로 바뀜 → FlowSteps 수정. Canvas 문서에서 Infographic 버튼으로 인포그래픽을 만들 수 있다는 안내 추가.

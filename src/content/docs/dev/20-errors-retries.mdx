@@ -14,7 +14,7 @@ prerequisites:
   - "Python 3.10 or later, pip install anthropic"
   - "You've made at least one Messages API call (Dev 1 or Dev 15 is a good place)"
 requires: ["claude/c16-api", "dev/01-tool-use"]
-lastVerified: 2026-11-04
+lastVerified: 2026-12-07
 sources:
   - title: "Claude API errors"
     url: "https://platform.claude.com/docs/en/api/errors"
@@ -37,7 +37,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 - For a 429, wait `retry-after` seconds; earlier retries fail. Not every 429 has that header. A **spend-cap 429** never has it and keeps failing until access resumes, so check `error.details.error_code` for `enforced_spend_limit_reached`.
 - Rate limits are counted in requests, input tokens and output tokens per minute, with a token bucket that refills continuously. For most models, cache reads do not count toward input tokens per minute.
 - Streaming can fail **after** a 200 response, and that error does not follow these rules.
-- On 2026-11-04 I read three official pages and tested only the decision function of the demo script locally. **I did not call the real API** (no API key, no `anthropic` package), so the retry loop itself is untested here.
+- On 2026-11-04 I read three official pages (re-read on 2026-12-07, which added ramp limits, `x-should-retry` and the new error classes) and tested only the decision function of the demo script locally. **I did not call the real API** (no API key, no `anthropic` package), so the retry loop itself is untested here.
 </Summary>
 
 ## What you'll be able to do after this tutorial
@@ -105,13 +105,13 @@ Facts come from the three official pages in the front matter, read on 2026-11-04
 
    - A 400 is also returned when usage reaches a **spend limit you set** yourself (the message starts with `You have reached your specified API usage limits`). Raise or remove the limit to restore access sooner.
    - A 401 starting with `CORS requests are not allowed for this Organization` is not an API key problem. The request had an `Origin` header (browsers add it), and your organization cannot call the API directly from a browser. Send the request from your own back end.
-   - A 529 means the API is temporarily overloaded and can happen under high traffic across all users. In rare cases a sharp rise in your own usage can cause 429 errors from **acceleration limits**; increase traffic gradually.
+   - A 529 means the API is temporarily overloaded and can happen under high traffic across all users. A sharp rise in your own usage (even a burst within a few seconds) can also cause a 429 from a **ramp limit**: on the Messages API its `error.details.error_code` is `ramp_limit_exceeded`, and it carries `retry-after`. Wait at least that long, then grow traffic by at most one step per minute (rate limits page, as of 2026-12-07).
    - A 504 `timeout_error` can also appear with other status codes, for example a 500 when a request hits the server time limit before the response starts.
    - The Messages API request size limit is 128 MB (Batch API 256 MB, Files API 500 MB). Larger requests get a 413.
 
 3. **Let the SDK retry first**
 
-   You do not have to write a retry loop for the common cases. The docs say the official SDK retries transient failures (connection errors, rate limits, 5xx) with exponential backoff, twice by default, honoring `retry-after`. The Python SDK page also lists 408 and 409 and says the backoff is short. Configure it on the client or per request:
+   You do not have to write a retry loop for the common cases. The docs say the official SDK retries transient failures (connection errors, rate limits, 5xx) with exponential backoff, twice by default, honoring `retry-after`. The errors page (as of 2026-12-07) adds two details: if a response carries an `x-should-retry` header (`true` or `false`), the SDK follows it; otherwise it retries connection errors, timeouts, 408, 409, 429 and 500 and above, and without `retry-after` it backs off from 0.5 to 8 seconds. The SDK never retries an error that arrives inside a stream. Configure it on the client or per request:
 
    ```python
    from anthropic import Anthropic
@@ -138,12 +138,17 @@ Facts come from the three official pages in the front matter, read on 2026-11-04
    | 403 | `PermissionDeniedError` |
    | 404 | `NotFoundError` |
    | 409 | `ConflictError` |
+   | 413 | `ContentTooLargeError` |
    | 422 | `UnprocessableEntityError` |
    | 429 | `RateLimitError` |
-   | 500 and above | `InternalServerError` |
+   | 429 spend cap (`enforced_spend_limit_reached`) | `EnforcedSpendLimitReachedError` (a subclass of `RateLimitError`) |
+   | 504 | `GatewayTimeoutError` |
+   | 529 | `OverloadedError` |
+   | 500 and above | `InternalServerError` (also catches 504 and 529) |
    | no response | `APIConnectionError` |
+   | anything else, such as 402 | `APIStatusError`, then compare `status_code` |
 
-   Other languages have their own names; the errors page links each SDK's page. The Python page notes that `e.status_code` and `e.response` are available on `APIStatusError`.
+   Since the 2026-11-04 SDK update, each API error code also has its own exception class, so catch the narrower class first: `RateLimitError` also catches `EnforcedSpendLimitReachedError` (errors page, as of 2026-12-07; update to the latest SDK to get these classes). Other languages have their own names; the errors page lists them per SDK. The Python page notes that `e.status_code` and `e.response` are available on `APIStatusError`.
 
 5. **Know the two kinds of 429**
 
@@ -163,7 +168,7 @@ Facts come from the three official pages in the front matter, read on 2026-11-04
    }
    ```
 
-   The type is the same `rate_limit_error`, but there is **no `retry-after` header**, and retrying, including the SDK's automatic retries, fails until access resumes. On the Messages API use `error.details.error_code` to tell them apart. Spend limits on the Claude Code workspace are checked separately and can return a 429 that does carry `retry-after`.
+   The type is the same `rate_limit_error`, but there is **no `retry-after` header**, and retrying, including the SDK's automatic retries, fails until access resumes. On the Messages API use `error.details.error_code` to tell them apart. Spend limits on the Claude Code workspace are checked separately and can return a 429 that does carry `retry-after`. Other APIs that return this 429, such as Claude Managed Agents, don't add the code, so there only the message tells the two apart.
 
 6. **Add a small layer of your own**
 
@@ -246,14 +251,14 @@ Facts come from the three official pages in the front matter, read on 2026-11-04
 
    In Python, `client.messages.with_raw_response.create(...)` gives `response.headers`, and `response.parse()` returns the normal message. Use this to slow down **before** you hit zero, for example by pausing when `-remaining` gets low. Priority Tier has its own `anthropic-priority-*` headers.
 
-   To raise limits, the docs point to **Request tier increase** on the Rate limits page of the Console, or Anthropic support. You can also set lower limits per workspace so one project cannot use up the whole organization. Your own limits and tier appear in the Console at `platform.claude.com/usage/limits`; I did not read your numbers, so look them up there.
+   To raise limits, the docs point to **Request tier increase** on the Rate limits page of the Console, or Anthropic support. You can also set lower limits per workspace so one project cannot use up the whole organization. Your own limits and tier appear on the Console's Rate limits page (`platform.claude.com/spending/rate-limits`, as of 2026-12-07); I did not read your numbers, so look them up there.
 
 8. **Cut how often you hit limits**
 
    - **Cache the repeated part.** The docs say that for most models only uncached input tokens count toward input tokens per minute: `input_tokens` and `cache_creation_input_tokens` count, `cache_read_input_tokens` does not. See [Dev 19](/dev/19-prompt-caching/).
    - **Use batches for work that can wait.** The Message Batches API has its own rate limits. See [Dev 16](/dev/16-batch-api/).
    - **Stream long outputs.** For long requests, especially over 10 minutes, the docs recommend streaming or batches. Some networks drop idle connections, and the SDK checks that non-streaming requests are not expected to exceed 10 minutes. See [Dev 15](/dev/15-streaming/).
-   - **Ramp up gradually** to stay clear of acceleration limits.
+   - **Ramp up gradually** to stay clear of ramp limits (start bulk jobs slowly and spread requests evenly).
 
    <PromptBox>
    Review my Claude API error handling. List which HTTP status codes my code retries and which it gives up on, and check them against this rule set: 400, 401, 402, 403, 404 and 413 need a fix before resending; 429 uses the retry-after header when present; a 429 with no retry-after or with error_code enforced_spend_limit_reached should stop; 500, 504 and 529 use exponential backoff. Also tell me whether my retries stack on top of the SDK default of 2 retries, whether I log the request-id header, and what happens if an error arrives in the middle of a stream. Do not invent rate limit numbers; tell me where to look them up. Here is my code with the API key removed: (paste your code)
@@ -263,10 +268,10 @@ Facts come from the three official pages in the front matter, read on 2026-11-04
 
 ## Quick reference
 
-| Item | Value (official docs, as of 2026-11-04) |
+| Item | Value (official docs, as of 2026-12-07) |
 | --- | --- |
 | Error body | `type: "error"`, `error.type`, `error.message`, `request_id` |
-| Retry-worthy | Connection errors, 429, 5xx (Python page also lists 408 and 409) |
+| Retry-worthy | Connection errors, timeouts, 408, 409, 429, 5xx, unless `x-should-retry: false` |
 | SDK default | 2 retries with exponential backoff, honors `retry-after`; `max_retries` to change |
 | Python timeout | 10 minutes by default; `APITimeoutError`; timeouts are retried too |
 | `retry-after` | Seconds to wait; absent on a spend-cap 429 |

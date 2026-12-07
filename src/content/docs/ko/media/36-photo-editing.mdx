@@ -10,7 +10,7 @@ duration: "25분"
 prerequisites:
   - "Google 계정(Gemini용) 또는 ChatGPT 계정"
   - "마음대로 고쳐도 되는 내 사진 한 장(제품 사진, 풍경 사진 등)"
-lastVerified: 2026-11-16
+lastVerified: 2026-12-07
 sources:
   - title: "Generate & edit images with Gemini Apps (Gemini 앱 고객센터)"
     url: "https://support.google.com/gemini/answer/14286560"
@@ -54,7 +54,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 | 용어 | 뜻 |
 | --- | --- |
 | **원본** | 카메라나 휴대폰에서 나온 그대로의 사진. 절대 고치지 않는 사본 하나를 남겨 둬요. |
-| **부분 편집** | 물건 지우기, 색 하나 바꾸기처럼 이미지 일부만 빠르게 바꾸는 것. Gemini 도움말은 "local edits"를 Nano Banana 2 기능으로 꼽아요. |
+| **부분 편집** | 물건 지우기, 색 하나 바꾸기처럼 이미지 일부만 빠르게 바꾸는 것. Gemini 도움말은 Chat에서 바꿀 점을 적어 편집한다고 하고, 2026-12-07 기준 별도의 "local edits" 기능 이름은 더 이상 나오지 않아요. |
 | **참고 이미지** | 결과를 이끌어 주는 두 번째 이미지. 예를 들어 마음에 드는 스타일이에요. |
 | **초상(모습)** | 실제 사람의 모습. 쓰려면 주의와 허락이 필요해요. |
 
@@ -63,9 +63,9 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 | | Gemini 앱 | ChatGPT | Claude |
 | --- | --- | --- | --- |
 | 올린 사진 편집 | 가능. 이미지를 올리고 편집을 요청 | 가능. 참고 이미지를 첨부하고 편집을 요청 | **불가.** 사진이나 일러스트를 만들지 않아요 |
-| 특정 영역 편집 | 부분 편집(local edits) | 영역을 선택하고 바꿀 점을 설명 | 해당 없음 |
+| 특정 영역 편집 | Chat에서 바꿀 부분을 설명(영역 선택 도구는 안내 없음) | 영역을 선택하고 바꿀 점을 설명 | 해당 없음 |
 | 나이 조건(개인 계정) | 이미지 생성·편집은 만 18세 이상 | 읽은 페이지에 없음 | 해당 없음 |
-| 결과 내보내기 | 원본 크기 다운로드(Google AI 요금제 2K, 없으면 1K) 또는 Docs로 내보내기 | 읽은 페이지에 없음 | 해당 없음 |
+| 결과 내보내기 | 원본 크기 다운로드 또는 Docs로 내보내기(2026-12-07 기준 요금제별 해상도 안내 없음) | 읽은 페이지에 없음 | 해당 없음 |
 | 사진으로 할 수 있는 일 | 해당 없음 | 해당 없음 | 올린 이미지 보기·분석 |
 
 각 도구가 원본의 화질·EXIF 정보·해상도를 그대로 유지하는지는 우리가 읽은 페이지에 **나와 있지 않아요**. 돌려받은 파일을 직접 확인하세요. 요금제·사용 한도·국가별 제공 여부도 다르니 내 계정에서 확인하세요.
@@ -101,7 +101,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 
 3. **Gemini에 올리고 한 가지만 고치기**
 
-   Gemini 도움말은 Nano Banana 2로 편집하는 방법을 세 가지로 설명해요. Gemini에서 만든 이미지를 편집하기, 이미지를 올려 편집을 요청하기, 여러 이미지를 올려 새 이미지 만들기예요. 만 18세 미만은 이미지 편집을 쓸 수 없어요.
+   Gemini 도움말은 Nano Banana로 편집하는 방법을 세 가지로 설명해요. Gemini에서 만든 이미지를 편집하기, 이미지를 올려 편집을 요청하기, 여러 이미지를 올려 새 이미지 만들기예요. 만 18세 미만은 이미지 편집을 쓸 수 없어요.
 
    <FlowSteps title="Gemini 앱에서 사진 편집하기" officialUrl="https://support.google.com/gemini/answer/14286560" steps={[
      { where: 'gemini.google.com 왼쪽 위', action: '사이드바 열기, 라이브러리(Library) 클릭 후 이미지를 클릭. 또는 기기에서 이미지 업로드', result: '채팅으로 이어갈 이미지가 열려요' },
@@ -162,7 +162,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 | --- | --- |
 | 사진 평가, 편집 요청문 초안 | Claude(보기·분석만 가능) |
 | 올린 사진을 글로 편집 | Gemini 앱 또는 ChatGPT |
-| 한 영역만 편집 | Gemini 부분 편집 또는 ChatGPT 영역 선택 |
+| 한 영역만 편집 | Gemini Chat에서 한 가지 변경만 설명하거나 ChatGPT 영역 선택 |
 | 정밀한 자르기, 정확한 색, 인쇄 작업 | 원하는 사진 편집 앱(읽은 페이지에서 다루지 않음) |
 
 ## 자주 막히는 지점
@@ -189,7 +189,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 
 ### 결과가 원본보다 작아요
 
-- **원인**: Gemini 도움말은 다운로드 해상도가 요금제에 따라 다르다고 해요(Google AI 요금제 2K, 없으면 1K). 그 밖의 한도는 나와 있지 않아요.
+- **원인**: 2026-12-07 기준 Gemini 도움말은 "Download full size"만 안내하고 요금제별 해상도는 더 이상 밝히지 않아요. 그 밖의 한도도 나와 있지 않아요.
 - **해결**: 해상도가 중요한 용도는 원본을 쓰세요.
 
 ## 실전 팁

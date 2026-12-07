@@ -26,3 +26,6 @@
 
 ## 재점검 (2026-10-26)
 - Prompting best practices(긴 문서 20k+ 토큰은 위에 배치, 예시 3~5개), Get started, 민감정보 도움말을 다시 읽음. 변경 없음.
+
+## 2026-12-07 재확인
+- 다시 읽음: platform.claude.com 프롬프트 가이드("Be clear and direct" 등), Claude 도움말 8114491(시작하기), 8325621(민감 정보, 소비자 플랜에 Ultra 포함 표기). 본문과 어긋나는 내용 없음. 변경 없음, lastVerified만 2026-12-07.

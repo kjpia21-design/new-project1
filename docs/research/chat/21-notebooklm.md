@@ -40,3 +40,6 @@
 ## 재점검 (2026-10-26)
 - 7개 도움말 다시 읽음(소스 50개/50만 단어/200MB, 사용량 5시간·주간, 배율 2x/4x/5x·20x, Settings > Usage, Generate later, 형식 4종, 플래시카드 "Only cards you missed", 한국 지원국 포함).
 - 신규 확인: 오디오 개요(16212820)는 "80개 이상 언어, 기본은 Google 계정 선호 언어"라고 안내. 본문 "한국어 오디오 개요 확인 못 함"을 "80개 이상 언어 지원, 한국어가 목록에 있는지는 도움말에 없음"으로 보정. 길이 선택·대화형 모드 영어 한정은 그대로.
+
+## 2026-12-07 재확인
+- 다시 읽음(curl): Gemini Notebook 도움말 16164461, 16206563, 16215270(50만 단어/200MB, 무료 소스 50개), 16179559(인용 hover/클릭), 17670842(5시간 갱신·주간 한도, AI Plus 2배, Pro 4배, Ultra는 Pro의 5배 또는 20배, Generate later 웹 전용), 16212820(Deep Dive/Brief/Critique/Debate, Longer 영어 전용, 대화형 모드 영어 전용, 80개 이상 언어, Korean 목록), 16958963(Got it/Missed it, Only cards you missed, CSV). 공유 50명 확인. 변경 없음.

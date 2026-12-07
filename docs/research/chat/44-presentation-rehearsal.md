@@ -21,3 +21,7 @@
 
 ## 본문 반영
 - 대본 다듬기·예상 질문·피드백 프롬프트는 공식 확인 사실이 아닌 "써 보는 방법". 음성 기능 설명은 위 확인 범위만. basics/07, chat/31, media/25와 연결.
+
+## 2026-12-07 재확인
+- 다시 읽음: Claude 11101966("Practice for interviews or important conversations"), Gemini 15274899(Practice aloud), learn.chatgpt.com/docs/features/voice.
+- 바뀐 것(영·한): Claude 음성 모드 "베타" 표기를 "영어 외 언어는 베타"로 수정, 요약 날짜 2026-12-07 (https://support.claude.com/en/articles/11101966-using-voice-mode).

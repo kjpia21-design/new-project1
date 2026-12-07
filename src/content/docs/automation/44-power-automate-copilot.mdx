@@ -1,30 +1,30 @@
 ---
-title: "Automate Microsoft 365 Work with Power Automate and Copilot"
-description: "Describe an automation in plain words and let Copilot in Power Automate draft the cloud flow, then check the connections, test, edit by chat, and troubleshoot, with account, region, and license cautions"
-seoTitle: "Power Automate with Copilot for M365"
-seoDescription: "Describe an automation in plain words and let Copilot in Power Automate draft the flow, then test it, edit by chat and fix errors, with license notes."
+title: "Automate Microsoft 365 Work with Power Automate"
+description: "Copilot in Power Automate was retired on November 30, 2026. Build a small cloud flow by hand or from a template, test it safely, fix failed runs from run history, and see the natural-language option Microsoft now points to"
+seoTitle: "Power Automate for M365 after Copilot"
+seoDescription: "Copilot in Power Automate was retired on 2026-11-30. Build a cloud flow by hand or from a template, test it, fix failed runs, and see what replaces it."
 sidebar:
-  label: "14. Power Automate and Copilot"
+  label: "14. Power Automate"
 level: practical
 category: automation
-tools: ["Power Automate", "Copilot in Power Automate", "Outlook", "Teams", "SharePoint"]
+tools: ["Power Automate", "Outlook", "Teams", "SharePoint"]
 duration: "40 min"
 prerequisites:
-  - "A work or school Microsoft account that can sign in to Power Automate (a personal Microsoft account isn't supported for Copilot features)"
+  - "A work or school Microsoft account that can sign in to Power Automate (the Free license covers work or school accounts in a Microsoft Entra tenant)"
   - "A practice scenario with no confidential data, such as a test Teams channel and a test mailbox folder"
   - "Permission from your organization to build automations (your admin may restrict this)"
-lastVerified: 2026-11-16
+lastVerified: 2026-12-07
 sources:
-  - title: "Create your first cloud flow using Copilot (Microsoft Learn)"
-    url: "https://learn.microsoft.com/en-us/power-automate/get-started-with-copilot"
-  - title: "FAQ for Copilot in cloud flows (Microsoft Learn)"
-    url: "https://learn.microsoft.com/en-us/power-automate/faqs-copilot"
-  - title: "Troubleshoot failed cloud flows, including Troubleshoot in Copilot (Microsoft Learn)"
+  - title: "Important changes coming: retirement of Copilot in the designer and Describe it to design it (Microsoft Learn)"
+    url: "https://learn.microsoft.com/en-us/power-platform/important-changes-coming"
+  - title: "Create a cloud flow in Power Automate (Microsoft Learn)"
+    url: "https://learn.microsoft.com/en-us/power-automate/get-started-logic-flow"
+  - title: "Troubleshoot a cloud flow (Microsoft Learn)"
     url: "https://learn.microsoft.com/en-us/power-automate/fix-flow-failures"
-  - title: "Regions overview, including Copilot availability (Microsoft Learn)"
+  - title: "Get started with the Power Automate plugin for GitHub Copilot CLI and Claude Code (Microsoft Learn)"
+    url: "https://learn.microsoft.com/en-us/power-automate/power-automate-plugin-external-tools"
+  - title: "Regions overview for Power Automate (Microsoft Learn)"
     url: "https://learn.microsoft.com/en-us/power-automate/regions-overview"
-  - title: "FAQ for Copilot data security and privacy in Microsoft Power Platform (Microsoft Learn)"
-    url: "https://learn.microsoft.com/en-us/power-platform/faqs-copilot-data-security-privacy"
   - title: "Types of Power Automate licenses (Microsoft Learn)"
     url: "https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types"
 status: published
@@ -33,25 +33,28 @@ status: published
 import { Steps, Aside } from '@astrojs/starlight/components';
 import Summary from '../../../components/Summary.astro';
 import Checklist from '../../../components/Checklist.astro';
-import PromptBox from '../../../components/PromptBox.astro';
 import FlowSteps from '../../../components/FlowSteps.astro';
 import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.astro';
 
 <Summary>
-- **Power Automate** builds cloud flows: a **trigger** (an event that starts the flow) followed by **actions**. **Copilot in Power Automate** lets you describe the flow in natural language and then keep editing it through conversation (Microsoft Learn, checked 2026-10-31).
-- On the Power Automate **Home** page, choose **Create with Copilot**, describe the flow, check the suggested trigger and actions, verify the connections, create the flow, then **save and test** it.
-- Use the **"When X happens, do Y"** pattern and name the apps (Outlook, Teams, SharePoint, Forms) in your prompt.
-- Copilot is **optimized for English** and has limited support for other languages. It supports **only a subset of connectors**. Personal Microsoft accounts (MSA) have no access to Copilot features, so you need a work or school account.
+- **Copilot in Power Automate is gone.** Microsoft retired both **Copilot in the designer** (the chat pane for building, editing, explaining and troubleshooting flows) and **Describe it to design it** (creating a flow from a description) for all customers on **November 30, 2026**. Existing flows, including ones made with Copilot, are not deleted or changed (Microsoft Learn, as of 2026-12-07).
+- **Power Automate** itself still works: a cloud flow is a **trigger** (an event that starts the flow) followed by **actions**. You now build it **by hand in the designer** or **start from a template**, then save and test it.
+- When a run fails, use **run history**, the **repair tips email**, and the error details on the failed step.
+- For natural-language flow building, Microsoft points to the **Power Automate plugin** for GitHub Copilot CLI and Claude Code, in an AI assistant your organization approves. It runs in a terminal, so it suits people already comfortable there.
 - This is a different product from [Copilot inside Word, PowerPoint, and Outlook](/automation/24-m365-copilot/). We did not run this exercise ourselves because it needs a work tenant, so the steps below follow Microsoft's documentation.
 </Summary>
 
+<Aside type="caution" title="If you used the earlier version of this tutorial (updated 2026-12-07)">
+Earlier versions of this page walked through **Create with Copilot** on the Home page, the **Copilot pane** in the designer, and **Troubleshoot in Copilot**. Microsoft says that beginning November 30, 2026, makers can no longer open or use Copilot in the designer for cloud flows or agent flows, and can no longer create new cloud flows with Describe it to design it. Microsoft's own "Create your first cloud flow using Copilot" and "FAQ for Copilot in cloud flows" pages now redirect to the retirement notice. The steps below use the manual route that Microsoft's notice recommends.
+</Aside>
+
 ## What you'll be able to do after this tutorial
 
-- Describe a small automation (for example, "when an email arrives, post to Teams") and get a **draft cloud flow** from Copilot.
-- **Check connections** and fix the ones that need attention before creating the flow.
-- **Edit an existing flow** by chatting, and ask Copilot "What does my flow do?".
-- Use **Troubleshoot in Copilot** when a test or a run fails.
-- Tell when your account, region, or admin settings are the reason Copilot isn't showing up.
+- Build a small automation (for example, "when an email arrives, post to Teams") **by hand** in the flow designer, or start from a template.
+- **Sign in to each connection** the flow needs and fix connections that fail.
+- **Save, test, turn off, and delete** a practice flow.
+- Find out **why a run failed** from run history and the repair tips email.
+- Know what Microsoft now offers if you want to describe flows in natural language.
 
 ## Concepts to know first
 
@@ -61,136 +64,138 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 | **Trigger** | The event that starts a flow, such as "an email arrives". |
 | **Action** | A step the flow does after the trigger, such as "post a message in Teams". |
 | **Connector / connection** | A connector links Power Automate to an app or service. A connection is your sign-in to it. |
-| **Copilot pane** | The chat panel on the right side of the flow designer. |
-| **New designer** | The current flow designer. Copilot works **only in the new designer**, not the classic one (Microsoft Learn). |
+| **Dynamic content** | Values from earlier steps (such as an email's subject) that you insert into later steps. In the new designer, you pick them with the lightning bolt icon. |
+| **Run history** | The list of past runs on a flow's details page (the **28-day run history**). Each run shows the inputs and outputs of each step. |
 
 ### Which Copilot is this?
 
-| Product | What it does | Where to read more |
+| Product | Status | Where to read more |
 | --- | --- | --- |
-| **Copilot in Power Automate** (this tutorial) | Builds and edits **cloud flows** from your descriptions | This page |
-| **Microsoft 365 Copilot** in Word, PowerPoint, Outlook | Drafts and summarizes documents, slides, and email | [Tutorial 7: M365 Copilot](/automation/24-m365-copilot/) |
+| **Copilot in Power Automate** (designer pane, Describe it to design it) | **Retired on 2026-11-30** | This page |
+| **Microsoft 365 Copilot** in Word, PowerPoint, Outlook | Separate product, not affected by this retirement | [Tutorial 7: M365 Copilot](/automation/24-m365-copilot/) |
 | **Other automation tools** | Zapier, Make, n8n | [Tutorial 3: Zapier and Make](/automation/18-zapier-make/), [Tutorial 12: n8n](/automation/42-n8n-ai/) |
 
 <Aside type="caution" title="Check these before you start">
-According to Microsoft Learn (checked 2026-10-31):
+According to Microsoft Learn (as of 2026-12-07):
 
-- **Account**: the regions page says there is no access to Copilot features for personal Microsoft service accounts (MSA). You need an organization ID, in a non-sovereign cloud region.
-- **Admin settings**: an admin can turn the Copilot in cloud flows feature on or off in the Power Platform admin center. In some regions outside the United States, Australia, and the United Kingdom, an admin needs to turn on cross-geo calls.
-- **Language**: Copilot is optimized for English and has limited support for other languages, so parts may appear in English. We didn't confirm in the pages we read how well it handles Korean prompts or what the Korean interface looks like. Writing the prompt in English is the safest choice, and you can test a Korean prompt yourself.
-- **License**: the data security FAQ's feature table lists Copilot in cloud flows with "Managed Environments required? No". The Power Automate Free license is described as including cloud flows with standard connectors for work or school accounts, and premium connectors need a Premium license. We did **not** find a page that states which license is required for Copilot itself, and we could not read Microsoft's pricing page. Ask your admin, and don't rely on this page for prices.
+- **Account and license**: the Power Automate **Free** license is included at no cost for work or school accounts in a Microsoft Entra tenant. It covers creating and running cloud flows (without sharing) with **standard connectors only**. Premium connectors need a **Premium** license, and a **Trial** license gives 90 days of Premium-like capabilities (except AI Builder credits and storage capacity). We didn't confirm prices. Ask your admin.
+- **Admin settings**: your organization may restrict which connectors you can use or whether you can build automations at all.
+- **Region**: flows run in the data center region of your Power Platform environment. Your admin can see the region in the Power Platform admin center.
+- **Limit**: you can have up to 600 flows in your account.
 </Aside>
 
 ## Step-by-step guide
 
 <Checklist items={[
   'I signed in to Power Automate with a work or school account',
-  'I wrote my prompt in the "When X happens, do Y" form and named the apps',
-  'I read the suggested trigger and actions before continuing',
-  'I checked that every connection has a green check mark',
+  'I created a blank cloud flow (or picked a template) in a test environment',
+  'I added the trigger and signed in to its connection',
+  'I added the action and inserted dynamic content from the trigger',
   'I saved the flow and tested it with a safe test case',
-  'I asked Copilot "What does my flow do?" and compared the answer to what I meant',
+  'I checked the run in run history',
   'I turned the flow off or deleted it after practice',
 ]} />
 
 <Steps>
 
-1. **Sign in and open Create with Copilot**
+1. **Sign in and create a blank flow**
 
-   Sign in to Power Automate. In the left navigation, make sure **Home** is selected. On the Home page, select **Create with Copilot**. A box titled **What will your flow do?** appears.
+   Sign in to [Power Automate](https://make.powerautomate.com). In the left navigation, select **My flows**, then select **Create from blank**. A blank flow opens in the designer with a single **Add a trigger** node. You can give the flow a name; if you skip it, Power Automate names it for you.
 
-   <ScreenshotPlaceholder caption="The Create with Copilot box on the Power Automate Home page" officialUrl="https://learn.microsoft.com/en-us/power-automate/get-started-with-copilot" />
+   If you'd rather start from something ready-made, Microsoft also points to [templates](https://make.powerautomate.com/templates). Pick one close to your goal and check each step before you save it.
 
-2. **Describe the flow in "When X happens, do Y" form**
+   <ScreenshotPlaceholder caption="Create from blank under My flows in Power Automate" officialUrl="https://learn.microsoft.com/en-us/power-automate/get-started-logic-flow" />
 
-   Microsoft's guidance is to use the **"When X happens, do Y"** format, be as specific as possible, and mention the connector (Outlook, Teams, Forms, or others). One of Microsoft's own examples is: "When an email arrives, I want to post the subject of the email to 'Contoso' Teams General channel."
+2. **Add the trigger**
 
-   <PromptBox>
-   When an email arrives in my Outlook inbox from [a test sender address], post the email subject to the Teams channel [test channel name].
-   </PromptBox>
+   Select the **Add a trigger** node. In the pane that opens, search for the app (for this practice, Office 365 Outlook) and pick the trigger that fires when a new email arrives. Sign in when asked, so the flow can create a connection. Then narrow the trigger to a test folder or a test sender if the trigger offers those options. Trigger names can change, so **follow the names on your screen.**
 
-   Replace the bracketed parts with your own test values. As you type, Copilot may suggest prompts to refine your request. Select the send (arrow) icon when you're satisfied.
+3. **Add the action and insert dynamic content**
 
-3. **Read the suggested structure**
+   In the new designer, select the plus sign (**+**) after the trigger, search for the action (for this practice, the Teams action that posts a message to a channel), and pick your test team and channel. In the message field, select the **lightning bolt** and choose the email's subject from the trigger's dynamic content. If you don't see the value you want, select **See more**. Close the pane with **&lt;&lt;** when you're done.
 
-   Copilot proposes a **trigger** and one or more **actions**. If it's what you meant, select **Keep it and continue**. If not, type more details in the **Add more details for Copilot to work with** field and select the right arrow. The suggested flow regenerates.
+   In the classic designer, the same step is **+ New step**, then choose the action and pick values from the **Dynamic content** list.
 
-4. **Check the connections**
-
-   Connections that are configured correctly show a green check mark. Connections that need attention show a red exclamation mark. Select a flagged connection and follow the instructions to sign in or fix it. Then select **Create flow**.
-
-   <FlowSteps title="From description to a saved flow" officialUrl="https://learn.microsoft.com/en-us/power-automate/get-started-with-copilot" steps={[
-     { where: 'Power Automate > Home', action: 'Select Create with Copilot and describe the flow', result: 'Copilot proposes a trigger and actions' },
-     { where: 'Suggested flow', action: 'Select Keep it and continue (or add more details)', result: 'The connections list appears' },
-     { where: 'Connections', action: 'Fix any red exclamation marks until all show green checks', result: 'The flow can sign in to each app' },
-     { where: 'Create flow', action: 'Select Create flow', result: 'The designer opens with the Copilot pane on the right' },
-     { where: 'Command bar', action: 'Select Save, then test the flow', result: 'You see whether it does what you meant' },
+   <FlowSteps title="From a blank flow to a tested flow" officialUrl="https://learn.microsoft.com/en-us/power-automate/get-started-logic-flow" steps={[
+     { where: 'My flows', action: 'Select Create from blank', result: 'The designer opens with Add a trigger' },
+     { where: 'Add a trigger', action: 'Search for the app, pick the trigger, sign in', result: 'The trigger appears with its connection' },
+     { where: '+ after the trigger', action: 'Search for the action and fill its fields', result: 'The action is added' },
+     { where: 'Action fields', action: 'Insert dynamic content with the lightning bolt', result: 'The action uses values from the trigger' },
+     { where: 'Command bar', action: 'Select Save, then test', result: 'You see whether it does what you meant' },
    ]} />
 
-5. **Refine the flow in the Copilot pane**
+4. **Save and test with safe data**
 
-   After the designer opens, use the Copilot pane to follow suggestions, ask questions, or make edits. Microsoft's examples of edit requests include "I want to send the email subject to Teams channel" and "Instead of email, I want to post message on Teams channel." You can also ask, "What does my flow do?" to get a summary.
+   Select **Save**. Then make the trigger happen with test data: send a test email from your test sender, and check that the message appears in your test channel. Don't test with real customer email or a channel other people read.
 
-   <PromptBox>
-   What does my flow do? Then change it so the Teams message also includes the sender's name, and tell me which action you changed.
-   </PromptBox>
+5. **Check the run in run history**
 
-   Review every change Copilot makes in the designer. The FAQ says all changes by Copilot should be reviewed in the designer, and you can undo them.
+   Go to **My flows**, select the flow, and look at the **28-day run history**. Select a run to see the inputs and outputs of each step. You can add columns to the run history view with **Edit columns**, which helps when a flow runs often.
 
-6. **Save and test with safe data**
+6. **Fix a failed run**
 
-   Select **Save** on the command bar. Microsoft recommends testing the flow once it's saved. Use a test channel and a test sender. Don't test with real customer email or a channel other people read.
+   Open the failed run. At least one step shows a red exclamation icon; open it and read the error message and the details on the right.
 
-7. **Edit a flow you already have**
+   - **Unauthorized, 401, or 403**: usually a connection problem. Under **Connections**, select **Edit** > **Manage connections**, find the connection, and select **Reconnect**.
+   - **Bad request, 400, or Not found, 404**: a setting in the action is wrong. Expand **Inputs** and **Outputs** on the failed action, select **Edit**, fix the flow, save, and select **Resubmit**.
+   - **500 or 502**: usually temporary. Select **Resubmit** to try again.
 
-   Copilot can also edit existing flows in the new designer. Go to **My flows**, find your flow, select the vertical ellipsis (⋮), and select **Edit**. The Copilot pane appears on the right. Microsoft's example edit prompts include "Delete action [action name]" and "Check if each of the SharePoint items being returned has a title that equals 'USB', and if so, send an email."
+   Power Automate also emails flow owners a **repair tips** message when a cloud flow fails, with "What happened" and "How do I fix" sections and a **Fix my flow** button. You can turn these emails off in the flow's properties.
 
-8. **Fix errors with Troubleshoot in Copilot**
+7. **Turn off or delete the practice flow**
 
-   If a test or a run fails, Microsoft's troubleshooting page says **Troubleshoot in Copilot** can help find and fix errors during testing or when you review flow run history, when the new designer is turned on. It gives a human-readable summary of the error and, when possible, suggests a fix. Microsoft also says it might not work in all scenarios.
-
-   <Aside type="note" title="Two pages seem to disagree">
-   The Copilot in cloud flows FAQ (last updated 2026-01-16) says Copilot isn't equipped to help with fixing flow errors. The troubleshooting page (last updated 2026-10-31) describes the Troubleshoot in Copilot feature. We treat the newer page as current, but if the button doesn't appear for you, it may not be available to your account yet.
-   </Aside>
+   In **My flows**, select the vertical ellipsis (⋮) next to the flow, then **Turn off** to pause it or **Delete** to remove it. A forgotten test flow keeps running whenever its trigger fires.
 
 </Steps>
 
+## If you want to describe flows in natural language
+
+Microsoft's retirement notice suggests the **Power Automate plugin** for **GitHub Copilot CLI** and **Claude Code**, in an AI assistant your organization approves. Per Microsoft Learn (as of 2026-12-07):
+
+- It runs in a **terminal**. You need Node.js 18 or later, the Azure CLI signed in with the same work account you use for Power Automate, and either GitHub Copilot CLI or Claude Code.
+- You can describe a flow, edit an existing one, debug a failed run, and manage connections. Slash commands include `/setup`, `/create-flow`, `/build-flow`, and `/debug-flow`.
+- New flows are created **in a stopped state** so you can review them before turning them on. Microsoft warns that AI-generated flow definitions can be inaccurate, so review and test every change.
+- It acts with **your signed-in identity**, so your licenses, connector policies, and tenant restrictions still apply. Use a test environment and non-production data.
+
+If you don't already work in a terminal, building flows by hand as shown above is the simpler route. Check with your admin before installing any plugin on a work machine.
+
 ## Ideas for Microsoft 365 workflows
 
-These ideas are practice prompts made by this site, not examples from Microsoft. Whether each one works depends on the connectors available to your account. Microsoft's documentation says Copilot supports only a subset of connectors.
+These ideas are practice scenarios made by this site, not examples from Microsoft. Whether each one works depends on the connectors available to your account and your license.
 
-| Goal | A prompt to try |
+| Goal | Trigger → action to build |
 | --- | --- |
-| Alert a team about incoming mail | "When an email arrives from [sender], post its subject to the Teams channel [name]." |
-| Track new SharePoint items | "When an item is created in SharePoint list [name], send me an email with the item title." |
-| Mobile alert | "When an item is created in SharePoint, send me a mobile notification." |
-| Form responses | "When a new response is submitted in Forms form [name], send me an email with the answers." |
+| Alert a team about incoming mail | New email from a test sender → post its subject to a Teams channel |
+| Track new SharePoint items | New item in a SharePoint list → send yourself an email with the item title |
+| Mobile alert | New item in a SharePoint list → send yourself a mobile notification |
+| Form responses | New Forms response → send yourself an email with the answers |
 
-The first and third prompts follow scenarios in Microsoft's documentation (email to Teams, SharePoint item to mobile notification); the second and fourth are our own variations. Try them in a test environment first.
+Try them in a test environment first.
 
 ## Using it safely
 
 | Habit | Why and how |
 | --- | --- |
-| **Review before you save** | The FAQ says to review all changes Copilot makes in the designer. You can undo them. |
 | **Test with fake data first** | A flow that sends email or posts to Teams affects real people once it runs. |
 | **Check who receives what** | Read the recipients and channel in each action before turning the flow on. |
-| **Follow company rules** | Your admin controls whether Copilot in cloud flows is on, and your company may restrict automations that move company data. |
-| **Know how your data is treated** | Microsoft's Power Platform FAQ (last updated 2025-05-29) says prompts and responses are not used to train or improve third-party models such as OpenAI's, and are not used to train Microsoft AI models unless your tenant admin opts in to sharing data. See also [Privacy and safety](/basics/05-privacy-safety/). |
+| **Follow company rules** | Your admin controls which connectors are allowed, and your company may restrict automations that move company data. See also [Privacy and safety](/basics/05-privacy-safety/). |
+| **Review anything an AI tool builds** | If you use the Power Automate plugin, Microsoft says AI-generated flows can be wrong. Read every step before you turn a flow on. |
 | **Turn off flows you don't need** | A forgotten test flow keeps running when its trigger fires. |
 
 ## Quick reference
 
 ### Where things are
 
-| What | Where (as of 2026-10-31, per Microsoft Learn) |
+| What | Where (as of 2026-12-07, per Microsoft Learn) |
 | --- | --- |
-| Start with Copilot | Power Automate > Home > **Create with Copilot** |
-| Edit with Copilot | My flows > ⋮ > **Edit** (new designer; Copilot pane on the right) |
-| Fix errors | **Troubleshoot in Copilot** (new designer) |
-| Turn the feature on or off | Your Power Platform admin (admin center) |
+| Create a flow by hand | My flows > **Create from blank** |
+| Start from a template | [make.powerautomate.com/templates](https://make.powerautomate.com/templates) |
+| Edit, turn off, delete | My flows > ⋮ > **Edit** / **Turn off** / **Delete** |
+| See why a run failed | My flows > your flow > **28-day run history** > the failed run |
+| Reconnect a connection | Connections > **Edit** > **Manage connections** > **Reconnect** |
+| See your licenses | **Settings** > **View my licenses** |
 
-### Licenses (Microsoft Learn, 2026-10-31)
+### Licenses (Microsoft Learn, as of 2026-12-07)
 
 | License | What the page says |
 | --- | --- |
@@ -198,41 +203,35 @@ The first and third prompts follow scenarios in Microsoft's documentation (email
 | **Premium** | Full capabilities for cloud and desktop automation including premium connectors. Paid. |
 | **Trial** | 90 days, similar capabilities to Premium (except AI Builder credits and storage capacity). |
 
-Prices, and whether a given license is required for Copilot itself, aren't confirmed here. See Microsoft's Power Automate pricing page and ask your admin.
+Prices aren't confirmed here. See Microsoft's Power Automate pricing page and ask your admin.
 
 ## Common sticking points
 
-### I don't see Create with Copilot
+### I don't see Create with Copilot or the Copilot pane
 
-- **Cause**: Your account may be a personal Microsoft account, your environment may be in a region where an admin must enable it, or your admin may have turned it off.
-- **Fix**: Sign in with a work or school account and ask your admin to check the Copilot setting in the Power Platform admin center.
+- **Cause**: Microsoft retired both on 2026-11-30 for all customers. It isn't your account or region.
+- **Fix**: Build the flow by hand (**My flows** > **Create from blank**) or start from a template. Flows you made with Copilot before the retirement still work.
 
-### Copilot doesn't understand my prompt
+### The connector I need isn't available
 
-- **Cause**: The prompt may be too general, may not name the apps, or may be in a language where support is limited.
-- **Fix**: Rewrite it as "When X happens, do Y" and name the connectors. Try the same prompt in English.
+- **Cause**: It may be a premium connector (not covered by the Free license), or your organization's policy may block it.
+- **Fix**: Check **Settings** > **View my licenses** and ask your admin.
 
-### The connector I need isn't available in the suggestion
+### The flow fails with Unauthorized (401 or 403)
 
-- **Cause**: Copilot supports only a subset of connectors.
-- **Fix**: Build the flow in the designer by hand, then use Copilot for the parts it supports.
+- **Cause**: The connection's sign-in has expired or needs attention.
+- **Fix**: Connections > **Edit** > **Manage connections** > **Reconnect**, then resubmit the run.
 
-### A connection shows a red exclamation mark
+### The flow worked before but now fails with 400
 
-- **Cause**: The flow isn't signed in to that app yet, or the sign-in needs attention.
-- **Fix**: Select the connection and follow the on-screen instructions.
-
-### Copilot isn't in my old flow editor
-
-- **Cause**: Copilot is available only in the new designer.
-- **Fix**: Switch the flow to the new designer when you edit it.
+- **Cause**: The target data may have changed, such as a renamed column or a value that's too long.
+- **Fix**: Expand **Inputs** and **Outputs** on the failed action, fix the setting, save, and **Resubmit**.
 
 ## Practical tips
 
 - **Start tiny.** One trigger and one action is easier to test than a ten-step flow.
-- **Edit in small steps.** Ask for one change at a time and read the result.
-- **Ask Copilot to explain your flow** before you share it with a teammate.
-- **Keep a prompt library.** Microsoft links a prompt library in its Sample Solutions Gallery for more examples.
+- **Change one thing at a time** and test after each change.
+- **Name your flows clearly** so you can find and turn off practice flows later.
 - **Compare tools** if you don't use Microsoft 365: [Zapier and Make](/automation/18-zapier-make/), [n8n](/automation/42-n8n-ai/), and [connectors and MCP](/automation/20-connectors-mcp/).
 
 ## Next tutorials

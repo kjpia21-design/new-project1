@@ -16,3 +16,7 @@
 - ChatGPT 앱의 파일 업로드 한도 수치(공식 도움말 help.openai.com은 접근 불가 대상, learn.chatgpt.com에 수치 없음).
 - AI 첨삭이 합격률을 높인다는 근거, 기업 채용 시 AI 사용 허용 기준(기업·공고마다 다름 → 공고·지원 안내 확인 권고만).
 - 채용 서류 AI 활용 규정의 한국 법·지침은 조사하지 않음(본문에 쓰지 않음).
+
+## 2026-12-07 재확인
+- 다시 읽음: Claude 8241126(20개/500MB/1000쪽, + > Add files or photos), 11101966, Gemini 14903178, 15274899, learn.chatgpt.com/docs/use-chatgpt.
+- 바뀐 것(영·한): 비교표의 Claude 음성 모드 "(베타)"를 "영어 외 언어는 베타, 2026-12-07 기준"으로 수정 (https://support.claude.com/en/articles/11101966-using-voice-mode). 핸즈프리/푸시투토크 그대로 있음.

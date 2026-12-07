@@ -15,7 +15,7 @@ prerequisites:
   - "A Claude Console organization and the admin role (needed to create an Admin API key)"
   - "Python 3.10 or later, pip install anthropic"
 requires: ["claude/c16-api", "dev/02-cost-optimization"]
-lastVerified: 2026-11-09
+lastVerified: 2026-12-07
 sources:
   - title: "Usage and Cost Analytics API (beta)"
     url: "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api"
@@ -78,7 +78,7 @@ The examples follow the request format in the official docs, and on 2026-10-31 w
 The same endpoints, parameters, and response fields are used for both Console and Enterprise organizations. However, **dimensions that don't apply to your organization are `null` in every row**: for example, `api_key_id` applies only to Console organizations and `slack_channel_id` only to Enterprise organizations (as of 2026-10-31).
 
 <Aside type="note" title="What we couldn't confirm">
-We haven't listed the organization-level rate limit numbers for the analytics API because they aren't in the docs we read. The legacy docs say "sustained use supports polling once per minute," but we couldn't confirm whether the same value applies to the analytics API. Either way, the data is refreshed in units of several hours, so we think it's safest for a dashboard to pull data a few times a day and store it (this part is my own judgment, not what the docs say).
+On 2026-12-07 we found one figure: the Analytics APIs page says the Claude Enterprise Analytics API is rate-limited per organization (not per key) at a default of **60 requests per minute** across its endpoints, and the Usage and Cost Analytics API page says that organization-level limit carries over when an Enterprise integration moves to it. The pages we read don't state a number for Console organizations, so we haven't listed one for them. The legacy docs say "sustained use supports polling once per minute," but we couldn't confirm whether the same value applies to the analytics API. Either way, the data is refreshed in units of several hours, so we think it's safest for a dashboard to pull data a few times a day and store it (this part is my own judgment, not what the docs say).
 </Aside>
 
 ## Step-by-step guide
@@ -97,7 +97,7 @@ We haven't listed the organization-level rate limit numbers for the analytics AP
 
 1. **Create an Admin API key**
 
-   Only a member with the **admin role** in a Claude Console organization can create one. On the Console's [Admin keys](https://platform.claude.com/settings/admin-keys) page, click **Create admin key**, set a name and an expiration (key expiration), and click **Add**. Console keys have no scope-selection step and can access every endpoint that takes an Admin API key. The secret value is shown **only once**, so save it to a secrets manager right away.
+   Only a member with the **admin role** in a Claude Console organization can create one. On the Console's [Admin keys](https://platform.claude.com/keys/admin-keys) page (`platform.claude.com/keys/admin-keys`, as of 2026-12-07), click **Create admin key**, set a name and an expiration (key expiration), and click **Add**. Console keys have no scope-selection step and can access every endpoint that takes an Admin API key. The secret value is shown **only once**, so save it to a secrets manager right away.
 
    <FlowSteps title="Create an Admin API key (Console organization)" officialUrl="https://platform.claude.com/docs/en/manage-claude/admin-api-keys" steps={[
      { where: 'Claude Console, signed in with the admin role', action: 'Open the Admin keys page' },

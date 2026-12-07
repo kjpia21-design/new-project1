@@ -36,3 +36,8 @@
 
 ## 재점검 (2026-10-26)
 - 파일 생성 도움말(.xlsx/.pptx/.docx/PDF/PNG, 파일당 30MB, Settings > Capabilities > Code execution and file creation; 새 화면 라벨 "Create and edit files"), 업로드, 민감정보, 가격 페이지(학습 항목 Opt-out/None by default)를 다시 읽음. 변경 없음.
+
+## 2026-12-07 재확인
+- 다시 읽음: Claude 도움말 12111783(Free~Enterprise 기본 켜짐, "Code execution and file creation"/새 화면 "Create and edit files", 30MB), 8241126(XLSX 업로드는 코드 실행·파일 생성 필요, 20개/500MB/1000쪽), 8325621, claude.com/pricing, 프롬프트 가이드, Gemini 14903178(10개/100MB/영상 2GB, 차트), Gemini 개인정보 허브 13594961, learn.chatgpt.com(use-chatgpt, artifacts-viewer, visualizations, pricing).
+- 바뀐 것(영·한): (1) 가격 페이지 모델 학습 항목: 개인 플랜 열이 Free·Pro·Max·Ultra 네 개이고 모두 "Opt-out" → 표와 팁에 Ultra 추가 (https://claude.com/pricing). (2) Gemini 개인정보 허브가 "Keep Activity" 대신 "History"(Gemini History)로 설명. 학습 여부는 Gemini History 안의 별도 설정, 임시 채팅은 학습 미사용, History 끄고 피드백 안 보내면 이후 대화 학습 미사용, 단 약 2개월 보관·사람 검토 가능 → 팁 문단 전면 수정 (https://support.google.com/gemini/answer/13594961).
+- 참고: chatgpt.com/pricing은 Free에 "Limited image creation", learn.chatgpt.com/docs/pricing은 "Image generation isn't available on the Free plan". 이 편 본문은 해당 없음(basics 담당에 보고).

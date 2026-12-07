@@ -8,3 +8,8 @@ Fetched one page at a time with plain curl (default options, -L, no UA change).
 - Not confirmed: Gemini daily image limits; whether aspect ratio (e.g. 9:16) in prompt is honored; whether Claude generates photo-style raster images; any storyboard-specific template in any tool; Veo/video features (covered by media/34).
 - Site's own advice (not official): outline then shot-list table, character sheet pasted in each prompt, rough frames for key shots only, one change at a time, rights check (likeness consent, no named-artist styles), test shoot, professional review beyond hobby.
 - Links: media/13, media/34, media/38, basics/09, basics/10 (both languages). Nothing generated or run; no screenshots. Build: npx astro build --outDir /tmp/build-e5.
+
+## 2026-12-07 재확인
+- 다시 연 출처: Gemini 이미지 도움말(14286560), Gemini Canvas(16047321), Claude 아티팩트(9487310, 정상 로드).
+- 변경(EN/KO): 공식 페이지 표의 캐릭터 일관성(Nano Banana 'subject consistency', Pro는 더 높음), 편집(별도 'local edits' 이름 없음), 글자('reliable text rendering'), 결과물(2K/1K 문구 삭제) 수정, 문제 해결의 글자 문구 수정.
+- Claude Design 원페이저 단계는 도움말과 일치(대화에서 요청 또는 Artifacts 탭). 독립 사이트 종료(2026-12-14)는 이 단계에 영향 없음.

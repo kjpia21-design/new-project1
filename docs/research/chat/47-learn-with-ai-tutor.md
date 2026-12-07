@@ -22,3 +22,6 @@
 ## 본문 반영
 - 프롬프트는 "써 보는 방법"이며 공식 확인 사실이 아님. 실행 시험 없음. 일반 학습법(되설명, 퀴즈, 간격 반복)은 공식 확인 사실로 쓰지 않고 사용 요령으로만 제시.
 - 연결: basics/03·04·05, chat/01·31·43.
+
+## 2026-12-07 재확인
+- 다시 읽음: anthropic.com/news/introducing-claude-for-education(2025-04-02, Projects 안에서 동작, 소크라테스식 질문, 템플릿), claude.com/solutions/education("works like a good tutor"), Gemini 16448384(Add Files > More tools > Guided Learning, OpenStax·연습 문제 영어·미국만, 18세 미만·업무/학교 계정 불가), 15216790. 변경 없음.

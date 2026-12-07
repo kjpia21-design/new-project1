@@ -22,3 +22,7 @@
 ## 본문 반영
 - 일정표·예산·준비물 프롬프트는 "써 보는 방법"이며 공식 확인 사실이 아님. 모든 실시간 정보는 [확인 필요] 표시 후 공식 사이트 재확인. 실행 시험은 하지 않음(프롬프트 예시만).
 - 연결: chat/22, chat/01, basics/03·04·05·07·10, claude/c02.
+
+## 2026-12-07 재확인
+- 다시 읽음: Claude 10684626, Gemini 13695044, learn.chatgpt.com/docs/web-search(신뢰할 수 없는 입력으로 다루라는 문구 유지).
+- 바뀐 것(영·한): Gemini 연결된 앱 페이지가 "Keep Activity" 대신 "History"를 씀("To use public information from Google Flights, Google Hotels, Google Maps, and YouTube, History must be on. Gemini can always use public information from Google Search, even if History is off"). 요약·표 3곳을 History(예전 이름 Keep Activity)로 수정 (https://support.google.com/gemini/answer/13695044?hl=en).

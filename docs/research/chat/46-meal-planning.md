@@ -19,3 +19,6 @@
 - 의료·영양 조언 아님을 Summary와 caution Aside에 명시. 알레르기·질환은 의사·영양사 상담.
 - 프롬프트는 "써 보는 방법"이며 공식 확인 사실 아님. 실행 시험 없음.
 - 연결: basics/03·04·05, chat/01, automation/46, chat/45. (basics/04·05는 명세 지침)
+
+## 2026-12-07 재확인
+- 다시 읽음: Claude 8241126(JPEG/PNG/GIF/WebP, 8000x8000, 1000x1000 권장, 20개/500MB), Gemini 14903178(10개, 100MB), learn.chatgpt.com/docs/image-inputs.md(첨부·붙여넣기·끌어놓기, 한도 없음). 변경 없음.

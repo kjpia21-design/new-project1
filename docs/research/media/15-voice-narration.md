@@ -52,3 +52,8 @@ Aside("확인 중인 튜토리얼"): 핵심 사실(가격·동의·메뉴 경로
 - ElevenLabs 모델 문서(v4 90+언어 10,000자, v3 5,000자, Multilingual v2 10,000자, Flash v2.5 40,000자), 가격 페이지(Free $0/10k, Starter $6/30k, Creator $22/121k, Pro $99/600k; Starter·Creator 첫 달 할인 표시, 이월 최대 2개월), 이용약관(무료는 비상업), IVC·PVC 문서, Voice Library, 사용 정책, Playground TTS 문서를 다시 열어 본문과 일치 확인.
 - 변경: OpenAI custom voices 문서에 녹음 없이 텍스트 설명으로 만드는 prompt-to-voice(GPT-Live용)가 추가되어, 본문의 "동의 녹음 필요" 문장을 "녹음으로 만들 때"로 한정하고 prompt-to-voice 언급 추가.
 - 여전히 403: help.elevenlabs.io 3건(언어, PVC 타인 음성, No-Go Voices), canva.com TTS.
+
+## 2026-12-07 재확인
+- 다시 연 출처: elevenlabs.io/pricing(Free $0·10,000 / Starter $6·30,000, 첫 달 $1 프로모션 12/15까지 / Creator $22·121,000, 첫 달 $11 / Pro $99·600,000, 이월 최대 2개월), elevenlabs.io/docs/overview/models(.md).
+- 변경: 모델 문서의 글자 수 한도가 Eleven v4 100,000자(약 100분)로 표시됨(본문은 Multilingual v2와 같은 10,000자라고 했음) → 6단계 수정(EN/KO). 가격 문단에 '2026-12-07 재확인' 추가.
+- 미확인(재열람 안 함): 약관, 음성 복제 문서들, Canva TTS, OpenAI custom voices/TTS 문서.
