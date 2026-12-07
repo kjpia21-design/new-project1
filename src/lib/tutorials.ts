@@ -4,24 +4,6 @@ import { t, formatDateLang, langPrefix, langOfId, type Lang } from './i18n';
 export type Level = 'beginner' | 'practical' | 'advanced';
 export type Category = 'claude' | 'chat' | 'coding' | 'media' | 'automation' | 'agents' | 'dev' | 'basics';
 
-/** 한국어 라벨(기본). 영어는 `getLevelLabel`/`getCategoryLabel` 또는 `levelLabelsFor(lang)` 사용. */
-export const levelLabels: Record<Level, string> = {
-  beginner: '입문',
-  practical: '실무',
-  advanced: '고급',
-};
-
-export const categoryLabels: Record<Category, string> = {
-  claude: 'Claude 완전 정복',
-  chat: '대화형 AI 기본기',
-  coding: '코딩 도구',
-  media: '이미지·영상·음성',
-  automation: '업무 자동화·생산성',
-  agents: '개인 AI 에이전트',
-  dev: '개발자 심화',
-  basics: 'AI 첫걸음',
-};
-
 export const getLevelLabel = (level: Level, lang: Lang = 'ko') => t(lang, `level.${level}`);
 export const getCategoryLabel = (cat: Category, lang: Lang = 'ko') => t(lang, `cat.${cat}`);
 
