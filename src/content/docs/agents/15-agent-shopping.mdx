@@ -1,0 +1,205 @@
+---
+title: "Letting AI Shop for You: From Comparing to Paying, Safely"
+description: "What ChatGPT, Gemini, and Google Search can actually buy for you as of 2026-12-07, which features work in Korea, how confirmation and payment limits work, who handles returns, and how to avoid fake stores"
+seoTitle: "AI shopping agents: ChatGPT and Gemini checkout"
+seoDescription: "What ChatGPT and Gemini can buy for you, which shopping features work in Korea, how purchase confirmation works, and who handles refunds. Official pages only."
+sidebar:
+  label: "15. AI shopping agents"
+level: practical
+category: agents
+tools: ["ChatGPT", "ChatGPT Wallet", "Gemini", "Tasks in Gemini", "Google Search AI Mode", "Google Pay"]
+duration: "20 min"
+requires: ["agents/05-agent-safety"]
+prerequisites:
+  - "Read 5. Using Personal AI Agents Safely first"
+  - "A ChatGPT or Gemini account (shopping search and comparison work on free plans; buying features have extra conditions listed below)"
+lastVerified: 2026-12-07
+sources:
+  - title: "Shopping with ChatGPT Search (OpenAI Help Center)"
+    url: "https://help.openai.com/en/articles/11128490-improved-shopping-results-from-chatgpt-search"
+  - title: "Introducing shopping research in ChatGPT (OpenAI, 2025-11-24)"
+    url: "https://openai.com/index/chatgpt-shopping-research/"
+  - title: "Buy it in ChatGPT: Instant Checkout and the Agentic Commerce Protocol (OpenAI, 2025-09-29)"
+    url: "https://openai.com/index/buy-it-in-chatgpt/"
+  - title: "Powering Product Discovery in ChatGPT (OpenAI, 2026-03-24)"
+    url: "https://openai.com/index/powering-product-discovery-in-chatgpt/"
+  - title: "Making purchases with ChatGPT Wallet (OpenAI Help Center)"
+    url: "https://help.openai.com/en/articles/20001654-making-purchases-with-chatgpt-wallet"
+  - title: "Using cloud browser in ChatGPT (OpenAI Help Center)"
+    url: "https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt"
+  - title: "Get help with your shopping in Gemini Apps (Gemini Apps Help)"
+    url: "https://support.google.com/gemini/answer/16730149?hl=en"
+  - title: "Make purchases & payments with Gemini Apps (Gemini Apps Help)"
+    url: "https://support.google.com/gemini/answer/18891937?hl=en"
+  - title: "About Agentic checkout with Google Pay (Google Pay Help)"
+    url: "https://support.google.com/googlepay/answer/16421147"
+  - title: "Let AI do the hard parts of your holiday shopping (Google blog, 2025-11-13)"
+    url: "https://blog.google/products-and-platforms/products/shopping/agentic-checkout-holiday-ai-shopping/"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../components/Summary.astro';
+import Checklist from '../../../components/Checklist.astro';
+import PromptBox from '../../../components/PromptBox.astro';
+
+<Summary>
+- AI shopping comes in two layers: **finding and comparing** products (widely available) and **paying for you** (agentic checkout, mostly US-only). Keep them apart in your head.
+- **From Korea, as of 2026-12-07:** every "AI buys it for you" feature we checked is limited to the US (or the US and Australia). Gemini's shopping help lists 21 countries and regions, and **South Korea is not one of them**. We don't explain any workaround.
+- **ChatGPT:** shopping results and shopping research help you compare, and you buy on the store's site. Instant Checkout (US, 2025) was scaled back in March 2026 so merchants can use their own checkout. **ChatGPT Wallet** lets a dot pay after you approve each purchase, but only for eligible US users.
+- **Gemini and Google:** Gemini tasks can make a purchase within a budget you set (up to $1,000), with **Purchase confirmation** on by default. Google Search's agentic checkout buys from eligible merchants when a tracked price drops, and asks first.
+- **Returns and refunds are handled by the merchant**, not by OpenAI or Google. Card problems go to your card issuer.
+</Summary>
+
+## What you'll be able to do after this tutorial
+
+- Tell which AI shopping features only help you choose and which can actually pay.
+- Check whether a feature is offered in Korea before you rely on it.
+- Set up the confirmation step, payment method, and budget so nothing is bought without you.
+- Know whom to contact for a wrong item, a refund, or an unrecognized charge.
+
+This guide is based on OpenAI's and Google's own pages, read on 2026-12-07. Sections headed "official" state what the company says. Sections headed "our advice" are this site's suggestions.
+
+## Concepts to know first
+
+| Term | Meaning |
+| --- | --- |
+| **Shopping results** | Product cards with images, prices, and links that ChatGPT or Gemini shows when you ask about a product. You still buy elsewhere. |
+| **Agentic checkout** | The AI agent completes the purchase steps for you with a saved payment method. Google uses this term. |
+| **Merchant of record** | The store that sells you the item. It takes the payment, ships, and handles returns and customer service. |
+| **Purchase confirmation** | A step where you approve the order, price, payment method, and address before the agent pays. |
+| **Virtual card / payment token** | A substitute card number so the merchant doesn't receive your real card details. |
+
+## What each service offers (official)
+
+### ChatGPT
+
+| Feature | What it does | Who can use it |
+| --- | --- | --- |
+| Shopping with ChatGPT Search | Shows product options, comparisons, virtual try-on for clothes and accessories, and lets you save products to your Library | "Available in ChatGPT on mobile and web." No country list on the page |
+| Shopping research | Asks clarifying questions, searches the web, and builds a buyer's guide. Doesn't buy | Signed-in Free, Go, Plus, and Pro users (2025-11-24 announcement). No country list |
+| Instant Checkout | Buying single items inside ChatGPT from US Etsy sellers and some Shopify merchants | Announced 2025-09-29 for **US** users. In March 2026 OpenAI said it is "allowing merchants to use their own checkout experiences while we focus our efforts on product discovery" |
+| ChatGPT Wallet | Your **dot** pays on your behalf with a saved card, after you approve each transaction | Eligible Plus and Pro users with a dot, **US residents 18+ with a US billing address and a US-issued card** |
+| Cloud browser (ChatGPT Work) | ChatGPT uses its own browser to fill forms and click buttons | Paid plans in supported regions; asks in chat before payments |
+
+OpenAI's help says product results "are not ads," and that product descriptions, labels, and review summaries are generated by the model and not verified by OpenAI. It tells you to confirm the final price, availability, and return and warranty policies with the merchant before buying. OpenAI's shopping research announcement adds that it "might make mistakes about product details like price and availability."
+
+The help article for Instant Checkout that used to be linked from search results returned **404** when we opened it on 2026-12-07, so we couldn't confirm its current state beyond the March 2026 announcement.
+
+### Gemini and Google
+
+| Feature | What it does | Who can use it |
+| --- | --- | --- |
+| Shopping in Gemini Apps | Finds and compares products using Google's Shopping Graph, gives product links, and on the web app lets you **Buy** from select merchants and pay with **Pay with GPay** | 18+, personal account, History on. 21 countries and regions (Argentina, Australia, Brazil, Canada, Chile, Colombia, Hong Kong, India, Japan, Indonesia, Malaysia, Mexico, New Zealand, Philippines, Saudi Arabia, Singapore, Taiwan, Thailand, UAE, US, Vietnam). **South Korea isn't listed** |
+| Purchases in Gemini tasks | A task buys or pays once your conditions are met, within a max budget up to $1,000, expiring within 14 days | 18+, **in the US**, personal account, History on, payment method in Google Wallet, **English only** |
+| Agentic checkout with Google Pay | An agent completes checkout with your Google Pay method at select merchants | **US and Australia, in English** |
+| Agentic checkout in Search (incl. AI Mode) | When a tracked price drops into your budget, Google can buy it on the merchant's site with Google Pay | Eligible merchants **in the US** (2025-11-13 announcement) |
+
+Tasks in Gemini itself is available in Korea (see [14. Gemini Tasks](/agents/14-gemini-agent/)), but the purchase part of tasks is US-only per the help page above.
+
+## Can I use it in Korea? (official, as of 2026-12-07)
+
+<Aside type="caution" title="Paying-for-you features: not in Korea">
+ChatGPT Instant Checkout and ChatGPT Wallet are US-only. Gemini purchases in tasks are US-only. Google Pay agentic checkout is US and Australia. Gemini shopping lists 21 countries and regions without South Korea. We don't explain how to get around region limits with a VPN or a foreign address. It can break the terms of service, and if a payment goes wrong you may have little protection.
+</Aside>
+
+- **What you can still do from Korea:** use ChatGPT or Gemini as a comparison assistant and buy on the store's own site yourself. That's the approach in [19. Compare products](/chat/48-shopping-compare/).
+- **ChatGPT shopping results and shopping research:** the official pages don't list countries, so we couldn't confirm whether they're fully offered in Korea. Check whether they appear in your app.
+
+## Step by step: comparing with AI, paying yourself (our advice)
+
+<Checklist items={[
+  'I wrote down my budget, must-haves, and deal-breakers before asking',
+  'I asked for a comparison only, not a purchase',
+  'I opened every link myself and checked the real store address',
+  'I checked price, shipping fee, stock, and return policy on the store page',
+  'I paid myself, with a card or payment app I trust',
+  'I saved the order confirmation from the store',
+]} />
+
+<Steps>
+
+1. **Set your criteria**
+
+   Write your budget, must-have features, and deal-breakers. [19. Compare products](/chat/48-shopping-compare/) has prompts for this.
+
+2. **Ask for options without buying**
+
+   <PromptBox>
+   I'm looking for a cordless vacuum for a small apartment, under 300,000 won. Must-haves: under 2 kg, at least 30 minutes of battery. Give me 3 options in a table with price, weight, battery time, and where to buy. Don't buy anything. Mark any detail you aren't sure about.
+   </PromptBox>
+
+3. **Check the store yourself**
+
+   Open each link and check that the address is the official store or a well-known marketplace. Check price, shipping, stock, and the return policy on the page itself. OpenAI and Google both say to confirm these with the merchant.
+
+4. **Pay yourself**
+
+   Buy on the store site with a payment method you trust. Don't paste card numbers or passwords into the chat. OpenAI's cloud browser help says: "Never paste passwords, security codes, or payment details into the conversation."
+
+</Steps>
+
+## If you're in an eligible region: how the confirmation step works (official)
+
+- **ChatGPT Wallet:** before paying, check the merchant, items, total, card, and any shipping or recurring-payment terms, then select **Approve** and complete Face ID or Touch ID. OpenAI says approval "does not confirm that the merchant placed your order," and to decline before approving if you want to stop. To add a card on mobile: **Settings**, then **Wallet**, then **Add Card**.
+- **Gemini purchase tasks:** you review items, merchants, max budget (up to $1,000), expiration date, payment method, and shipping address, set **Purchase confirmation**, and tap **Set up purchase**. Purchase confirmation is **on by default**. If you turn it off, Gemini completes the purchase automatically once your conditions are met. To change a task you cancel it and create a new one. Gemini may use a virtual card number.
+- **Google Search agentic checkout:** Google's blog says, "We'll always ask for your permission first, and only buy after you've confirmed the purchase and shipping details." The Google Pay help adds that if the price goes up before the agent buys, the purchase doesn't go through.
+
+### Our advice
+
+- **Keep confirmation on.** Don't turn off Gemini's Purchase confirmation, even for small items.
+- **Set the budget lower than you think.** The maximum is a ceiling, not a target.
+- **Use a separate card with a low limit** or a card your bank lets you lock quickly.
+- **Review the result the same day.** Check the merchant's order email against what you asked for. See [7. Reviewing agent work](/agents/07-reviewing-agent-work/).
+
+## Returns, refunds, and wrong charges (official)
+
+| Problem | Who to contact |
+| --- | --- |
+| Order status, cancellation, return, refund (ChatGPT Wallet) | The merchant, under its own policy |
+| Declined, pending, disputed, or unrecognized charges (ChatGPT Wallet) | Your card issuer |
+| Wallet errors or unauthorized account access | OpenAI Support |
+| Wrong item, return, late or missing order (Google Pay agentic checkout) | The merchant |
+| Cancel, return, or item problem for a Gemini web purchase | The merchant. Deleting an order from "My orders" doesn't cancel or refund it |
+
+OpenAI's Wallet help says that if a checkout result is unclear, look for the merchant's order confirmation and contact the merchant **before trying again**, so you don't buy twice. Gemini's help notes that Gemini receipts don't replace official merchant receipts.
+
+## Fake stores and scams (our advice)
+
+- **AI results can include links you don't know.** Before paying, check the store's address, business information, and reviews outside the AI answer.
+- **Too-cheap prices, pressure to pay by bank transfer, and new domains** are warning signs. [10. AI scams and deepfakes](/basics/10-ai-scams-deepfakes/) covers how scams use AI.
+- **Prompt injection:** a web page can contain hidden instructions aimed at the agent. Google's Tasks help warns about this. Give the agent narrow instructions and stop it if it goes somewhere unexpected.
+- **Agents act with your sign-ins.** Keep Connected Apps and saved payment methods minimal. The full checklist is in [5. Using them safely](/agents/05-agent-safety/).
+
+## Common sticking points
+
+### I don't see a Buy button
+
+- **Cause**: The feature isn't offered in your country, the merchant isn't eligible, or you're not on a supported surface (Gemini's Buy is described for the web app).
+- **Fix**: Buy on the store's site yourself. Don't change your region to force it.
+
+### The AI's price doesn't match the store
+
+- **Cause**: OpenAI says the first price shown usually reflects the first merchant listed, and its shopping research can be wrong about price and availability.
+- **Fix**: Trust the store page at checkout time.
+
+### I see a pending amount on my card but no order
+
+- **Cause**: Could be a temporary authorization from an unfinished checkout.
+- **Fix**: Check for a merchant confirmation email, contact the merchant, and ask your card issuer. Don't repeat the purchase right away.
+
+## What this guide couldn't confirm
+
+- Whether ChatGPT shopping results and shopping research are fully offered in Korea (no country list on the official pages)
+- The current state of Instant Checkout after March 2026 (its help article returned 404 on 2026-12-07)
+- Any official plan or date for agentic checkout in Korea
+- Spending limits for ChatGPT Wallet (the help page doesn't mention them)
+- A Claude feature for shopping or payment: we didn't find an official Claude page about buying on your behalf
+
+## What to read next
+
+- [5. Using Personal AI Agents Safely](/agents/05-agent-safety/)
+- [7. How to Check an AI Agent's Work Before You Trust It](/agents/07-reviewing-agent-work/)
+- [14. Gemini Tasks](/agents/14-gemini-agent/)
+- [19. Compare products](/chat/48-shopping-compare/)
+- [10. AI scams and deepfakes](/basics/10-ai-scams-deepfakes/)

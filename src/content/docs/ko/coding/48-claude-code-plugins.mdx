@@ -52,7 +52,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 **플러그인**은 이미 알 수도 있는 구성 요소를 묶은 거예요. **스킬**(`/플러그인이름:스킬`로 실행하는 지시문), **에이전트**(서브에이전트, [12. 나만의 서브에이전트 만들기](/ko/coding/39-claude-code-subagents/) 참고), **훅**(편집 후 같은 시점에 실행되는 명령, [10. 훅으로 자동 검사 붙이기](/ko/coding/37-claude-code-hooks/) 참고), **MCP 서버**(도구 서버, [14. MCP 서버 연결하기](/ko/coding/41-claude-code-mcp/) 참고)예요. 문서는 이것들이 플러그인 없이도 따로 동작한다고 해요. 플러그인은 여러 개를 한 단위로 묶어 명령 하나로 설치하고 마켓플레이스에서 업데이트받고 싶을 때 써요.
 
-**마켓플레이스**는 카탈로그예요. Anthropic 공식 마켓플레이스인 `claude-plugins-official`은 터미널에서 대화형 세션을 처음 시작할 때 Claude Code가 자동으로 추가해요. 다른 마켓플레이스는 내가 한 번 추가해야 해요. **설치 범위(scope)**는 누가 플러그인을 쓰는지 정해요. user(나, 모든 프로젝트), project(저장소의 모든 사람), local(나, 이 저장소만)이에요.
+**마켓플레이스**는 카탈로그예요. Anthropic 공식 마켓플레이스인 `claude-plugins-official`은 터미널에서 대화형 세션을 처음 시작할 때 Claude Code가 자동으로 추가해요. 다른 마켓플레이스는 내가 한 번 추가해야 해요. **설치 범위**(scope)는 누가 플러그인을 쓰는지 정해요. user(나, 모든 프로젝트), project(저장소의 모든 사람), local(나, 이 저장소만)이에요.
 
 기능 전체 개요는 [C14. Claude Code 핵심 기능](/ko/claude/c14-claude-code-features/)을, 내 플러그인을 만들어 배포하는 법은 [6. 스킬·플러그인 팀 배포](/ko/dev/06-plugins-skills-team/)를 보세요.
 
@@ -106,7 +106,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 4. **범위를 골라 설치하기**
 
-   상세 화면의 세 가지 중 하나를 고르세요. **Install for you (user scope)**, **Install for all collaborators on this repository (project scope)**, **Install for you, in this repo only (local scope)**예요. 각각 `~/.claude/settings.json`, `.claude/settings.json`, `.claude/settings.local.json`에 기록돼요. 시험 삼아 써 보는 거라면 local 범위가 다른 프로젝트에 영향을 주지 않아요.
+   상세 화면의 세 가지 중 하나를 고르세요. **Install for you (user scope)**, **Install for all collaborators on this repository (project scope)**, **Install for you, in this repo only (local scope)**. 각각 `~/.claude/settings.json`, `.claude/settings.json`, `.claude/settings.local.json`에 기록돼요. 시험 삼아 써 보는 거라면 local 범위가 다른 프로젝트에 영향을 주지 않아요.
 
    설치 요약의 마지막 문장을 읽으세요. `Plugin is now active.`면 바로 쓸 수 있어요. `Run /reload-plugins to apply.`면 다시 불러오기가 필요해요. `The plugin couldn't`가 보이면 **Errors** 탭을 여세요.
 
