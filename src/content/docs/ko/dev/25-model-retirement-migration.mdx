@@ -35,7 +35,7 @@ import Checklist from '../../../../components/Checklist.astro';
 import PromptBox from '../../../../components/PromptBox.astro';
 
 <Summary>
-- 공식 문서의 모델 수명 단계는 **Active**(사용 권장), **Legacy**(더 이상 업데이트 없음), **Deprecated**(아직 동작하지만 종료일이 정해짐), **Retired**(요청이 실패함) 네 가지예요. Claude API에서 종료된 모델을 부르면 **404 `not_found_error`**가 와요.
+- 공식 문서의 모델 수명 단계는 **Active**(사용 권장), **Legacy**(더 이상 업데이트 없음), **Deprecated**(아직 동작하지만 종료일이 정해짐), **Retired**(요청이 실패함) 네 가지예요. Claude API에서 종료된 모델을 부르면 **404 `not_found_error`** 오류가 와요.
 - 2026-12-07 기준: **Sonnet 4.5(`claude-sonnet-4-5-20250929`)는 2026-11-30에 종료됐어요**(Anthropic이 운영하는 플랫폼 기준, 대체 모델 `claude-sonnet-5-5`). **Opus 4.5(`claude-opus-4-5-20251101`)는 2027-01-22에 종료돼요**(대체 모델 `claude-opus-5-5`). 두 종료 모두 날짜 없는 별칭(`claude-sonnet-4-5`, `claude-opus-4-5`)도 포함해요.
 - 일정은 **Model deprecations** 페이지에서 확인하세요. Claude API에서 해당 모델을 쓰는 고객에게는 이메일이 가고, 공개 모델은 종료 최소 60일 전에 알려 줘요. Amazon Bedrock과 Google Cloud(Google managed)는 일정을 따로 정해요.
 - 옛 모델이 어디에 남았는지 찾으세요: 코드·설정 파일에서 모델 ID를 검색하고, Console의 **Usage** 페이지에서 CSV를 내보내면 API 키별·모델별 사용량이 나와요.
@@ -181,7 +181,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 8. **실패하면 어떻게 보이는지 알기**
 
-   문서에 따르면 종료 뒤에는 그 모델로 보낸 요청이 실패하고, Claude API에서는 Messages API가 **404 `not_found_error`**를 돌려줘요. 재시도해도 소용없어요. [개발 20](/ko/dev/20-errors-retries/)에서 404는 "요청을 고친 뒤 다시 보내기" 묶음에 있어요. 여기서도 그게 맞아요. 사람에게 알리고 모델 ID를 바꾸세요.
+   문서에 따르면 종료 뒤에는 그 모델로 보낸 요청이 실패하고, Claude API에서는 Messages API가 **404 `not_found_error`** 오류를 돌려줘요. 재시도해도 소용없어요. [개발 20](/ko/dev/20-errors-retries/)에서 404는 "요청을 고친 뒤 다시 보내기" 묶음에 있어요. 여기서도 그게 맞아요. 사람에게 알리고 모델 ID를 바꾸세요.
 
    코드에서 아무에게도 알리지 않고 다른 모델로 조용히 넘어가게 "고치지" 마세요. 새 모델을 먼저 평가하고, 일부러 바꾸세요.
 
