@@ -136,3 +136,17 @@
 - docs.x.ai get-started: 첫 실행 시 "Grok Bot"이라는 첫 Bot이 자동 생성되고 대화가 열림. "Meet a future teammate" 문구는 확인되지 않아 스크린샷 캡션 수정. 베타 문구는 x.ai 공지(8/11)에만 있고 docs에는 없음.
 - tag-on-x(호주·영국·EU·아이슬란드·리히텐슈타인·노르웨이 미지원, 한국 제외 목록 없음), 루틴 50개/5분/20개 기록/녹화 10분, 승인 만료 10분, 로컬 실행 3값, 컴퓨터 미국 실행 모두 동일. 
 - 확인 못 함: Android 9 이상(이번 docs 페이지에 버전 명시 없음, Play 페이지는 동적 로딩으로 읽기 실패), 파일 첨부 25MB/200MB/6개(approvals 페이지에 없음, 다른 하위 문서일 수 있음), 데스크톱 문서의 한국어 언어 목록.
+
+## 2026-12-07 재확인
+
+- **Cursor → Grok Build 개명**: grok.com/news/cursor-is-now-grok-build (2026-11-30, datePublished 확인) "Cursor becomes the Grok Build desktop app", 코딩 제품을 Grok Build 이름으로 통합. 2026-08 SpaceX가 Cursor 인수 완료라고 명시. [공식-열람]
+- **주소 이동**: docs.x.ai/grok-bot/* → docs.grok.com/grok-bot/* (301), x.ai/news/* → grok.com/news/* (308), cursor.com/docs/account/pricing(/legacy-cursor-plans) → docs.grok.com/build/agents-window/... (308), x.ai/bot → grok.com/product/bot. 본문 sources·officialUrl 갱신.
+- **회사 표기**: 문서 사이트명 "SpaceXSI Docs", 푸터 "SpaceX Super Intelligence LLC"(예전 SpaceXAI LLC). App Store 개발자 표기는 X Corp. 그대로, 저작권 © 2026 Anysphere Inc.
+- **grok.com/help/grok-bot/plans**: 이제 "Grok Build Pro / Pro+ / Ultra / Teams(self-serve) / Enterprise" 명칭. SuperGrok·SuperGrok Plus·Heavy·X Premium+ 연결 가능, SuperGrok Team/Enterprise 연결 불가, SuperGrok Lite 미포함. 연결은 "usage grant"로 Grok Build 플랜과 합산 안 됨(플랜 위에 연결해도 사용량 증가 없음). 이 페이지는 The X Subscription을 언급하지 않음. [공식-열람]
+- **docs.grok.com get-started / FAQ (2026-11-24 갱신)**: 여전히 "Premium, Super, Ultra on The X Subscription include Grok Bot", "legacy Cursor plan", "Grok Bot uses your Cursor account"라고 표기. X Subscription은 Grok Build·Grok 앱과 같은 주간 풀, Plus·Free 제외. → 본문에 "Cursor 계정 = Grok Build 계정" 안내 Aside 추가.
+- **가격**: docs.grok.com/x-subscription/pricing Free $0 / Plus $8 / Premium $30 / Super $100 / Ultra $200 (연간 $80/$300/$1000/$2000). legacy 플랜 Pro $20 / Pro+ $60 / Ultra $200 / Teams Standard $40 / Premium $120 (2026-11-23 갱신). 변화 없음.
+- **App Store 한국**: 19+, iOS 18.0+, 한국어 외 36개, 버전 1.30.0, 앱 내 구입 Pro ₩44,000 / Pro+ ₩129,000 / Ultra ₩449,000 동일 + 신규 확인 "Grok Bot $5/$20/$50/$100 Usage Credits" ₩9,900/₩44,000/₩99,000/₩229,000.
+- **tag-on-x (2026-11-19 갱신)**: 호주·영국·EU·아이슬란드·리히텐슈타인·노르웨이 미지원 + X에 넓은 지역만 기록되거나 국가가 없는 계정도 미지원. 본문 Aside 보강.
+- **루틴 한도**: docs.grok.com/grok-bot/routine-triggers (2026-12-01 갱신) 표에 Bot당 50개, 기록 20개, 최소 5분 확인(skills 페이지에서 이동). 승인 카드 30분 만료, Vault 카드 자동 입력, 컴퓨터 미국 실행, Anysphere ISO 27001/42001 범위 포함 동일.
+- 본문 "확인 못 한 것"에서 Pro+·Ultra 금액(이미 본문에 있음) 항목 삭제.
+- 미확인: Google Play 페이지 내용(동적 로딩), 앱 로그인 버튼 문구가 "Sign In with Cursor"에서 바뀌었는지(공식 문서에 화면 문구 없음).

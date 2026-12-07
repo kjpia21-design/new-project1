@@ -20,3 +20,7 @@ Pages fetched one at a time with plain curl -L (HTTP fetch succeeded for all), t
 - The Cowork page says the "new Claude experience" merges Chat and Cowork; menu steps may differ.
 - Pricing not stated in the article.
 - Did not link to any not-yet-existing sibling article.
+
+## 2026-12-07 재확인 (Gemini 행만)
+
+- support.google.com/gemini/answer/16596215 재열람: 작업은 개인 계정·만 18세·기록 켜짐이 조건이고 EEA·나이지리아·스위스·영국을 뺀 Gemini 앱 지원 지역 전체에서 제공, 구독 조건 문구 없음(gemini.google 소개 페이지는 190개 국가·지역 무료). 본문 표의 "Google AI Pro or Ultra subscription 필요" 문구를 수정. 다른 출처는 이번에 다시 읽지 않아 lastVerified는 유지.

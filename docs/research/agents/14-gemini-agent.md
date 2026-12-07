@@ -70,3 +70,14 @@
 - "Gemini Agent"/"Agent Mode"(구독 페이지에 Ultra "Agent Mode" 문구 있음)와 태스크 기능의 정확한 관계.
 - 한국 원화 가격, 학습 데이터 사용 여부, 활동 기록 보관 기간(태스크 전용 문장).
 - blog.google 출시 글(이번에 못 찾음).
+
+## 2026-12-07 재확인
+
+- **지역·요금 조건 변경**: support.google.com/gemini/answer/16596215 (영문)과 17094507?hl=ko (한국어) 모두 "Available everywhere Gemini Apps are supported, except in the European Economic Area, Nigeria, Switzerland, and the United Kingdom." 기존 "구독 없이 쓸 수 있는 6개국(호주·캐나다·인도·일본·한국·미국), 그 외 Pro/Ultra 필요" 문구 삭제됨. [공식-열람]
+- gemini.google/overview/agent/ 와 gemini.google/kr/overview/productivity/ FAQ: "Tasks in Gemini are available free of charge for users that are 18 and older in 190 countries and territories, excluding the European Economic Area, Switzerland, the United Kingdom, and Nigeria." (한국어 페이지에도 이 문장이 영어로 들어 있음) [공식-열람]
+- 조건(만 18세, 개인 계정, 기록 켜짐, 웹·모바일·Mac 앱), 실험적, 동시 15개, 연산량 기준 한도 동일.
+- 일정(17094710): Pro/Ultra 3종 일정, Plus·무구독 하루 1회 시간대 동일. 신규 확인: 활성 일정 한도 Pro/Ultra 50개, Plus·무구독 10개 → 본문 추가.
+- 원격 컴퓨터(18789153): 모바일·웹에서만 설정, 네트워크 접근은 점진 배포.
+- gemini.google/subscriptions (US): Free $0 / Plus $4.99 / Pro $19.99 동일.
+- 반영: 요약, "한국에서 쓸 수 있나요" Aside, 조건 표, "다른 에이전트와 차이", "Task가 안 보여요" 원인. 같은 사실을 agents/11 Gemini 행에도 반영.
+- 범위 밖 보고: agents/01(건너뜀 목록)에 "구독 없이 쓸 수 있는 국가 목록에 한국" 문구 남아 있음.
