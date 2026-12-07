@@ -2,7 +2,7 @@
 title: 이번 주 AI 변경점
 description: 매주 월요일에 올리는 짧은 소식지예요. Claude, ChatGPT, Gemini에서 실무자가 알아야 할 변화와 해야 할 일을 정리해요.
 seoTitle: "이번 주 AI 변경점: Claude·ChatGPT·Gemini 소식"
-lastVerified: 2026-11-30
+lastVerified: 2026-12-07
 ---
 
 매주 월요일에 한 호씩 올려요. 각 항목은 무엇이 바뀌었는지, 그래서 무엇을 하면 되는지, 더 읽을 곳(사이트 튜토리얼과 공식 출처)을 알려 줘요. 최신 호가 맨 위에 있고, 지난 호는 아래에 보관해요.
@@ -13,6 +13,57 @@ lastVerified: 2026-11-30
 - [최근 업데이트](/ko/updates/)는 이 사이트의 튜토리얼이 언제 다시 확인되고 바뀌었는지 보여 줘요. 이 페이지는 도구 자체의 변화를 다뤄요.
 
 [RSS 피드](/ko/rss.xml)로도 받아볼 수 있어요.
+
+## 2026년 11월 30일~12월 6일
+
+아래 날짜는 각 공식 페이지를 읽은 시점 기준("as of")이에요. 세부 내용은 링크한 출처를 확인한 뒤 따라 주세요.
+
+### Claude Design이 Claude 안으로: 독립 사이트는 12월 14일에 닫혀요
+
+12월 1일부터 Claude Design은 모든 플랜에서 Claude 안의 아티팩트 유형이 됐고, 독립 사이트 claude.ai/design은 2026년 12월 14일에 닫혀요. 프로젝트를 남기려면 소유자가 Move to Claude(유료 플랜부터 단계적 제공)를 고르거나 ZIP으로 내려받아요. 채팅과 댓글은 따라오지 않고, 옮기기는 되돌릴 수 없으며, 원본은 읽기 전용이 돼요.
+
+**할 일:** 12월 14일 전에 남기고 싶은 Claude Design 프로젝트를 모두 옮기거나 내려받고, 디자인 시스템은 Claude의 Artifacts 페이지에서 옮겨요. [Claude Design](/ko/claude/c20-claude-design/)과 [간단한 브랜드 키트 만들기](/ko/media/41-brand-kit/)를 참고해요. 출처: [Claude Design has moved into Claude](https://claude.com/changelog/claude-design-has-moved-into-claude), [Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude).
+
+### Claude 모델: 12월 8일 앱 모델 선택기에서 Sonnet 4.6이 빠져요
+
+Free, Pro, Max, Ultra의 모델 선택기에서 Claude Sonnet 4.6이 2026년 12월 8일에 빠져요. API에서는 계속 쓸 수 있어요. API에서는 Sonnet 4.5가 11월 30일에 퇴역해 이제 오류를 돌려주고, 같은 날 Opus 4.8의 fast mode도 없어졌어요.
+
+**할 일:** Sonnet 4.6을 쓰던 채팅은 Sonnet 5.5로 바꿔요. 개발자는 Sonnet 4.5 호출을 `claude-sonnet-5-5`로 옮기고, Opus 4.8 요청에서 `speed: "fast"`를 빼거나 Opus 5.5로 옮겨요. [Claude 한눈에 보기](/ko/claude/c01-overview/)를 참고해요. 출처: [Sonnet 4.6 leaves the model selector](https://claude.com/changelog/claude-sonnet-4-6-leaves-the-model-selector), [모델 지원 중단 안내](https://platform.claude.com/docs/en/about-claude/model-deprecations).
+
+### Team·Enterprise 관리자: 새 프로젝트, 모바일 접근, 파일 검사
+
+새 버전 프로젝트가 Team·Enterprise에서 공개 베타로 나왔고(11월 30일), 대상 Team 조직은 Owner가 "Keep disabled"를 누르지 않으면 12월 9일부터 기본으로 켜지기 시작해요. Owner는 이제 조직의 Claude 모바일 앱 접근을 막을 수 있어요(12월 2일). Enterprise에는 Microsoft Purview 민감도 레이블 차단(정식, 기본 꺼짐)과, 구성원이 claude.ai에 올리는 파일을 추론 훅으로 검사하는 기능(베타, 12월 4일)이 생겼어요. 커넥터 자동 연결(auto-connect)도 12월 1일에 정식 출시됐어요.
+
+**할 일:** Team 조직 Owner라면 12월 9일 전에 새 프로젝트를 켤지 정해요. Organization settings에서 모바일 앱 설정도 확인해요. [팀 관리 기초](/ko/claude/c29-team-admin-basics/)를 참고해요. 출처: [Turn on the new version of projects](https://support.claude.com/en/articles/18672918), [Restrict access to Claude mobile apps](https://support.claude.com/en/articles/18704443-restrict-access-to-claude-mobile-apps), [File checks (beta)](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks).
+
+### Claude Science가 Claude 안으로, Apple Watch용 Claude 출시
+
+Claude Science(베타)는 Claude Science 플러그인을 추가하면 웹과 데스크톱의 Claude 안에서 쓰도록 바뀌고 있어요. Pro·Max·Ultra부터 순차 적용돼요. 독립 앱은 2026년 12월 16일(Enterprise는 2027년 1월 8일)까지 쓸 수 있고, 그 앱의 채팅·프로젝트·아티팩트는 자동으로 옮겨지지 않아요. 이와 별도로 12월 1일에 모든 플랜용 Apple Watch용 Claude가 나왔어요(watchOS 26 이상, 페어링된 iPhone 필요).
+
+**할 일:** 독립 Claude Science 앱을 쓰고 있다면 12월 16일 전에 필요한 내용을 저장해요. Apple Watch는 [모바일 앱](/ko/claude/c26-mobile-app/)을 참고해요. 출처: [Claude Science is moving into Claude](https://claude.com/changelog/claude-science-moving-into-claude), [Use Claude for Apple Watch](https://support.claude.com/en/articles/18637277).
+
+### Claude Code 2.1.334~2.1.337: 40만 토큰 근처 자동 압축, 헤드리스 종료 코드 변화
+
+2.1.334(12월 1일)부터 대부분의 100만 토큰 모델에서 자동 압축이 40만 토큰 근처에서 시작돼요(순차 적용, `/autocompact`로 확인). 2.1.335~2.1.336(12월 3일)은 `claude mcp add --web`을 추가하고 `/model`에서 은퇴한 모델을 숨겨요. 2.1.337(12월 4일)은 `/plugin install`에 git 주소를 받고, 자동 모드가 작업을 검사하지 못하면 `claude -p`와 SDK 실행이 종료 코드 1과 `is_error: true`로 끝나요.
+
+**할 일:** 자동 모드로 `claude -p`를 돌리는 스크립트가 있다면 새 종료 코드를 어떻게 처리하는지 확인하거나 `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1`을 설정해요. [Claude Code 핵심 기능](/ko/claude/c14-claude-code-features/)과 [Claude 최신 소식](/ko/claude-news/)을 참고해요. 출처: [Claude Code 변경 이력](https://code.claude.com/docs/en/changelog).
+
+### 다른 도구: Power Automate Copilot 종료, Cursor는 Grok Build로, Gemini 태스크 확대
+
+- **Power Automate(11월 30일):** Microsoft가 흐름 디자이너의 Copilot과 "Describe it to design it"을 모든 고객 대상으로 종료했어요. 기존 흐름은 그대로 동작해요. **할 일:** 빈 흐름이나 템플릿에서 시작해요. [Power Automate로 Microsoft 365 업무 자동화](/ko/automation/44-power-automate-copilot/)를 새로 고쳐 썼어요. 출처: [Important changes coming](https://learn.microsoft.com/en-us/power-platform/important-changes-coming).
+- **Cursor → Grok Build(11월 30일):** Cursor가 Grok Build 데스크톱 앱이 됐어요. 앱 기능은 예전과 같아요. **할 일:** 바꿀 건 없고, 도움말과 청구 화면에서 새 이름을 보게 돼요. [Grok Bot 시작하기](/ko/agents/03-grok-bot/)와 [Cursor](/ko/coding/09-cursor/)를 참고해요. 출처: [Cursor is now Grok Build](https://grok.com/news/cursor-is-now-grok-build).
+- **Gemini 태스크:** 2026-12-07 기준 구글 페이지는 EEA·나이지리아·스위스·영국을 뺀 Gemini 앱 지원 지역의 만 18세 이상에게 태스크가 무료라고 안내해요. 한국도 포함돼요. **할 일:** 작은 작업으로 먼저 써 봐요. [Gemini 태스크 시작하기](/ko/agents/14-gemini-agent/)를 참고해요. 출처: [Gemini 앱 도움말](https://support.google.com/gemini/answer/16596215).
+- **다시 알림:** 개인 계정의 Gemini Gem은 2026년 12월 17일에 삭제될 예정이에요. 필요한 파일은 먼저 내려받아요([구글 도움말](https://support.google.com/gemini/answer/18560919)).
+
+### 개발자용: Bedrock의 Managed Agents, Terraform provider
+
+Claude Managed Agents가 Amazon Bedrock에서 베타로 나왔고(12월 1일, 서울 리전 포함), 공식 Terraform provider(`anthropics/anthropic`)도 베타로 나왔어요(12월 3일). **할 일:** 워크스페이스나 에이전트를 손으로 관리하고 있다면 테스트 워크스페이스에서 provider를 써 봐요. [Claude Managed Agents](/ko/dev/04-managed-agents/)와 [Admin API](/ko/dev/22-admin-api/)를 참고해요. 출처: [릴리스 노트](https://platform.claude.com/docs/en/release-notes/overview).
+
+### 이번 주 사이트에 새로 올라온 글
+
+- 월간 콘텐츠 점검(12월 1일)과 후속 정리(12월 6일): 오래된 메모를 다시 확인했고, 가격 링크를 [요금과 무료 한도 한눈에 보기](/ko/basics/22-ai-pricing-free-limits/)로 모았고, 홈의 "이어 보기" 카드 번호를 사이드바와 맞췄어요.
+- [Claude Design](/ko/claude/c20-claude-design/): 독립 사이트가 닫히기 전에 프로젝트를 옮기는 방법을 더했어요.
+- 주간 사실 확인(12월 7일): [Power Automate](/ko/automation/44-power-automate-copilot/)를 Copilot 종료에 맞춰 다시 썼고, [Grok Bot](/ko/agents/03-grok-bot/)과 [Gemini 태스크](/ko/agents/14-gemini-agent/)를 갱신했고, [요금과 무료 한도](/ko/basics/22-ai-pricing-free-limits/)의 Gemini 요금제 내용을 고쳤어요. Claude 음성 모드는 이제 영어 외 언어만 베타로 표시해요.
 
 ## 2026년 11월 23일~29일
 
