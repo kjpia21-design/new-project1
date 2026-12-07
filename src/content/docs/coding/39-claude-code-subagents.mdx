@@ -224,7 +224,7 @@ Claude Code picks a subagent's model in this order: (1) the model Claude passes 
 | Item | Value (official docs) |
 | --- | --- |
 | Combined subagent descriptions | Warning at startup above 15,000 tokens (built-ins excluded); everything still loads |
-| Concurrent subagents | 20 by default; a 21st fails with `Concurrent subagent limit reached` (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` changes it) |
+| Concurrent subagents | At least 20 by default (as of 2026-12-07); at the limit, another spawn fails with `Concurrent subagent limit reached` (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` changes it) |
 | Nesting | A subagent can spawn subagents up to three layers below the main conversation by default (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`; 1 turns nesting off) |
 | Default run mode | Subagents Claude spawns start in the **background** with a smaller built-in tool set |
 
