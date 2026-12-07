@@ -59,3 +59,9 @@ notion.com 원문을 직접 열어 대조했다: notion-agent, what-are-notion-c
 - FAQ: Business 체험은 모델 선택기가 없을 수 있음, 이미지 생성(beta) 등. 본문 미반영. 나머지(Q&A 가이드, product/ai, ai-meeting-notes, security-practices, pricing)는 이번에 다시 읽지 않음.
 - 추가 재확인(2026-10-26): ai-meeting-notes(Business/Enterprise, Korean 지원, beta 표기 없음, 데스크톱 4.7.0 이상), security-practices(기본 학습 미사용, Enterprise 대부분 ZDR, 그 외 플랜 30일 이하 보존) 변동 없음. security-practices 요약에서는 AI LEAP 언급을 확인하지 못함(요약 도구 한계일 수 있어 본문 변경 없음). Q&A 가이드(오른쪽 아래 둥근 얼굴 아이콘), 요금제 페이지(Free $0 / Plus $10 / Business $20 월 결제, 연 결제 개별 금액 미표기) 재확인. product/ai는 다시 읽지 않음.
 - 변경: security-practices가 Enterprise 보존을 "대부분 모델 ZDR, 일부 모델은 ZDR 아님·기본 꺼짐·소유자 옵트인"으로 설명 → 본문 개인정보 표 수정. AI LEAP 링크는 원문 HTML에 여전히 있음(curl 확인).
+
+## 2026-12-07 재확인
+- 다시 읽음: pricing, what-are-notion-credits, notion-agent, autofill.
+- 그대로: Plus $10·Business $20(월 결제), 크레딧 월 $10/1,000·연 $13/1,000, Business 좌석당 Standard 1,500·Select 500(Enterprise는 비교표 Custom), Agent 얼굴 아이콘·MCP 경로(All sources > MCP servers > Add MCP server, Settings > Connections > Discover), Basic Autofill은 Business·Enterprise 포함·크레딧 미사용.
+- 변경: credits 페이지가 "Apple App Store·Google Play로 결제한 구독은 크레딧 구매 불가"를 새로 명시 → 용어 표 크레딧 행에 반영(en/ko).
+- 참고: credits 페이지에서 새 크레딧 체계 전환일(2026-10-19/11-02) 문구가 빠짐. 이미 지난 날짜라 본문 Aside는 그대로 둠(과거 사실). 나머지 출처(FAQ, Q&A 가이드, meeting notes, security, product/ai)는 이번에 읽지 않음.

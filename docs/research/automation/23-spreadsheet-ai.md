@@ -30,3 +30,8 @@
 - 재확인: Excel Copilot 시작(편집/계획/채팅, 기본 편집, 오른쪽 아래 아이콘, iPad 채팅·계획 / iPhone 채팅 / Android 채팅), COPILOT 함수(2026-09-14 종료, #NAME?), Excel Copilot FAQ(라이선스, .xlsx, 모델 선택에 Claude/GPT), claude.com/docs/office-agents/excel(Pro/Max/Team/Enterprise GA, 빌드 번호, 미지원 항목, AppSource Get it now), 파일 생성 도움말, Sheets AI 함수(=AI()/=Gemini(), 350셀, 요금제 요건) 변동 없음.
 - 변경: 파일 생성 도움말에서 설정 이름이 "Create and edit files"(예전 "Code execution and file creation")로 바뀜. Free/Pro/Max는 Settings > Capabilities, Team/Enterprise는 Organization settings > Capabilities, 30MB, Drive 저장 동일 → 본문 수정.
 - 참고(미반영): Excel FAQ에 모델 선택(Claude/GPT, 상용 Copilot·M365 Premium 필요, 엔터프라이즈는 Anthropic 하위 처리자 활성화 필요), Claude for Excel 문서에 pivot·조건부 서식 등 기본 Excel 작업 지원 명시. 이번에 다시 읽지 않음: identify-insights, M365 구독 FAQ, 14356410, 14925782.
+
+## 2026-12-07 재확인
+- 다시 읽음: Excel get-started-with-copilot, COPILOT 함수 페이지, claude.com/docs/office-agents/excel, docs/answer/15877199(AI 함수), 14925782, 14356410, support 12111783(파일 생성), claude.com/pricing.
+- 그대로: Excel Copilot 오른쪽 아래 아이콘, Edit/Plan/Chat·Edit 기본, iPad Edit 롤아웃·Android Chat만, COPILOT 함수 2026-09-14 종료, Claude for Excel 지원 빌드·미지원(2016/2019, iPad, Android), Windows 업데이트 후 기록·스킬 누락 경고 유지, Office agents 문서는 Pro·Max·Team·Enterprise 표기(Ultra는 pricing 비교표 Claude for Microsoft 365 행 Yes, C21과 동일 처리), AI 함수 350셀·적격 플랜 필요, 파일 생성 30MB.
+- 본문 변경 없음.

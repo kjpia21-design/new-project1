@@ -38,3 +38,8 @@ Anthropic 쪽 사실은 기존 조사 노트를 재사용한다(spec 규정).
 - 변경: (1) routines 문서 제목이 "Automate work with scheduled tasks"로 바뀜. 기능 이름이 Scheduled tasks(구 routines)이며 리서치 프리뷰, Pro/Max/Team/Enterprise 그대로. 웹 버튼은 "New task"(계정에 따라 "New routine"). → 본문 용어 병기. (2) 프리셋에 없는 주기는 편집 화면 Custom의 cron 식(UTC 기준), 1시간보다 잦은 식은 거부 → 최소 간격 문구 수정. (3) 클라우드 새 세션은 자동 모드(auto mode)로 시작하며 분류 모델이 판단, 일부 경우 실행이 멈춰 답을 기다림 → "승인 없이 자율" 문구 완화. (4) 시간당 한도(스케줄 실행 100/시간 등)는 본문에 쓰지 않아 미반영.
 - 변동 없음: 커넥터 기본 전체 포함, claude mcp add 서버 불가(claude.ai/customize/connectors), 정각 지연(9:07 예), 사용량 크레딧 안내, 실행 기록 Succeeded/Failed/Cancelled.
 - Google 커넥터: Gmail/Calendar/Drive 기능 변동 없음(전송·공유·삭제는 기본 승인 필요). 재연결은 Customize > Connectors. 커스텀 커넥터: Free 1개 제한, Customize > Connectors > + Add. code.claude.com/docs/en/mcp는 이번에 다시 읽지 않음.
+
+## 2026-12-07 재확인
+- 다시 읽음: code.claude.com/docs/en/routines(Scheduled tasks), support 10166901(Google Workspace 커넥터), 11176164(커넥터), 11175166(사용자 지정 커넥터), claude.com/pricing.
+- 그대로: 리서치 프리뷰, Pro/Max/Ultra/Team/Enterprise, claude.ai/code/routines·데스크톱·/schedule, 프리셋(매시간·매일·주간·1회), 정각 지연·분 어긋나게, 1시간보다 잦은 cron 거부, 5필드 cron은 UTC, 커넥터 기본 포함, claude mcp add 서버 사용 불가, 클라우드 새 세션은 auto mode.
+- 변경(en/ko): (1) cron 칸이 `CRON_TZ=` 접두어로 시작하면 그 시간대로 쓰거나 지우고 UTC로 쓰라는 안내 추가. (2) Repository 줄이 "Picking a repository makes this a Claude Code task"일 때 저장소 없이 스케줄만 추가하면 claude.ai 채팅용 예약 작업이 된다는 안내 추가. (3) Google Workspace 커넥터 도움말이 "기본 승인은 Auto mode 밖에서만, Auto mode에서는 자동 검사가 막지 않으면 묻지 않고 실행될 수 있음, 검사가 놓칠 수 있음, Manual 또는 Always ask 권장"으로 바뀜 → 승인 Aside에 반영.

@@ -13,3 +13,9 @@
 - Sheets AI 함수 대상 플랜 정확한 목록. Gemini 앱에서 Forms 응답 CSV를 직접 분석하는 공식 절차(일반 파일 업로드는 다른 편에서 다룸).
 - 실제 계정에서 단계를 실행해 보지 않음.
 - 참고: 추정 URL 몇 개(support.microsoft.com/en-us/office/... 등)는 301/404였고 위 확인 URL만 사용.
+
+## 2026-12-07 재확인
+- 다시 읽음: Welcome to Copilot in Forms, Google Forms 사용법(6281888), docs/answer/15877199.
+- 그대로: Forms Copilot은 Microsoft 365 계정+Copilot 라이선스, 채팅 경험은 상업용 라이선스 사용자, 개인 사용자는 다듬기 바(본문에 이미 반영), Google Forms에 Gemini 폼 생성 기능 안내 없음, AI 함수 350셀.
+- 참고: Forms 페이지가 초안 후 오른쪽 아래 Copilot 동적 작업 버튼으로 채팅을 연다고 설명 — 본문의 "Keep and continue with Copilot" 표기는 원문에서 다시 확인하지 못했지만 모순은 아니라 그대로 둠.
+- 본문 변경 없음.

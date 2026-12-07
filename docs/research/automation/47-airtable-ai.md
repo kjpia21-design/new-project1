@@ -12,3 +12,9 @@
 - 한국어 지원 범위: 문서에서 확인 못 함 (본문에 언급 안 함).
 - 실제 계정에서 실행 안 함.
 - 첫 시도 URL(docs/airtable-ai-overview 등)은 404. 사용자 에이전트를 바꾼 curl은 자동 분류기가 거부해 쓰지 않고 기본 curl로만 진행.
+
+## 2026-12-07 재확인
+- 다시 읽음: Airtable AI billing(3378106230), Omni(1744327578), AI in fields(8052242094).
+- 그대로: Free 500(Editor 이상), Team 15,000, Business 20,000, Enterprise Scale 25,000, Portal 1,000, 추가 팩 10,000 $20/월·$200/년, Omni로 만들기 무료, Preview 창·Low cost 태그·Run agent/Run field agent, 필드 에이전트는 자기 레코드만 읽음.
+- 변경(en/ko): (1) 결제 문서 Plan availability가 "All plan types"로 바뀜 → 불일치 메모 갱신(필드 문서는 여전히 All paid plans). (2) 결제 문서에서 작업별 예시 수치(분류 약 1, Omni 질문 약 10크레딧)가 사라지고 "Consumes AI credits"만 표기, 대용량 예시(10쪽 계약서 약 200) 제공 → 비교표 두 행에서 수치 삭제, 메모 추가. 크레딧 표 기준일 2026-12-07로.
+- 참고: Omni 문서에 2026-11-10 추가 모델 개발사, 2026-11-25 OpenAI 사용, 업로드 10개·10MB 한도 추가 — 본문 미반영.

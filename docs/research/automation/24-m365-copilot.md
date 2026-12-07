@@ -25,3 +25,9 @@
 - 변경: PowerPoint 도움말에서 "Add Content > Agent Mode"와 "Agent Mode 파일 참조는 곧 지원" 문구가 사라짐. 현재 절차는 오른쪽 아래 Copilot 아이콘 > Copilot Chat > (모델 선택기, Brand Kit/Select brand/Manage kits/Publish Brand Kit) > 프롬프트 > 확인 질문 > 생성. "프롬프트로 만들 때 출력 언어 한 가지" 문구도 현재 문서에서 안 보임 → 본문 PowerPoint 단계·FlowSteps·참조표·문제 해결 수정. 24MB 미만 Word 문서 팁, Word 스타일·이미지·템플릿 모범 사례는 그대로.
 - 변동 없음: Word Copilot Dynamic Action Button, Edit/Chat only, 모델 선택기(OpenAI/Claude), 언어가 Word 인터페이스보다 적음; Outlook New Outlook Draft/Summary by Copilot/Schedule with Copilot, 클래식 Draft with Copilot/Summarize; 개인 구독(Personal/Family/Premium/Pro, AI 크레딧, Family·Premium 소유자만, Excel AutoSave); Learn 개요의 Copilot Chat (Basic)/M365 Copilot (Basic)/(Premium) 구분. 참고(미반영): Learn 개요에 사용량 기반 과금(Cowork, Code)과 앱 이름 "Microsoft Copilot" 변경 설명 추가됨.
 - 이번에 다시 읽지 않음: supported-languages 페이지.
+
+## 2026-12-07 재확인
+- 다시 읽음: microsoft.com Copilot 가격 페이지, Copilot in Personal/Family/Premium, Welcome to Copilot in Word, PowerPoint 새 프레젠테이션 만들기.
+- 그대로: Business Standard with Copilot $23.50(월 $28.20), Business Premium with Copilot $32.00(월 $38.40), Copilot Business 추가 $18(원래 $21, 월 $25.20), 할인 2026-07-01~12-31·첫해만; Personal·Family·Premium·Pro에 Copilot; Word 모델 선택기(OpenAI·Claude); PowerPoint 오른쪽 아래 아이콘·질문(대상·길이·템플릿·이미지), Agent Mode 언급 없음.
+- 참고: PowerPoint 페이지에 Brand Kit 선택(Manage kits, Publish Brand Kit) 단계가 새로 있음 — 조직용이라 본문 미반영. 프로모션 종료일 2026-12-31 이후 가격 재확인 필요.
+- 본문 변경 없음. Outlook·FAQ·지원 언어·Learn 개요는 이번에 읽지 않음.
