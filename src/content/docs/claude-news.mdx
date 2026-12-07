@@ -7,7 +7,7 @@ import NewsItem from '../../components/NewsItem.astro';
 
 This collects Claude updates from Anthropic's official channels, newest first. We picked only what matters to people who actually use Claude, such as model releases, pricing, and new features in Claude Code and the app, and left out minor bug fixes. We keep checking the official channels and updating this page.
 
-**Last updated: 2026-12-07**
+**Last updated: 2026-12-08**
 
 See also: [This week in AI](/weekly/), a weekly summary across all tools with what to do about each change.
 
@@ -20,6 +20,10 @@ See also: [This week in AI](/weekly/), a weekly summary across all tools with wh
 - [Anthropic News](https://www.anthropic.com/news): policy, partnerships, model announcements
 
 ## December 2026
+
+<NewsItem date="Dec 7" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/claude/c14-claude-code-features/" tutorialLabel="C14 Claude Code core features">
+Version 2.1.339 (December 7). Heads-up first: Claude Code now warns that auto mode's built-in safety check is ending in sessions that connect to Anthropic directly or through a gateway and don't get the server-side check that replaces it, and it also warns what will change for hooks that edit tool input. Other behavior changes: Remote Control now asks in the terminal before it turns on by default (admins can still turn it on with `remoteControlAtStartup`), and if you had `disableRemoteControl: true` in your settings, remove it to get Remote Control back; computer use on macOS now needs macOS 14 or later; and `/plugin install <name>@<marketplace>` installs right away at user scope, with open sessions loading newly installed plugins on their own. New: Haiku 5.5 appears in `/model` on Bedrock, Vertex and Foundry, and Claude asks before continuing a conversation on a different account or organization than it started on. Fixes include the first message after a pause or resume sometimes being sent and counted twice toward usage, and Korean, Japanese or Chinese text typed at a permission prompt being lost (it now goes to your message). The VS Code extension's new look also gets suggested tasks and Find (Ctrl+F / Cmd+F) in the chat.
+</NewsItem>
 
 <NewsItem date="Dec 4" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/claude/c14-claude-code-features/" tutorialLabel="C14 Claude Code core features">
 Version 2.1.337 (December 4). New: `/plugin install` now takes a git address (`git@…`, `https://…` or `owner/repo`) and installs the plugin so you can use it right away, and a running skill can be sent to the background with "Run in background" in Desktop, cloud and Remote Control sessions (`background: false` in the skill's frontmatter keeps it in the conversation). Behavior changes to know: most warnings, errors and notices in the conversation now start with a ∷ mark; `claude -p` and SDK runs now end with `is_error: true` and exit code 1 when auto mode couldn't check an action (set `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` to opt out); and `allowedMcpServers` no longer blocks Claude Code's own Artifacts server. The release also improves memory use and fixes many bugs, including computer use on a Mac selecting all text instead of pasting when a Korean keyboard is on, and cloud sessions not recognizing attached files with non-English names.

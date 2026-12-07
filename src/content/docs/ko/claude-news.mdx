@@ -7,7 +7,7 @@ import NewsItem from '../../../components/NewsItem.astro';
 
 Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 모았어요. 모델 출시, 가격, Claude Code와 앱의 새 기능처럼 실제로 쓰는 분에게 의미 있는 것만 골랐고, 사소한 버그 수정은 뺐어요. 공식 채널을 점검해 계속 갱신해요.
 
-**마지막 업데이트: 2026-12-07**
+**마지막 업데이트: 2026-12-08**
 
 함께 보기: [이번 주 AI 변경점](/ko/weekly/), 모든 도구의 변화를 매주 정리하고 할 일을 알려 줘요.
 
@@ -20,6 +20,10 @@ Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 �
 - [Anthropic 뉴스](https://www.anthropic.com/news): 정책, 파트너십, 모델 발표
 
 ## 2026년 12월
+
+<NewsItem date="12월 7일" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/ko/claude/c14-claude-code-features/" tutorialLabel="C14 Claude Code 핵심 기능">
+2.1.339 버전이에요(12월 7일). 먼저 알아 둘 점: Anthropic에 직접 또는 게이트웨이로 연결하면서 이를 대신할 서버 측 검사를 받지 않는 세션에서는, 자동 모드의 내장 안전 검사가 곧 끝난다는 경고가 나와요. 도구 입력을 고치는 훅이 그 뒤 어떻게 달라지는지도 경고로 알려 줘요. 그 밖의 동작 변화: Remote Control은 기본으로 켜지기 전에 터미널에서 먼저 물어봐요(관리자는 `remoteControlAtStartup`으로 계속 켤 수 있어요). 설정에 `disableRemoteControl: true`를 넣어 두었다면, Remote Control을 다시 쓰려면 그 줄을 지워야 해요. macOS의 컴퓨터 사용은 macOS 14 이상이 필요해요. `/plugin install <이름>@<마켓플레이스>`는 바로 사용자 범위로 설치되고, 열려 있는 세션이 새로 설치한 플러그인을 알아서 불러와요. 새 기능: Bedrock·Vertex·Foundry의 `/model`에 Haiku 5.5가 생겼고, 대화를 처음과 다른 계정이나 조직에서 이어 가려 하면 먼저 물어봐요. 고친 문제 중에는 쉬었다가 또는 세션을 재개한 뒤 보낸 첫 메시지가 가끔 두 번 전송되고 사용량에도 두 번 잡히던 문제, 권한 확인 화면에서 입력한 한국어·일본어·중국어 글자가 사라지던 문제(이제 메시지 입력창으로 가요)가 있어요. VS Code 확장의 새 화면에는 추천 작업과 채팅 내 찾기(Ctrl+F / Cmd+F)도 생겼어요.
+</NewsItem>
 
 <NewsItem date="12월 4일" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/ko/claude/c14-claude-code-features/" tutorialLabel="C14 Claude Code 핵심 기능">
 2.1.337 버전이에요(12월 4일). 새 기능: `/plugin install`에 git 주소(`git@…`, `https://…`, `owner/repo`)를 넣으면 플러그인을 설치해 바로 쓸 수 있고, Desktop·클라우드·Remote Control 세션에서는 실행 중인 스킬을 "Run in background"로 백그라운드에 보낼 수 있어요(스킬 frontmatter에 `background: false`를 두면 대화 안에 남아요). 알아 둘 동작 변화: 대화에 나오는 경고·오류·알림 대부분이 ∷ 표시로 시작해요. `claude -p`와 SDK 실행은 자동 모드가 어떤 작업을 검사하지 못하면 `is_error: true`와 종료 코드 1로 끝나요(`CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1`로 끌 수 있어요). `allowedMcpServers`가 더 이상 Claude Code 자체의 Artifacts 서버를 막지 않아요. 메모리 사용도 개선됐고, Mac에서 한국어 키보드를 켠 채 컴퓨터 사용을 하면 붙여넣기 대신 전체 선택이 되던 문제, 클라우드 세션이 이름에 영어가 아닌 글자가 들어간 첨부 파일을 알아보지 못하던 문제 등 많은 버그가 고쳐졌어요.
