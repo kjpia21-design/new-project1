@@ -6,3 +6,10 @@
 - Gemini export: support.google.com/gemini/answer/16920332: takeout.google.com; deselect all > "Gemini" (Gems) and/or "My Activity" > All activity data included > Gemini Apps; delivery: email link (7 days), Drive, Dropbox, OneDrive, Box; export once or recurring; .zip or .tgz; hours to days; downloading does not delete anything.
 - ChatGPT: NOT confirmed. learn.chatgpt.com/llms-full.txt is Codex-focused; chat-history search/delete/export of consumer ChatGPT not in it (only temporary-chat shortcut, already used in basics/12). help.openai.com returned 403 (not bypassed).
 - NOT confirmed: in-app keyword search box in Claude/Gemini; Gemini sidebar search; folders/organizing for Gemini; Claude project organization beyond projects (not read).
+
+## ChatGPT recheck (N3, 2026-12-07)
+- help.openai.com now opens with plain `curl -sL` (no UA, HTTP 200). Replaced the ChatGPT "not confirmed" parts in EN/KO 17.
+- 10056348 (Finding your chats, projects, and files): sidebar **Search**, all plans, web/iOS/Android; web shortcut Ctrl+K (Windows) / Cmd+K (macOS); filters All/Chats/Images/Documents/Projects; regular + archived chats searchable, deleted not; locked chats not in regular search.
+- 8809935 (Deleting and archiving chats): web sidebar "•••" > Delete > "Delete chat" (optional "Also delete files uploaded or created in this chat"); iOS/Android press and hold title > Delete; removed from view immediately, scheduled for permanent deletion within 30 days (exceptions: de-identified, security/legal); cannot be restored, incl. via Support. Delete all: Settings > Data controls > Delete all (iOS "Delete all chats", Android "Clear chat history").
+- 7260999 (Exporting): web profile menu > Settings > Data controls > Export data "Export" > "Confirm export"; iOS/Android Data controls > Export data; Free/Go/Plus/Pro + eligible Edu; not Business/Enterprise/Healthcare; email or SMS, up to 7 days; "Download data export" link expires 24h after receipt; ZIP with index.html viewer, conversations JSON. Alternative: Privacy Portal.
+- Still NOT confirmed: renaming a ChatGPT chat (not in the pages read). Added link to basics/24 in "What to read next".

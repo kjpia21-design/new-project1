@@ -1,6 +1,6 @@
 ---
 title: "AI 서비스 갈아타기: 내보내기·가져오기·메모리"
-description: "다른 AI 서비스로 옮길 때 저장된 맥락과 예전 대화를 가져가는 방법, Claude·Gemini가 공식 안내하는 범위, 확인하지 못한 ChatGPT 부분"
+description: "다른 AI 서비스로 옮길 때 저장된 맥락과 예전 대화를 가져가는 방법, Claude·Gemini·ChatGPT가 공식 안내하는 범위"
 sidebar:
   label: "21. 서비스 갈아타기"
 level: beginner
@@ -9,7 +9,7 @@ status: published
 tools: ["Claude", "ChatGPT", "Gemini"]
 duration: "30분"
 prerequisites: ["떠날 서비스와 옮겨 갈 서비스의 계정", "컴퓨터 (아래 내보내기·가져오기 화면은 웹이나 데스크톱 앱 기준)"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-07
 sources:
   - title: "Claude 지원센터: Claude 메모리 가져오기·내보내기 (영문)"
     url: "https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude"
@@ -21,6 +21,12 @@ sources:
     url: "https://support.google.com/gemini/answer/16920332"
   - title: "ChatGPT 문서: 다른 에이전트에서 가져오기 (영문)"
     url: "https://learn.chatgpt.com/docs/import.md"
+  - title: "OpenAI 도움말: ChatGPT 기록과 데이터 내보내기 (영문)"
+    url: "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data"
+  - title: "OpenAI 도움말: ChatGPT 메모리 (영문)"
+    url: "https://help.openai.com/en/articles/8590148-memory-in-chatgpt"
+  - title: "OpenAI 도움말: ChatGPT 계정 간 내보낸 대화 옮기기 (영문)"
+    url: "https://help.openai.com/en/articles/9106926-transfer-exported-conversations-between-chatgpt-accounts"
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -54,17 +60,17 @@ import PromptBox from '../../../../components/PromptBox.astro';
 | **가져오기** | 다른 서비스의 메모리나 대화를 이 서비스로 불러오는 것 |
 | **이전용 프롬프트** | 예전 서비스에 붙여 넣어, 나에 대해 기억하는 것을 목록으로 받는 프롬프트 |
 
-공식 페이지가 말하는 내용 (2026-11-05 기준, 개인 계정이며 플랜·지역에 따라 다를 수 있어요):
+공식 페이지가 말하는 내용 (2026-11-05 기준, ChatGPT 열은 2026-12-07 기준, 개인 계정이며 플랜·지역에 따라 다를 수 있어요):
 
 | | Claude | Gemini | ChatGPT |
 | --- | --- | --- | --- |
 | **다른 서비스의 메모리 가져오기** | 가능: 설정 > Your Claude > Start import (웹·Claude Desktop, Free·Pro·Max·Ultra·Team·Enterprise). 실험적 기능이라고 안내 | 가능: 설정 > Import memory to Gemini (개인 Google 계정, 만 18세 이상, EEA·스위스·영국은 제외) | 확인하지 못함 |
-| **예전 대화 가져오기** | 확인하지 못함 | 가능: ChatGPT·Claude에서 내보낸 `.zip` 업로드 (파일당 최대 5GB, 하루 5개) | 확인하지 못함 (아래 안내 참고) |
-| **메모리 내보내기** | 가능: 설정 > Your Claude > Manage, 또는 Claude에게 그대로 적어 달라고 요청 | 확인하지 못함 | 확인하지 못함 |
-| **대화 내보내기** | 가능: 설정 > Privacy > Export data (웹·Claude Desktop, iOS·Android 앱은 불가), 링크는 24시간 뒤 만료 | 가능: Google Takeout | 열 수 있었던 공식 페이지에서는 확인하지 못함 |
+| **예전 대화 가져오기** | 확인하지 못함 | 가능: ChatGPT·Claude에서 내보낸 `.zip` 업로드 (파일당 최대 5GB, 하루 5개) | 대화 기록으로는 불가. OpenAI는 내보낸 ChatGPT 대화 파일을 다른 개인 ChatGPT 계정의 새 대화에 참고 자료로 올릴 수 있지만, 대화가 다시 만들어지지는 않는다고 안내 (아래 안내 참고) |
+| **메모리 내보내기** | 가능: 설정 > Your Claude > Manage, 또는 Claude에게 그대로 적어 달라고 요청 | 확인하지 못함 | 내보내기 절차는 안내 없음. 설정 > Personalization > Memory에서 보거나 ChatGPT에게 무엇을 기억하는지 물어보기 |
+| **대화 내보내기** | 가능: 설정 > Privacy > Export data (웹·Claude Desktop, iOS·Android 앱은 불가), 링크는 24시간 뒤 만료 | 가능: Google Takeout | 가능: 설정 > Data controls > Export data > Export (Free·Go·Plus·Pro), 링크는 받은 뒤 24시간이 지나면 만료 |
 
 <Aside type="caution" title="확인하지 못한 점">
-OpenAI 도움말(help.openai.com)은 여기서 오류가 나서 ChatGPT 자체의 내보내기·메모리 가져오기 절차를 읽지 못했어요. Gemini 도움말은 ChatGPT의 내보내기 경로를 설정 > Data controls > Export data로 소개하지만, 이는 Google의 설명이니 ChatGPT 앱에서 직접 확인하세요. 열 수 있었던 ChatGPT 문서(learn.chatgpt.com 가져오기)는 **Claude Code, Claude Cowork, Cursor**의 설정과 대화를 ChatGPT 데스크톱 앱이나 Codex CLI로 가져오는 내용이에요. 코딩 에이전트용이고, 일반 Claude·Gemini 대화 기록을 ChatGPT로 옮기는 내용은 아니에요. Claude가 예전 대화를 가져올 수 있는지, Gemini 메모리를 한 번에 내보낼 수 있는지도 확인하지 못했어요. 실제 계정으로 가져오기를 직접 시험해 보지는 않았어요.
+다른 서비스의 메모리를 ChatGPT로 가져오는 OpenAI 도움말은 찾지 못했어요. OpenAI의 옮기기 안내는 ChatGPT 계정끼리 내보낸 파일을 옮기는 내용뿐이고, 메모리는 옮겨지지 않는다고 밝혀요. 열 수 있었던 ChatGPT 문서(learn.chatgpt.com 가져오기)는 **Claude Code, Claude Cowork, Cursor**의 설정과 대화를 ChatGPT 데스크톱 앱이나 Codex CLI로 가져오는 내용이에요. 코딩 에이전트용이고, 일반 Claude·Gemini 대화 기록을 ChatGPT로 옮기는 내용은 아니에요. Claude가 예전 대화를 가져올 수 있는지, Gemini 메모리를 한 번에 내보낼 수 있는지도 확인하지 못했어요. 실제 계정으로 가져오기를 직접 시험해 보지는 않았어요.
 </Aside>
 
 ## 단계별 따라하기
@@ -113,7 +119,7 @@ OpenAI 도움말(help.openai.com)은 여기서 오류가 나서 ChatGPT 자체�
 
    - **Claude**: 웹이나 Claude Desktop에서 설정 > Privacy > Export data. 다운로드 링크가 이메일로 오고, 전달 후 24시간 뒤 만료돼요. iOS·Android 앱에서는 내보내기를 시작할 수 없어요.
    - **Gemini**: Google Takeout(takeout.google.com)을 쓰세요. Gemini 데이터만 고르고 받는 방법과 파일 형식을 선택하세요. Google은 다운로드해도 활동 기록이 삭제되지는 않는다고 안내해요.
-   - **ChatGPT**: 열 수 있었던 공식 페이지에서는 확인하지 못했어요. 앱의 설정 > Data controls를 살펴보세요.
+   - **ChatGPT**: 웹에서 설정 > **Data controls** > Export data의 **Export** > **Confirm export**. 준비되면 이메일이나 문자가 오고(최대 7일), **Download data export** 링크는 받은 뒤 24시간이 지나면 만료돼요. Business, Enterprise, ChatGPT for Healthcare 워크스페이스에서는 직접 내보낼 수 없어요.
 
    내보낸 파일에는 개인 대화가 들어 있어요. 비공개 폴더에 보관하고, 끝나면 이메일의 링크는 지우세요.
 
@@ -181,5 +187,6 @@ OpenAI 도움말(help.openai.com)은 여기서 오류가 나서 ChatGPT 자체�
 
 - [C9. 메모리와 개인 설정](/ko/claude/c09-memory-settings/) — Claude 안에서 메모리가 작동하는 방식
 - [17. 대화 기록](/ko/basics/17-chat-history/) — 대화 찾기·이름 바꾸기·삭제·내보내기
+- [24. AI 대화 기록 내보내기와 정리](/ko/basics/24-export-ai-history/) — 챗GPT·Claude·Gemini 연말 내보내기 루틴
 - [12. 개인정보 설정](/ko/basics/12-privacy-settings/) — 학습 설정과 임시 대화
 - [11. AI 도구 고르기](/ko/basics/11-choose-ai-tool/) — 어떤 서비스를 쓸지 고르기
