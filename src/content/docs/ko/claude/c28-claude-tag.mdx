@@ -10,8 +10,10 @@ duration: "30분"
 prerequisites:
   - "조직의 Claude Team 또는 Enterprise Owner가 Claude Tag를 이미 설정해 둔 Slack 워크스페이스 (개인 플랜은 사용할 수 없어요)"
   - "실제 고객 정보나 기밀이 없는, 연습용 가상 내용의 채널"
-lastVerified: 2026-11-16
+lastVerified: 2026-12-09
 sources:
+  - title: "Claude Tag in Slack is now generally available (Claude changelog, 2026-12-08)"
+    url: "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
   - title: "What is Claude Tag? (Claude Help Center)"
     url: "https://support.claude.com/en/articles/15594475-what-is-claude-tag"
   - title: "Work with Claude Tag (Claude docs)"
@@ -39,7 +41,7 @@ import Checklist from '../../../../components/Checklist.astro';
 import PromptBox from '../../../../components/PromptBox.astro';
 
 <Summary>
-- **Claude Tag**는 Slack 채널에서 `@Claude`를 불러 일을 맡기고, 스레드에서 진행을 지켜보는 기능이에요. **Team·Enterprise** 플랜의 **공개 베타**이고, 개인 플랜(Free, Pro, Max, Ultra)은 포함되지 않아요(2026-11-04 기준 공식 문서).
+- **Claude Tag**는 Slack 채널에서 `@Claude`를 불러 일을 맡기고, 스레드에서 진행을 지켜보는 기능이에요. **Team·Enterprise** 플랜에서 2026-12-08에 **정식 출시**됐고(그전에는 공개 베타), 개인 플랜(Free, Pro, Max, Ultra)은 포함되지 않아요(2026-12-08 기준 공식 문서).
 - 채널에 `@Claude`가 들어와 있으면 바로 쓸 수 있어요. 설치할 건 없고, 설정은 Claude 조직의 **Owner**가 해요. 이 글은 쓰는 사람을 위한 안내예요.
 - 채널에서는 모든 내용이 채널 사람들에게 보이고 비용은 **조직**에 청구돼요. 일대일 DM은 **내 Claude 계정**으로 실행돼요.
 - 좋은 지시는 결과물과 **완료 기준**을 적어요. Claude도 틀릴 수 있으니 올려 준 출처를 확인하세요.
@@ -134,7 +136,7 @@ Slack 기본 AI 기능은 이미 써 봤을 수 있어요. Claude Tag는 달라�
 
 ## 한계와 알아둘 점
 
-- **베타**: 문서에 정식 출시 전에 기능과 동작이 바뀔 수 있다고 적혀 있어요.
+- **베타 종료**: Claude 변경 이력에 따르면 Claude Tag는 2026-12-08에 공개 베타를 마치고 정식 출시됐어요. 일부 문서에는 예전 베타 표현이 남아 있을 수 있어요.
 - **지시는 유도일 뿐 강제가 아니에요**: 적은 제약은 Claude의 작업 맥락에 들어갈 뿐 잊힐 수 있어요. 문서는 하면 안 되는 일을 대화 밖, 예를 들어 저장소 권한과 브랜치 보호로 막으라고 해요.
 - **샌드박스의 파일은 남지 않아요**: 스레드가 조용해지면 샌드박스가 해제돼요. 스레드, 보이는 작업, 브랜치에 푸시하거나 풀 리퀘스트로 열거나 Slack에 올린 것은 남아요.
 - **사용 한도**: 한도를 넘는 작업은 거절돼요. Slack 안에서 관리자에게 더 요청할 수 있어요. 채널 작업에 좌석당 요금은 없어요.
@@ -142,7 +144,7 @@ Slack 기본 AI 기능은 이미 써 봤을 수 있어요. Claude Tag는 달라�
 - **건강 정보**: 관리자용 별도 문서에 Claude Tag는 Anthropic의 Business Associate Agreement 대상이 아니라고 나와 있어요. 보호 대상 건강 정보를 다룬다면 관리자에게 물어보세요.
 
 <Aside type="note" title="확인하지 못한 것">
-위에 적은 Claude 도움말 문서와 Claude Tag 문서 페이지를 읽었어요. Claude Tag를 직접 써 보지는 않아서 모든 동작은 해당 페이지 기준이고 실제 테스트가 아니에요. 서비스별 연결 가이드, 그룹 DM·모델 선택·루틴·프롬프트 라이브러리 페이지, 보관 기간을 다루는 관리자 페이지는 자세히 읽지 않아서 이름만 언급했어요. 사용량 요금의 금액은 읽은 페이지에 없었어요. Owner에게 물어보세요. Slack 메뉴 이름은 버전에 따라 다를 수 있어요. 문서가 공개 베타 표기라 링크를 다시 확인하세요.
+위에 적은 Claude 도움말 문서와 Claude Tag 문서 페이지를 읽었어요. Claude Tag를 직접 써 보지는 않아서 모든 동작은 해당 페이지 기준이고 실제 테스트가 아니에요. 서비스별 연결 가이드, 그룹 DM·모델 선택·루틴·프롬프트 라이브러리 페이지, 보관 기간을 다루는 관리자 페이지는 자세히 읽지 않아서 이름만 언급했어요. 사용량 요금의 금액은 읽은 페이지에 없었어요. Owner에게 물어보세요. Slack 메뉴 이름은 버전에 따라 다를 수 있어요. Claude Tag는 2026-12-08에 정식 출시됐어요. 상태는 변경 이력과 개요 페이지로 고쳤지만 위 페이지를 모두 다시 읽지는 않았으니 세부 내용은 다시 확인하세요.
 </Aside>
 
 ## 한눈에 보기
