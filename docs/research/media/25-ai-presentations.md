@@ -34,3 +34,8 @@
 ## 재확인 2026-10-26
 - Gamma 도움말 6건(생성 모드 Plan/Express/Research, 내보내기 Share > Export·All cards·"Made by Gamma" 배지, 크레딧 Free 400/추천 200/최대 2,000·Plus 1,000·Pro 4,000·2배 이월, 업그레이드 슬라이드 10/100/100장, 학습 기본값), Claude Artifacts·파일 만들기 도움말(Slides 템플릿, PowerPoint/PDF/Google Slides 내보내기), Microsoft 도움말을 다시 열었다.
 - 변경: Microsoft 도움말(Last updated: October 2026)이 개편되어 "Add Content > Agent Mode" 단계와 "AI-generated 출처 표시" 설명이 없어지고, Copilot Chat 아이콘(우하단) > 모델 선택기(Auto) > Brand Kit 선택(조직 요구 시) > 설명 입력 > 질문 > 생성 순서로 바뀜. 본문 FlowSteps, 스크린샷 caption, 표, FAQ 제목 수정. 24MB 이하 Word 문서 팁, 라이선스 확인 안내는 동일.
+
+## 2026-12-07 재확인
+- 다시 연 출처: Gamma 크레딧(7834324: 무료 400·추천 200·최대 2,000, Plus 1,500, 이월 2배), 구독(8077107: Pro 4,000, Ultra 20,000 월간), 내보내기(8022861: PDF·PNG·PPTX·Google Slides(웹만), 무료는 'Made by Gamma' 배지), 학습 사용(12281928), Agent(15002203: Plan/Express/Research, Research는 Pro 이상), Microsoft Copilot 새 프레젠테이션 도움말(모델 선택 Auto, Select brand), Claude 아티팩트(17153992)·파일 생성(12111783).
+- 변경: 크레딧 소모 설명을 '슬라이드·이미지 단위'에서 '작업·모델·길이/복잡도에 따라, 직접 편집 무료, 실패·오류·되묻기 무과금'으로 수정, Gamma 내보내기에 Google Slides(웹만) 추가(EN/KO).
+- 미확인: 7838093(새 프레젠테이션 만들기) 재열람 안 함, Gamma 가격.

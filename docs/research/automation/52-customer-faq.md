@@ -14,3 +14,8 @@
 - Any accuracy figures for AI drafting support replies; legal rules on disclosing AI-assisted replies (not researched).
 - Steps were not run in real accounts; prompts and sample FAQ flow are site-authored.
 - help.openai.com not read.
+
+## 2026-12-07 재확인
+- 다시 읽음: support.claude.com 9517075(프로젝트), support.google.com/gemini 18560919(Gem→스킬).
+- 그대로: Gem 일정(개인 18+ 2026-11-17 읽기 전용, 2026-12-17 삭제, Workspace 2027년 3월, 교육 2027년 6월), 수동 전환 경로·100MB.
+- 변경(en/ko): 프로젝트 도움말이 "Pro·Max·Ultra 일부 기존 프로젝트를 새 버전으로 옮김(잃는 것 없음), Team·Enterprise는 만든 사람이 업그레이드하지 않으면 현재 버전, 새 버전은 공유 불가"로 바뀜 → 기존 "다른 기존 프로젝트는 당분간 현재 버전" 문장 교체.

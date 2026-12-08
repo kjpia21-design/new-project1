@@ -34,3 +34,11 @@
 - Code Review 비용·월 지출 한도(code-review-costs 페이지), 설정(code-review-setup), REVIEW.md 작성 상세(code-review-customize)는 읽지 않음. REVIEW.md 예시는 학습용 예시이며 공식 예시가 아님.
 - Ultrareview, GitLab CI/CD, 클라우드 제공업체(Bedrock 등) 경로는 다루지 않음.
 - 명령의 실제 출력 모양, 문서와 최신 Claude Code 버전의 일치.
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- 다시 읽음: code-review, code-review-local, github-actions, Copilot code review, Copilot plans.
+- 로컬 `/code-review` 문서는 여전히 "It doesn't read REVIEW.md" (changelog 2.1.333·2.1.334와 불일치 계속). 본문 확인일만 2026-12-07로 갱신.
+- 바뀐 것: Copilot 코드 리뷰 포함 플랜 확인(미확인 해소) - Student·Pro·Pro+·Max·Business·Enterprise·Copilot access, Free는 VS Code "Review selection"만. 근거: https://docs.github.com/en/copilot/get-started/plans (기능 표)
+- 바뀐 것: Copilot 리뷰 노력 수준에 Adaptive(공개 프리뷰, Lite/Balanced/Max 중 자동 선택, 상한 준수) 추가, 기본값 Balanced 명시. 근거: https://docs.github.com/en/copilot/using-github-copilot/code-review/using-copilot-code-review
+- 그대로: Team·Enterprise, GHES·ghe.com, ZDR·HIPAA·CMEK 제외, Quick/Standard/Deep, `@claude review`, 체크 런 이름, REVIEW.md는 기준/기본 브랜치, Copilot 30초 미만·High/Medium/Low·head 브랜치 지침.

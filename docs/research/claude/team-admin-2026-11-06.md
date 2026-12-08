@@ -41,3 +41,9 @@
 - Roles table column mapping (extracted text lost columns); only role requirements stated in prose elsewhere were used.
 - Per-IdP guides, custom roles/groups/spend limits detail, Compliance API, Admin API reference, IP allowlisting API docs, whether betas are enabled for any given org.
 - Not tested in a live organization.
+
+## 2026-12-07 재확인 (C29 부분 갱신)
+- 읽음: 사용자 지정 데이터 보관 도움말(10440198), Restrict access to Claude mobile apps(18704443), Block files and email from Claude by sensitivity label(18549037), Auto-connect 도움말(15537633), claude.com/changelog 해당 항목.
+- 반영: 모바일 앱 접근 제한(Team·Enterprise, 2026-12-02 GA, Organization settings > Capabilities > Claude mobile apps, 3가지 옵션, HIPAA 신규 조직 기본값), Purview 민감도 레이블 차단(**Enterprise 전용**, Owner/Primary Owner, Data and privacy > Blocked sensitivity labels, HIPAA 조직 불가, best-effort), 자동 연결(Team·Enterprise, 2026-12-01 GA, Connectors > Configuration), 보관 기간 예외 문구를 "독립형 claude.ai/design"으로 수정하고 Claude로 옮긴 Design 프로젝트는 아티팩트 보관 기간 적용 가능함을 추가. 빠른 참조 표 2행 추가, 출처 3건 추가.
+- 주의: 변경 기록 요약만 보면 Purview 차단이 Team·Enterprise처럼 보이지만, 도움말은 Enterprise 전용이라고 명시.
+- 나머지 출처(역할, SSO, JIT/SCIM, 세션, 감사 로그, 보안 센터 등)는 다시 읽지 않아 lastVerified는 유지(2026-11-16).

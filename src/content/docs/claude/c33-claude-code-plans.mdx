@@ -12,7 +12,7 @@ duration: "15 min"
 prerequisites:
   - "No setup needed: this is a reading guide to help you choose a plan"
 requires: ["claude/c12-claude-code-overview"]
-lastVerified: 2026-11-28
+lastVerified: 2026-12-07
 sources:
   - title: "Plans & pricing (claude.com)"
     url: "https://claude.com/pricing"
@@ -82,7 +82,7 @@ If you do not have a subscription, or your organization prefers usage-based bill
 
 - The Claude Code docs say Claude Code charges by API token consumption, and subscribers' usage is included in their plan.
 - The same page says that across enterprise deployments the average cost is around $13 per developer per active day and $150-250 per developer per month, with costs below $30 per active day for 90% of users. These are averages for enterprises, not a quote for you. The page advises starting with a small pilot to find your own baseline.
-- **Watch out for one setting.** The Help Center warns that if an `ANTHROPIC_API_KEY` environment variable is set, Claude Code uses that key instead of your subscription, so you are charged API usage instead of using your plan.
+- **Watch out for one setting.** The Help Center warns that if an `ANTHROPIC_API_KEY` environment variable is set, Claude Code uses that key instead of your subscription, so you are charged API usage instead of using your plan. The Claude Code Authentication doc adds that in interactive mode Claude Code first asks you once whether to use the key, and remembers your answer; in non-interactive mode (`-p`) the key is always used when present (as of 2026-12-07).
 - **Monthly API credits do not cover it.** The Max, Ultra and Team API credits cannot be used in Claude Code or the Claude apps.
 - Current API prices per million tokens are on the [pricing page](https://claude.com/pricing). For how agent work uses up allowances, see [Agent costs and usage limits](/agents/09-agent-usage-limits/).
 
@@ -128,7 +128,7 @@ We read the pricing page, two Help Center articles, and three Claude Code docs p
 
 ### I signed in but I am being charged API usage
 
-- **Cause**: An `ANTHROPIC_API_KEY` environment variable takes priority over your subscription.
+- **Cause**: An `ANTHROPIC_API_KEY` environment variable takes priority over your subscription once you approve it (or always, in `-p` mode).
 - **Fix**: Remove the variable, then sign in again with your Claude account, as the Help Center describes.
 
 ### I do not see the subscription login option

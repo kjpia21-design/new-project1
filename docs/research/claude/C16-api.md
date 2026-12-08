@@ -95,3 +95,9 @@ Platform 릴리스 노트를 직접 열어 확인한 항목(https://platform.cla
 - 모델 개요·Model deprecations·get-started·get-api-key·rate-limits 재확인: 모델 ID/가격/1M 컨텍스트, Sonnet 4.5 폐기 예고(2026-11-30 퇴역, 대체 claude-sonnet-5-5), Opus 4.1·Opus 4·Sonnet 4 퇴역, 티어 Start/Build/Scale/Custom과 월 상한 $500/$1,000/$200,000, Start 티어 Sonnet 5.5 RPM 1,000/ITPM 2,000,000/OTPM 400,000, API 키 생성 경로(platform.claude.com/settings/keys, 키는 한 번만 표시) 변동 없음. 참고: 개인/서비스 계정/워크스페이스 키 유형은 이미 본문에 반영되어 있음.
 - 신규: API 버전 `2026-10-21`(2026-10-21 릴리스, 플랫폼 릴리스 노트·migration-2026-10-21). 새 SDK 메이저(Python 2.0.0, TS 1.0.0, C# 13.0.0, Go 2.0.0 `/v2`, Java 3.0.0, PHP 1.0.0, Ruby 2.0.0)와 ant CLI 2.0.0이 기본으로 2026-10-21을 보냄. 샘플링 파라미터(temperature/top_p/top_k)는 이 버전에서 400, assistant 메시지의 document 블록·user 메시지의 text citations도 400. SDK는 키를 `Authorization: Bearer`로 전송(API는 두 헤더 모두 수용). 본문에 반영(빠른 참조표, 문제 해결). 기존 "Python SDK v1.0(2026-08-20)" 서술은 이번에 원문으로 재확인하지 못해 유지하되 최신 상태를 앞에 붙임.
 - 기타 신규(본문 미반영): Sonnet 5.5 캐시 읽기 가격 $0.20 → $0.10/MTok(2026-10-07 릴리스 노트; 개요 페이지는 기본가의 5%로 표기), Opus 5.5 fast mode가 research preview를 벗어남(2026-10-15), Claude Tag API 베타.
+
+## 2026-12-07 재확인
+- 다시 읽음: Get started, Get your Claude API key, Rate limits, Models overview, Model deprecations, Platform release notes, 결제 도움말(8977456), claude.com/pricing.
+- 반영: API 키 생성 위치가 Console의 API keys 페이지(platform.claude.com/keys/api-keys)로 안내됨(예전 Settings > API keys, /settings/keys). 대화상자에 "Somewhere else"/"Continue with an API key" 선택이 먼저 나올 수 있고, Expires는 나중에 변경 불가, Scope(워크스페이스 또는 Organization) 선택 → 본문·FlowSteps·캡션 수정.
+- 변동 없음: anthropic-version 2026-10-21, 모델 ID·가격, 티어·월 지출 한도($500/$1,000/$200,000), Sonnet 5.5 Start 티어 한도, 크레딧 1년 만료·환불 불가.
+- 참고: quickstart는 이제 `ant auth login`(CLI 로그인)을 로컬 개발 권장 방식으로 먼저 소개함(본문 미반영, 다음 개편 시 검토).

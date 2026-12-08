@@ -23,3 +23,9 @@
 - `git commit --amend`, `git revert`, `git restore`, `git switch -c`는 일반 Git 사용법(Claude Code 문서 출처 아님).
 - PR 생성에 필요한 정확한 사전 조건과 실패 시 오류 메시지, `glab` 세부, Worktrees 정리 방법은 확인하지 못함.
 - 푸시 전 `ask` 규칙의 정확한 매칭·한계 전체, 최신 버전 일치 여부.
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- 다시 읽음: common-workflows, best-practices, permissions.
+- 그대로: PR 3단계 프롬프트, `--from-pr`, `glab mr create`, `claude --worktree`(커밋 1개 이상 필요).
+- 확인 못 함: `Failed to resolve base branch "HEAD"` 오류 문구가 common-workflows에서 빠짐(이제 '기존 커밋에서 만들어지므로 커밋이 최소 1개 필요'만 있음). 반대 근거는 없어 본문 유지.

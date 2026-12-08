@@ -14,7 +14,7 @@ prerequisites:
   - "A practice project folder (a copy is best)"
   - "jq installed (the examples parse JSON with it); Node.js for the Prettier example"
 requires: ["coding/06-claude-code-start"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-07
 sources:
   - title: "Automate actions with hooks (hooks guide)"
     url: "https://code.claude.com/docs/en/hooks-guide"
@@ -242,7 +242,7 @@ The official reference warns that command hooks execute shell commands with your
 | 2 | Block (on events that can be blocked). stderr goes to Claude or the user, depending on the event |
 | Other | Non-blocking error on most events; the action proceeds |
 
-Default timeouts (guide): 10 minutes for command, http and mcp_tool hooks (30 seconds for `UserPromptSubmit`, `PreModelSwitch`, and `PostModelSwitch`; 10 seconds for `MessageDisplay`), 30 seconds for prompt hooks, 60 seconds for agent hooks. Override with `timeout` (seconds). Command hooks can't call `/` commands or tools. `PostToolUse` can't undo what the tool already did.
+Default timeouts (guide): 10 minutes for command, http and mcp_tool hooks (30 seconds for `UserPromptSubmit`, `PreModelSwitch`, and `PostModelSwitch`; 10 seconds for `MessageDisplay`), 30 seconds for prompt hooks, 60 seconds for agent hooks (30 on `UserPromptSubmit`). `SessionEnd` hooks of any type share a 1.5-second budget, which a longer per-hook `timeout` raises up to 60 seconds (as of 2026-12-07). Override with `timeout` (seconds). Command hooks can't call `/` commands or tools. `PostToolUse` can't undo what the tool already did.
 
 ## Common sticking points
 

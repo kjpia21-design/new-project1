@@ -11,3 +11,9 @@
 - Microsoft "Create a meeting and agenda with Copilot in Outlook" 별도 문서와 Copilot 라이선스·가격: 읽지 않음.
 - Gemini·Copilot 플랜별 제공 조건·가격: 확인 안 함. Gemini의 공통 가능 시간·반복 일정 지원 여부: 읽은 페이지에 설명 없음.
 - 실제 계정에서 단계를 실행해 보지 않음.
+
+## 2026-12-07 재확인
+- 다시 읽음: support.claude.com 10166901, support.google.com/gemini 15305236.
+- 그대로: Claude 커넥터 일정 보기·만들기·수정·삭제·공통 가능 시간·반복 회의, 모든 사용자(Team·Enterprise는 Owner 활성화); Gemini 만들기·찾기·수정·취소, 보조·공유 캘린더, 기본 캘린더, @Google Calendar, Keep Activity 필요, 다른 캘린더 앱은 위치·설명 수정 불가.
+- 변경(en/ko): 커넥터 도움말이 승인 기본값을 "Auto mode 밖에서"로 한정하고 Auto mode에서는 묻지 않고 실행될 수 있다고 안내 → Summary와 단계 6에 반영(Manual/Always ask 권장).
+- 15229592, Outlook Copilot 페이지는 이번에 읽지 않음.

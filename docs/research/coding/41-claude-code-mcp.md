@@ -34,3 +34,9 @@
 - 도구 검색(tool search), 채널, MCP 작업(tasks), elicitation, 리소스·프롬프트, claude.ai 커넥터 연동, 관리형 MCP 상세 절은 읽지 않았거나 본문에서 다루지 않음.
 - 미리 등록한 OAuth 자격 증명, `headersHelper` 상세는 훑기만 함.
 - 문서 페이지는 버전별로 바뀌며 최신 Claude Code 버전과의 일치는 확인하지 못함.
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- 다시 읽음: mcp, mcp-quickstart.
+- 바뀐 것: 우선순위 설명에 'claude -p·Agent SDK·VS Code에서는 커넥터가 플러그인 서버보다 앞섬' 추가, `claude mcp add --web`(원격 서버를 claude.ai 커넥터로 추가, Pro·Max·Ultra v2.1.330+, Team·Enterprise v2.1.332+) 한 문장 추가. 근거: https://code.claude.com/docs/en/mcp (Scope hierarchy and precedence, "run claude mcp add --web ...").
+- 그대로: 10,000토큰 경고·25,000 기본 한도, ws는 add-json/.mcp.json, HTTP→SSE 자동 전환 v2.1.265, 상태 표시 문구.

@@ -47,3 +47,8 @@ Aside: "확인 중인 튜토리얼" 제거 대신 "Canva 공식 도움말 원문
 ## 재확인 2026-10-26
 - Gemini 영상 도움말(16126339: Create video, Add image/video, 영상 1개+이미지 5장, Share > Download video), 소개 페이지(Omni 1.1 Flash가 Veo 3.1 대체, 10초), 한도 도움말(16275805: 5시간 갱신·주간, 2x/4x/5x·20x), 검증 도움말(16722517: 90초 미만·100MB·약 10회), 구독 페이지($4.99/$19.99/$99.99부터), OpenAI deprecations(Sora 2 API 2026-09-24 제거)를 다시 열어 본문과 일치함을 확인.
 - 변경: Canva 미국 App Store 설명에서 Magic Video 언급이 사라지고 "Veo 3" 영상 생성(소리 포함)·Beat Sync 소개로 바뀜 -> 본문 Aside를 날짜 구분해 수정. Canva 도움말은 여전히 403.
+
+## 2026-12-07 재확인
+- 다시 연 출처(Google만): 영상 도움말(16126339: Omni 1.2 Flash, 3~10초, Ultra 15초, 연장 최대 10초, 18세 미만 불가, 사진 최대 5장), 소개 페이지(아직 Omni 1.1 Flash·10초), 사용 한도(16275805: 5시간·주간, 2x/4x/5x·20x), 구독 페이지($4.99/$19.99/$99.99/$199.99), AI 콘텐츠 확인(16722517).
+- 변경: SynthID 확인 한도를 '하루 약 10회'에서 '24시간 롤링 기준 영상 약 10회·총 5분'으로 정확히 수정(EN/KO).
+- 미확인: Canva 도움말·약관(canva.com 차단), openai.com Sora 페이지, help.openai.com, developers.openai.com deprecations(이번에 재열람 안 함), adobe.com.

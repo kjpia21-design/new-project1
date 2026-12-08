@@ -25,3 +25,8 @@
 - Android 일반 자동화 앱(Tasker 등), Samsung Bixby 루틴 등: 공식 확인 안 함 → 제외.
 - 한국어 Siri/Apple Intelligence 지원 범위(Apple 문서가 모든 언어·지역 불가라고만 안내), iOS 26 이하 버전의 Use Model 액션 유무.
 - Gemini Android 전원 버튼 호출의 정확한 설정 경로(기기별).
+
+## 2026-12-07 재확인
+- 다시 읽음: support.claude.com 10263469(iOS 인텐트·단축어·위젯), 10534883(Android 위젯), Apple 동작 버튼 가이드.
+- 그대로: iOS 18 이상, Ask Claude는 Siri·Spotlight·공유 메뉴·단축어, 사용량 한도에 포함, Android 8.0 이상 위젯(새 채팅·카메라·음성 받아쓰기), 동작 버튼 iPhone 15 Pro 이상.
+- 본문 변경 없음. Apple 나머지 페이지·Gemini 페이지·10302511·11869629는 이번에 읽지 않음.

@@ -22,3 +22,6 @@
 ## 본문 반영
 - 프롬프트 8개와 6단계(기준→선택지→표→시나리오→반대 입장→사전 부검), 사전 부검·악마의 변호인 용어는 필자(사이트) 제안이며 공식 확인 사실이 아님. 실행 시험 없음.
 - 연결: basics/03·04·05·13, chat/45·48.
+
+## 2026-12-07 재확인
+- 다시 읽음: learn.chatgpt.com/docs/prompting.md(비교 예시, 최종 점검), Gemini 15216790(반대편 논거 요청), Claude 11095361, 7996853, anthropic.com/legal/aup(시행일 Nov 12, 2026, High-risk Use Case Requirements). 변경 없음.

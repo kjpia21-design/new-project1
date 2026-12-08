@@ -12,7 +12,7 @@ prerequisites:
   - "Python 3.10 이상, pip install anthropic"
   - "개발 2(비용 줄이기)를 훑어본 상태. 이 편은 그 캐싱 부분을 더 깊게 다뤄요"
 requires: ["claude/c16-api", "dev/02-cost-optimization"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-07
 sources:
   - title: "Prompt caching"
     url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
@@ -227,7 +227,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
    문제 해결 목록의 다른 점검 항목: 캐시할 구간이 호출마다 똑같은지, 요청이 수명 안에 오는지, 접두사가 최소 길이를 넘는지, `tool_use` 블록의 키 순서가 안정적인지(Swift, Go처럼 JSON 변환 때 키 순서를 무작위로 하는 언어가 있어요). Claude API, Claude Platform on AWS, Microsoft Foundry에서는 캐시가 워크스페이스별로 분리되니, 같은 접두사라도 워크스페이스가 다르면 캐시를 공유하지 않아요. 캐시를 수동으로 비우는 방법은 없어요.
 
-   더 어려운 경우를 위해 문서에는 **캐시 진단(cache diagnostics)**이 있어요. 요청에 `diagnostics` 객체를 넣고 `previous_message_id`에 직전 응답의 `id`를 넣으면(첫 턴은 `null`), 응답이 요청이 어디서 처음 달라졌는지 알려요. `cache_miss_reason`은 `model_changed`, `system_changed`, `tools_changed`, `messages_changed`, `previous_message_not_found`, `unavailable` 중 하나예요. Claude API에서만 쓸 수 있고(Bedrock과 Google managed Google Cloud는 안 돼요), 문서의 Python 예제는 `client.beta.messages`로 호출해요. 페이지는 읽었지만 실행하지는 못했어요.
+   더 어려운 경우를 위해 문서에는 **캐시 진단(cache diagnostics)**이 있어요. 요청에 `diagnostics` 객체를 넣고 `previous_message_id`에 직전 응답의 `id`를 넣으면(첫 턴은 `null`), 응답이 요청이 어디서 처음 달라졌는지 알려요. `cache_miss_reason`은 `model_changed`, `system_changed`, `tools_changed`, `messages_changed`, `previous_message_not_found`, `unavailable` 중 하나예요. Claude API와 Claude Models on Google Cloud(Anthropic managed)에서 쓸 수 있고(Bedrock과 Google managed Google Cloud는 안 돼요, 2026-12-07 기준), 문서의 Python 예제는 `client.beta.messages`로 호출해요. 페이지는 읽었지만 실행하지는 못했어요.
 
 7. **선택: 사용자가 오기 전에 캐시 데워 두기**
 

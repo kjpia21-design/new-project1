@@ -14,7 +14,7 @@ prerequisites:
   - "Python 3.10 or later, pip install anthropic"
   - "You've skimmed Dev 2 (cost optimization); this lesson goes deeper on its caching part"
 requires: ["claude/c16-api", "dev/02-cost-optimization"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-07
 sources:
   - title: "Prompt caching"
     url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
@@ -229,7 +229,7 @@ Facts come from the official pages listed in the front matter, read on 2026-11-0
 
    Other checks from the troubleshooting list: cached sections identical across calls, requests inside the lifetime, prefix above the minimum, and stable key ordering inside `tool_use` blocks (some languages, for example Swift and Go, randomize JSON key order). Caches are isolated by workspace on the Claude API, Claude Platform on AWS and Microsoft Foundry, so the same prefix in two workspaces does not share a cache. There is no way to clear a cache manually.
 
-   For harder cases the docs offer **cache diagnostics**. Include a `diagnostics` object with `previous_message_id` set to the previous response `id` (`null` on the first turn), and the response reports the first point where the request diverged, with a `cache_miss_reason` of `model_changed`, `system_changed`, `tools_changed`, `messages_changed`, `previous_message_not_found`, or `unavailable`. It is available on the Claude API only (not Bedrock or Google-managed Google Cloud), and the docs' Python example calls it through `client.beta.messages`. I read the page but did not run it.
+   For harder cases the docs offer **cache diagnostics**. Include a `diagnostics` object with `previous_message_id` set to the previous response `id` (`null` on the first turn), and the response reports the first point where the request diverged, with a `cache_miss_reason` of `model_changed`, `system_changed`, `tools_changed`, `messages_changed`, `previous_message_not_found`, or `unavailable`. It is available on the Claude API and Claude Models on Google Cloud (Anthropic managed) (not Bedrock or Google-managed Google Cloud; as of 2026-12-07), and the docs' Python example calls it through `client.beta.messages`. I read the page but did not run it.
 
 7. **Optional: warm the cache before users arrive**
 

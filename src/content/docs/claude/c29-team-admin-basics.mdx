@@ -48,6 +48,12 @@ sources:
     url: "https://claude.com/pricing"
   - title: "Release notes (Claude Help Center)"
     url: "https://support.claude.com/en/articles/12138966-release-notes"
+  - title: "Restrict access to Claude mobile apps"
+    url: "https://support.claude.com/en/articles/18704443-restrict-access-to-claude-mobile-apps"
+  - title: "Block files and email from Claude by sensitivity label"
+    url: "https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label"
+  - title: "Auto-connect your organization's apps to Claude"
+    url: "https://support.claude.com/en/articles/15537633-auto-connect-your-organization-s-apps-to-claude"
 status: published
 ---
 
@@ -123,9 +129,13 @@ If you have just been made an admin, the settings menu can look large. This guid
 
    On Enterprise, Admins and above can turn on **Shortened session length** under Organization settings > Organization and access (choices on the page: 1, 7, 14 or 28 days). Existing sessions older than the chosen time expire immediately. For a lost device, the Members page describes **Sign out everywhere** (beta): it ends the member's sessions on every device without removing them, and because sessions belong to the person's account it also signs them out of other organizations. It does not remove them from your IdP. Enterprise also lists IP allowlisting in public beta; the help page points to the API docs for setup and notes that artifacts shared outside your organization are not limited by it.
 
+   **Mobile app access** (Team and Enterprise, generally available since 2026-12-02): an Owner or Primary Owner can go to Organization settings > Capabilities > Claude mobile apps and pick No restriction, Block unmanaged apps (only Claude for Intune on iOS keeps working, and it must be set up first), or Block all mobile apps. On Enterprise you can also restrict specific people through a custom role (Organization settings > Roles > Restrictions). It does not affect Claude on the web, including a phone's browser, or Claude Desktop. The default is No restriction, except organizations that first enable HIPAA on or after 2026-12-02 start at Block all mobile apps. A change can take up to 15 minutes, and some open sessions keep running a while longer (per the official help page, as of 2026-12-07).
+
 6. **Set data retention and know where the audit logs are**
 
-   On Enterprise, an Owner can set custom retention under Organization settings > Data and Privacy (minimum 30 days, counted from last activity; by default data is kept indefinitely). Shortening the period schedules older data for permanent deletion as soon as you save, and it cannot be recovered. The page says it does not apply to Claude Design at claude.ai/design, Claude Tag, Claude Managed Agents or other features that run Claude Code in the cloud. Audit logs are Enterprise only: an Owner can use Export logs in Data and Privacy to get the past 180 days by email, with a download link active for 24 hours. Chat titles and contents are not in audit logs, only identifiers.
+   On Enterprise, an Owner can set custom retention under Organization settings > Data and Privacy (minimum 30 days, counted from last activity; by default data is kept indefinitely). Shortening the period schedules older data for permanent deletion as soon as you save, and it cannot be recovered. The page says it does not apply to standalone Claude Design at claude.ai/design, Claude Tag, Claude Managed Agents or other features that run Claude Code in the cloud; a Claude Design project moved into Claude becomes an artifact, and the artifact retention period can then apply to it (as of 2026-12-07). The standalone claude.ai/design closes on 2026-12-14; see [C20](/claude/c20-claude-design/). Audit logs are Enterprise only: an Owner can use Export logs in Data and Privacy to get the past 180 days by email, with a download link active for 24 hours. Chat titles and contents are not in audit logs, only identifiers.
+
+   If your company labels files with Microsoft Purview, Enterprise Owners can also block chosen sensitivity labels under Organization settings > Data and privacy > Blocked sensitivity labels (generally available since 2026-12-02). Claude then won't read files or email with those labels through the Microsoft 365 connector or Claude for Word, Excel, PowerPoint and Outlook. The official page calls it a best-effort filter that does not cover every file or surface, and it is not available to organizations with HIPAA enabled (as of 2026-12-07).
 
 7. **Open the security center and read what it tells you**
 
@@ -137,7 +147,7 @@ If you have just been made an admin, the settings menu can look large. This guid
 
 8. **Set organization-wide guidance last**
 
-   Owners on Team and Enterprise can set organization instructions that apply to every conversation, up to 3,000 characters, and changes can take up to an hour. If a user's own instruction contradicts it, Claude favors the organization one. Keep them short and test them. For larger Enterprise setups, the help center also describes inference hooks (every prompt and tool call is checked by a server you host before Claude proceeds; Owners and Primary Owners manage it) and centralized management (beta, a parent-level console at admin.claude.com). Read those pages with your security team before planning anything.
+   Owners on Team and Enterprise can set organization instructions that apply to every conversation, up to 3,000 characters, and changes can take up to an hour. If a user's own instruction contradicts it, Claude favors the organization one. Keep them short and test them. For larger Enterprise setups, the help center also describes inference hooks (every prompt and tool call is checked by a server you host before Claude proceeds; Owners and Primary Owners manage it) and centralized management (beta, a parent-level console at admin.claude.com). Read those pages with your security team before planning anything. If you manage connectors, Team and Enterprise admins can also turn on **auto-connect** (generally available since 2026-12-01) under Organization settings > Connectors > a connector > Configuration, so members with a matching account are connected on first use without a sign-in screen (see [C7](/claude/c07-connectors/) for connectors in general).
 
 </Steps>
 
@@ -185,6 +195,8 @@ We read the official help pages listed above and the pricing page on 2026-11-06.
 | Export audit logs (Enterprise) | Data and Privacy > Export logs |
 | Open the security center (Enterprise, beta) | Organization settings > Security posture |
 | Set organization instructions | Organization and access > Organization instructions |
+| Restrict mobile app access | Organization settings > Capabilities > Claude mobile apps |
+| Block Purview sensitivity labels (Enterprise) | Data and privacy > Blocked sensitivity labels |
 
 ## Common sticking points
 

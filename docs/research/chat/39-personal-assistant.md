@@ -68,3 +68,7 @@
 ## 재점검 (2026-10-26)
 - Claude 채팅 검색·메모리(11817273): 신규 확인 — 새 화면 경로는 설정 > Your Claude의 "Memory from chats"(예전 화면: 설정 > Memory "Generate memory from chats"). 본문 메모리 항목에 반영(C9와 일치). 메모리 Free/Pro/Max 기본 켜짐, 시크릿 채팅 전 플랜 일치.
 - Claude Workspace 커넥터(10166901): Gmail·캘린더·Drive 모든 사용자, 기본 승인 필요 일치. Gemini 캘린더(15305236)·연결된 앱(13695044; 모바일 맞춤설정 > 커넥터) 일치.
+
+## 2026-12-07 재확인
+- 다시 읽음: Claude 10166901(모든 사용자, 기본 승인. 문구가 "By default, outside Auto mode"로 바뀜, Docs·Sheets·Slides 옆 창 편집 추가), 11817273(메모리 기본 켜짐, Settings > Your Claude), Gemini 15305236(Keep Activity, Google Messages 제한, 위치·설명 수정 불가), 13695044(Customize > Connectors, 설정 이름이 History로 바뀜), 16316416(Schedules), learn.chatgpt.com(automations, personalize, plugins: 예시 Gmail·Google Drive·Slack 등, Google Calendar 없음).
+- 바뀐 것(영·한): 16316416이 이제 "Have History on"을 요구하고 "We're gradually making this feature available to all personal Google Accounts"로 표기. 예약 기능 설명을 개인 계정 점진 제공·History 설정·"schedules" 표현으로 수정(2026-12-07 기준). 막히는 지점 원인에도 History 반영. 캘린더 해결 문장에 "최근 도움말은 History라고 부름" 괄호 추가 (https://support.google.com/gemini/answer/16316416?hl=en, https://support.google.com/gemini/answer/13695044?hl=en).

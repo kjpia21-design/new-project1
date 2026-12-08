@@ -24,3 +24,12 @@
 
 ## 파일
 - src/content/docs/basics/22-ai-pricing-free-limits.mdx, src/content/docs/ko/basics/22-ai-pricing-free-limits.mdx
+
+## 2026-12-07 재확인
+- 기본 curl/WebFetch로 재열람: claude.com/pricing, chatgpt.com/pricing, learn.chatgpt.com/docs/pricing, gemini.google/subscriptions/(United States), support.google.com/gemini/answer/16275805. 가격은 모두 동일(Claude $0/$17·$20/$100/$200, ChatGPT $0/$8/$20/$100·$200·$500/Business $20·$25, Gemini $0/$4.99/$19.99/$99.99·$199.99). claude/C2와 일치.
+- 수정: Claude Free 목록에 "Claude Design, Slides, Docs" 추가(가격 페이지 Free 카드).
+- 수정: Gemini 플랜 카드 문구가 바뀜. Plus = Gemini 4 Hydrogen, Gmail 안의 Gemini, 400GB(비교표: Nano Banana Pro 이미지, 동영상 Omni Flash). Pro = "Everything in Plus" + Gemini 4 Neon, Docs·Sheets·Drive·Slides 안의 Gemini, YouTube Premium Lite, 5TB. Ultra = Gemini 4 Carbon, Project Genie 등 조기 체험, YouTube Premium family, 20TB(5x)/30TB(20x). Free 카드는 "Access to Gemini, 15 GB"만 표시 → 무료 기능은 도움말 16275805의 기능 표(체크 아이콘을 HTML에서 판독)로 기재: 플랜 없이 Canvas, Skills, Storybook, 연결된 앱, Deep Research, Tasks, Nano Banana 2 이미지, 음악 생성 가능 / Daily brief, Nano Banana Pro 다시 만들기, 동영상, 예약 작업은 플랜 필요.
+- 충돌: 구독 페이지 비교표는 Daily Brief(US only)를 Free 포함으로, 도움말 표는 Free 미포함으로 표시 → 본문(23편)에 미확인으로 적음.
+- 수정: 도움말에 "AI Pro·Ultra는 AI 크레딧 구매 가능" 문구 → 본문 반영.
+- 수정: 원화 가격 "확인하지 못함" 문구가 기초 8편(한국 App Store 원화 가격 수록)과 어긋나 "웹 원화 가격은 없음, App Store 가격은 8편 참고"로 정리. 구글 플레이는 미확인.
+- 문서 내 기준일 2026-11-28 → 2026-12-07.

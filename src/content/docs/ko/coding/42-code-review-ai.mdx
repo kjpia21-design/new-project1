@@ -12,7 +12,7 @@ prerequisites:
   - "/code-review 부분은 Claude Code가 설치되고 로그인된 상태 (Claude Code 시작하기 참고)"
   - "GitHub 계정. Copilot 코드 리뷰는 Copilot 이용 권한이 필요해요"
 requires: ["coding/06-claude-code-start"]
-lastVerified: 2026-12-02
+lastVerified: 2026-12-07
 sources:
   - title: "Review code locally (/code-review)"
     url: "https://code.claude.com/docs/en/code-review-local"
@@ -107,7 +107,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
    플래그 두 개가 다음 동작을 바꿔요. `--fix`는 Claude가 지적 사항을 작업 폴더에 직접 적용하게 하고, 그 수정은 권한 모드를 거쳐요. `--comment`는 지적을 GitHub 풀 리퀘스트에 인라인 댓글로(GitLab 머지 리퀘스트에는 노트 하나로) 올려요. 먼저 플래그 없이 실행해 결과를 읽어 보세요. 문서는 백그라운드 리뷰의 `--fix` 수정이 세션 체크포인트 밖에서 적용되어 `/rewind`로 되돌리지 못할 수 있다고 하니, 되돌릴 때는 git을 쓰세요.
 
-   하나 더. 로컬 리뷰는 `CLAUDE.md`를 따라요. Claude Code v2.1.333(2026-11-30) 변경 이력에는 로컬 리뷰도 이제 저장소 기본 브랜치 루트의 `REVIEW.md`를 따른다고 나와 있고, v2.1.334(2026-12-01)는 커밋된 변경보다 위쪽 폴더에 있는 `REVIEW.md`까지 따른다고 해요. 하지만 로컬 리뷰 문서 페이지는 아직 `REVIEW.md`를 읽지 않는다고 적혀 있어요(2026-12-02 기준). 이 기능에 기대려면 Claude Code를 업데이트하고 리뷰 결과를 확인하세요. [변경 이력](https://code.claude.com/docs/en/changelog)을 참고하세요.
+   하나 더. 로컬 리뷰는 `CLAUDE.md`를 따라요. Claude Code v2.1.333(2026-11-30) 변경 이력에는 로컬 리뷰도 이제 저장소 기본 브랜치 루트의 `REVIEW.md`를 따른다고 나와 있고, v2.1.334(2026-12-01)는 커밋된 변경보다 위쪽 폴더에 있는 `REVIEW.md`까지 따른다고 해요. 하지만 로컬 리뷰 문서 페이지는 여전히 `REVIEW.md`를 읽지 않는다고 적혀 있어요(2026-12-07에 다시 확인). 이 기능에 기대려면 Claude Code를 업데이트하고 리뷰 결과를 확인하세요. [변경 이력](https://code.claude.com/docs/en/changelog)을 참고하세요.
 
 3. **지적을 비판적으로 읽기**
 
@@ -148,9 +148,9 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
    GitHub.com에서 풀 리퀘스트를 열고, 오른쪽 사이드바의 **Reviewers**에서 Copilot 옆의 **Request**를 눌러요. 문서에 따르면 보통 30초 안에 끝나고, 각 댓글에 High·Medium·Low 심각도가 붙어요. 가능하면 두어 번 클릭으로 적용할 수 있는 수정 제안이 들어 있고, **Fix with Copilot**으로 클라우드 에이전트에게 수정을 맡길 수도 있어요(Copilot 코드 리뷰와 클라우드 에이전트가 켜져 있어야 해요).
 
-   문서의 다른 사실이에요. 자동 리뷰 설정을 켜거나 재리뷰를 요청하지 않으면 새로 푸시한 내용은 다시 리뷰하지 않아요. 이미 해결한 댓글을 반복할 수도 있어요. VS Code에서는 PR을 열기 전에 선택한 코드나 커밋하지 않은 변경을 리뷰할 수 있어요. 노력 수준(Lite, Balanced, Max)은 철저함과 비용을 맞바꿔요. 페이지에 리뷰당 대략적인 평균 비용이 적혀 있지만 바뀔 수 있으니 의존하기 전에 확인하세요.
+   문서의 다른 사실이에요. 자동 리뷰 설정을 켜거나 재리뷰를 요청하지 않으면 새로 푸시한 내용은 다시 리뷰하지 않아요. 이미 해결한 댓글을 반복할 수도 있어요. VS Code에서는 PR을 열기 전에 선택한 코드나 커밋하지 않은 변경을 리뷰할 수 있어요. 노력 수준(Lite, Balanced, Max)은 철저함과 비용을 맞바꾸고, 기본값은 Balanced예요. 새로 생긴 **Adaptive**(공개 프리뷰)를 고르면 Copilot이 PR마다 셋 중 하나를 골라요. 다만 기업·조직·저장소에 정한 최대 수준을 넘지는 않아요(2026-12-07 기준). 페이지에 리뷰당 대략적인 평균 비용이 적혀 있지만 바뀔 수 있으니 의존하기 전에 확인하세요.
 
-   Copilot을 안내하려면 `.github/copilot-instructions.md`(저장소 전체)나 `.github/instructions/**/*.instructions.md`(경로별)를 추가해요. 문서는 Copilot 코드 리뷰가 `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `REVIEW.md`가 있으면 그것도 읽고, 기준 브랜치가 아니라 내 변경이 있는 브랜치의 지침을 쓴다고 해요. 어떤 Copilot 플랜에 코드 리뷰가 포함되는지는 확인하지 못했어요. GitHub 플랜 페이지를 보세요.
+   Copilot을 안내하려면 `.github/copilot-instructions.md`(저장소 전체)나 `.github/instructions/**/*.instructions.md`(경로별)를 추가해요. 문서는 Copilot 코드 리뷰가 `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `REVIEW.md`가 있으면 그것도 읽고, 기준 브랜치가 아니라 내 변경이 있는 브랜치의 지침을 쓴다고 해요. GitHub 플랜 표에 따르면 Copilot 코드 리뷰는 Student, Pro, Pro+, Max, Business, Enterprise, Copilot access에 들어 있고, Copilot Free는 VS Code의 "Review selection"만 돼요(2026-12-07 기준).
 
 6. **리뷰 안내를 쓰고, 마지막은 사람이 맡기**
 

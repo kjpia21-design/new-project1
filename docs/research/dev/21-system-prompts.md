@@ -31,3 +31,8 @@ Pages opened one at a time with plain `curl -sL <url>.md` (default options, `-L`
 
 ## Code check
 - `python3 -I -m py_compile` passed on the sample script. Not run against the API.
+
+## 2026-12-07 재확인
+- 다시 읽은 페이지: prompting best practices, Messages API 참조, mid-conversation-system-messages(신규), prompt-caching.
+- 변경: 요약의 "system 역할 메시지가 아니에요"가 현재 문서와 어긋남. Messages API 스키마에 `SystemMessageParam`(`role: "system"`)이 있고, 대화 중간 system 메시지(캐시 유지, 이후 턴에서 최상위 `system`보다 우선)를 Fable 5.2/5.1/5, Mythos, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.5, Haiku 5.5에서 지원(Sonnet 5 미지원). 요약 문장 수정, sources 추가(영/한).
+- 나머지(명확·직접, 이유, 3~5개 예시, XML 태그, 역할, 동료 테스트, 강한 어조 과다 호출) 일치. lastVerified 2026-12-07.

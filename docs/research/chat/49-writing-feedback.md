@@ -19,3 +19,6 @@
 ## 본문 반영
 - 프롬프트 9개는 "써 보는 방법"이며 공식 확인 사실이 아님. 실행 시험 없음. 규칙 확인→피드백→직접 수정→사실 확인 순서와 사용 사실 밝히기는 필자 제안.
 - 연결: chat/42, chat/04, chat/47, basics/03·04·05·09.
+
+## 2026-12-07 재확인
+- 다시 읽음: Claude 11139144("Provide feedback on drafts", "Suggest ways to improve clarity and structure", 학문적 정직성 정책 준수), Gemini 15216790(학교 정책 확인, 제안은 출발점으로), Claude 8241126. 변경 없음.

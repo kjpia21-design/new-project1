@@ -14,12 +14,14 @@ prerequisites:
   - "Python 3.10 or later, pip install anthropic"
   - "You've made at least one Messages API call (Dev 1 or Dev 15 is a good place)"
 requires: ["claude/c16-api", "dev/01-tool-use"]
-lastVerified: 2026-11-04
+lastVerified: 2026-12-07
 sources:
   - title: "Prompting best practices"
     url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
   - title: "Messages API reference (system parameter)"
     url: "https://platform.claude.com/docs/en/api/messages"
+  - title: "Mid-conversation system messages and tool changes"
+    url: "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages"
 status: published
 ---
 
@@ -29,13 +31,13 @@ import Checklist from '../../../components/Checklist.astro';
 import PromptBox from '../../../components/PromptBox.astro';
 
 <Summary>
-- In the Messages API the system prompt is the top-level `system` parameter: a string, or an array of text blocks (which can carry `cache_control`). It is not a message with a `system` role.
+- In the Messages API the system prompt is the top-level `system` parameter: a string, or an array of text blocks (which can carry `cache_control`). Put the main system prompt there. Since our 2026-12-07 re-check, the docs also describe **mid-conversation `{"role": "system"}` messages** in `messages` for instructions that only apply from a later turn: they keep the prompt cache intact and override the top-level `system` for the turns after them. Supported on Claude Fable 5.2/5.1/5, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.5 and Haiku 5.5 (Mythos too), not on Sonnet 5 ([docs](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages)).
 - The official guide's core advice: be clear and direct, add the reason behind a rule, show a few examples, separate parts with XML tags, and give Claude a role (even one sentence helps).
 - Test from the docs: show the prompt to a colleague with no context. If they would be confused, Claude will be too.
 - For formatting, say what to do instead of what not to do, and match your prompt's own style to the output you want.
 - Examples: the docs recommend 3-5, wrapped in `<example>` tags, relevant and diverse. The sample below uses only one to stay short.
 - Keep the system prompt stable and put it first for caching ([Dev 19](/dev/19-prompt-caching/)); to force a JSON shape use structured outputs ([Dev 13](/dev/13-structured-outputs/)), not wording alone.
-- On 2026-11-04 I read two official pages. **I did not call the API** (no API key, no `anthropic` package); the example only passed a Python syntax check, so its output is not shown.
+- On 2026-11-04 I read two official pages (re-read on 2026-12-07). **I did not call the API** (no API key, no `anthropic` package); the example only passed a Python syntax check, so its output is not shown.
 </Summary>
 
 ## What you'll be able to do after this tutorial

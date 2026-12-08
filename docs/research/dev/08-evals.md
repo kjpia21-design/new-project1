@@ -24,3 +24,6 @@
 - models/overview(ID·가격·Opus 5.5 적응형 thinking 상시·기본 effort), develop-tests(채점 모델은 생성 모델과 다른 것 권장 주석), get-started, rate-limits 재확인: 본문과 일치. 변경 없음.
 - 참고: 2026-10-21부터 API 버전 2026-10-21은 `temperature`/`top_p`/`top_k`를 모든 모델에서 400으로 거부(release notes, migration 가이드). 본문 스크립트는 이 파라미터를 쓰지 않아 영향 없음.
 - 통계적 유의성 기준(표본 수)은 여전히 문서에 숫자로 없음.
+
+## 2026-12-07 재확인
+- 다시 읽은 페이지: develop-tests, get-started, models overview, rate-limits. 성공 기준·자동 채점·1-5 루브릭·"다른 모델로 채점" 주석, 예제 모델 `claude-opus-5-5`, 모델 라인업(Haiku 5.5/Sonnet 5.5/Opus 5.5) 모두 일치. 변경 없음. lastVerified 2026-12-07.

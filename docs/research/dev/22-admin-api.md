@@ -12,3 +12,11 @@
 - Python SDK `client.organization.*`는 문서 예제 그대로 썼으나 실제 설치본으로 실행하지 않음(문법 검사만).
 - `administration-api.md` URL은 404(올바른 주소는 admin-api). Workload Identity Federation(wif-admin-api) 페이지는 읽지 않음.
 - 실제 Admin 키가 없어 어떤 API도 호출하지 않음. 가격·한도 수치는 쓰지 않음.
+
+## 2026-12-07 재확인
+- 다시 읽은 페이지: admin-api, admin-api-keys, workspaces, user-management.
+- 변경 1: 워크스페이스 기본 한도 100개 → **1,000개**(보관·기본 워크스페이스 제외, 한도 시 400 `Workspace limit reached`).
+- 변경 2: Admin keys 페이지 경로 `platform.claude.com/keys/admin-keys`.
+- 변경 3: Console Admin 키는 `x-api-key` 또는 `authorization: Bearer`로 보낼 수 있음. `org:admin` OAuth 토큰은 "admin 역할이 있어야" 받음(기존 "admin, owner, primary owner" 수정).
+- 변경 4: Enterprise 조직에 해당하는 Admin API 페이지 엔드포인트는 구성원·초대·**조직 정보**.
+- 변경 5: 2026-12-03 Terraform provider(베타) 실전 팁 한 줄 추가. sign_out 베타 헤더 `admin-user-sign-out-2026-10-08` 일치. lastVerified 2026-12-07.

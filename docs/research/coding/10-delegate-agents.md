@@ -61,3 +61,10 @@
   - 개인 스킬(~/.claude/skills)은 클라우드 예약 작업에서 "not found" (skills 문서). 저장소 .claude/skills는 가능.
 - 변경 없음: 리서치 프리뷰, Pro·Max·Team·Enterprise, 한도(스케줄 계정당 100/h, Run now·API 루틴당 30/h 공유, 초과 과금 없음), 72시간 건너뛰기, claude/ 브랜치, usage credits, 서브에이전트 model 값(sonnet·opus·haiku·fable·전체 ID·inherit), /agents 안내 문구.
 - 확인 못 함: skills·sub-agents 문서의 마지막 약 1.6~1.8만 자 미열람.
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- 다시 읽음: routines(#create-from-the-web 그대로), skills, sub-agents, support 12512180.
+- 그대로: 연구 프리뷰, Pro·Max·Ultra·Team·Enterprise, New task → New scheduled task, 프리셋+Custom cron(UTC)+One-time, 1시간보다 잦은 식 거부, 시간당 100(계정)/30(작업별) 등 한도 표, 72시간, `claude/` 브랜치, Default 환경 Limited+Allow package managers. `/agents`는 v2.1.197 이하에서만 마법사.
+- changelog 2.1.332: `/schedule`·권한 프롬프트 문구가 "routine"에서 "cloud scheduled task"로 바뀜(`/routines`는 계속 동작) - 본문이 이미 '예약 작업(구 루틴)'을 안내해 수정 없음. 2.1.330의 /loop 30일은 본문에 없음.
+- 바뀐 것 없음.

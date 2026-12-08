@@ -13,3 +13,7 @@
 - Subscriptions page is inconsistent: FAQ still says Pro gets limited trial of Veo 3.1 Lite and Ultra gets Veo 3.1; plan cards say Flow credits with Gemini Omni Flash. Per-plan model in the Gemini app not confirmed.
 - NOT confirmed: which plans include video generation (feature table is icons only); max total length with scene extensions.
 - media/13 (EN/KO) updated accordingly and now links here.
+
+## 2026-12-07 재확인
+- 다시 연 출처: 16126339, 소개 페이지, 16275805, Flow 도움말 16353333(18세, 지역, 50크레딧/일, 한국·인도·베트남 보이는 워터마크), Flow 크레딧 16526234, 16722517.
+- 변경(EN/KO): 크레딧 페이지에 Veo 3.1 Fast·Quality·Omni Flash 1.1이 여전히 '종료 예정'으로 표시되지만 안내된 종료일(2026-12-05)이 지났으므로 '종료일로 안내됨, 설정에 없으면 Omni Flash 1.2나 Veo 3.1 Lite 사용'으로 표현 수정. 나머지 수치(1/3크레딧/초, 15초·연장은 유료, Veo 3.1 Lite 10/5, 200/1,000/10,000/25,000, 피크 14~17시 UTC) 동일 → 본문 '기준일'을 2026-12-07로 갱신.

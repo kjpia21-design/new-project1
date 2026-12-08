@@ -8,3 +8,7 @@ Fetched one page at a time with plain curl (default options, no UA change); all 
 - Also opened for context only (not cited): answer/13338784 (multi-language audio is separate from auto dubbing), answer/2734799, answer/6289575, answer/15569972 (titles checked).
 - Not confirmed: answer/6359740 returned 404; which file format the Studio Download button gives; any max video length for auto captions; whether Claude reads an .srt or a .txt copy correctly (page lists neither .srt nor says SRT-as-txt works); YouTube-side translation/auto-translate of subtitles (not read; the page's "Auto-translate" heading only covers auto captions in the default language); Gemini/ChatGPT subtitle features (not read); pricing/plan limits.
 - Links: media/14, media/26, basics/05, basics/09. Build: npx astro build --outDir /tmp/build-w5.
+
+## 2026-12-07 재확인
+- 다시 연 출처: YouTube 도움말 2734796(ADD LANGUAGE > ADD > Upload file/Auto-sync/Type manually), 6373554(자동 자막 언어에 한국어, 라이브는 영어만, 안 나오는 이유 목록), 2734705(Duplicate and edit), 2734698(SRT·SBV 등 형식), Claude 업로드 8241126.
+- 변경 없음.

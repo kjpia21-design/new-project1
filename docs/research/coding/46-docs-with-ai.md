@@ -19,3 +19,9 @@
 - `git switch -c`, `git diff`, `git restore`, `git add`, `git commit`은 일반 Git 사용법.
 - 문서 전용 변경에 대한 별도 공식 README 가이드는 찾지 않음(확인하지 못함). 키 노출 시 교체 절차는 각 서비스 안내를 따름(읽지 않음).
 - 최신 버전과의 일치 여부, 명령 변동 가능성.
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- 다시 읽음: common-workflows, best-practices.
+- 그대로: 문서 레시피 4단계(JSDoc), `/code-review`는 새 서브에이전트에서 diff 리뷰.
+- 바뀐 것 없음.

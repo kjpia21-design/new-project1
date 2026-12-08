@@ -59,3 +59,9 @@
 - 변경 없음: 클라우드 세션 플랜(Pro·Max·Team, Enterprise는 프리미엄 좌석 또는 Chat + Claude Code 좌석), 권한 모드(Auto·Accept edits·Plan, Manual·Bypass 없음), GitHub 연결 2가지 방법, Default 환경(Trusted), VM 별도 요금 없음.
 - 참고: routines 문서 제목이 "Automate work with scheduled tasks"로 바뀜(예전 이름 routines). 출처 제목만 갱신.
 - GitHub Pages 비공개 저장소 플랜 조건("GitHub Free는 공개만")은 이번 문서에서 재확인되지 않음(문서는 "플랜이나 조직이 허용하는 경우"라고만 서술). 해당 문장의 날짜는 2026-10-19 기준으로 유지.
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- 다시 읽음: claude-code-on-the-web, web-quickstart(#connect-github 제목 그대로), cloud-environments, permission-modes(#analyze-before-you-edit-with-plan-mode 그대로), GitHub Pages 게시 원본(렌더링 본문 API·raw, #publishing-from-a-branch 그대로), manage-environments, changing-the-default-branch, re-run-workflows(30일), Astro 배포 raw(withastro/action@v6).
+- 그대로: 클라우드 모드 Accept edits·Plan·Auto, Create PR / Create draft PR, Show session rail, Pro·Max·Ultra Default 환경 자동 생성(Limited), Pages는 항상 Actions 워크플로 실행으로 배포.
+- 바뀐 것 없음. changelog 2.1.334의 새 클라우드 세션 브랜치 이름(설명형 이름이 준비 안 되면 무작위 단어)은 본문이 브랜치 이름을 단정하지 않아 손대지 않음.

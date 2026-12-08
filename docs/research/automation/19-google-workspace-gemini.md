@@ -52,3 +52,8 @@
 - 언어 목록(14925782), Gmail(14199860), Sheets(14356410), 포함 안내 페이지, workspace.google.com/pricing 재확인. 변동 없음: Ask Gemini 위치, Gmail Help me write 한국어 O(개인 계정은 미국만), Docs Help me write 한국어 X / Help me create·사이드 패널(29개 언어) 한국어 O, Proofread en/es, 2025-01부터 Business/Enterprise 포함, 애드온 판매 종료 목록, 비교표(Starter Gmail만, Docs/Sheets 미지원, 최대 300명, 연간 16%), 금액은 여전히 원문에 없음.
 - 참고(미반영): 비교표에 "Gemini on web or mobile: 전 에디션 Yes", "most capable models: Starter 미지원" 행이 있음. 이전 노트의 Gemini 어시스턴트 기본/확장 접근 문구와 표현이 달라 보이므로 본문의 해당 문장은 2026-10-19 기준 표기로 둠. Sheets 도움말에 수식용 단축키(= 입력 후 Ctrl+Alt+G)와 .xlsx는 Google Sheets로 저장 안내 있음.
 - 이번에 다시 읽지 않음: 14506398, 14590328, 14207419, Privacy Hub, turn-the-gemini-app-on-or-off, support.google.com/gemini/answer/13594961.
+
+## 2026-12-07 재확인
+- 다시 읽음: workspace.google.com/pricing, docs/answer/14925782(지원 언어), mail/answer/14199860(Gemini in Gmail), docs/answer/14356410(Gemini in Sheets).
+- 그대로: Gmail Help me write 8개 언어(한국어 포함), Docs Help me write 7개 언어(한국어 없음), 사이드 패널 29개 언어(한국어 포함), Gmail·Sheets는 오른쪽 위 Ask Gemini, Starter Docs 미포함, Gemini 앱 Starter Basic·나머지 Expanded, 300명 상한, 연 약정 16% 할인, 에디션별 가격은 페이지 텍스트에 없음.
+- 본문 변경 없음. Workspace 관리자 안내·개인정보 허브·Gemini 앱 켜기/끄기·지원 언어 외 일부 출처는 다시 읽지 않음.

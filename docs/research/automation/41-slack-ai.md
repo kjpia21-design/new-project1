@@ -22,3 +22,8 @@
 - Free 플랜의 AI 기능 범위(표 열 정렬 불명확).
 - Claude Tag 상세(setup guide, 보안 페이지, 지원 지역 표), 한국 사용 가능 여부 → 열지 않음/미확인.
 - 개인 Slack 사용자용 "Claude 앱 연동"은 Claude Tag가 Team/Enterprise 전용이라 개인 플랜 사용자는 해당 없음(공식 문서 기준). 개인 플랜에서 Slack과 연동하는 별도 공식 경로는 확인하지 못함(음성 모드 문서에 Slack 커넥터 언급만 있음).
+
+## 2026-12-07 재확인
+- 다시 읽음: slack.com/pricing, Guide to AI features in Slack(25076892548883), support.claude.com 15594475(Claude Tag).
+- 그대로: 요약·허들 노트는 Pro 이상, 검색 답변·리캡·번역·Slackbot은 Business+ 이상, Enterprise search는 Enterprise+; Business+ 주 15개 Slackbot 메시지, Enterprise+ 무제한(지침 적용); Claude Tag Team·Enterprise 베타, 사용량 과금, Primary Owner·Owner만 설정, 2026-08-03 전환, Slack 전용.
+- 변경(en/ko): AI 기능 안내의 "Slackbot 검색 답변은 메시지 한도에 포함되지 않고 후속 메시지는 포함" 문구를 메시지 한도 문단에 추가.

@@ -12,7 +12,7 @@ duration: "30 min"
 prerequisites:
   - "A trip you are thinking about (a rough idea of where, when, and how many people is enough)"
   - "One AI account (any of Claude, Gemini, or ChatGPT)"
-lastVerified: 2026-11-16
+lastVerified: 2026-12-07
 sources:
   - title: "Enable and use web search (Claude Help Center)"
     url: "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
@@ -33,7 +33,7 @@ import FlowSteps from '../../../components/FlowSteps.astro';
 - AI is a good **first-draft planner**: it can turn a rough idea into a day-by-day itinerary, a budget table, and a packing list in minutes. It is not a source of truth for anything that changes.
 - Five jobs to hand over: **set the constraints, draft the itinerary, build a budget, list what to bring, and make a list of things to verify.** Below are 6 prompts you can copy.
 - **Opening hours, prices, transport schedules, and visa or entry rules change.** Treat every such detail the AI gives you as unverified until you check it on the official site of the place, operator, or government. (as of 2026-11-02)
-- The official pages confirm that **Claude** can search the web with citations (and may use your approximate location for localized results), that **Gemini** automatically uses public information from Google Maps, Flights, and Hotels when Keep Activity is on, and that **ChatGPT** has a first-party web search tool whose results should be treated as untrusted input.
+- The official pages confirm that **Claude** can search the web with citations (and may use your approximate location for localized results), that **Gemini** automatically uses public information from Google Maps, Flights, and Hotels when the History setting (formerly Keep Activity) is on, and that **ChatGPT** has a first-party web search tool whose results should be treated as untrusted input.
 - We **could not confirm** in the docs how current or complete any assistant's hours, prices, or booking data is. Do not enter payment or passport details into an AI chat.
 </Summary>
 
@@ -62,8 +62,8 @@ This tutorial is about **planning**. To use AI search more generally, see [Using
 
 | Item | Claude | Gemini | ChatGPT |
 | --- | --- | --- | --- |
-| Web search | Claude searches the internet for current information. Responses include citations. On Team and Enterprise plans, an Owner must first enable it in Organization settings. The page notes that with the new Claude experience there is no toggle and Claude searches the web when it helps | Gemini always uses public information from Google Search, even if Keep Activity is off or you are signed out | A first-party web search tool. In ChatGPT web, results and citations appear in the chat when search is used. Workspace settings can limit availability |
-| Maps, flights, hotels | Not stated on the web search page | Gemini automatically uses public information from Google Maps, Google Flights, and Google Hotels. Keep Activity must be on for these | Not stated on the web search page |
+| Web search | Claude searches the internet for current information. Responses include citations. On Team and Enterprise plans, an Owner must first enable it in Organization settings. The page notes that with the new Claude experience there is no toggle and Claude searches the web when it helps | Gemini always uses public information from Google Search, even if History (formerly Keep Activity) is off or you are signed out | A first-party web search tool. In ChatGPT web, results and citations appear in the chat when search is used. Workspace settings can limit availability |
+| Maps, flights, hotels | Not stated on the web search page | Gemini automatically uses public information from Google Maps, Google Flights, and Google Hotels. History must be on for these (as of 2026-12-07) | Not stated on the web search page |
 | Location | Claude may use your location (inferred from your IP address) when you ask for localized results | Not confirmed | Not confirmed |
 | Verifying | The page suggests cross-referencing cited sources and using authoritative sources for critical decisions | Not stated | The page says to treat all web results as untrusted input |
 | Usage limits | Web search and web fetch count toward your usage limits | Not confirmed | Not confirmed |

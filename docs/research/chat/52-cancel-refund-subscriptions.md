@@ -42,3 +42,7 @@
 ## 본문 반영
 - 4단계(결제처 확인 → 서비스별 해지 → 환불 → 플랜 변경)는 필자(사이트) 구성이며 공식 권고 아님. "해지 후 재가입으로 낮추기"는 필자 해석으로 표시함.
 - 연결: basics/08(requires), basics/21, basics/05 미사용(링크 안 넣음). 법률·금융 조언 아님 명시.
+
+## 2026-12-07 재확인
+- 다시 읽음: Claude 8325617, 12386328(Help > Get help > Send us a message > Accept > Claude Refund Request, EEA·UK 14일, 분쟁 중 환불 불가, iOS는 Apple만), Google One 9056360, 9003633, Google Play 7018481, 2479637, Apple 118428, 118223(Published Date: September 17, 2026). help.openai.com 2개 문서는 자동 접속 차단으로 다시 읽지 못함 → lastVerified는 2026-11-23 그대로 둠.
+- 바뀐 것(영·한): Claude for Android 해지 경로가 "open the side menu, tap the gear (or your initials or photo) at the bottom, and then tap Billing. Tap Manage subscriptions and follow the prompts in Google Play"로 바뀜 → 본문 수정(2026-12-07 기준) (https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription).

@@ -19,3 +19,7 @@
 ## 본문 반영
 - 프롬프트(기준·후보·비교표·후기·맞바꿈·최종 확인)는 "써 보는 방법"이며 공식 확인 사실이 아님. 실행 시험 없음. 가격·재고·후기는 판매처 재확인, 개인정보(카드·주소·주문) 금지.
 - 연결: chat/22, chat/45, basics/03·04·05·10.
+
+## 2026-12-07 재확인
+- 다시 읽음: Claude 10684626, learn.chatgpt.com/docs/web-search.md, Gemini 13695044.
+- 바뀐 것(영·한): 표의 Gemini "Keep Activity"를 "History(예전 이름 Keep Activity)"로 수정 (https://support.google.com/gemini/answer/13695044?hl=en).

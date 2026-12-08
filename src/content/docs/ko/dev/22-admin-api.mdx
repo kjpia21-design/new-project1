@@ -12,7 +12,7 @@ prerequisites:
   - "개인 계정이 아닌 Claude Console 조직과 admin 역할을 가진 구성원"
   - "Python 3.10 이상, pip install anthropic (Python 예제에만 필요해요)"
 requires: ["claude/c16-api"]
-lastVerified: 2026-11-09
+lastVerified: 2026-12-07
 sources:
   - title: "Admin API"
     url: "https://platform.claude.com/docs/en/manage-claude/admin-api"
@@ -37,7 +37,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - Admin API로는 **API 키를 만들 수 없어요**(Console에서 만들어요). 기존 키를 읽고, 이름을 바꾸고, 상태를 바꿀 수는 있어요. admin 역할 구성원은 API로 삭제할 수 없어요.
 - 요청에는 `x-api-key`와 `anthropic-version` 헤더를 붙여요. 공식 예제는 `anthropic-version: 2026-10-21`을 써요. 일부 엔드포인트는 베타라 `anthropic-beta` 헤더가 더 필요해요(예: Claude Enterprise의 로그아웃 엔드포인트).
 - 사용량·비용 보고서는 [개발 11](/ko/dev/11-usage-cost-api/)에서 다뤄요. 이 편은 구성원·워크스페이스·키 관리예요.
-- 2026-11-06에 공식 페이지 네 곳을 읽었어요. **API는 호출하지 않았어요**(Admin 키 없음). Python 예제는 문법 검사만 통과해서 실행 결과는 없어요. 아래 쓰기 호출도 실행하지 않았어요.
+- 2026-11-06에 공식 페이지 네 곳을 읽었어요(2026-12-07에 다시 읽었어요). **API는 호출하지 않았어요**(Admin 키 없음). Python 예제는 문법 검사만 통과해서 실행 결과는 없어요. 아래 쓰기 호출도 실행하지 않았어요.
 </Summary>
 
 ## 이 튜토리얼로 할 수 있게 되는 것
@@ -80,15 +80,15 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
    | 자격 증명 | 보내는 방법 | 참고 |
    | --- | --- | --- |
-   | Admin API 키(`sk-ant-admin...`) | `x-api-key` 헤더 | admin 역할 구성원만 발급할 수 있어요. 대부분의 엔드포인트에 써요. |
-   | `org:admin` 범위 OAuth 베어러 토큰 | `authorization: Bearer` 헤더 | admin, owner, primary owner가 받을 수 있어요. 서비스 계정·페더레이션 발급자·페더레이션 규칙 엔드포인트는 이 토큰만 받아요. |
+   | Admin API 키(`sk-ant-admin...`) | `x-api-key` 헤더(또는 `authorization: Bearer`) | admin 역할 구성원만 발급할 수 있어요. 대부분의 엔드포인트에 써요. |
+   | `org:admin` 범위 OAuth 베어러 토큰 | `authorization: Bearer` 헤더 | admin 역할이 있어야 받을 수 있어요(2026-12-07 기준). 서비스 계정·페더레이션 발급자·페더레이션 규칙 엔드포인트는 이 토큰만 받아요. |
    | 워크스페이스에 묶이지 않은 개인 키·서비스 계정 키 | `x-api-key` 헤더 | 연결된 계정과 같은 권한을 가져요. |
 
-   Claude Enterprise(claude.ai) 조직은 claude.ai에서 키를 만들고(접두사 `sk-ant-api01-`), `read:members`, `write:members` 같은 **범위를 고를 수 있어요.** Admin API 페이지 중 Enterprise에는 구성원·초대 엔드포인트만 해당해요. 이 편은 Console 조직 기준이에요.
+   Claude Enterprise(claude.ai) 조직은 claude.ai에서 키를 만들고(접두사 `sk-ant-api01-`), `read:members`, `write:members` 같은 **범위를 고를 수 있어요.** Admin API 페이지 중 Enterprise에는 구성원·초대·조직 정보 엔드포인트만 해당해요(2026-12-07 기준). 이 편은 Console 조직 기준이에요.
 
 2. **Admin 키 만들기(Console)**
 
-   공식 안내: 조직 admin으로 로그인해 Console의 [Admin keys](https://platform.claude.com/settings/admin-keys) 페이지를 열고, **Create admin key**를 눌러 이름과 키 만료 기간을 정하고 **Add**를 누른 뒤, 표시된 비밀 값(`sk-ant-admin01-`로 시작)을 복사해요. 전체 비밀 값은 한 번만 보여요.
+   공식 안내: 조직 admin으로 로그인해 Console의 [Admin keys](https://platform.claude.com/keys/admin-keys)(`platform.claude.com/keys/admin-keys`, 2026-12-07 기준) 페이지를 열고, **Create admin key**를 눌러 이름과 키 만료 기간을 정하고 **Add**를 누른 뒤, 표시된 비밀 값(`sk-ant-admin01-`로 시작)을 복사해요. 전체 비밀 값은 한 번만 보여요.
 
    <Aside type="caution" title="Admin 키는 강력해요">
    Console Admin 키는 범위를 고를 수 없어서, 키 하나로 Admin 키를 받는 모든 엔드포인트에 닿아요. 마스터 비밀번호처럼 다루세요. 시크릿 관리자에 보관하고, 커밋하지 말고, 채팅창에 붙여 넣지 말고, 만료 기간을 정해 교체하도록 하세요. 도구 하나에 전용 키를 쓰면 폐기하기 쉬워요(전용 키는 제 제안이고, 공식 모범 사례는 각 키의 `expires_at`을 점검하고 주기적으로 교체하라는 내용이에요).
@@ -154,7 +154,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
    | --- | --- |
    | 구성원 | 조회, 역할 변경, 삭제. admin 역할 구성원은 삭제할 수 없어요. |
    | 초대 | 만들기(이메일과 역할), 조회, 삭제. 초대는 21일 뒤 만료되고 바꿀 수 없어요. |
-   | 워크스페이스 | 만들기, 조회, 목록, 수정, 보관. 기본값으로 조직당 최대 100개(보관된 것은 제외). |
+   | 워크스페이스 | 만들기, 조회, 목록, 수정, 보관. 기본값으로 조직당 최대 1,000개(보관된 워크스페이스와 기본 워크스페이스는 제외, 2026-12-07 기준). 한도에서 만들면 400 `Workspace limit reached`가 와요. |
    | 워크스페이스 구성원 | 추가, 조회, 역할 변경, 삭제. 역할: Workspace User, Limited Developer, Developer, Admin (Workspace Billing은 상속되며 직접 지정할 수 없어요). |
    | API 키 | 조회, 이름·상태 수정. 키를 **만들 수는 없어요.** |
 
@@ -192,7 +192,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 ## 한눈에 보는 요약
 
-| 항목 | 값 (공식 문서, 2026-11-06 기준) |
+| 항목 | 값 (공식 문서, 2026-12-07 기준) |
 | --- | --- |
 | 기본 URL | `https://api.anthropic.com/v1/organizations/...` |
 | Admin 키 | Console: `sk-ant-admin01-...`, admin 역할이 발급, 범위 선택 없음, 한 번만 표시 |
@@ -230,6 +230,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - Admin 키를 CI 로그나 스크린샷에 남기지 마세요. "시크릿 관리자에 보관" 외에는 공식 문서의 내용이 아니라 일반적인 보안 습관이에요.
 - 짧게 쓰고 버리는 자동화 접근은 장기 키 대신 Workload Identity Federation을 쓰라고 공식 문서가 안내해요. 그 페이지는 이 편에서 다루지 않았어요.
 - 사람이 떠날 때는 구성원 제거와 키 정리가 별개 단계라는 점을 기억하세요.
+- 워크스페이스·서비스 계정·페더레이션을 코드로 관리하고 싶다면, Anthropic이 2026-12-03에 **Terraform provider**를 베타로 내놓았어요(소스 `anthropics/anthropic`, Terraform 1.11 이상, `ant` CLI로 로그인). 베타 동안 리소스 타입이 바뀔 수 있으니 [Terraform provider 문서](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform)를 확인하세요. 저는 직접 써 보지 않았어요.
 
 ## 다음 튜토리얼
 

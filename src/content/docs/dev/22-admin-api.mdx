@@ -14,7 +14,7 @@ prerequisites:
   - "A Claude Console organization (not an individual account) and a member with the admin role"
   - "Python 3.10 or later, pip install anthropic (only for the Python example)"
 requires: ["claude/c16-api"]
-lastVerified: 2026-11-09
+lastVerified: 2026-12-07
 sources:
   - title: "Admin API"
     url: "https://platform.claude.com/docs/en/manage-claude/admin-api"
@@ -39,7 +39,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 - The Admin API **cannot create API keys** (you do that in the Console). It can read, rename and change the status of existing keys. It also cannot remove members with the admin role.
 - Requests carry `x-api-key` and `anthropic-version` headers. The docs' examples use `anthropic-version: 2026-10-21`. Some endpoints are beta and need an extra `anthropic-beta` header (for example the sign-out endpoint for Claude Enterprise).
 - Usage and cost reports are covered in [Dev 11](/dev/11-usage-cost-api/); this lesson is about members, workspaces and keys.
-- On 2026-11-06 I read four official pages. **I did not call the API** (no Admin key); the Python example only passed a syntax check, so no output is shown. Write calls below are not run.
+- On 2026-11-06 I read four official pages (re-read on 2026-12-07). **I did not call the API** (no Admin key); the Python example only passed a syntax check, so no output is shown. Write calls below are not run.
 </Summary>
 
 ## What you'll be able to do after this tutorial
@@ -82,15 +82,15 @@ Facts come from the four official pages in the front matter, read on 2026-11-06.
 
    | Credential | How it is sent | Notes |
    | --- | --- | --- |
-   | Admin API key (`sk-ant-admin...`) | `x-api-key` header | Only members with the admin role can provision one. Covers most endpoints. |
-   | OAuth bearer token with `org:admin` scope | `authorization: Bearer` header | Admin, owner or primary owner can obtain one. Needed for the service-account, federation-issuer and federation-rule endpoints, which accept only this token. |
+   | Admin API key (`sk-ant-admin...`) | `x-api-key` header (or `authorization: Bearer`) | Only members with the admin role can provision one. Covers most endpoints. |
+   | OAuth bearer token with `org:admin` scope | `authorization: Bearer` header | A user needs the admin role to obtain one (as of 2026-12-07). Needed for the service-account, federation-issuer and federation-rule endpoints, which accept only this token. |
    | Personal or service account key not scoped to a workspace | `x-api-key` header | Has the same permissions as the linked account. |
 
-   For Claude Enterprise (claude.ai) organizations the key comes from claude.ai instead (prefix `sk-ant-api01-`) and **does** have selectable scopes such as `read:members` or `write:members`. From the Admin API page only the members and invites endpoints apply to them. This lesson focuses on a Console organization.
+   For Claude Enterprise (claude.ai) organizations the key comes from claude.ai instead (prefix `sk-ant-api01-`) and **does** have selectable scopes such as `read:members` or `write:members`. From the Admin API page only the members, invites and organization info endpoints apply to them (as of 2026-12-07). This lesson focuses on a Console organization.
 
 2. **Create an Admin key (Console)**
 
-   Per the docs: sign in as an organization admin, open the Console's [Admin keys](https://platform.claude.com/settings/admin-keys) page, click **Create admin key**, name it, choose a key expiration, click **Add**, then copy the secret (starting `sk-ant-admin01-`). The full secret is shown only once.
+   Per the docs: sign in as an organization admin, open the Console's [Admin keys](https://platform.claude.com/keys/admin-keys) (`platform.claude.com/keys/admin-keys`, as of 2026-12-07) page, click **Create admin key**, name it, choose a key expiration, click **Add**, then copy the secret (starting `sk-ant-admin01-`). The full secret is shown only once.
 
    <Aside type="caution" title="An Admin key is powerful">
    Because Console Admin keys have no selectable scopes, every key can reach every endpoint that accepts Admin keys. Treat it like a master password: keep it in a secrets manager, do not commit it, do not paste it into a chat window, and set an expiration so it has to be rotated. Using a key dedicated to one tool makes it easy to revoke. (Dedicated keys are my suggestion; the docs' best practices say to audit each key's `expires_at` and rotate keys periodically.)
@@ -156,7 +156,7 @@ Facts come from the four official pages in the front matter, read on 2026-11-06.
    | --- | --- |
    | Members | List, update role, remove. Cannot remove members with the admin role. |
    | Invites | Create (email and role), list, delete. Invites expire after 21 days, not configurable. |
-   | Workspaces | Create, get, list, update, archive. Up to 100 workspaces per organization by default (archived ones do not count). |
+   | Workspaces | Create, get, list, update, archive. Up to 1,000 workspaces per organization by default (archived workspaces and the default workspace do not count; as of 2026-12-07). At the limit, creating one returns a 400 `Workspace limit reached`. |
    | Workspace members | Add, list, update role, remove. Roles: Workspace User, Limited Developer, Developer, Admin (Workspace Billing is inherited, not assignable). |
    | API keys | List, get, update name and status. **Cannot create** keys. |
 
@@ -194,7 +194,7 @@ Facts come from the four official pages in the front matter, read on 2026-11-06.
 
 ## Quick reference
 
-| Item | Value (official docs, as of 2026-11-06) |
+| Item | Value (official docs, as of 2026-12-07) |
 | --- | --- |
 | Base URL | `https://api.anthropic.com/v1/organizations/...` |
 | Admin key | Console: `sk-ant-admin01-...`, admin role creates it, no selectable scopes, shown once |
@@ -232,6 +232,7 @@ Facts come from the four official pages in the front matter, read on 2026-11-06.
 - Keep the Admin key out of CI logs and screenshots. This is general security practice, not a statement from the docs beyond their "store it in a secrets manager" advice.
 - For short-lived, automated access the docs point to Workload Identity Federation instead of long-lived keys; I did not cover that page.
 - If a person is leaving, remember removal and key cleanup are separate steps.
+- To manage workspaces, service accounts and federation as code, Anthropic launched a **Terraform provider** in beta on 2026-12-03 (source `anthropics/anthropic`, Terraform 1.11 or later, signs in through the `ant` CLI). Resource types can change during the beta; see the [Terraform provider docs](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform). I did not try it.
 
 ## Next tutorials
 

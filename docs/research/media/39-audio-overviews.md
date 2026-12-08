@@ -6,3 +6,7 @@ Fetched one page at a time with plain curl (default options, -L, no UA change); 
 - support.google.com/gemininotebook/answer/16164461 (Learn about): 80+ languages, browser availability, business/school accounts mostly have access; audio overviews listed as an output format.
 - Not confirmed: the Gemini app (gemini.google.com) own audio overview feature (help page not read); pricing in KRW or any currency; actual generated audio length/quality (nothing was generated); exact UI labels on screen; whether a Korean-language interface exists; which countries the mobile app supports (not read); any length limit in minutes for Deep Dive.
 - Links: chat/21-notebooklm, chat/02, media/14, media/15, basics/04, basics/05, basics/09. Build: npx astro build --outDir /tmp/build-b2.
+
+## 2026-12-07 재확인
+- 다시 연 출처: Gemini Notebook 도움말 16212820(Deep Dive/Brief/Critique/Debate, 80개+ 언어, Shorter/Default/Longer(영어만), 몇 분 소요, 편집 권한 필요), 16215270(소스당 50만 단어·200MB, 무료 50개), 17670842(5시간·주간, Plus 2x·Pro 4x·Ultra 5x/20x), 16164461.
+- 변경 없음.

@@ -46,6 +46,10 @@ sources:
     url: "https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions"
   - title: "Permission policies"
     url: "https://platform.claude.com/docs/en/managed-agents/permission-policies"
+  - title: "Claude Managed Agents for Amazon Bedrock"
+    url: "https://platform.claude.com/docs/en/managed-agents/amazon-bedrock"
+  - title: "Terraform provider (beta)"
+    url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform"
 status: published
 ---
 
@@ -99,9 +103,9 @@ import PromptBox from '../../../../components/PromptBox.astro';
 공식 개요 문서가 꼽는 Managed Agents의 용도는 장시간 실행, 클라우드 샌드박스, 규정이나 데이터 위치 때문에 필요한 self-hosted 실행, 직접 만들 인프라 최소화, 상태가 남는 세션, 크론 스케줄 실행(scheduled deployments)이에요. Agent SDK 호스팅 문서도 에이전트 루프를 직접 호스팅하고 싶지 않다면 Managed Agents를 고려하라고 안내해요.
 
 <Aside type="danger" title="먼저 확인하세요: ZDR과 HIPAA BAA는 지원하지 않아요">
-Managed Agents는 세션이 길게 이어지고 대화 기록, 샌드박스 상태, 산출물을 서버에 저장하는 설계라서, 현재 ZDR(zero data retention)과 HIPAA BAA 적용 대상이 아니라고 공식 문서가 밝혀요. 세션은 API로 언제든 삭제할 수 있고 업로드한 파일도 따로 삭제할 수 있어요. 개인정보나 기밀을 다룬다면 보관 정책을 먼저 확인하세요([C16](/ko/claude/c16-api/)의 Fable 데이터 보관 안내도 같은 맥락이에요). Google Cloud와 Microsoft Foundry에서는 제공되지 않아요. 2026-12-01부터는 **Amazon Bedrock**에서 베타로 쓸 수 있는데, AWS가 운영·청구하고 접근은 AWS IAM으로 관리해요. 안내된 AWS 리전에는 서울(`ap-northeast-2`)도 있고, 설정 방법은 AWS 문서를 따라요(2026-12-02 기준, [Claude in Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#claude-managed-agents)). 이 튜토리얼은 Anthropic의 Claude API를 그대로 써요.
+Managed Agents는 세션이 길게 이어지고 대화 기록, 샌드박스 상태, 산출물을 서버에 저장하는 설계라서, 현재 ZDR(zero data retention)과 HIPAA BAA 적용 대상이 아니라고 공식 문서가 밝혀요. 세션은 API로 언제든 삭제할 수 있고 업로드한 파일도 따로 삭제할 수 있어요. 개인정보나 기밀을 다룬다면 보관 정책을 먼저 확인하세요([C16](/ko/claude/c16-api/)의 Fable 데이터 보관 안내도 같은 맥락이에요). 개요 문서는 Claude API 외에 Claude Platform on AWS와 Claude Models on Google Cloud(Anthropic managed)에서도 베타로 제공한다고 적고 있고, 이 플랫폼들에서는 일부 기능과 세션 동작이 달라요. Microsoft Foundry와 Google managed Google Cloud는 목록에 없어요(2026-12-07 기준). 2026-12-01부터는 **Amazon Bedrock**에서도 베타로 쓸 수 있는데, AWS가 운영·청구하고 접근은 AWS IAM으로 관리해요. 전용 SDK 클라이언트(`AnthropicBedrock`)를 쓰고, 안내된 AWS 리전에는 서울(`ap-northeast-2`)도 있으며, 설정 방법은 AWS 문서를 따라요(2026-12-07 기준, [Claude Managed Agents for Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock)). 이 튜토리얼은 Anthropic의 Claude API를 그대로 써요.
 
-2026-11-12에 예외가 하나 생겼어요. **self-hosted Claude Managed Agents**예요. self-hosted 샌드박스에 더해, 이제 Managed Agents 서비스 전체(API, 에이전트 루프, 에이전트·세션·세션 기록 저장소)를 내 인프라에서 돌릴 수 있어요. 서버는 모델 호출을 Anthropic(기본값)이나 내가 고른 제공자(Amazon Bedrock, Google Cloud, Microsoft Foundry, 자체 모델 게이트웨이)로 보낼 수 있어요. 데이터를 직접 저장하기 때문에 공식 개요 문서는 이 방식을 ZDR 제한의 예외로 적고 있어요(HIPAA는 여전히 대상이 아니에요). 누구나 바로 쓸 수 있는 것은 아니고, Anthropic 담당 팀(account team)에 접근을 요청해야 해요(2026-11-16 기준, [공식 페이지](https://platform.claude.com/docs/en/managed-agents/self-hosted)). 이 튜토리얼은 기본인 Anthropic 호스팅 서비스를 써요.
+2026-11-12에 예외가 하나 생겼어요. **self-hosted Claude Managed Agents**예요. self-hosted 샌드박스에 더해, 이제 Managed Agents 서비스 전체(API, 에이전트 루프, 에이전트·세션·세션 기록 저장소)를 내 인프라에서 돌릴 수 있어요. 서버는 모델 호출을 Anthropic(기본값)이나 내가 고른 제공자(Amazon Bedrock, Google Cloud, Microsoft Foundry, 자체 모델 게이트웨이)로 보낼 수 있어요. 데이터를 직접 저장하기 때문에 공식 개요 문서는 이 방식을 Legacy ZDR 아래에서 ZDR 제한의 예외로 적고 있어요(HIPAA는 여전히 대상이 아니에요). 누구나 바로 쓸 수 있는 것은 아니고, Anthropic 담당 팀(account team)에 접근을 요청해야 해요(2026-11-16 기준, [공식 페이지](https://platform.claude.com/docs/en/managed-agents/self-hosted)). 이 튜토리얼은 기본인 Anthropic 호스팅 서비스를 써요.
 </Aside>
 
 ## 단계별 따라하기
@@ -129,7 +133,7 @@ Managed Agents는 세션이 길게 이어지고 대화 기록, 샌드박스 상�
    ```
 
    - 키는 코드에 적지 말고 환경변수로만 다루세요([C16](/ko/claude/c16-api/)).
-   - TypeScript는 `npm install @anthropic-ai/sdk`예요. 명령줄 도구 `ant`(`brew install anthropics/tap/ant`)로 에이전트 설정을 파일로 관리하는 방법도 있어요. 공식 퀵스타트에도 이 방법이 함께 소개돼요.
+   - TypeScript는 `npm install @anthropic-ai/sdk`예요. 명령줄 도구 `ant`(`brew install anthropics/tap/ant`)로 에이전트 설정을 파일로 관리하는 방법도 있어요. 공식 퀵스타트에도 이 방법이 함께 소개돼요. 2026-12-03부터는 에이전트·환경·볼트·스킬을 코드로 관리하는 **Terraform provider(베타)**도 있어요(소스 `anthropics/anthropic`, Terraform 1.11 이상, `ant`로 로그인. 베타 동안 리소스 타입이 바뀔 수 있어요. [문서](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform)).
    - 모든 Managed Agents 요청에 `managed-agents-2026-04-01` 베타 헤더가 필요한데, SDK가 자동으로 붙여요.
 
 2. **환경과 에이전트를 한 번만 만들기**

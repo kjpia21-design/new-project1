@@ -5,3 +5,7 @@ Fetched one page at a time with plain curl (default options, -L, no UA change); 
 - support.claude.com/en/articles/9002504-can-claude-produce-images (dated March 16, 2026): Claude does not generate photos or illustrations; builds diagrams/charts/interactive visuals with HTML/SVG (beta); can view and analyze uploaded images.
 - Unconfirmed: any sales platform's (marketplace) image rules (not read; tutorial only tells readers to check); consumer-protection / AI-labeling rules by country; ChatGPT age/plan rules and download formats for edits; whether edited images keep resolution or carry AI labels/watermarks; mobile steps; ChatGPT area-select UI steps. Photo-shooting tips in step 1 are the site's own suggestions, labeled as such.
 - Links: media/36, media/11, media/30, basics/05, 09, 10. Build: npx astro build --outDir /tmp/build-b1.
+
+## 2026-12-07 재확인
+- 다시 연 출처: Gemini 이미지 도움말(14286560), learn.chatgpt.com image-generation, Claude 9002504.
+- 변경(EN/KO): 2K/1K 다운로드 문구, 'local edits' 관련 용어·비교표·빠른 참조 수정. Nano Banana 2 다중 참고 이미지 문구는 그대로 유효.

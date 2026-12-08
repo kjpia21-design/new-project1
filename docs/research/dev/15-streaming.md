@@ -23,3 +23,6 @@ Opened one page with `curl -sL -m 60 <url>.md` (the first request also fetched t
 ## Code check
 - `python3 -I -m py_compile` passed for the SSE assemble parser and the basic SDK example.
 - The parser was run on a shortened copy of the docs' tool-use sample: stop_reason `tool_use`, input {"location": "San Francisco, CA"}. No live stream and no server_tool_use blocks.
+
+## 2026-12-07 재확인
+- 다시 읽은 페이지: streaming. 이벤트 순서, 델타 종류, message_delta usage 누적, 4.5 이하/4.6 이상 복구 방식, bedrock-runtime 일반 SSE 미지원 모두 일치. 변경 없음. lastVerified 2026-12-07.

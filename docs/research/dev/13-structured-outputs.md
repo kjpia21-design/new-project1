@@ -27,3 +27,6 @@
 - JSON 출력과 strict tool use를 한 요청에서 함께 쓰는 실제 요청(문서 설명만 확인).
 - 선택(없을 수 있는) 필드의 권장 패턴은 문서에서 찾지 못함.
 - Structured outputs 외 Citations 페이지의 "Get structured data with citations" 절은 열어 보지 않음(링크만 언급).
+
+## 2026-12-07 재확인
+- 다시 읽은 페이지: structured-outputs, strict-tool-use. `output_config.format`, `messages.parse`/`parsed_output`, refusal·max_tokens 주의, 스키마 제한, strict 도구 20개/선택 매개변수 24개, citations·prefill 비호환, ZDR(스키마 24시간 캐시) 모두 일치. 변경 없음. lastVerified 2026-12-07.

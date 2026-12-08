@@ -26,3 +26,6 @@
 - 코드 실제 실행 결과(API 키 없음). 속성 접근(`block.citations`, `usage.server_tool_use.web_search_requests`)은 응답 JSON 예시에서 유추.
 - Console의 Capabilities 페이지 정확한 메뉴 경로(문서는 "Capabilities page"만 언급).
 - web_fetch_20260318을 모든 모델이 지원하는지(동적 필터링은 Claude 4.6+ 명시).
+
+## 2026-12-07 재확인
+- 다시 읽은 페이지: web-search-tool, web-fetch-tool, server-tools, release notes. 도구 버전(web_search_20250305/20260209/20260318, web_fetch_20250910/20260209/20260309/20260318), 검색 $10/1,000회, fetch 추가 비용 없음, 오류 코드, url_sources, 자격 증명 URL 거부, Console Capabilities 설정 모두 일치. 변경 없음. lastVerified 2026-12-07.

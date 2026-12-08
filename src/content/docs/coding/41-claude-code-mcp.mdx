@@ -14,7 +14,7 @@ prerequisites:
   - "Node.js 18 or later if you try the local npx example"
   - "A first look at what MCP is in Automation 5"
 requires: ["coding/06-claude-code-start"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-07
 sources:
   - title: "Connect Claude Code to tools via MCP"
     url: "https://code.claude.com/docs/en/mcp"
@@ -67,7 +67,7 @@ The docs also describe WebSocket servers (`"type": "ws"`), which you configure i
 | Project | Current project only | Yes, via version control | `.mcp.json` in the project root |
 | User | All your projects | No | `~/.claude.json` |
 
-Note that "local scope" for MCP is stored in `~/.claude.json`, not in `.claude/settings.local.json` (the general local settings file from Coding 13). If the same server name exists in several scopes, Claude Code connects once, using the highest-precedence definition: local, then project, then user, then plugin servers, then claude.ai connectors. Fields are not merged across scopes.
+Note that "local scope" for MCP is stored in `~/.claude.json`, not in `.claude/settings.local.json` (the general local settings file from Coding 13). If the same server name exists in several scopes, Claude Code connects once, using the highest-precedence definition: local, then project, then user, then plugin servers, then claude.ai connectors (in `claude -p`, Agent SDK, and VS Code sessions, connectors rank above plugin servers). Fields are not merged across scopes. The docs also describe `claude mcp add --web <name> <https-url>`, which adds a remote server to your claude.ai account as a connector instead of to Claude Code's scopes (claude.ai login on Pro, Max, or Ultra with v2.1.330 or later; Team or Enterprise with v2.1.332 or later; as of 2026-12-07). This tutorial does not use it.
 
 ## Step-by-step guide
 

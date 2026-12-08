@@ -26,3 +26,8 @@
 - SpreadsheetApp.getActiveRange/Range.offset/setValues 레퍼런스 페이지는 열지 않음(일반 Spreadsheet 서비스 메서드, Sheets 가이드의 getValues 예제와 같은 계열).
 - Claude API 호출을 포함한 예제 코드를 실제 실행한 결과: 없음(API 키·시트 계정 없음). 본문에 "실행하지 않음" 표기.
 - 한국어 프롬프트 처리 품질 등 AI 응답 정확도: 해당 없음.
+
+## 2026-12-07 재확인
+- 다시 읽음: Apps Script quotas, platform.claude.com 모델 개요, API versioning.
+- 그대로: 스크립트 6분·사용자 지정 함수 30초, URL Fetch 일 20,000(개인)·100,000(Workspace), 모델 ID claude-sonnet-5-5 현행, anthropic-version 2026-10-21 최신(temperature·top_p·top_k 제거 → 400).
+- 본문 변경 없음. Apps Script 가이드·gemini 가이드·Messages 문서는 이번에 읽지 않음.

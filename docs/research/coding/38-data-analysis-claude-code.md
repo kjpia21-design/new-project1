@@ -15,3 +15,9 @@
 - 한글 CSV 인코딩 원인: 공식 문서 없음.
 - 이 편의 프롬프트·예시 CSV는 사이트가 만든 예시이며 Claude Code로 실제 실행하지 않았음(본문에 명시).
 - `-p` 파이프 예시는 공식 문서 형태만 인용, 실행하지 않음.
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- 다시 읽음: best-practices, data-usage, permission-modes, checkpointing, headless.
+- 그대로: 5년/30일 보존, 상업 약관, Shift+Tab, rm·mv 미추적, `claude -p`와 stdin 파이프(문서는 '파이프로 넣고 출력을 리다이렉트'; 표준 입력 10MB 상한은 본문에 없음).
+- 바뀐 것 없음.

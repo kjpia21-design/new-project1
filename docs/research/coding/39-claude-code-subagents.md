@@ -23,3 +23,10 @@
 ## 확인하지 못한 것
 - test-runner 실제 실행, `--agent`/`agent` 설정, @멘션(대화형 기능), `--agents` JSON, memory/hooks/skills 필드 동작.
 - 서브에이전트 사용량이 플랜별로 얼마나 소모되는지(문서는 "같은 한도에 합산"만).
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- 다시 읽음: sub-agents.
+- 바뀐 것: 동시 실행 '기본 20개, 21번째 실패' → '기본으로 최소 20개, 한도에서 새로 띄우면 실패'. 근거: https://code.claude.com/docs/en/sub-agents ("By default, at least 20 subagents can run at once in a session. At the limit, spawning another ... fails with Concurrent subagent limit reached").
+- 그대로: 설명 합계 15,000토큰 경고, 중첩 3단계, name 256자, `does not recognize or apply`(v2.1.296), `/agents` 마법사 v2.1.197 이하.
+- 확인 못 함: `claude plugin validate`의 v2.1.233 요건은 sub-agents 페이지에서 빠짐(plugins CLI 참조 페이지는 읽지 않음). 기존 표기 유지.

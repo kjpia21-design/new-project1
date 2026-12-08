@@ -12,7 +12,7 @@ duration: "30 min"
 prerequisites:
   - "A claude.ai account and a Google account (using Gmail and Google Calendar)"
   - "(To go as far as automatic runs) A plan that can use routines: Pro, Max, Ultra, Team, Enterprise"
-lastVerified: 2026-11-16
+lastVerified: 2026-12-07
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
@@ -117,17 +117,17 @@ Connect connectors → Run read-only by hand → Refine the prompt → Save as a
    </PromptBox>
 
    <Aside type="caution" title="Confirm write actions once more in the approval window">
-   By default, Claude asks for approval before sending, replying to, or forwarding email (an organization Owner can change this setting). Read the recipient and content before approving. Don't click through out of habit.
+   By default, Claude asks for approval before sending, replying to, or forwarding email (an organization Owner can change this setting). Claude's help adds that this default applies outside Auto mode: in Auto mode these actions can run without asking unless an automated check flags them or your organization requires approval, and the check can miss risky actions. To approve each one yourself, use Manual or set the tool to "Always ask" if available (as of 2026-12-07). Read the recipient and content before approving. Don't click through out of habit.
    </Aside>
 
 5. **Save it as a routine to run automatically on weekday mornings (optional)**
 
-   Once the prompt is stable, save it as a routine. You can create routines at claude.ai/code/routines, in the desktop app, or with `/schedule` in the terminal. On the web, set the name, prompt, and trigger (schedule) under New task (New routine on some accounts). You can pick the schedule from hourly, daily, weekdays, or weekly, or set it to run once at a specific time; for the exact input fields, **follow the on-screen instructions.** According to the official documentation, a routine also has you pick a repository and environment along with the prompt. A mail briefing doesn't need a repository, but if an optional field appears, follow the on-screen instructions. Routines themselves are explained in [C13. Cloud sessions](/claude/c13-cloud-sessions/).
+   Once the prompt is stable, save it as a routine. You can create routines at claude.ai/code/routines, in the desktop app, or with `/schedule` in the terminal. On the web, set the name, prompt, and trigger (schedule) under New task (New routine on some accounts). You can pick the schedule from hourly, daily, weekdays, or weekly, or set it to run once at a specific time; for the exact input fields, **follow the on-screen instructions.** According to the official documentation, a routine also has you pick a repository and environment along with the prompt. A mail briefing doesn't need a repository, but if an optional field appears, follow the on-screen instructions. The documentation says that if the Repository row reads "Picking a repository makes this a Claude Code task" and you skip it and add only a schedule trigger, you create a scheduled task for claude.ai chat instead (as of 2026-12-07). Routines themselves are explained in [C13. Cloud sessions](/claude/c13-cloud-sessions/).
 
    Here's what to keep in mind when using routines.
 
    - Put "Read only; no sending, deleting, or editing" at the very start of the prompt. A routine is **an autonomous run with nobody watching**. According to the official documentation as of 2026-10-26, new sessions started in the cloud begin in auto mode, where a classifier model allows or blocks actions that would need approval. Even so, in some cases a run can stop and wait for an answer.
-   - If you set it exactly on the hour (for example, 8:00), it may run a few minutes late. The official documentation recommends offsetting the minute (for example, 8:07). Schedules that run more often than once an hour (cron) aren't accepted. For intervals not in the presets, create the routine and then set a cron expression under Custom on the edit screen; the times in that expression are in UTC (as of 2026-10-26).
+   - If you set it exactly on the hour (for example, 8:00), it may run a few minutes late. The official documentation recommends offsetting the minute (for example, 8:07). Schedules that run more often than once an hour (cron) aren't accepted. For intervals not in the presets, create the routine and then set a cron expression under Custom on the edit screen; the times in that expression are in UTC (as of 2026-10-26). If the cron field starts with a `CRON_TZ=` prefix, the documentation says to keep it and write the hours in that time zone, or delete it and use UTC (as of 2026-12-07).
    - Routines include your connected connectors by default. Keep only the Gmail and Calendar you need for the briefing and remove the rest.
    - Servers added only on your own computer with `claude mcp add` can't be used in routines. You need to add them to claude.ai as connectors.
    - Routines use your subscription usage. If you run short of your limit, behavior depends on your extra usage (usage credits) settings. For usage, see [C2. Plans and usage limits](/claude/c02-plans-limits/).

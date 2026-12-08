@@ -2,7 +2,7 @@
 title: This week in AI
 description: A short weekly issue, posted every Monday, on what changed in Claude, ChatGPT and Gemini that practical users should know, with what to do about it.
 seoTitle: "This week in AI: Claude, ChatGPT, Gemini updates"
-lastVerified: 2026-11-30
+lastVerified: 2026-12-07
 ---
 
 One short issue every Monday. Each item says what changed, what to do about it, and where to read more: the site's tutorials and the official source. The newest issue is on top, and older issues stay below as an archive.
@@ -13,6 +13,57 @@ How this page differs from the others:
 - [Recent updates](/updates/) lists which tutorials on this site were re-checked or changed. This page covers changes in the tools themselves.
 
 You can also follow along with the [RSS feed](/rss.xml).
+
+## Week of 2026-11-30 – 2026-12-06
+
+All dates below are "as of" the time each official page was read. Check the linked source before you rely on a detail.
+
+### Claude Design moves into Claude: the standalone site closes December 14
+
+Since Dec 1, Claude Design is an artifact type inside Claude on every plan, and the standalone site at claude.ai/design closes on December 14, 2026. To keep a project, its owner chooses Move to Claude (rolling out to paid plans in stages) or downloads a ZIP. Chats and comments don't come along, a move can't be undone, and the original becomes read-only.
+
+**What to do:** Before December 14, move or download every Claude Design project you want to keep, and move design systems from the Artifacts page in Claude. See [Claude Design](/claude/c20-claude-design/) and [Build a simple brand kit](/media/41-brand-kit/). Sources: [Claude Design has moved into Claude](https://claude.com/changelog/claude-design-has-moved-into-claude), [Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude).
+
+### Claude models: Sonnet 4.6 leaves the app picker on December 8
+
+Claude Sonnet 4.6 leaves the model selector on Free, Pro, Max and Ultra on December 8, 2026; it stays on the API. On the API, Sonnet 4.5 retired on November 30 and now returns an error, and fast mode on Opus 4.8 was removed the same day.
+
+**What to do:** Switch chats that use Sonnet 4.6 to Sonnet 5.5. Developers should move Sonnet 4.5 calls to `claude-sonnet-5-5` and drop `speed: "fast"` from Opus 4.8 requests (or move to Opus 5.5). See [Claude at a Glance](/claude/c01-overview/). Sources: [Sonnet 4.6 leaves the model selector](https://claude.com/changelog/claude-sonnet-4-6-leaves-the-model-selector), [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations).
+
+### Team and Enterprise admins: new Projects, mobile access, and file checks
+
+The new version of Projects is in public beta on Team and Enterprise (Nov 30); for eligible Team organizations it starts turning on by default on December 9 unless an Owner clicks "Keep disabled." Owners can now block the Claude mobile apps for their organization (Dec 2). Enterprise also gets Microsoft Purview sensitivity label blocking (generally available, off by default) and, in beta, Inference hook checks on files members upload on claude.ai (Dec 4). Auto-connect for connectors became generally available on Dec 1.
+
+**What to do:** If you own a Team organization, decide about the new Projects before December 9. Review the mobile app setting under Organization settings. See [Team admin basics](/claude/c29-team-admin-basics/). Sources: [Turn on the new version of projects](https://support.claude.com/en/articles/18672918), [Restrict access to Claude mobile apps](https://support.claude.com/en/articles/18704443-restrict-access-to-claude-mobile-apps), [File checks (beta)](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks).
+
+### Claude Science moves into Claude; Claude comes to Apple Watch
+
+Claude Science (beta) is moving into Claude on the web and desktop once you add the Claude Science plugin, starting with Pro, Max and Ultra. The standalone app works until December 16, 2026 (January 8, 2027 on Enterprise), and its chats, projects and artifacts don't move over on their own. Separately, Claude for Apple Watch arrived on Dec 1 for every plan (watchOS 26 or later, with a paired iPhone).
+
+**What to do:** If you use the standalone Claude Science app, save what you need before December 16. See [Mobile app](/claude/c26-mobile-app/) for the Watch. Sources: [Claude Science is moving into Claude](https://claude.com/changelog/claude-science-moving-into-claude), [Use Claude for Apple Watch](https://support.claude.com/en/articles/18637277).
+
+### Claude Code 2.1.334–2.1.337: auto-compact near 400K, and a headless exit-code change
+
+Version 2.1.334 (Dec 1) starts auto-compact near 400K tokens on most 1M-token models (rolling out; see `/autocompact`). 2.1.335–2.1.336 (Dec 3) add `claude mcp add --web` and hide retired models in `/model`. 2.1.337 (Dec 4) lets `/plugin install` take a git address, and makes `claude -p` and SDK runs exit with code 1 and `is_error: true` when auto mode couldn't check an action.
+
+**What to do:** If scripts run `claude -p` in auto mode, check how they handle the new exit code, or set `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1`. See [Claude Code core features](/claude/c14-claude-code-features/) and [Claude News](/claude-news/). Source: [Claude Code changelog](https://code.claude.com/docs/en/changelog).
+
+### Other tools: Power Automate Copilot retired, Cursor is now Grok Build, Gemini Tasks wider
+
+- **Power Automate (Nov 30):** Microsoft retired Copilot in the flow designer and "Describe it to design it" for all customers; existing flows keep working. **What to do:** Build flows from blank or a template. We rewrote [Automate Microsoft 365 Work with Power Automate](/automation/44-power-automate-copilot/). Source: [Important changes coming](https://learn.microsoft.com/en-us/power-platform/important-changes-coming).
+- **Cursor → Grok Build (Nov 30):** Cursor became the Grok Build desktop app; the app itself works as before. **What to do:** Nothing to change; expect the new name in help pages and billing. See [Getting Started with Grok Bot](/agents/03-grok-bot/) and [Cursor](/coding/09-cursor/). Source: [Cursor is now Grok Build](https://grok.com/news/cursor-is-now-grok-build).
+- **Gemini Tasks:** As of 2026-12-07, Google's pages say tasks are free for users 18+ wherever Gemini Apps are supported, except the EEA, Nigeria, Switzerland and the UK, so Korea is covered. **What to do:** Try a small task. See [Getting Started with Gemini Tasks](/agents/14-gemini-agent/). Source: [Gemini Apps Help](https://support.google.com/gemini/answer/16596215).
+- **Reminder:** Gemini Gems on personal accounts are scheduled to be removed on December 17, 2026. Download any files you need first ([Google's help](https://support.google.com/gemini/answer/18560919)).
+
+### For developers: Managed Agents on Bedrock, Terraform provider
+
+Claude Managed Agents is in beta on Amazon Bedrock (Dec 1; regions include Seoul), and an official Terraform provider (`anthropics/anthropic`) is in beta (Dec 3). **What to do:** If you manage workspaces or agents by hand, try the provider in a test workspace. See [Claude Managed Agents](/dev/04-managed-agents/) and [Admin API](/dev/22-admin-api/). Source: [Release notes](https://platform.claude.com/docs/en/release-notes/overview).
+
+### New on the site this week
+
+- Monthly content audit (Dec 1) and follow-up (Dec 6): stale notes re-checked, price links now point to [Prices and free limits at a glance](/basics/22-ai-pricing-free-limits/), and the home page's "continue" cards use the sidebar numbers.
+- [Claude Design](/claude/c20-claude-design/): how to move your projects before the standalone site closes.
+- Weekly fact check (Dec 7) across all sections: [Power Automate](/automation/44-power-automate-copilot/) rewritten for the Copilot retirement, [Grok Bot](/agents/03-grok-bot/) and [Gemini Tasks](/agents/14-gemini-agent/) updated, Gemini plan details in [Prices and free limits](/basics/22-ai-pricing-free-limits/), and Claude voice mode is no longer marked beta except for languages other than English.
 
 ## Week of 2026-11-23 – 2026-11-29
 

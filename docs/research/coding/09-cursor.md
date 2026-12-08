@@ -53,3 +53,11 @@
 - 열람: pricing 도움말, quickstart, agent, ask-mode, rules, data-use, release-notes(IDE 3.23~3.27), ignore-files, codebase-indexing, first-project.md. models-and-pricing·가격 문서는 curl로 새 요금 체계(Free/Plus $8/Premium $30/Super $100/Ultra $200, Teams $30·$100·$200, 레거시 Hobby·Pro·Pro+·Start) 재확인.
 - 본문과 일치하여 변경 없음: 요금제 표, 모드 4종(Agent·Ask·Plan·Debug), Cmd/Ctrl+I, Shift+Tab, Restore Checkpoint, Rules 4종 적용 방식(.mdc), File > Open Folder, 색인(로컬, 경로·코드 업로드 안 함), 기본 제외 목록.
 - 새로 확인(미반영): Rules 만들기는 채팅에서 /create-rule 또는 Customize > Rules > Add Rule. 3.26에서 + 메뉴 파일 항목 이름이 Attach로 바뀜. Instant Grep은 베타로 표기. Privacy Mode 기본값과 Teams 강제 여부는 data-use 페이지에 없음.
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- cursor.com/help/*, cursor.com/docs/* 주소가 docs.grok.com/build/agents-window/... 로 리다이렉트되고, 페이지 제목은 'SpaceXSI Docs', 제품명은 'Grok Build'. 가격 도움말: "Grok Build is part of The X Subscription, one subscription for Grok, Grok Build, and X. New customers choose a plan on The X Subscription." cursor.com 첫 화면과 IDE 릴리스 노트(3.31)는 여전히 Cursor 이름.
+- 그대로: Free / Plus $8 / Premium $30(4x) / Super $100(15x) / Ultra $200(50x) / Teams $30·$100·$200, 연간 $80·$300·$1,000·$2,000, 레거시(Hobby, Start ₹649, Pro $20, Pro+ $60, Ultra $200, Teams Standard $40, Premium $120). 모드 4종(Agent/Ask/Plan/Debug), Shift+Tab, Cmd+I, Restore Checkpoint, .mdc 규칙과 적용 방식 4종, 검색 인덱스는 로컬, Privacy Mode·ZDR 문구.
+- 바뀐 것: 가격 단락에 '도움말·문서가 docs.grok.com에서 Grok Build / The X Subscription으로 안내됨' 한 문장 추가(2026-12-07 기준, 시작 시점은 단정하지 않음). 근거: https://cursor.com/help/account-and-billing/pricing (→ docs.grok.com/build/agents-window/help/account-and-billing/pricing).
+- 바뀐 것: `.cursorignore` 차단 대상에서 Inline Edit 삭제(공식 목록: Agent·Tab, @ 멘션). Agent 도움말: "Cmd+K / Ctrl+K used to open inline edit, which has been replaced by this workflow." 근거: https://cursor.com/docs/context/ignore-files (→ docs.grok.com/build/agents-window/reference/ignore-file), https://cursor.com/help/ai-features/agent
+- 참고: .md 주소(codebase-indexing.md, ignore-files.md)는 리다이렉트 후 404. 확장자 없는 주소는 정상(각각 agent/tools/search, reference/ignore-file로 이동). frontmatter 주소는 그대로 둠.

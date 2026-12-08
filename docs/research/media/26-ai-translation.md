@@ -34,3 +34,8 @@
 ## 재확인 2026-10-26
 - DeepL 요금제(Free 1건·5MB·50,000자 / Individual 3건·30MB·300,000자 / Team 20건·30MB·1,000,000자 / Business 100건·100MB·무제한; 용어집 수), 보안 페이지, 문서 번역 FAQ, 지원 언어, 파파고 화면(품질 개선 동의 링크)·고객센터(PDF/DOCX/XLSX/PPTX/HWPX 20MB), Claude 프라이버시 도움말(시크릿 채팅 제외), 파일 생성 도움말을 다시 열어 본문과 일치 확인.
 - 추가: DeepL 문서 번역 FAQ에 무료 계정은 파일 5MB 또는 월 100,000자라는 문구가 있어 본문 표 아래에 한 문장 추가. 변경된 수치 없음. support.deepl.com은 미접속 유지.
+
+## 2026-12-07 재확인
+- 다시 연 출처: deepl.com/en/pro(Free 50,000자·1파일·5MB / Individual 300,000·3·30MB / Team 1,000,000·20·30MB / Business 무제한·100·100MB), DeepL 문서 번역 페이지(무료 월 1파일·5MB·100,000자), papago.naver.com/docs(curl, 20MB·HWPX 그대로), Claude 파일 생성(12111783: 30MB, Settings > Capabilities), Claude 민감 데이터 도움말(8325621).
+- 변경 없음. (참고: Claude 업로드 도움말 8241126은 채팅 업로드를 파일당 500MB·20개로 안내하지만, 본문의 30MB는 파일 생성 기능의 업·다운로드 한도라 그대로 둠.)
+- 미확인(재열람 안 함): DeepL 보안·지원 언어 페이지, 네이버 고객센터. papago.naver.com은 WebFetch 불가라 curl로 확인.

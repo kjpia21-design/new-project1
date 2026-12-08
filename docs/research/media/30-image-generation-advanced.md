@@ -25,3 +25,8 @@
 
 ## 재확인 2026-10-26
 - Gemini 이미지 도움말·소개 페이지(2:3 예시, Local edits, Library > Chat, Redo with Pro, 2K/1K), ChatGPT 이미지 문서(영역 선택 편집, Image 1/2 지정, 크레딧 표기 선택), Google 생성형 AI 약관 페이지를 다시 열어 본문과 일치 확인(변경 없음). docs.midjourney.com은 여전히 403, midjourney.com 소개 페이지만 열림.
+
+## 2026-12-07 재확인
+- 다시 연 출처: Gemini 이미지 도움말(14286560, curl 원문 대조), 소개 페이지, learn.chatgpt.com image-generation.
+- 변경(EN/KO): 도움말에서 'Local edits'·Nano Banana 2의 캐릭터 일관성 기능 문구·2K/1K 다운로드 해상도가 사라지고 'subject consistency'(Pro는 higher consistency), Nano Banana 2 'reliable text rendering', 모델명 'Nano Banana Lite'(2 Lite 아님)로 바뀜 → 용어표·비교표·4단계·글자 단계 수정.
+- 미확인: docs.midjourney.com(차단), midjourney.com·policies.google.com 생성형 AI 약관(재열람 안 함).

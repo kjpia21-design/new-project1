@@ -13,7 +13,7 @@ prerequisites:
   - "로컬 npx 예제를 해 보려면 Node.js 18 이상"
   - "자동화 5에서 MCP가 무엇인지 한 번 훑어본 상태"
 requires: ["coding/06-claude-code-start"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-07
 sources:
   - title: "Connect Claude Code to tools via MCP"
     url: "https://code.claude.com/docs/en/mcp"
@@ -66,7 +66,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 | Project | 현재 프로젝트만 | 예, 버전 관리로 | 프로젝트 루트의 `.mcp.json` |
 | User | 내 모든 프로젝트 | 아니요 | `~/.claude.json` |
 
-MCP의 "local 범위"는 `.claude/settings.local.json`(코딩 13의 일반 로컬 설정 파일)이 아니라 `~/.claude.json`에 저장돼요. 같은 서버 이름이 여러 범위에 있으면 Claude Code는 우선순위가 가장 높은 정의로 한 번만 연결해요. 순서는 local, project, user, 플러그인 서버, claude.ai 커넥터예요. 범위끼리 필드를 합치지는 않아요.
+MCP의 "local 범위"는 `.claude/settings.local.json`(코딩 13의 일반 로컬 설정 파일)이 아니라 `~/.claude.json`에 저장돼요. 같은 서버 이름이 여러 범위에 있으면 Claude Code는 우선순위가 가장 높은 정의로 한 번만 연결해요. 순서는 local, project, user, 플러그인 서버, claude.ai 커넥터예요(`claude -p`, Agent SDK, VS Code 세션에서는 커넥터가 플러그인 서버보다 앞서요). 범위끼리 필드를 합치지는 않아요. 문서에는 원격 서버를 Claude Code 범위가 아니라 claude.ai 계정의 커넥터로 추가하는 `claude mcp add --web <이름> <https 주소>`도 나와요(claude.ai 로그인 필요, Pro·Max·Ultra는 v2.1.330 이상, Team·Enterprise는 v2.1.332 이상, 2026-12-07 기준). 이 튜토리얼에서는 쓰지 않아요.
 
 ## 따라 하기
 

@@ -12,12 +12,14 @@ prerequisites:
   - "Python 3.10 이상, pip install anthropic"
   - "Messages API를 한 번 이상 호출해 본 상태 (개발 1이나 개발 15가 좋아요)"
 requires: ["claude/c16-api", "dev/01-tool-use"]
-lastVerified: 2026-11-04
+lastVerified: 2026-12-07
 sources:
   - title: "Prompting best practices"
     url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
   - title: "Messages API reference (system parameter)"
     url: "https://platform.claude.com/docs/en/api/messages"
+  - title: "Mid-conversation system messages and tool changes"
+    url: "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages"
 status: published
 ---
 
@@ -27,13 +29,13 @@ import Checklist from '../../../../components/Checklist.astro';
 import PromptBox from '../../../../components/PromptBox.astro';
 
 <Summary>
-- Messages API에서 시스템 프롬프트는 최상위 `system` 매개변수예요. 문자열이거나 텍스트 블록 배열(`cache_control`을 붙일 수 있어요)이고, `system` 역할의 메시지가 아니에요.
+- Messages API에서 시스템 프롬프트는 최상위 `system` 매개변수예요. 문자열이거나 텍스트 블록 배열(`cache_control`을 붙일 수 있어요)이고, 기본 시스템 프롬프트는 여기에 넣어요. 2026-12-07에 다시 확인해 보니, 이제 문서에 **대화 중간의 `{"role": "system"}` 메시지**도 있어요. 나중 턴부터 적용할 지시를 `messages`에 덧붙이는 방식으로, 프롬프트 캐시를 깨지 않고 그 뒤 턴에서는 최상위 `system`보다 우선해요. Claude Fable 5.2/5.1/5, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.5, Haiku 5.5(Mythos 포함)에서 되고 Sonnet 5에서는 안 돼요([문서](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages)).
 - 공식 가이드의 핵심: 명확하고 직접적으로 쓰고, 규칙에 이유를 붙이고, 예시를 몇 개 보여 주고, XML 태그로 부분을 나누고, Claude에게 역할을 주세요(한 문장만으로도 달라져요).
 - 문서의 점검법: 맥락을 모르는 동료에게 프롬프트를 보여 주세요. 동료가 헷갈리면 Claude도 헷갈려요.
 - 형식은 "하지 말라"보다 "이렇게 하라"로 쓰고, 프롬프트 자체의 문체를 원하는 출력에 맞추세요.
 - 예시는 문서가 3~5개, 관련성 있고 다양하게, `<example>` 태그로 감싸라고 권해요. 아래 샘플은 짧게 하려고 1개만 써요.
 - 시스템 프롬프트를 안정적으로 유지해 맨 앞에 두면 캐싱에 좋아요([개발 19](/ko/dev/19-prompt-caching/)). JSON 모양을 강제하려면 문구만 믿지 말고 구조화 출력을 쓰세요([개발 13](/ko/dev/13-structured-outputs/)).
-- 2026-11-04에 공식 페이지 2개를 읽었어요. **API는 호출하지 못했어요**(API 키와 `anthropic` 패키지가 없었어요). 예제는 Python 문법 검사만 통과했고, 그래서 출력 결과는 싣지 않아요.
+- 2026-11-04에 공식 페이지 2개를 읽었어요(2026-12-07에 다시 읽었어요). **API는 호출하지 못했어요**(API 키와 `anthropic` 패키지가 없었어요). 예제는 Python 문법 검사만 통과했고, 그래서 출력 결과는 싣지 않아요.
 </Summary>
 
 ## 이 튜토리얼로 할 수 있게 되는 것

@@ -7,3 +7,7 @@ Fetched one page at a time with plain curl (default options, -L, no UA change).
 - Not confirmed: whether personal (non-org) accounts can save a brand kit as a reusable design system in Claude Design; color/hex export format; usage limits specific to Claude Design (not re-read); any tool checking trademark/copyright/font licenses.
 - Site's own advice (not official): 2-3 directions first, one change at a time, 3-5 colors with jobs, font license check, trademark search, print test, professional review. No contrast ratio numbers cited (not fetched).
 - Links: media/35, claude/c20, basics/09, media/40. Nothing generated or run; no screenshots. Build: npx astro build --outDir /tmp/build-d3.
+
+## 2026-12-07 재확인
+- 다시 연 출처: Claude Design 도움말(14604416), 아티팩트(17153992), Claude 변경 기록 'Claude Design has moved into Claude'(2026-12-01).
+- 변경(EN/KO): 출처에 변경 기록 추가. '독립 버전' 행에 아티팩트 유형으로 이동, 12/14 종료, 'Move to Claude'(유료 플랜 단계적 제공)·ZIP 다운로드, 채팅·댓글 미이전 추가. '내보내기' 행을 Design 도움말 기준(.zip, PDF, PPTX, Google Slides, 독립 HTML, 다른 도구로 보내기)으로 수정. 한도 미확인 문구를 '같은 사용 한도에 포함'으로 수정. 'Claude Design이 안 보여요' 해결에 독립 사이트 대신 Claude 안(Output > Design, Artifacts 탭)에서 찾으라는 안내 추가.

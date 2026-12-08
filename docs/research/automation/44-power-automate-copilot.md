@@ -18,3 +18,11 @@
 - 실제 실행: 테넌트 없음 → 직접 실행하지 않음. 한국 계정/지역에서의 실제 노출 여부 미확인.
 - `troubleshoot-in-copilot` URL은 404였음(fix-flow-failures#troubleshoot-in-copilot 사용).
 - M365 Copilot 라이선스와의 관계: 확인 못 함(본문은 별개 제품으로 소개, 관리자에게 문의하라고 안내).
+
+## 2026-12-07 재확인
+- 다시 읽음: learn.microsoft.com important-changes-coming(Power Platform 변경 예정), get-started-logic-flow, fix-flow-failures(2026-12-02 갱신), power-automate-plugin-external-tools, regions-overview(2026-12-02 갱신), licensing types.
+- **중대 변경**: Microsoft가 2026-11-30에 모든 고객 대상으로 (1) 디자이너의 Copilot(클라우드·에이전트 흐름의 Copilot 창: 채팅으로 만들기·수정·질문·식 작성·오류 해결)과 (2) "Describe it to design it"(설명으로 새 흐름 만들기)을 종료. 기존 흐름(Copilot으로 만든 것 포함)은 삭제·변경되지 않음. 대안: 디자이너에서 직접 편집, 템플릿, 식 편집기, flow checker·실행 기록, 또는 조직이 승인한 AI 도구의 Power Automate 플러그인(GitHub Copilot CLI·Claude Code).
+- 기존 출처 get-started-with-copilot, faqs-copilot은 이제 important-changes-coming 페이지로 리디렉트(curl로 확인). fix-flow-failures에서는 Troubleshoot in Copilot 내용이 사라졌고, regions-overview에서도 Copilot/MSA/cross-geo 문구가 사라짐.
+- 변경(en/ko): 튜토리얼을 종료 이후 기준으로 다시 씀. 제목 "Automate Microsoft 365 Work with Power Automate"/"Power Automate로 Microsoft 365 업무 자동화", 사이드바 "14. Power Automate", 설명·seo 필드, Summary, 종료 안내 Aside, 단계(My flows > Create from blank → 트리거 → + 작업·번개 아이콘 동적 콘텐츠 → Save·테스트 → 28-day run history → 오류 코드별 해결(Reconnect, Inputs/Outputs, Resubmit), repair tips 메일 → Turn off/Delete), 플러그인 소개 섹션(Node.js 18+, Azure CLI, /setup·/create-flow·/build-flow·/debug-flow, 꺼진 상태로 생성), 라이선스 표(Free·Premium·Trial 90일 그대로), 한도 600개 흐름. sources 교체(종료 안내·흐름 만들기·플러그인 추가, Copilot FAQ·데이터 보안 FAQ 제거). tools에서 "Copilot in Power Automate" 제거. 53편 19행 설명·링크 제목도 맞춤.
+- 미확인: Outlook 새 메일 트리거·Teams 메시지 작업의 정확한 이름(공식 예시는 X 트리거·Outlook Send an email (V2)뿐)이라 본문은 "화면 이름을 따르세요"로 둠. Power Automate 가격 미확인.
+- 소유자 판단 필요: 파일명 슬러그(44-power-automate-copilot)는 그대로 둠. 튜토리얼 범위를 이 정도로 유지할지, 플러그인 실습을 따로 둘지.

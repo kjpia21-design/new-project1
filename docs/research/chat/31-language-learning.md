@@ -28,3 +28,7 @@
 ## 재점검 (2026-10-26)
 - Claude 음성 모드(11101966): 신규 확인 — 말하는 언어는 설정 > 기능(Capabilities) > 음성(Voice) > 말하는 언어(Spoken language)이고, 안 보이면 설정 > 일반 > 음성 > 언어. 본문 표·FlowSteps에 반영. 전 플랜·베타·영어 외 언어 베타, 푸시투토크, 한도 포함, 대화 기록 저장 일치. (Fable은 음성 모드 불가 — 본문 미언급)
 - Gemini Live(15274899): Android 앱, 웹 불가, Gems 불가, 지원 언어 목록 없음 → 일치. 지원 언어(14579026): 한국어 포함. ChatGPT Voice(learn.chatgpt.com): 데스크톱 앱, Plus·Pro·Business·Edu·Enterprise, Start voice chat 일치.
+
+## 2026-12-07 재확인
+- 다시 읽음: Claude 음성 모드 11101966, claude.com/pricing, Gemini 15274899(Android, 웹 앱 불가, Practice aloud, "For now, Gems can't be used with Gemini Live"), 14579026(150개 이상 국가, Korean), 18560919(Gems→skills: 2026-11-17 읽기 전용, 12-17 삭제, 2027-03 Workspace 업무, 2027-06 교육), learn.chatgpt.com/docs/features/voice(데스크톱 앱, Plus·Pro·Business·Edu·Enterprise), chatgpt.com/pricing(Free "Limited voice chats").
+- 바뀐 것(영·한): Claude 음성 모드 페이지에 이제 "beta"는 "Support for languages other than English is in beta" 한 곳뿐. 음성 모드 자체를 베타로 적은 부분을 "모든 플랜, 영어 외 언어는 베타"로 고치고 요약 날짜를 2026-12-07로 (https://support.claude.com/en/articles/11101966-using-voice-mode). 페이지에 Apple Watch 지원 문구도 새로 있음(본문 미반영).

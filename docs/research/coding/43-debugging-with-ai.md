@@ -25,3 +25,9 @@
 - 디버깅 전용 공식 페이지(예: 오류 진단/문제 해결 문서)는 읽지 않음. `/debug` 등 별도 명령의 존재 여부는 확인하지 않음.
 - `permissions.deny`의 우회 가능한 한계 전체, 명령의 최신 버전 일치.
 - "원인을 숨기지 말라", 회귀 테스트 정의는 일반 개발 상식에 기반한 우리 조언이며 공식 문구가 아님.
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- 다시 읽음: common-workflows, best-practices, permission-modes.
+- 그대로: 오류 레시피 3단계와 팁(재현 명령·스택 트레이스·간헐/항상), "I'm seeing an error when I run npm test", plan mode on 표시.
+- 바뀐 것 없음.

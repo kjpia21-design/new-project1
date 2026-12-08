@@ -215,6 +215,8 @@ The server has the same API apart from the exceptions on the differences page. *
 
 Two details that are easy to miss: an agent with web tools listed in its toolset while the tools are off may run with no error and no tools, and under the `anthropic` provider the server asks the Claude API for server-side fallback by default, so a different Claude model can answer a request a safety classifier declined. Set `inference.model_fallback: false` to turn that off. The differences page also says git force pushes are not refused by the server, so protect branches on your Git host.
 
+Fast mode, re-checked on 2026-12-07: by default the server's model catalog lists Claude Opus 5.5, Opus 5 and Opus 4.6 as accepting fast mode (`foundry` lists only Opus 5.5; `vertex` and the `vertex-raw-predict` gateway list none). The Claude API no longer accepts fast mode on Claude Opus 4.8 (removed 2026-11-30), and on server release 0.16.0 or earlier every turn of an agent saved with fast mode on Opus 4.8 ends with an error, so upgrade the server or remove `speed` from that agent. The page also now notes that an oversized custom tool result ends the session with `session.error` even though the request returned `200`, and that the `rescheduling` status is never shown (retries appear in the event stream instead).
+
 ## A first local session (sketch, not run)
 
 The official quickstart uses Docker Compose on one machine. The docs call that stack **development only**: it serves plain HTTP and publishes port 8400 on `127.0.0.1`. For production, Anthropic recommends the release's two Helm charts (see the Kubernetes page, which I did not read).

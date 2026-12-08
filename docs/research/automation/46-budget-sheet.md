@@ -17,3 +17,9 @@
 - 한국어 UI의 버튼 이름.
 - 임시/시크릿 채팅의 서비스별 메뉴 위치는 이번에 재확인하지 않음(basics/12 참고).
 - 실제 영수증 업로드 실습: 하지 않음.
+
+## 2026-12-07 재확인
+- 다시 읽음: support.claude.com 8241126(업로드), 12111783(파일 생성), 18185620(Personal Finance).
+- 그대로: 채팅 업로드 500MB·20개·8000x8000, XLSX는 코드 실행·파일 생성 필요, 파일 생성 30MB, 메뉴 Settings > Capabilities(새 화면 이름 Create and edit files).
+- 변경(en/ko): 파일 생성 도움말에 새로 생긴 "한 채팅에서 Personal Finance 연결 계좌를 사용하면 그 채팅에서는 코드 실행·Word/Excel/PowerPoint/PDF 생성이 안 될 수 있음" 안내를 단계 본문에 추가(Personal Finance는 Pro·Max·Ultra 미국 전용 베타 — 18185620 확인). 시트 파일은 별도 채팅에서 요청하라고 안내.
+- Gemini·ChatGPT 출처는 이번에 읽지 않음.

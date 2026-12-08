@@ -68,3 +68,9 @@
 
 ## 2026-10-26 점검 반영
 - claude.com/pricing·Fable 안내(15424964)·추가 사용량(12429409) 재확인: 가격(Pro $17/$20, Max $100/$200, Team $20·$25/$100·$125, Enterprise $20) 변동 없음. 신규 반영: Enterprise 최소 20석, Free는 Sonnet·Haiku만. Fable: Free·Pro는 usage credits, Max·프리미엄 Team은 주간 한도의 50%까지(기존 서술 일치). 추가 사용량 대상은 도움말 본문상 Pro/Max 5x/Max 20x(Team 포함 서술은 Claude Code 문서 기준). "클라우드 세션 크레딧"은 두 문서 모두 언급 없음(변동 없음). 릴리스 노트 2026-10-21 Claude Duet(Pro/Max 연구 프리뷰)는 본문 미반영.
+
+## 2026-12-07 재확인
+- 다시 읽음: claude.com/pricing, Max 플랜·Team 플랜 도움말, Claude Code Pro/Max·Team/Enterprise 도움말, 사용량 한도 도움말, Extra usage 도움말, Fable 모델 도움말, Claude Code costs 문서, API credits for subscribers 문서, claude.com/changelog.
+- 가격·배수·좌석·크레딧 금액·만료 규칙(2026-12-07 이후 구매분 12개월) 변동 없음.
+- 반영: (1) 가격 페이지가 Pro와 Team 카드에 Claude Science를 표기 → 표에 추가(Team에는 Claude Design/Slides/Docs도). (2) Fable 도움말: Enterprise에서 Fable 5.2는 관리자가 켜기 전까지 꺼져 있음 → 추가. (3) API 크레딧 문서의 Console 역할은 "Admin or Billing"(Owner 없음) → 수정.
+- 미반영 참고: Fable 5.2 출시 후 한시적 추가 Fable 사용량 제공(기간·양 미공개라 본문 생략). Pro 플랜 도움말, cloud sessions·routines 문서는 이번에 다시 읽지 않음.

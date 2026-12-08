@@ -43,3 +43,9 @@
 - 변경 없음: 플랜 가격·크레딧(Pro $10 1,000+500, Pro+ $39 3,900+3,100, Max $100 10,000+10,000, Business $19, Enterprise $39), 1크레딧=$0.01, Free 코드 완성 월 2,000회, 소진 시 선택지 3가지, 매월 1일 00:00 UTC 초기화, 단축키, 맞춤 지침 경로, Claude 모델 표(Pro: Haiku·Sonnet, Pro+/Max: Opus·Fable 포함).
 - 새로 확인(미반영): Max는 auto 모델 선택 시 30% 할인(2026-10-28까지), 유료 플랜은 auto 선택 시 10% 할인, 권장 최소 클라이언트 버전(VS Code 1.120 등). 곧 끝나는 프로모션이라 본문에는 넣지 않음.
 - 여전히 확인 못 함: 한국 제공 여부·원화 가격, 한국어 UI·답변, 트러블슈팅 문서, content exclusion 사용법.
+
+## 2026-12-07 재확인
+- Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
+- 다시 읽음: plans, billing(individuals), use-plan-mode, chat-in-ide, quickstart, install-copilot-extension, add-repository-instructions, use-agent-mode.
+- 바뀐 것: 플랜 표에 'Copilot access' 행 추가(자격 있는 기업용, GitHub Enterprise Cloud 사용자 $0 / Copilot Standalone 사용자당 월 $10, 포함 크레딧 없음·첫 사용부터 과금, 기능·모델은 Enterprise와 같음). 표 기준일 2026-12-07. 근거: https://docs.github.com/en/copilot/get-started/plans
+- 그대로: Free/Student 무료, Pro $10(1,000+500), Pro+ $39(3,900+3,100), Max $100(10,000+10,000), Business $19(1,900), Enterprise $39(3,900), Free 완성 월 2,000회·Student 무제한, 매월 1일 00:00:00 UTC 초기화·이월 없음, 계획 모드(VS Code·JetBrains, Xcode·Eclipse 공개 프리뷰, Visual Studio 불가), 단축키(Ctrl+Alt+I는 퀵스타트에 있음), 모델 표(Pro: Haiku·Sonnet, Pro+·Max: Opus·Fable까지), 개인 플랜 content exclusion 없음.

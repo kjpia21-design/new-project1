@@ -9,7 +9,7 @@ category: claude
 tools: ["Claude", "Claude Code"]
 duration: "15 min"
 prerequisites: ["A Claude account (a free account works)", "A browser where you can log in to claude.ai"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-07
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
@@ -99,6 +99,7 @@ How you can use Fable models (see [C1](/claude/c01-overview/) for the model over
 - **Max, Ultra, Team Premium seats, Enterprise Premium seats**: Fable 5, 5.1, and 5.2 are included in the plan, so you can use **up to 50% of your weekly limit on Fable at no extra cost**. That 50% isn't extra capacity but a cap within the same weekly limit, and Fable uses up your limit faster than other models. After that you can keep going with usage credits or switch to another model and stay within your plan limits. The pricing page also says "Fable included, up to half your weekly limit" for Max and Ultra.
 - **Pro, Team Standard, Enterprise Standard seats**: Fable isn't included in the plan limit and can only be used with usage credits (pay as you go). The Pro card on the pricing page says "Fable, paid with usage credits."
 - **Free**: Fable isn't available.
+- **Enterprise**: Fable 5.2 stays off until an admin turns it on (per the help center article "Claude Fable models on your plan," as of 2026-12-07).
 - The Claude Code doc for Pro, Max, and Ultra says "Max and Ultra plans also have a separate weekly limit for Fable." Read it as a Fable-specific weekly limit that is shown separately from your overall weekly limit.
 
 What's shown can differ by account, so **check Settings > Usage on your screen.** Also, to use Fable in Claude Code you need v2.1.170 or later for Fable 5, v2.1.255 or later for Fable 5.1, and v2.1.321 or later for Fable 5.2. (The Claude Code Model configuration doc says Fable 5.1 needs v2.1.257 or later. As of 2026-11-16 the two docs still disagree on that number, so if you don't see it, update to the latest version.)
@@ -193,10 +194,10 @@ I plan to use Claude for [document summaries / writing / coding / my kind of wor
 | Plan | Price and usage | Main included features | Claude Code and cloud sessions |
 | --- | --- | --- | --- |
 | **Free** | $0<br />Specific limit numbers not published | Chat on web, desktop, and mobile; web search; file creation and code execution; memory; Artifacts; Claude Design/Slides/Docs; up to 5 Projects. Only Sonnet and Haiku models (per the pricing page) | No Claude Code<br />Cloud sessions not applicable |
-| **Pro** | $17/month billed annually ($200 upfront), $20/month billed monthly<br />More usage than Free (every 5 hours and every week, per the pricing page) | Claude Code, unlimited Projects, more models such as Opus, Claude in Chrome, Microsoft 365 integration, task handoff and scheduling, usage credits available | Includes Claude Code<br />Cloud sessions available |
+| **Pro** | $17/month billed annually ($200 upfront), $20/month billed monthly<br />More usage than Free (every 5 hours and every week, per the pricing page) | Claude Code, unlimited Projects, more models such as Opus, Claude in Chrome, Microsoft 365 integration, task handoff and scheduling, Claude Science (listed on the pricing page as of 2026-12-07), usage credits available | Includes Claude Code<br />Cloud sessions available |
 | **Max** | $100/month (monthly billing)<br />5x Pro for both the 5-hour limit and the weekly limit | Fable included (up to 50% of the weekly limit), $100/month in Claude Platform API credits, early access to new features, priority access at busy times | Includes Claude Code<br />Cloud sessions available |
 | **Ultra** | $200/month (monthly billing)<br />10x Pro weekly usage; no 5-hour limit for verified accounts | Everything in Max, plus Fable included (up to 50% of the weekly limit) and $200/month in Claude Platform API credits | Includes Claude Code<br />Cloud sessions available |
-| **Team** (2 to 150 people, minimum 2) | Standard seat: $20/month billed annually, $25/month billed monthly<br />Premium seat: $100/month billed annually, $125/month billed monthly<br />Per session, Standard is 1.25x Pro and Premium is 6.25x Pro (per-member limits) | Cowork, Projects, central billing, SSO, admin connector controls, no model training on content by default, monthly pooled API credits (up to $500/month) | Includes Claude Code<br />Cloud sessions available |
+| **Team** (2 to 150 people, minimum 2) | Standard seat: $20/month billed annually, $25/month billed monthly<br />Premium seat: $100/month billed annually, $125/month billed monthly<br />Per session, Standard is 1.25x Pro and Premium is 6.25x Pro (per-member limits) | Cowork, Projects, Claude Design/Slides/Docs and Claude Science (per the pricing page, as of 2026-12-07), central billing, SSO, admin connector controls, no model training on content by default, monthly pooled API credits (up to $500/month) | Includes Claude Code<br />Cloud sessions available |
 | **Enterprise** | $20/seat/month billed annually (minimum 20 seats) + usage billed at API rates<br />No fixed multiplier (usage-based) | Spend limits, role-based access, SCIM, audit logs, Compliance API, custom data retention, IP allowlisting, HIPAA readiness | Claude Code depends on seat type (Premium or Chat + Claude Code seats)<br />Cloud sessions available on the same seat types |
 
 - Enterprise can be started self-serve or through sales. Usage-based Enterprise (including self-serve) has no per-seat usage limit and is billed at API rates. Older Enterprise has Chat + Claude Code seats and Premium seats.
@@ -218,7 +219,7 @@ Since 2026-10-07, Max and Team plans (and the new Ultra plan) include monthly AP
 | Team Premium seat | $100 per seat |
 
 - On Team, all seats' credits are pooled into one balance, capped at $500 per month.
-- Required permissions: for Max and Ultra, the subscriber themselves; for Team, the Primary Owner or Owner; and in the Console organization, one of Owner, Admin, or Billing.
+- Required permissions: for Max and Ultra, the subscriber themselves; for Team, the Primary Owner or Owner; and in the Console organization, Admin or Billing (per the official API credits doc, as of 2026-12-07).
 - New subscribers can receive them after 7 days. Free, Pro, and Enterprise are not eligible (official API credits doc: Max, Ultra, Team).
 - One plan can be linked to only one Console organization, and you can't change it yourself (contact support). Choose the organization where you plan to use the credits.
 - These credits can be used for the Claude API, Managed Agents, the Agent SDK, and the Playground, but not for Claude Code, extra usage in the apps, or AWS, Bedrock, Google Cloud, or Foundry. They refresh every billing cycle, and unused credits don't roll over. Credits don't change your Claude or Claude Code usage limits.

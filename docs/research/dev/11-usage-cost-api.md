@@ -35,3 +35,9 @@ curl로 한 페이지씩 열었다 (platform.claude.com/docs/en/... 의 `.md` �
 
 ## 다른 편과의 관계 (내 범위 밖, 보고용)
 - dev/02는 조직 사용량을 "`usage_report/messages`와 `cost_report`" 레거시 엔드포인트로 안내함. 현재도 유효하지만 분석 API(dev/11)가 권장이므로 02에 dev/11 링크와 레거시 표기를 추가하면 좋음.
+
+## 2026-12-07 재확인
+- 다시 읽은 페이지: usage-cost-analytics-api, usage-cost-api(legacy), admin-api-keys, release notes, analytics-api.
+- 미확인 해소: Analytics APIs 페이지의 "Working with the API"에 Claude Enterprise Analytics API 조직 단위 기본 **분당 60회** 제한이 있고, Usage and Cost Analytics API 페이지(Enterprise 마이그레이션 절)가 그 조직 단위 제한이 이어진다고 적음. Console 조직 수치는 여전히 미확인. 본문 문단 수정(영/한).
+- 변경: Admin keys 페이지 경로가 `platform.claude.com/keys/admin-keys`로 바뀜(링크 수정).
+- 참고: 2026-11-30 `GET /v1/organizations/analytics/projects`(새 프로젝트 경험, Enterprise Analytics API)는 이 편 범위(토큰·비용) 밖이라 본문에 넣지 않음. lastVerified 2026-12-07.

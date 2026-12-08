@@ -66,3 +66,9 @@ Aside: "확인 중인 튜토리얼" 제거, 대신 "ChatGPT·Adobe 부분은 원
 
 ## 재확인 2026-10-26
 - Gemini 이미지 도움말(14286560), 웹 앱 제공 국가(13575153), 소개 페이지, Google 검증 블로그, ChatGPT 이미지·Pricing 문서(Free $0/Go $8/Plus $20), OpenAI provenance 문서, 한국 App Store(Go ₩13,000, Plus ₩29,000)를 다시 열어 본문과 일치함을 확인. 변경 없음. 도움말에 Nano Banana 2 Lite(Flash-Lite 선택 시) 설명이 추가되어 있음(본문 영향 없음). openai.com·adobe.com 3건은 여전히 미확인.
+
+## 2026-12-07 재확인
+- 다시 연 출처: Gemini 이미지 도움말(14286560), 웹 앱 언어·국가(13575153, 70개+ 언어·230개+ 국가, 한국 포함), 소개 페이지(Nano Banana 2 무료, 2.1은 Google AI 요금제), learn.chatgpt.com image-generation·pricing(Free $0/Go $8/Plus $20), developers.openai.com content-provenance, 한국 App Store(Go ₩13,000, Plus ₩29,000).
+- 변경: 도움말에서 요금제별 다운로드 해상도(2K/1K) 문구가 사라짐 → 7단계 문장 수정(EN/KO). 모델은 Nano Banana Lite/2/Pro 그대로.
+- 참고(본문 미반영): learn.chatgpt.com 문서가 'ChatGPT Work and Codex' 공용 문서로 바뀌어 이미지 생성이 gpt-image-2·Codex 사용 한도 기준으로 설명되고, Pricing FAQ에 'Image generation isn't available on the Free plan'이 있음. 적용 범위(일반 ChatGPT 채팅인지)가 불분명해 본문에 넣지 않음.
+- 미확인: openai.com 정책·약관, adobe.com, blog.google 검증글(재열람 안 함).
