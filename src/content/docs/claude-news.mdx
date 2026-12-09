@@ -7,7 +7,7 @@ import NewsItem from '../../components/NewsItem.astro';
 
 This collects Claude updates from Anthropic's official channels, newest first. We picked only what matters to people who actually use Claude, such as model releases, pricing, and new features in Claude Code and the app, and left out minor bug fixes. We keep checking the official channels and updating this page.
 
-**Last updated: 2026-12-09**
+**Last updated: 2026-12-10**
 
 See also: [This week in AI](/weekly/), a weekly summary across all tools with what to do about each change.
 
@@ -20,6 +20,22 @@ See also: [This week in AI](/weekly/), a weekly summary across all tools with wh
 - [Anthropic News](https://www.anthropic.com/news): policy, partnerships, model announcements
 
 ## December 2026
+
+<NewsItem date="Dec 9" channel="Claude app" href="https://claude.com/changelog/microsoft-365-write-tools-turning-on" tutorial="/claude/c07-connectors/" tutorialLabel="C7 Connectors">
+If your Team or Enterprise organization first added the **Microsoft 365 connector before November 9**, its write tools, which were off by default, start turning on gradually from December 9. Tools that no admin has blocked turn on set to **Always ask**, so Claude asks before using them. Blocked tools and connectors stay blocked, but a tool someone set to **Always allow** can run without asking, including in Automatically approve mode and some scheduled tasks. What to do: admins can review the write tools under Connectors settings and block any they don't want; changes apply immediately.
+</NewsItem>
+
+<NewsItem date="Dec 9" channel="Claude app" href="https://claude.com/changelog/explore-is-now-in-beta" tutorial="/claude/c06-artifacts/" tutorialLabel="C6 Artifacts">
+**Explore** is in beta on the web and desktop for eligible Team and Enterprise plans. At claude.ai/explore you can find artifacts your coworkers shared, such as dashboards and calculators, and use one as is or make a private copy to edit with Claude. It's on by default on Team; on Enterprise an Owner has to turn it on in Organization settings. An artifact appears there when it's shared with your company and **Show on Explore** stays on. Note that a coworker's copy of your artifact may include its files and any saved data that coworker can access.
+</NewsItem>
+
+<NewsItem date="Dec 9" channel="Claude app" href="https://claude.com/changelog/security-center-is-generally-available" tutorial="/claude/c29-team-admin-basics/" tutorialLabel="C29 Team admin basics">
+For Enterprise admins: the **Security Center** is out of beta. Under Organization settings > Security posture it shows your chat, Cowork and Claude Code security settings on one page with recommended values; besides Owners and the Primary Owner, members whose custom role includes Security posture access can now open it. It is guidance, not a compliance certification, and it is off by default for HIPAA-ready organizations. The same day, Unified Claude started supporting customer-managed encryption keys (CMEK) for eligible Enterprise organizations, with some features turned off or changed ([what CMEK covers](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise)), and an IP allowlist API for Enterprise and Console organizations launched in beta ([IP allowlist API](https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api)).
+</NewsItem>
+
+<NewsItem date="Dec 9" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/dev/01-tool-use/" tutorialLabel="01. Tool use">
+**Async tools** launched on the Messages API: your app can answer a slow tool call right away with a `tool_result` whose `status` is `"running"` and send the real result later, while Claude keeps working; declare the new wait tool in `tools` so Claude has something to call when it has nothing else to do. Check [which platforms and models support it](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools#availability-feature-support), and update your SDK for the types. Claude Managed Agents also got async tools in beta (`async_tools` set to `{"type": "enabled"}` when you create a session), permission policies for custom tools (`auto` or `always_ask`; responses now show `always_allow` on custom tools without a policy, so update `ant` before your next `ant apply`), and a way to pause a self-hosted agent.
+</NewsItem>
 
 <NewsItem date="Dec 8" channel="Claude app" href="https://claude.com/changelog/claude-tag-in-slack-is-generally-available" tutorial="/claude/c28-claude-tag/" tutorialLabel="C28 Claude Tag in Slack">
 Claude Tag in Slack is out of public beta and generally available on Team and Enterprise plans (not on individual plans). Someone in a channel Claude has been added to tags `@Claude` with a request, and Claude posts a checklist in the thread, keeps it updated and shares the result there. An Owner sets it up once at Organization settings > Claude Tag. A day earlier (December 7), admins also got a **Read-only** option per GitHub repository under Organization settings > Claude Tag > Claude's access, so a support or sales channel can ask how the code works without Claude being able to push changes or open pull requests ([read-only GitHub access](https://claude.com/changelog/claude-tag-read-only-github-access)).
