@@ -7,7 +7,7 @@ import NewsItem from '../../../components/NewsItem.astro';
 
 Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 모았어요. 모델 출시, 가격, Claude Code와 앱의 새 기능처럼 실제로 쓰는 분에게 의미 있는 것만 골랐고, 사소한 버그 수정은 뺐어요. 공식 채널을 점검해 계속 갱신해요.
 
-**마지막 업데이트: 2026-12-10**
+**마지막 업데이트: 2026-12-11**
 
 함께 보기: [이번 주 AI 변경점](/ko/weekly/), 모든 도구의 변화를 매주 정리하고 할 일을 알려 줘요.
 
@@ -20,6 +20,22 @@ Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 �
 - [Anthropic 뉴스](https://www.anthropic.com/news): 정책, 파트너십, 모델 발표
 
 ## 2026년 12월
+
+<NewsItem date="12월 10일" channel="Claude 앱" href="https://claude.com/changelog/claude-duet-out-of-research-preview" tutorial="/ko/agents/13-claude-agent-lineup/" tutorialLabel="에이전트 13. Claude 에이전트 라인업">
+이메일·캘린더 같은 연결된 도구를 먼저 살펴보는 에이전트 **Claude Duet**이 리서치 프리뷰를 마쳤고, 이제 대기자 명단 없이 쓸 수 있어요. Pro·Max·Ultra·Team 플랜에서 iOS·Android·Mac·웹으로 쓸 수 있어요. Team 플랜은 2026년 12월 17일에 켜지고, Owner가 더 일찍 켜거나 꺼 둘 수 있어요. EEA·영국·스위스에서는 아직 쓸 수 없어요. 할 일: 원하지 않는 Team Owner는 12월 17일 전에 꺼 두세요. 써 보려면 [시작 안내](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)부터 보세요.
+</NewsItem>
+
+<NewsItem date="12월 10일" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/ko/coding/40-settings-permissions/" tutorialLabel="40. 설정과 권한">
+2.1.345 버전(12월 10일). 알아 둘 변화: 이제 Claude가 Explore·Plan 에이전트를 쓸지 스스로 정하고, 접근 방법이 분명하지 않을 때만 계획 모드를 제안해요. Claude가 질문한 뒤에는 같은 답변에서 계획해 둔 다른 작업이 실행되지 않고, 답을 듣고 다시 정해요. `/release-notes`는 `/changelog`로 바뀌었고(예전 이름도 동작), `claude login`/`claude logout`은 `claude auth login`/`claude auth logout`을 안내해요. 구독자에게는 빠른 모드(fast mode)가 추가 사용량을 쓴다는 안내가 나오고, 안전장치가 암호 해독으로 판단한 메시지는 Fable 5.2 → Fable 5.1, Opus 5.5 → Opus 5로 자동 전환돼요. 자동 모드 사용자는 샌드박스 Bash 명령도 다른 명령처럼 검사받고(`sandbox.autoAllowBashIfSandboxed`로 더는 자동 승인되지 않음), 스킬·명령·에이전트의 훅이 내린 승인은 무시된다는 점을 알아 두세요. 실패하거나 멈춘 워크플로는 `/workflows`에서 `p`로 이어서 실행할 수 있어요. Node.js 18·20에서 `npm install`이 6월의 옛 버전을 설치하던 문제 등 버그도 많이 고쳤어요.
+</NewsItem>
+
+<NewsItem date="12월 10일" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/ko/claude/c29-team-admin-basics/" tutorialLabel="C29 팀 관리 기초">
+Enterprise 관리자용: 조직의 사용량과 비용을 분류하는 **프로젝트 태그**를 다루는 Admin API가 베타로 나왔어요. 태그 키 목록을 보고, 값을 추가하고, 내 시스템에서 claude.ai 프로젝트에 태그를 붙일 수 있어요([프로젝트 태그](https://platform.claude.com/docs/en/manage-claude/project-tags)). 또 API가 Message Batch의 요청마다 OpenTelemetry span을 보내므로 큰 배치에서는 많아질 수 있어요. 끄려면 sampled 플래그를 끈 `traceparent` 헤더를 보내세요.
+</NewsItem>
+
+<NewsItem date="12월 9일" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/ko/coding/40-settings-permissions/" tutorialLabel="40. 설정과 권한">
+2.1.341 버전(12월 9일). 샌드박스 명령이 저장된 SSH·클라우드 등의 로그인 정보를 기본으로 읽지 않아요. 하나만 허용하려면 `sandbox.filesystem.allowRead`, 모두 허용하려면 `sandbox.credentials.preset`을 `"none"`으로 설정하세요. `claude -p`는 다른 계정이나 API 키의 세션을 이어가기 전에 멈춰요(순차 적용, `--allow-account-switch`로 계속 가능). 신뢰하지 않은 저장소의 워크트리를 쓰기 전에 묻고, 조직이 제한한 커넥터 도구는 쓸 때마다 묻고, 대화상자의 키 안내가 소문자로 바뀌었어요(예전 문구를 찾는 스크립트는 고쳐 주세요). 압축(compaction)이 빨라졌고, 짧게 쓰는 토큰이 필요한 게이트웨이를 위해 HTTP 헤더를 붙이는 `customHeadersHelper` 설정이 생겼어요.
+</NewsItem>
 
 <NewsItem date="12월 9일" channel="Claude 앱" href="https://claude.com/changelog/microsoft-365-write-tools-turning-on" tutorial="/ko/claude/c07-connectors/" tutorialLabel="C7 커넥터">
 Team·Enterprise 조직에서 **11월 9일 이전에 Microsoft 365 커넥터를 처음 추가했다면**, 기본으로 꺼져 있던 쓰기 도구가 12월 9일부터 순차적으로 켜져요. 관리자가 막지 않은 도구는 **Always ask**(항상 묻기)로 켜지기 때문에 Claude가 쓰기 전에 먼저 물어봐요. 막아 둔 도구와 커넥터는 그대로 막혀 있지만, 누군가 **Always allow**(항상 허용)로 둔 도구는 Automatically approve 모드와 일부 예약 작업에서도 묻지 않고 실행될 수 있어요. 할 일: 관리자는 Connectors 설정에서 쓰기 도구를 살펴보고 원하지 않는 도구를 막으세요. 변경은 바로 적용돼요.

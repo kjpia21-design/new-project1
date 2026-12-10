@@ -7,7 +7,7 @@ import NewsItem from '../../components/NewsItem.astro';
 
 This collects Claude updates from Anthropic's official channels, newest first. We picked only what matters to people who actually use Claude, such as model releases, pricing, and new features in Claude Code and the app, and left out minor bug fixes. We keep checking the official channels and updating this page.
 
-**Last updated: 2026-12-10**
+**Last updated: 2026-12-11**
 
 See also: [This week in AI](/weekly/), a weekly summary across all tools with what to do about each change.
 
@@ -20,6 +20,22 @@ See also: [This week in AI](/weekly/), a weekly summary across all tools with wh
 - [Anthropic News](https://www.anthropic.com/news): policy, partnerships, model announcements
 
 ## December 2026
+
+<NewsItem date="Dec 10" channel="Claude app" href="https://claude.com/changelog/claude-duet-out-of-research-preview" tutorial="/agents/13-claude-agent-lineup/" tutorialLabel="Agents 13. Claude agent lineup">
+**Claude Duet**, the proactive agent that checks your connected tools such as email and calendar, is out of research preview and no longer has a waitlist. It's available on Pro, Max, Ultra and Team plans, on iOS, Android, Mac and the web. On Team plans it turns on on December 17, 2026, and Owners can turn it on sooner or keep it off. It isn't available in the EEA, the UK or Switzerland yet. What to do: Team Owners who don't want it should turn it off before December 17; everyone else can start from the [getting started guide](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet).
+</NewsItem>
+
+<NewsItem date="Dec 10" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/coding/40-settings-permissions/" tutorialLabel="40. Settings and permissions">
+Version 2.1.345 (December 10). Changes to know: Claude now decides on its own whether to use the Explore and Plan agents, and suggests plan mode only when the right approach is unclear; after Claude asks you a question, the other actions it had planned in that reply no longer run; `/release-notes` is now `/changelog` (the old name still works); `claude login`/`claude logout` now point you to `claude auth login`/`claude auth logout`; subscribers see a notice that fast mode draws from usage credits; and messages that safeguards flag as cryptanalysis switch automatically from Fable 5.2 to Fable 5.1 and from Opus 5.5 to Opus 5. For auto mode users: sandboxed Bash commands are checked like any other (`sandbox.autoAllowBashIfSandboxed` no longer approves them), and approvals from hooks in skills, commands and agents are ignored. You can also resume failed or stopped workflows with `p` in `/workflows`. Many bugs are fixed, including `npm install` on Node.js 18 and 20 installing an old June version.
+</NewsItem>
+
+<NewsItem date="Dec 10" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/claude/c29-team-admin-basics/" tutorialLabel="C29 Team admin basics">
+For Enterprise admins: an Admin API for **project tags**, which classify your organization's usage and cost, is in beta. You can list tag keys, add values and set tags on claude.ai projects from your own systems ([project tags](https://platform.claude.com/docs/en/manage-claude/project-tags)). Also, the API now emits OpenTelemetry spans for each request in a Message Batch, which can be many for a large batch; turn them off with a `traceparent` header whose sampled flag is off.
+</NewsItem>
+
+<NewsItem date="Dec 9" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/coding/40-settings-permissions/" tutorialLabel="40. Settings and permissions">
+Version 2.1.341 (December 9). Sandboxed commands no longer read saved SSH, cloud and similar logins by default; allow one with `sandbox.filesystem.allowRead`, or all with `sandbox.credentials.preset` set to `"none"`. `claude -p` now stops before continuing another account's or API key's session (rolling out; `--allow-account-switch` lets it continue). Claude asks before using a worktree of a repository you haven't trusted, connector tools your organization limits now ask before every use, and key hints in dialogs are lower case (update scripts that look for the old text). Compaction is faster, and a new `customHeadersHelper` setting adds HTTP headers for gateways that need short-lived tokens.
+</NewsItem>
 
 <NewsItem date="Dec 9" channel="Claude app" href="https://claude.com/changelog/microsoft-365-write-tools-turning-on" tutorial="/claude/c07-connectors/" tutorialLabel="C7 Connectors">
 If your Team or Enterprise organization first added the **Microsoft 365 connector before November 9**, its write tools, which were off by default, start turning on gradually from December 9. Tools that no admin has blocked turn on set to **Always ask**, so Claude asks before using them. Blocked tools and connectors stay blocked, but a tool someone set to **Always allow** can run without asking, including in Automatically approve mode and some scheduled tasks. What to do: admins can review the write tools under Connectors settings and block any they don't want; changes apply immediately.
