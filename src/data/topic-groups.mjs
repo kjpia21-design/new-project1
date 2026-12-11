@@ -19,7 +19,7 @@ export const claudeGroups = [
   },
   {
     id: 'agents', en: 'Agents & automation', ko: '에이전트·자동화',
-    slugs: ['c11-chrome-computer-use', 'c17-workday-workflow', 'c18-automate-recurring', 'c19-cowork', 'c28-claude-tag', 'c30-claude-meetings', 'c31-computer-use-team'],
+    slugs: ['c11-chrome-computer-use', 'c17-workday-workflow', 'c18-automate-recurring', 'c19-cowork', 'c28-claude-tag', 'c30-claude-meetings', 'c31-computer-use-team', 'c34-claude-duet'],
   },
   {
     id: 'code', en: 'Claude Code & API', ko: 'Claude Code·API',
