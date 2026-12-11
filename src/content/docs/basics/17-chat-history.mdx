@@ -1,6 +1,6 @@
 ---
 title: "Find, Organize and Export Your AI Chat History"
-description: "Where to search, rename, delete and download your past chats in Claude and Gemini, and what I could not confirm for ChatGPT"
+description: "Where to search, rename, delete and download your past chats in Claude, Gemini and ChatGPT"
 seoTitle: "Find and Export Your AI Chat History"
 sidebar:
   label: "17. Chat history"
@@ -10,7 +10,7 @@ status: published
 tools: ["Claude", "ChatGPT", "Gemini"]
 duration: "15 min"
 prerequisites: ["An account with at least one of Claude, ChatGPT, or Gemini"]
-lastVerified: 2026-12-01
+lastVerified: 2026-12-07
 sources:
   - title: "Claude Help Center: Use Claude's chat search and memory to build on previous context"
     url: "https://support.claude.com/en/articles/11817273"
@@ -26,6 +26,12 @@ sources:
     url: "https://learn.chatgpt.com/llms-full.txt"
   - title: "About the transition from Gems to skills (Gemini Apps Help)"
     url: "https://support.google.com/gemini/answer/18560919?hl=en"
+  - title: "OpenAI Help Center: Finding your chats, projects, and files in ChatGPT"
+    url: "https://help.openai.com/en/articles/10056348-finding-your-chats-projects-and-files-in-chatgpt"
+  - title: "OpenAI Help Center: Deleting and archiving chats in ChatGPT"
+    url: "https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt"
+  - title: "OpenAI Help Center: Exporting your ChatGPT history and data"
+    url: "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data"
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -38,7 +44,7 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 - Past chats are easy to lose. **Give important ones a clear name**, and when you need one back, search for it.
 - **Claude** can search your past chats if you ask (paid plans). You can rename, delete, and export (Settings > Privacy > Export data, on the web or desktop app). **Gemini** keeps chats in Gemini Apps Activity, which you can review and delete, and you can download them with Google Takeout.
 - **Export is a copy, not a deletion.** Deleting is a separate step.
-- I could **not confirm** ChatGPT's search, delete, and export steps in official pages I can open. Check Settings > Data controls in the app.
+- **ChatGPT** has Search in the sidebar, deletes a chat from its "•••" menu, and exports from Settings > Data controls > Export data. Deleted chats can't be restored.
 - Exported files contain your personal chats. Store them somewhere private.
 </Summary>
 
@@ -58,17 +64,17 @@ This is the practical follow-up to [tutorial 12](/basics/12-privacy-settings/), 
 | **Export** | A downloadable copy of your data. The original stays in your account. |
 | **Activity (Gemini)** | Google's name for the record of your Gemini chats, shown in My Activity. |
 
-What the official pages say (as of 2026-11-02, personal accounts; your plan and region may differ):
+What the official pages say (as of 2026-11-02; ChatGPT column as of 2026-12-07; personal accounts; your plan and region may differ):
 
 | | Claude | Gemini | ChatGPT |
 | --- | --- | --- | --- |
-| **Find** | Ask Claude to search past chats (Pro, Max, Ultra, Team, Enterprise) | Gemini Apps Activity (Settings & help > Activity) | Not confirmed |
+| **Find** | Ask Claude to search past chats (Pro, Max, Ultra, Team, Enterprise) | Gemini Apps Activity (Settings & help > Activity) | Search in the sidebar (all plans; Ctrl+K / Cmd+K on the web) |
 | **Rename** | Yes: "⋮" menu > Rename | Not confirmed | Not confirmed |
-| **Delete** | Yes, one or many | Yes, by time range or item | Not confirmed |
-| **Export** | Settings > Privacy > Export data | Google Takeout | Not confirmed |
+| **Delete** | Yes, one or many | Yes, by time range or item | Yes: "•••" > Delete, or Settings > Data controls > Delete all |
+| **Export** | Settings > Privacy > Export data | Google Takeout | Settings > Data controls > Export data > Export |
 
 <Aside type="caution" title="What I could not confirm">
-OpenAI's help pages (help.openai.com) were not accessible here, and the ChatGPT docs I could open (learn.chatgpt.com) did not describe consumer chat search, delete, or export steps. I also did not find an official description of a keyword search box inside Claude or Gemini. If you see a search field in the app, use it, but treat this page as silent on it.
+The OpenAI help pages I read do not describe renaming a ChatGPT chat. I also did not find an official description of a keyword search box inside Claude or Gemini. If you see a search field in the app, use it, but treat this page as silent on it.
 </Aside>
 
 ## Step-by-step guide
@@ -119,9 +125,14 @@ OpenAI's help pages (help.openai.com) were not accessible here, and the ChatGPT 
 
    Go to takeout.google.com, deselect everything, then tick "My Activity" and choose "Gemini Apps" (tick "Gemini" too if you want your Gems). Choose a delivery method (email link, Drive, Dropbox, OneDrive, or Box), export once or on a schedule, and a file type (.zip or .tgz). It can take a few hours to a few days. The email link is active for 7 days. Downloading does not delete anything from Google. Google says Gems are being replaced by skills in Gemini Apps: for personal Google Accounts (18+), Gems became read-only on November 17, 2026 and are scheduled to be removed on December 17, 2026; work accounts follow in March 2027 and education accounts in June 2027 (as of 2026-12-01; [official page](https://support.google.com/gemini/answer/18560919?hl=en)).
 
-6. **ChatGPT: check the app yourself**
+6. **ChatGPT: search, delete, and export**
 
-   I could not confirm the steps in official pages. Open Settings > Data controls in the app, and read each option on screen. The docs I could open do list a "New temporary chat" shortcut (Ctrl+Shift+N on Windows, Command+Shift+N on Mac) for one-off chats.
+   - **Find**: open **Search** from the sidebar (on the web, Ctrl+K on Windows or Cmd+K on macOS) and type words from the chat. Regular and archived chats appear in results; deleted chats do not.
+   - **Delete one chat**: on the web, open the "•••" menu for the chat in the sidebar, select **Delete**, then **Delete chat**. On iOS and Android, press and hold the chat title in the sidebar and select **Delete**. Deleted chats are removed from your account view immediately, scheduled for permanent deletion within 30 days (with exceptions for security or legal obligations), and cannot be restored.
+   - **Delete all**: Settings > **Data controls** > **Delete all** (iOS: Delete all chats; Android: Clear chat history).
+   - **Export**: on the web, Settings > **Data controls** > under Export data, **Export** > **Confirm export**. You get an email or SMS when it's ready (up to 7 days), and the **Download data export** link expires 24 hours after you receive it. Not available for Business, Enterprise, or ChatGPT for Healthcare workspaces.
+
+   The docs I could open (learn.chatgpt.com) also list a "New temporary chat" shortcut (Ctrl+Shift+N on Windows, Command+Shift+N on Mac) for one-off chats.
 
 </Steps>
 
@@ -170,6 +181,7 @@ Keeping a good history is mostly a naming habit. Rename a chat as soon as it bec
 
 ## What to read next
 
+- [24. Export and tidy up your AI chat history](/basics/24-export-ai-history/) — A year-end export routine for ChatGPT, Claude, and Gemini
 - [12. Turn off AI training on your chats](/basics/12-privacy-settings/) — Training settings and temporary chats
 - [5. Using AI while protecting personal and company information](/basics/05-privacy-safety/) — What not to paste
 - [C9. Memory and personal settings](/claude/c09-memory-settings/) — Claude memory

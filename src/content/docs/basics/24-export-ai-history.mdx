@@ -1,0 +1,215 @@
+---
+title: "Export and Tidy Up Your AI Chat History: ChatGPT, Claude, Gemini"
+description: "A year-end routine for the AI services you used: how to download your chats from ChatGPT, Claude and Gemini, check deletion, retention and training settings, and keep the export file safe"
+seoTitle: "Export ChatGPT, Claude and Gemini Chat History"
+seoDescription: "How to export your chat history from ChatGPT, Claude and Gemini, how long it takes, what file you get, and how deletion and training settings work, as of 2026-12-07."
+sidebar:
+  label: "24. Export AI chat history"
+level: beginner
+category: basics
+requires: ["basics/21-switching-ai-services"]
+status: published
+tools: ["ChatGPT", "Claude", "Gemini"]
+duration: "30 min (plus waiting for the export)"
+prerequisites: ["An account with at least one of ChatGPT, Claude or Gemini", "Access to the email inbox (or phone number) on that account", "A computer for Claude's export (the iOS and Android apps cannot start one)"]
+lastVerified: 2026-12-07
+sources:
+  - title: "OpenAI Help Center: Exporting your ChatGPT history and data"
+    url: "https://help.openai.com/en/articles/7260999-how-do-i-export-my-chatgpt-history-and-data"
+  - title: "OpenAI Help Center: Data controls in ChatGPT"
+    url: "https://help.openai.com/en/articles/7730893-data-controls-faq"
+  - title: "OpenAI Help Center: Deleting and archiving chats in ChatGPT"
+    url: "https://help.openai.com/en/articles/8809935-how-to-delete-and-archive-chats-in-chatgpt"
+  - title: "Claude Help Center: Export your Claude data"
+    url: "https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data"
+  - title: "Claude Help Center: Delete or rename a conversation"
+    url: "https://support.claude.com/en/articles/8230524-how-can-i-delete-or-rename-a-conversation"
+  - title: "Anthropic Privacy Center: How long do you store my data?"
+    url: "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data"
+  - title: "Anthropic Privacy Center: How do I change my model improvement privacy settings?"
+    url: "https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings"
+  - title: "Gemini Apps Help: Download your Gemini Apps data"
+    url: "https://support.google.com/gemini/answer/16920332"
+  - title: "Gemini Apps Help: Manage & delete your history in Gemini Apps"
+    url: "https://support.google.com/gemini/answer/13278892"
+  - title: "Gemini Apps Privacy Hub"
+    url: "https://support.google.com/gemini/answer/13594961"
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../components/Summary.astro';
+import Checklist from '../../../components/Checklist.astro';
+import PromptBox from '../../../components/PromptBox.astro';
+
+<Summary>
+- The year-end routine is **export first, then tidy up**. An export is a copy: nothing is deleted from your account.
+- **ChatGPT**: Settings > Data controls > Export data. A ZIP arrives by email or SMS within up to 7 days; the link expires 24 hours after you receive it.
+- **Claude**: Settings > Privacy > Export data, on the web or Claude Desktop only. The emailed link expires 24 hours after it is created and may work only once.
+- **Gemini**: Google Takeout (takeout.google.com), choosing "Gemini Apps" under My Activity. Usually the same day, sometimes a few days; the email link is active for 7 days.
+- Deleting a chat removes it from your list right away; ChatGPT and Claude say it is deleted from their systems within 30 days. Gemini history is auto-deleted after 18 months by default. Training settings are separate from deletion.
+- An export holds your private conversations. Store it like a bank statement, not in a shared folder.
+- Details are from the official pages in Sources, as of 2026-12-07. Menus change, so follow the names on your screen if they differ.
+</Summary>
+
+## What you'll be able to do after this tutorial
+
+- Request and download an export from ChatGPT, Claude and Gemini.
+- Know what file you get and how long you have to download it.
+- Check deletion, retention and training settings before you clean up.
+- Keep the downloaded file somewhere safe, and delete it when you no longer need it.
+
+## Concepts to know first
+
+This page is about **taking a copy out and tidying up**. If you are moving to a different AI service and want to bring your memory or chats along, see [21. Switching AI services](/basics/21-switching-ai-services/). For finding and renaming chats inside one service, see [17. Chat history](/basics/17-chat-history/).
+
+| Term | Plain meaning |
+| --- | --- |
+| **Export** | A downloadable copy of your data. The original stays in your account. |
+| **Retention** | How long the company keeps your data, including after you delete it. |
+| **Training setting** | Whether the company may use your chats to improve its AI models. Turning it off does not delete anything. |
+| **Archive** | (ChatGPT) Hide a chat from the sidebar without deleting it. |
+
+### The three services at a glance (as of 2026-12-07)
+
+| | ChatGPT | Claude | Gemini |
+| --- | --- | --- | --- |
+| **Where to start** | Settings > Data controls > Export data (web, iOS, Android) | Settings > Privacy > Export data (web or Claude Desktop only) | takeout.google.com > My Activity > Gemini Apps |
+| **What you get** | ZIP with an export viewer (`index.html`), chats as JSON, other data that may be CSV or other formats | ZIP file(s); the format of the files inside is not stated | `.zip` or `.tgz` (you choose); the format of the files inside is not stated |
+| **How long it takes** | Up to 7 days | "A small delay" | A few hours to a few days, most people the same day |
+| **Download link** | Expires 24 hours after you receive it | Expires 24 hours after it is created, may work only once | Email link active for 7 days (or delivered to Drive, Dropbox, OneDrive, Box) |
+| **Not included / limits** | Not available for Business, Enterprise or ChatGPT for Healthcare workspaces | Original uploaded files are not included; artifacts appear as links | Gems are a separate "Gemini" checkbox |
+| **After you delete a chat** | Gone from your view now, permanently deleted within 30 days (with exceptions) | Gone from history now, deleted from back-end storage within 30 days | Removal starts immediately; reviewed chats are kept up to 3 years |
+
+<Aside type="caution" title="What I could not confirm">
+I did not find, in the pages I read, the exact file format inside the Claude and Gemini exports, or an official estimate of how long a Claude export takes. I did not test any export with a real account, so screen layouts may differ from the text below. ChatGPT also offers a separate Privacy Portal route; I describe it only as OpenAI does.
+</Aside>
+
+## Step-by-step guide
+
+<Checklist items={[
+  'I made a private folder for exports before requesting anything',
+  'I requested an export from each service I used this year',
+  'I downloaded each file before the link expired',
+  'I opened each export and checked that the chats I need are there',
+  'I checked the training setting in each service',
+  'I deleted only the chats I am sure I do not need',
+  'I decided how long to keep the export file and when to delete it',
+]} />
+
+<Steps>
+
+1. **Prepare a private place first**
+
+   Make a folder on your own computer that is not synced to a shared drive. Make sure you can open the email inbox (or, for ChatGPT, the phone number) on each account. ChatGPT may ask you to verify that you own the account.
+
+2. **ChatGPT: request the export**
+
+   On the web: open your profile menu > **Settings** > **Data controls**, then under **Export data** select **Export**, and **Confirm export**. On iOS: account settings > **Data controls** > **Export data** > **Confirm export**. On Android: Settings > **Data controls** > **Export Data**. If the app offers **Open ChatGPT on web** instead, finish on the web.
+
+   - Available for ChatGPT Free, Go, Plus, Pro and eligible Edu workspaces, while signed in. Not available for Business, Enterprise or ChatGPT for Healthcare workspaces; ask your workspace owner.
+   - The export can take up to 7 days. When the email or SMS arrives, select **Download data export** while signed in to the same account. The link expires 24 hours after you receive it.
+   - If you cannot sign in, OpenAI says to use the Privacy Portal: **Make a Privacy Request** > **I have a consumer ChatGPT account** > **Download my data**.
+
+3. **ChatGPT: open and check the ZIP**
+
+   Extract the ZIP and open `index.html` in your browser, then select **Choose folder** and pick the extracted folder. OpenAI says this viewer works locally and does not upload your files. Search for a few chats you care about. Older exports may contain `chat.html` instead. OpenAI notes that an export cannot restore chats you already deleted, so check it before you delete anything.
+
+4. **Claude: request the export**
+
+   On the web app or Claude Desktop, go to **Settings > Privacy** and click **Export data**. You cannot start an export from the iOS or Android app. Available for individual Free, Pro, Max and Ultra plans; on Team or Enterprise, only if an owner turned on "Allow members to export their own data."
+
+   - A download link arrives by email. You must be signed in to use it. It expires 24 hours after it is created and may work only once, so download right away.
+   - The export includes your chats and account data, but not the original files you uploaded. Artifacts are listed as links, which stop opening once the account or artifact is gone. Save any artifact you want to keep separately.
+   - A large export may be split across several ZIP files. Unzip each into its own folder, because the parts may overwrite each other.
+   - Claude's help page says exported data cannot be imported into another personal Claude account.
+
+5. **Gemini: request the export with Google Takeout**
+
+   Go to takeout.google.com, signed in with the account you use for Gemini. Select **Deselect all**. Check **My Activity**, select **All activity data included**, choose **Deselect all** in the pop-up, check **Gemini Apps**, and select **Ok**. To include your Gems too, check **Gemini**. Then **Next step**.
+
+   - Choose a delivery method (email link, Drive, Dropbox, OneDrive or Box), **Export once**, and a file type (.zip or .tgz). Select **Create export**.
+   - It can take a few hours to a few days; most people get the link the same day. The email link is active for 7 days.
+   - If you save to Drive, the archive counts toward your storage. If you save to a third-party service, Google says that service's terms then apply and the folder should not be shared.
+   - Google says downloading does not delete your Gemini history.
+
+6. **Check the training setting (separate from deleting)**
+
+   - **ChatGPT**: Settings > **Data controls** > **Improve the model for everyone**. OpenAI says turning it off does not delete or hide your saved chats. Giving thumbs up or down feedback can still let that whole conversation be used for training.
+   - **Claude**: Settings > **Privacy** > **Help Improve our AI models**. If it is on, chats may be kept in de-identified form for up to 5 years for training; if you turn it off, previous and new chats are not used for future training, but training already in progress is not undone.
+   - **Gemini**: Settings > **Gemini History**, then the **Chat content including text & uploads** checkbox. Google says it is on by default for users over 18 and requires History to be on.
+
+   For a fuller walkthrough of these settings, see [12. Privacy settings](/basics/12-privacy-settings/).
+
+7. **Delete what you do not need (only after checking the export)**
+
+   - **ChatGPT**: delete one chat from the ••• menu > **Delete**, or Settings > **Data controls** > **Delete all**. Deleted chats cannot be restored. **Archive** hides a chat but keeps it under the same retention rules.
+   - **Claude**: hover over a chat > ⋮ > **Delete**, or select several at claude.ai/recents. Deleting everything means deleting the account, which is permanent.
+   - **Gemini**: Settings > **Gemini History** > **Delete** (Last hour, Last day, All time or Custom range). Deleting a shared chat does not delete its public link; delete that separately.
+
+8. **Set how long things stay (Gemini)**
+
+   Gemini history older than 18 months is auto-deleted by default. In Settings > **Gemini History** you can choose 3, 18 or 36 months, or **Don't auto-delete history**. Even with History off, Google says chats are saved for around two months to provide the service. ChatGPT says regular and archived chats stay until you delete them (or a workspace policy removes them). For Claude I did not find a fixed period for chats you have not deleted.
+
+9. **Store the export safely, and set a date to delete it**
+
+   Keep the file in the private folder from step 1. Do not email it to yourself or leave it in a shared or synced folder. Delete the download email once you have the file. Write down why you are keeping it and until when; if you only needed it for one move, delete it after the move is done. If you want to continue in another AI service, see [21. Switching AI services](/basics/21-switching-ai-services/).
+
+</Steps>
+
+## Look inside your export without uploading it
+
+Most of the time you only need to search the file on your own computer (ChatGPT's `index.html` viewer does this). If you want an AI to help summarize old notes, copy in **only the parts you need**, not the whole export, and remove names, account numbers and health details first.
+
+<PromptBox>
+Below is a short excerpt from my old AI chats. I removed personal details. Summarize the decisions and to-do items in a short list, and tell me which items look unfinished.
+</PromptBox>
+
+## Quick reference
+
+| I want to... | ChatGPT | Claude | Gemini |
+| --- | --- | --- | --- |
+| Download my chats | Settings > Data controls > Export data | Settings > Privacy > Export data (web or desktop) | takeout.google.com > My Activity > Gemini Apps |
+| Stop training on my chats | Data controls > Improve the model for everyone | Settings > Privacy > Help Improve our AI models | Settings > Gemini History > Chat content checkbox |
+| Delete one chat | ••• > Delete | ⋮ > Delete | Gemini History > Delete history item |
+| Delete everything | Data controls > Delete all | Delete the account | Gemini History > Delete > All time |
+
+## Common sticking points
+
+### The export email never arrived
+
+- **Cause**: Exports take time (ChatGPT up to 7 days; Gemini up to a few days), or the email went to spam or promotions.
+- **Fix**: Check those folders for the account's email address. For ChatGPT phone-only accounts, check SMS. Do not request a second ChatGPT export while one is pending.
+
+### The link expired or does not open
+
+- **Cause**: ChatGPT and Claude links last 24 hours; Claude's may work only once. Gemini's email link lasts 7 days. ChatGPT and Claude require you to be signed in to the account that requested it.
+- **Fix**: Request a new export. For ChatGPT, OpenAI suggests trying the same link on a computer if it does not open on a phone.
+
+### I don't see "Export data" in Claude
+
+- **Cause**: You are on the iOS or Android app, or on a Team or Enterprise plan where the owner has not allowed member exports.
+- **Fix**: Use the web or Claude Desktop, or ask your organization's owner.
+
+### The ZIP will not extract
+
+- **Cause**: The download did not finish, or (Claude) several parts overwrote each other.
+- **Fix**: Download again. Unzip Claude parts into separate folders. For a ChatGPT personal-account export, OpenAI suggests trying the Privacy Portal.
+
+### A chat is missing from the export
+
+- **Cause**: It was deleted before the export, or you exported from a different account or workspace.
+- **Fix**: Check you used the right account. An export cannot bring back deleted chats.
+
+## Practical tips
+
+- **Export before you delete.** Download, open, check, and only then clean up.
+- Do all three services on the same day so your archive covers the same period.
+- One private folder, clearly named by service and date, is easier to find and to delete later.
+- This page is general guidance, not legal or privacy advice. Work or school accounts follow your organization's rules.
+
+## What to read next
+
+- [21. Switching AI services](/basics/21-switching-ai-services/) — Bring memory and chats to a new service
+- [17. Chat history](/basics/17-chat-history/) — Find, rename and delete chats
+- [12. Privacy settings](/basics/12-privacy-settings/) — Training and temporary chats
+- [5. Privacy and safety](/basics/05-privacy-safety/) — What not to paste into an AI

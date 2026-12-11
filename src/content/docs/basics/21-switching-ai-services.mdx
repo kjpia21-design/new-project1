@@ -1,8 +1,8 @@
 ---
 title: "Move Between AI Services: Export, Import and Memory"
-description: "How to carry your saved context and old chats from one AI service to another, what Claude and Gemini officially support, and what I could not confirm for ChatGPT"
+description: "How to carry your saved context and old chats from one AI service to another, and what Claude, Gemini and ChatGPT officially support"
 seoTitle: "Switch AI Services: Export Chats, Memory"
-seoDescription: "How to carry saved context and old chats from one AI service to another, what Claude and Gemini officially support, and what is unconfirmed for ChatGPT."
+seoDescription: "How to carry saved context and old chats from one AI service to another, and what Claude, Gemini and ChatGPT officially support."
 sidebar:
   label: "21. Switching AI services"
 level: beginner
@@ -11,7 +11,7 @@ status: published
 tools: ["Claude", "ChatGPT", "Gemini"]
 duration: "30 min"
 prerequisites: ["An account with the service you are leaving and the one you are joining", "A computer (the export and import screens below are on the web or desktop app)"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-07
 sources:
   - title: "Claude Help Center: Import and export your memory from Claude"
     url: "https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude"
@@ -23,6 +23,12 @@ sources:
     url: "https://support.google.com/gemini/answer/16920332"
   - title: "ChatGPT docs: Import from another agent"
     url: "https://learn.chatgpt.com/docs/import.md"
+  - title: "OpenAI Help Center: Exporting your ChatGPT history and data"
+    url: "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data"
+  - title: "OpenAI Help Center: Memory in ChatGPT"
+    url: "https://help.openai.com/en/articles/8590148-memory-in-chatgpt"
+  - title: "OpenAI Help Center: Transfer exported conversations between ChatGPT accounts"
+    url: "https://help.openai.com/en/articles/9106926-transfer-exported-conversations-between-chatgpt-accounts"
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -56,17 +62,17 @@ This page is about **moving**. For what memory is and how to edit it, see [Memor
 | **Import** | Loading memory or chats from another service into this one. |
 | **Migration prompt** | A prompt you paste into the old service so it lists what it remembers about you. |
 
-What the official pages say (as of 2026-11-05, personal accounts; your plan and region may differ):
+What the official pages say (as of 2026-11-05; ChatGPT column as of 2026-12-07; personal accounts; your plan and region may differ):
 
 | | Claude | Gemini | ChatGPT |
 | --- | --- | --- | --- |
 | **Import memory from another service** | Yes: Settings > Your Claude > Start import (web and Claude Desktop; Free, Pro, Max, Ultra, Team, Enterprise). Described as experimental. | Yes: Settings > Import memory to Gemini (personal Google Account, age 18 or older; not available in the EEA, Switzerland or the UK) | Not confirmed |
-| **Import old chats** | Not confirmed | Yes: upload a `.zip` (up to 5 GB, up to 5 files per day) exported from ChatGPT or Claude | Not confirmed (see the note below) |
-| **Export your memory** | Yes: Settings > Your Claude > Manage, or ask Claude to write it out verbatim | Not confirmed | Not confirmed |
-| **Export your chats** | Yes: Settings > Privacy > Export data (web or Claude Desktop, not the iOS or Android app); link expires after 24 hours | Yes: Google Takeout | Not confirmed in official pages I could open |
+| **Import old chats** | Not confirmed | Yes: upload a `.zip` (up to 5 GB, up to 5 files per day) exported from ChatGPT or Claude | Not as chat history. OpenAI says an exported ChatGPT conversation file can be uploaded to a new chat in another personal ChatGPT account as reference, but this does not recreate the chats (see the note below) |
+| **Export your memory** | Yes: Settings > Your Claude > Manage, or ask Claude to write it out verbatim | Not confirmed | No export step described. Review it under Settings > Personalization > Memory, or ask ChatGPT what it remembers |
+| **Export your chats** | Yes: Settings > Privacy > Export data (web or Claude Desktop, not the iOS or Android app); link expires after 24 hours | Yes: Google Takeout | Yes: Settings > Data controls > Export data > Export (Free, Go, Plus, Pro); link expires 24 hours after you receive it |
 
 <Aside type="caution" title="What I could not confirm">
-OpenAI's help pages (help.openai.com) returned an error here, so I could not read ChatGPT's own export or memory-import steps. The Gemini page describes ChatGPT's export path as Settings > Data controls > Export data, but treat that as Google's description and check the ChatGPT app yourself. The ChatGPT docs page I could open (learn.chatgpt.com import) covers importing setup and chats from **Claude Code, Claude Cowork and Cursor** into the ChatGPT desktop app or Codex CLI. It is about coding agents, not about moving ordinary Claude or Gemini chat history into ChatGPT. I also did not confirm whether Claude can import old chats, or whether Gemini can export its memory in a single step. I did not test any import with a real account.
+I did not find an OpenAI help page on importing memory from another service into ChatGPT. OpenAI's transfer page covers only moving exports between ChatGPT accounts, and says it does not move memories. The ChatGPT docs page I could open (learn.chatgpt.com import) covers importing setup and chats from **Claude Code, Claude Cowork and Cursor** into the ChatGPT desktop app or Codex CLI. It is about coding agents, not about moving ordinary Claude or Gemini chat history into ChatGPT. I also did not confirm whether Claude can import old chats, or whether Gemini can export its memory in a single step. I did not test any import with a real account.
 </Aside>
 
 ## Step-by-step guide
@@ -115,7 +121,7 @@ OpenAI's help pages (help.openai.com) returned an error here, so I could not rea
 
    - **Claude**: on the web or Claude Desktop, Settings > Privacy > Export data. A download link arrives by email and expires 24 hours after delivery. You cannot start an export from the iOS or Android app.
    - **Gemini**: use Google Takeout (takeout.google.com). Choose only Gemini data, then pick a delivery method and file type. Google says a download does not delete your activity.
-   - **ChatGPT**: not confirmed in official pages I could open. Look in the app under Settings > Data controls.
+   - **ChatGPT**: on the web, Settings > **Data controls** > under Export data, **Export** > **Confirm export**. You get an email or SMS when it's ready (up to 7 days), and the **Download data export** link expires 24 hours after you receive it. Not available for Business, Enterprise, or ChatGPT for Healthcare workspaces.
 
    Exported files contain your private conversations. Keep them in a private folder and delete the email link when you are done.
 
@@ -183,5 +189,6 @@ OpenAI's help pages (help.openai.com) returned an error here, so I could not rea
 
 - [C9. Memory and personal settings](/claude/c09-memory-settings/) — How memory works inside Claude
 - [17. Chat history](/basics/17-chat-history/) — Find, rename, delete and export chats
+- [24. Export and tidy up your AI chat history](/basics/24-export-ai-history/) — A year-end export routine for ChatGPT, Claude, and Gemini
 - [12. Privacy settings](/basics/12-privacy-settings/) — Training and temporary chats
 - [11. Choosing an AI tool](/basics/11-choose-ai-tool/) — Picking which service to use

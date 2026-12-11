@@ -1,0 +1,223 @@
+---
+title: "Make New Year Cards with AI"
+description: "How to write New Year card messages for family, friends and business contacts with AI, draft a card image with Gemini or ChatGPT image generation, check the text in the picture, size it for printing or messaging apps, and stay clear of real people, characters and logos you do not own"
+seoTitle: "Make New Year Cards with AI (Gemini, ChatGPT)"
+seoDescription: "Write New Year card messages for each recipient with AI, draft the image in Gemini or ChatGPT, check the in-image text, size it, and avoid copyright trouble."
+sidebar:
+  label: "20. New Year cards"
+level: beginner
+category: media
+tools: ["Gemini", "ChatGPT", "Claude"]
+duration: "30 min"
+prerequisites:
+  - "A list of who you want to send cards to (family, friends, colleagues, customers)"
+  - "A Gemini or ChatGPT account for the image, and any AI chat service for the message"
+lastVerified: 2026-12-07
+sources:
+  - title: "Generate & edit images with Gemini Apps (Gemini Apps Help)"
+    url: "https://support.google.com/gemini/answer/14286560?hl=en"
+  - title: "Gemini Apps limits & feature availability (Gemini Apps Help)"
+    url: "https://support.google.com/gemini/answer/16275805?hl=en"
+  - title: "Verify AI-generated images, videos, and audio (Gemini Apps Help)"
+    url: "https://support.google.com/gemini/answer/16722517?hl=en"
+  - title: "Image generation (ChatGPT Learn, OpenAI)"
+    url: "https://learn.chatgpt.com/docs/image-generation"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../components/Summary.astro';
+import Checklist from '../../../components/Checklist.astro';
+import PromptBox from '../../../components/PromptBox.astro';
+import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.astro';
+
+<Summary>
+- **Write the message first, then make the picture.** One short base message, then a version for each kind of recipient: family, friends, business contacts.
+- **Let AI draw the background, and keep the text short.** Gemini and ChatGPT can both generate and edit images. OpenAI's guide says to put exact in-image text in quotation marks and to say whether any other text is allowed.
+- **Read every letter in the picture.** Image models can still misspell. A wrong name or year on a card is worse than no text at all. You can also leave the picture text-free and add the words in a card app or a document.
+- **Size it for where it goes.** Ask your print shop for its size and resolution, and check how the card looks on a phone screen before sending it in a messaging app.
+- **Do not use real people, famous characters or logos you do not own**, and think about telling people the image was made with AI. These are this site's advice, not features of any tool.
+</Summary>
+
+<Aside type="caution" title="A card is a draft until you have checked it">
+Gemini's help page says not to violate others' copyright or privacy rights and to use your discretion before you rely on, publish or use what it generates. Check names, the year, spelling and every detail of the picture before you print or send. Free limits change: see [Claude, ChatGPT and Gemini Prices and Free Limits at a Glance](/basics/22-ai-pricing-free-limits/) for the current picture.
+</Aside>
+
+## What you'll be able to do after this tutorial
+
+- Write a New Year message and adjust its tone for each kind of recipient.
+- Generate a card image in Gemini or ChatGPT and fix it one change at a time.
+- Check the text in the picture, or keep the picture text-free.
+- Prepare one version for printing and one for messaging apps.
+- Run a quick copyright and likeness check, and decide how to say the image was made with AI.
+
+This tutorial covers only what is specific to cards. For prompt techniques in general, see [Advanced Image Generation: Get the Images You Want from Gemini and ChatGPT](/media/30-image-generation-advanced/). For turning your own photo into a card, see [Edit Your Photos with AI](/media/36-photo-editing/).
+
+## Concepts to know first
+
+| Term | Meaning |
+| --- | --- |
+| **Base message** | One short greeting you write once, then adjust for each recipient |
+| **Tone** | How formal or warm the words feel: casual for friends, polite for elders, brief and courteous for business |
+| **In-image text** | Words drawn inside the picture by the image model. They can come out misspelled |
+| **Overlay text** | Words you add on top of the picture in a separate app. You control the spelling |
+| **Aspect ratio** | The shape of the image: landscape, portrait or square |
+| **Likeness** | How a real person looks. Using it can need their permission |
+
+### What the official pages say, and what we could not confirm (as of 2026-12-07)
+
+| Topic | Confirmed on the pages we read |
+| --- | --- |
+| Gemini image generation | On gemini.google.com, open the sidebar, choose Images, then pick a template or enter a prompt. You can upload images as a reference. Nano Banana 2 is used when the model is set to Flash or Pro, and is described as having reliable text rendering |
+| Gemini editing | Edit a generated image, upload an image to edit, or upload several images to make a new one. To edit from the Library, click the image, then Chat under it. Editing is not available to users under 18 |
+| Gemini redo | With a Google AI plan you can use Redo with Pro (Nano Banana Pro), which the page says can add detail especially for images with text. Not available once you reach your daily Nano Banana 2 quota |
+| Gemini download | Hover over the image and click Download full size. You can also Export to Docs. The page we read does not state a resolution |
+| Gemini limits | The limits page lists Nano Banana 2 image generation by plan and says media requests use more of your limit. Limits may change without notice. We did not find a fixed daily number for free users |
+| Gemini AI check | Gemini can check whether an image was made or edited by Google AI using SynthID (invisible watermarks) and Content Credentials |
+| ChatGPT images | OpenAI's guide says you can ask for an image in a ChatGPT web chat and attach a reference image to edit. Availability and usage limits in ChatGPT web depend on your plan and workspace settings |
+| ChatGPT text in images | Keep text short, put the exact text in quotation marks, describe font style, size, color and placement, spell out uncommon names, and state whether any other text is allowed |
+| ChatGPT considerations | Confirm you have permission to use a real person's likeness. Ask for an original design instead of imitating a specific brand, product, artist or artwork. Credit to OpenAI is optional |
+
+We did **not** confirm: daily image limits for free accounts in either service, which aspect ratios or pixel sizes each tool produces, whether ChatGPT images carry a visible or invisible AI marker, or any New Year card template in any tool. OpenAI's help center article on creating images could not be read with a plain request, so ChatGPT details here come only from the ChatGPT Learn guide above. Check your own account.
+
+## Step by step
+
+The example is a card from "Minji", a made-up person, to her family, two old friends and a few customers of her small flower shop.
+
+<Checklist items={[
+  'I wrote one base message and made a version for each recipient group',
+  'I checked every name, title and the year',
+  'I did not put home addresses, phone numbers or private details in prompts',
+  'I used no real people, famous characters, or logos I do not own',
+  'I read every letter in the picture, or kept the picture text-free',
+  'I checked the card at print size and on a phone screen',
+]} />
+
+<Steps>
+
+1. **List your recipients by group**
+
+   Group people by tone, not one by one: family and elders, close friends, colleagues, customers or business partners. Write one or two facts per group that the message can mention (for example "thank them for ordering for our opening"). Leave out private details you would not want stored in a chat.
+
+2. **Write a base message and versions for each group**
+
+   <PromptBox>
+   Write a short New Year card message, 2 to 3 sentences, warm but not over the top. Then rewrite it in four versions: one for my parents and grandparents (polite and caring), one for close friends (casual, a little playful), one for colleagues (friendly and professional), and one for customers of my small flower shop (thankful and brief, no sales pitch). Keep each version under 40 words. Do not invent facts about me or them.
+   </PromptBox>
+
+   Read each version aloud. Change words that do not sound like you. If you will send to many customers, keep the message general and do not paste their names into the chat.
+
+3. **Decide where the words will go**
+
+   You have two choices:
+   - **Text-free picture + overlay text** (recommended for longer messages): ask the AI for a picture with no words, then add the message in a card app, a slide, or a document.
+   - **Short text in the picture**: only a few words such as "Happy New Year 2027". Fewer words means fewer spelling mistakes to fix.
+
+4. **Generate the card image**
+
+   In Gemini, the help page says to open the sidebar, choose Images, then pick a template or enter your prompt. It suggests starting with words like draw, generate or create, naming a style, and describing the subject and setting. In ChatGPT, OpenAI's guide says to ask for an image in a web chat, and to describe the purpose, the main subject, the setting, the style and anything the image must not contain.
+
+   <PromptBox>
+   Create a New Year card illustration for a small flower shop owner to send to family and customers. Show a simple bouquet of winter flowers in a ceramic vase on a windowsill, soft morning light from the left, a few small sparkles in the air. Style: gentle watercolor, warm and calm colors. Leave the lower third plain and light so I can add a message later. Landscape layout. Do not include any text, logos, real people or famous characters.
+   </PromptBox>
+
+   <ScreenshotPlaceholder caption="Gemini Apps image generation: a text-free New Year card draft next to the prompt" officialUrl="https://support.google.com/gemini/answer/14286560?hl=en" />
+
+   Whether a shape such as "landscape" or a ratio is honored is not stated on the pages we read. Try it, and crop later if needed.
+
+5. **Fix it one change at a time**
+
+   OpenAI's guide recommends small, targeted revisions, one element at a time, and saying what must stay the same. Gemini's help page says you can open the image in your Library, click Chat under it, and type your change.
+
+   <PromptBox>
+   Keep the vase, flowers, light, colors and layout exactly the same. Change only the background wall to a pale cream color and remove the extra sparkle on the right.
+   </PromptBox>
+
+6. **If you want words in the picture, specify them exactly**
+
+   Follow OpenAI's text tips: short text, exact words in quotation marks, the font look and placement, and no other text.
+
+   <PromptBox>
+   Add only the text "Happy New Year 2027" in elegant dark green serif letters, centered in the plain lower third. Keep it on one line. Do not add any other text, numbers or symbols, and do not change the rest of the image.
+   </PromptBox>
+
+   Then zoom in and read **every letter**, including the year. Look for doubled letters, missing letters, odd symbols and stray small text in the background. If anything is wrong, ask for a fix once or twice. If it is still wrong, go back to the text-free picture and add the words yourself. On Gemini with a Google AI plan, Redo with Pro is described as helping with images that use text.
+
+7. **Prepare a print version and a messaging version**
+
+   - **Print**: ask your print shop or printer software for the card size and the resolution it needs, and whether it wants a margin (bleed). In Gemini, use Download full size, per the help page. If the image is too small for the size you want, print it smaller or use it as a messaging card instead. Print one test copy and check colors and text.
+   - **Messaging apps**: open the image on your own phone first. Make sure the message is readable without zooming. Messaging apps may compress images, so keep text large and avoid tiny details. Send a test to yourself.
+   - Put the full message in the chat bubble too, so it can be read even if the picture does not load.
+
+8. **Check rights, and decide how to say it was made with AI**
+
+   - **Real people**: do not generate a card showing a real person (including family, celebrities or public figures) without their permission. OpenAI's guide says to confirm you have permission to use a real person's likeness. See [Avoiding AI Scams and Deepfakes](/basics/10-ai-scams-deepfakes/).
+   - **Characters, mascots and logos**: do not ask for famous cartoon characters, a company's mascot, or brand logos, and do not name a living artist's style. OpenAI's guide says to ask for an original treatment. See [Can You Use AI Output? Copyright and Ethics Basics](/basics/09-ai-copyright-ethics/).
+   - **Business cards to customers**: a card from a shop or company is closer to marketing. Use only your own logo, and follow any rules your workplace has.
+   - **AI label**: OpenAI says crediting it is optional. Still, a short line such as "Illustration made with AI" is honest and avoids surprises, especially for business contacts. Gemini's verification page says Gemini can detect SynthID watermarks in images made or edited by Google AI, so others may be able to check anyway.
+
+</Steps>
+
+## Quick reference
+
+### Tone by recipient
+
+| Recipient | Tone | Length | Avoid |
+| --- | --- | --- | --- |
+| Parents, grandparents, elders | Polite, caring, wishing health | 2 to 3 sentences | Slang, jokes they may not get |
+| Close friends | Casual, warm, a shared memory | 1 to 3 sentences | Private stories in a group card |
+| Colleagues | Friendly, professional | 2 sentences | Personal comments, gossip |
+| Customers, partners | Thankful, brief | 2 sentences | Sales pitches, discount codes in a greeting |
+
+### Prompt wording
+
+| Need | Wording to try |
+| --- | --- |
+| Space for the message | "Leave the lower third plain and light so I can add a message later" |
+| No stray words | "Do not include any text, logos, real people or famous characters" |
+| Exact text | "Add only the text "Happy New Year 2027" ... do not add any other text" |
+| One change | "Keep everything the same. Change only the background color" |
+| Original look | "An original design, not in the style of any specific artist or brand" |
+
+## Common sticking points
+
+### The year or a name is misspelled in the picture
+
+- **Cause**: Image models can still make text mistakes, even when text rendering is listed as a strength.
+- **Fix**: Ask once more with the exact text in quotation marks. If it is still wrong, use a text-free picture and add the words yourself.
+
+### The image refuses or is removed
+
+- **Cause**: A request may conflict with the service's policies, for example a real person or a famous character. Gemini's help page says images may be removed when a possible policy violation is detected.
+- **Fix**: Describe an original scene without named people, brands or characters.
+
+### I hit a limit halfway through
+
+- **Cause**: Image generation uses more of your usage limit. Limits depend on your plan and may change.
+- **Fix**: Write all messages first and plan only a few images. See [Claude, ChatGPT and Gemini Prices and Free Limits at a Glance](/basics/22-ai-pricing-free-limits/).
+
+### The printed card looks blurry or the colors are off
+
+- **Cause**: The image is too small for the print size, or screen colors differ from paper.
+- **Fix**: Print smaller, ask the print shop what resolution it needs, and always print one test copy.
+
+### The text is too small on a phone
+
+- **Cause**: The picture was designed for paper, or the messaging app compressed it.
+- **Fix**: Use fewer, larger words in the picture and put the full message in the chat bubble.
+
+## Practical tips
+
+- **Start early.** Printing and posting take time, and limits reset only after a while.
+- **One picture, many messages.** A single text-free image can go to every group, each with its own message.
+- **Keep the prompt.** Save the prompt that worked, so next year you can change only the year.
+- **Ask someone to proofread.** A second pair of eyes catches the wrong year.
+- **Handwrite a line.** For printed cards, a short handwritten note makes an AI-drawn card feel personal.
+
+## What to read next
+
+- [Advanced Image Generation: Get the Images You Want from Gemini and ChatGPT](/media/30-image-generation-advanced/) — prompt techniques in depth
+- [Business Image Generation: Make Thumbnails and Promo Images](/media/11-business-images/) — images for a shop or small business
+- [Edit Your Photos with AI](/media/36-photo-editing/) — use your own photo as the card
+- [Claude, ChatGPT and Gemini Prices and Free Limits at a Glance](/basics/22-ai-pricing-free-limits/) — free limits by service
+- [Can You Use AI Output? Copyright and Ethics Basics](/basics/09-ai-copyright-ethics/) — copyright and reuse

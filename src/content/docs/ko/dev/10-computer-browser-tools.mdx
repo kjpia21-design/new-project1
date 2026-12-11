@@ -379,7 +379,7 @@ Anthropic의 분류기가 스크린샷의 프롬프트 인젝션을 검사해 �
    - `navigate`는 `http`와 `https`만 허용하세요(`javascript:`, `file:`, `data:` 같은 스킴은 거부). 문자열 접두사 검사가 아니라 URL 파서를 쓰세요.
    - 한 번에 한 호출만 받고 싶으면 `tool_choice`에 `disable_parallel_tool_use: true`를 넣어요(`any`/`tool`로 강제하는 것과 다른 설정이에요).
 
-   Python과 TypeScript SDK에는 이 루프, URL 정책, 승인 콜백을 대신해 주는 **브라우저·컴퓨터 툴셋 클래스(베타)**가 있어요. 서브클래스에서 멤버 도구별 메서드만 구현하면 SDK가 호출 분배, `tool_result` 생성, 정책 검사, 승인 콜백을 맡아요. SDK에는 브라우저나 데스크톱, 드라이버가 들어 있지 않아서 `backend`는 직접 만들어야 해요(Playwright 같은 라이브러리를 감싸면 돼요). 아래는 공식 퀵스타트를 줄인 뼈대예요.
+   Python과 TypeScript SDK에는 이 루프, URL 정책, 승인 콜백을 대신해 주는 <strong>브라우저·컴퓨터 툴셋 클래스(베타)</strong>가 있어요. 서브클래스에서 멤버 도구별 메서드만 구현하면 SDK가 호출 분배, `tool_result` 생성, 정책 검사, 승인 콜백을 맡아요. SDK에는 브라우저나 데스크톱, 드라이버가 들어 있지 않아서 `backend`는 직접 만들어야 해요(Playwright 같은 라이브러리를 감싸면 돼요). 아래는 공식 퀵스타트를 줄인 뼈대예요.
 
    ```python
    """SDK 브라우저 툴셋(베타) 뼈대. backend는 직접 만든 브라우저 래퍼(예: Playwright)예요."""

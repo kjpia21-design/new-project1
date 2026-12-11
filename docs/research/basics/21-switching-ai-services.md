@@ -11,3 +11,11 @@ Unconfirmed:
 - help.openai.com (export, memory) returned 403; ChatGPT consumer export/memory-import steps not confirmed from an OpenAI page (only Google's description of the export path).
 - Whether Claude can import chats from other services (none found); whether Gemini can export its memory; Gemini import on non-web surfaces; plan limits for Gemini import beyond the stated conditions.
 - No import/export was tested with a real account.
+
+## ChatGPT recheck (N3, 2026-12-07)
+- help.openai.com opens with plain `curl -sL` (HTTP 200). Updated ChatGPT cells/step 6/caution in EN/KO 21.
+- 7260999 export: Settings > Data controls > Export data > Export > Confirm export; Free/Go/Plus/Pro (+eligible Edu); link 24h; up to 7 days. Confirms the path Gemini's page described.
+- 8590148 memory: Settings > Personalization > Memory (controls: Memory, Reference saved memories, Reference chat history, Memory summary, Manage, Saved memories); "You can also ask ChatGPT what it remembers about you." No export or import-from-other-service step described.
+- 9106926 transfer: no merging/moving chat history between accounts; exported file can be uploaded to a new conversation in another personal ChatGPT account as reference; does not recreate chats or move memories.
+- 7730893 data controls: Settings > Data controls; export section points to 7260999.
+- Still NOT confirmed: importing memory from Claude/Gemini into ChatGPT (no official article found in Memory / Data controls collections). Added link to basics/24 in "What to read next".

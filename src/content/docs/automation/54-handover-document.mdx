@@ -1,0 +1,187 @@
+---
+title: "Write a Work Handover Document with AI"
+description: "Use AI to draft a handover document before a transfer, leave or year-end departure: what to gather, how to mask company and customer data, a handover template (tasks, recurring schedule, contacts by role, open issues, no passwords), prompts for the draft and for the receiver's questions, and a review step"
+seoTitle: "Write a Work Handover Document with AI"
+seoDescription: "Draft a handover document with AI before a transfer or leave: gather material, mask company data, use a template, list open issues and review it with your team."
+sidebar:
+  label: "24. Handover documents with AI"
+level: beginner
+category: automation
+tools: ["Claude", "ChatGPT", "Gemini"]
+duration: "45 min"
+prerequisites:
+  - "An account with Claude, ChatGPT or Gemini that your company allows for work material"
+  - "Your own notes on the work you are handing over: task list, recurring schedule, open issues (names, customer details and passwords removed)"
+requires: ["basics/18-ai-at-work"]
+lastVerified: 2026-12-07
+sources:
+  - title: "How can I create and manage projects? (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+  - title: "Projects and chats (ChatGPT docs)"
+    url: "https://learn.chatgpt.com/docs/projects"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../components/Summary.astro';
+import Checklist from '../../../components/Checklist.astro';
+import PromptBox from '../../../components/PromptBox.astro';
+
+<Summary>
+- The flow is **check your company's AI rules → gather your own notes (masked) → fill a handover template → ask AI to turn the notes into a draft → ask AI what the receiver will want to know → review with your manager and the receiver**.
+- **Your company's rules come first.** Many companies limit which AI services may see work material. Check before you paste anything. See [Using AI at Work Responsibly](/basics/18-ai-at-work/).
+- Write contacts **by role** (for example "billing contact at the supplier"), not by name and phone number, and replace customer and project names with labels.
+- **Never put passwords, account IDs or access codes in the document or the prompt.** Account access is handed over through your company's IT process.
+- **AI organizes, you check.** Every date, figure and promise in the draft must come from your own notes. The prompts and sample template here are our own examples. We did not run them on real work material.
+</Summary>
+
+## What you will be able to do
+
+- Collect the material for a handover in one place, with company and customer details masked.
+- Fill a simple handover template: tasks, recurring schedule, contacts by role, open issues and where files live.
+- Use AI to turn rough notes into a clear draft, and to list the questions the receiver is likely to ask.
+- Review the draft with your manager and the receiver before you leave.
+
+If you hand over work regularly, turn the final version into a reusable template. See [Build Reusable Document Templates with AI](/automation/50-document-templates/).
+
+## Key concepts
+
+| Term | Meaning |
+| --- | --- |
+| **Handover document** | A document that lets someone else continue your work: what you do, when, with whom, and what is still open. |
+| **Recurring schedule** | Work that repeats on a cycle (weekly report, month-end close, quarterly renewal) with its timing. |
+| **Contact by role** | Writing "finance team, invoice approvals" instead of a person's name, email and phone number. The receiver looks up the current person in the company directory. |
+| **Open issue** | Something in progress at handover: what it is, its status, the next step and the deadline. |
+| **Masking** | Replacing company, customer and personal details with labels such as CLIENT_A before you paste text into an AI service. |
+
+<Aside type="caution" title="Company and customer information">
+Handover notes often contain customer names, contract terms, prices, internal plans and colleagues' personal details. Check your company's AI policy first, mask what you paste, and leave out anything you are not sure about. See [Using AI at Work Responsibly](/basics/18-ai-at-work/) and [Using AI While Protecting Personal and Company Information](/basics/05-privacy-safety/).
+</Aside>
+
+<Aside type="note" title="Notes (as of 2026-12-07)">
+- The steps work in any chat AI. They do not depend on one service's features.
+- Claude projects (classic projects in Anthropic's help) are available to all users, including free accounts (up to five projects). Project instructions are used in every chat in the project. On Team and Enterprise plans where an owner turned on the new version of projects (beta), you can create either kind.
+- ChatGPT's docs say a project keeps related chats, files, instructions and sources together, and project instructions apply across its chats.
+- We did not check whether your company's work AI (for example an enterprise plan) keeps or uses your inputs. Ask your IT or security team.
+- We found no official guidance from these services about handover documents in particular. The template below is our own suggestion.
+</Aside>
+
+## Step by step
+
+Practice with a masked copy of your notes first.
+
+<Checklist items={[
+  'I checked which AI service my company allows for work material',
+  'Customer, project and colleague names are replaced with labels',
+  'No passwords, account IDs, access codes or personal phone numbers are in my notes',
+  'My manager knows I am preparing the handover and who receives it',
+  'I have time before I leave to review the draft with the receiver',
+]} />
+
+<Steps>
+
+1. **Check the rules and the deadline**
+
+   Confirm with your manager who receives the work, when the handover must be done, and whether the company has its own handover form. If it does, use that form and use AI only to fill it in. Check which AI services you may use for work material. See [Using AI at Work Responsibly](/basics/18-ai-at-work/).
+
+2. **Gather your own notes**
+
+   Spend 15 minutes writing down, in any order:
+   - the tasks you do and how often
+   - recurring dates (reports, meetings, renewals, closes)
+   - who you work with, written as roles
+   - work in progress and what is next
+   - where files and folders live (by folder name, not a link that includes access tokens)
+
+   Your calendar, recent emails and meeting notes help you remember. For long meeting notes, see [Summarizing Meeting Notes and Long Documents, and Pulling Out Action Items](/chat/02-summarize-documents/). Do not upload whole mailboxes. Copy only the lines you need and mask them.
+
+3. **Mask before you paste**
+
+   Replace customer names with CLIENT_A, CLIENT_B, projects with PROJECT_1, and people with roles. Remove contract amounts unless they are needed, and keep a private key of what each label means on your own computer, not in the AI chat.
+
+4. **Ask AI to draft from the template**
+
+   <PromptBox>
+   I am handing over my work before a transfer. Turn my notes below into a handover document with these sections: 1. Purpose and scope of the role, 2. Task list with frequency, 3. Recurring schedule by month, 4. Contacts by role, 5. Open issues with status, next step and deadline, 6. Where files and tools are, 7. Things to watch out for. Use only my notes. If something is missing, write "TO CHECK" instead of guessing. Do not add names, dates or numbers that are not in my notes. Notes: [paste masked notes]
+   </PromptBox>
+
+   Read every line against your notes. Each "TO CHECK" is a gap for you to fill, not the AI.
+
+5. **List the open issues clearly**
+
+   <PromptBox>
+   From the handover draft, make a table of open issues with these columns: issue, current status, next step, deadline, who to ask (role), risk if it is missed. Sort by deadline. Mark any row where the deadline or next step is unclear as TO CHECK.
+   </PromptBox>
+
+6. **Ask AI what the receiver will want to know**
+
+   <PromptBox>
+   Read this handover draft as if you were the person taking over this work on their first day. List the 10 questions you would most likely ask that the draft does not answer yet, grouped by task. Do not answer them. Draft: [paste draft]
+   </PromptBox>
+
+   Answer the questions you can in the document. Keep the rest for the handover meeting.
+
+7. **Leave accounts and access out**
+
+   Write only "access to the [tool name] needs to be requested through IT" in the document. Do not put passwords, recovery codes or shared account logins in the handover or in any AI chat. Follow your company's process for transferring access and shared mailboxes.
+
+8. **Review with your manager and the receiver**
+
+   Put the real names back in (from your private key) in the company's own document tool, not in the AI chat. Walk through the document with the receiver, add their answers, and have your manager confirm the open issues and deadlines. Save the final version where your team keeps shared documents.
+
+</Steps>
+
+## Summary at a glance
+
+### Handover template
+
+| Section | What to write | What to leave out |
+| --- | --- | --- |
+| Purpose and scope | What the role is for, what is not part of it | Personal opinions about colleagues |
+| Task list | Task, frequency, rough time, tool used | Step-by-step that already lives in a manual (link it instead) |
+| Recurring schedule | Month or week, what is due, who receives it (role) | Exact dates you have not checked |
+| Contacts by role | Team or company role, what to contact them about | Personal phone numbers and private emails |
+| Open issues | Status, next step, deadline, who to ask | Guesses about outcomes |
+| Files and tools | Folder and tool names, who grants access | Passwords, access codes, links with tokens |
+| Watch-outs | Known problems, exceptions, seasonal peaks | Confidential details that do not help the receiver |
+
+### Review checklist
+
+| Check | Why |
+| --- | --- |
+| Every date and number comes from your notes | AI may fill gaps with plausible guesses |
+| No "TO CHECK" left | Gaps are visible before you leave |
+| No credentials anywhere | Access is handed over through IT |
+| Contacts are roles | The document stays correct when people change |
+| Receiver has read it | Their questions show what is missing |
+
+## Common sticking points
+
+### The draft includes things I never wrote
+
+- **Cause**: The AI filled gaps with likely-sounding content.
+- **Fix**: Keep "use only my notes" and "write TO CHECK" in the prompt, and compare each line with your notes. See [Can You Trust AI Answers? How to Fact-Check](/basics/04-fact-checking/).
+
+### My notes are too long to paste at once
+
+- **Cause**: Long chat history, files and meeting notes.
+- **Fix**: Draft one section at a time, or keep your masked notes in a Claude or ChatGPT project so each chat starts with the same material.
+
+### My company does not allow AI for work material
+
+- **Cause**: Company policy.
+- **Fix**: Follow the policy. You can still use the template and the questions in this guide by hand, or ask AI for a blank template with no work content in it.
+
+## Practical tips
+
+- **Start early.** A week before you leave is better than the last afternoon. The receiver needs time to ask questions.
+- **Write for someone new.** Spell out abbreviations and internal tool names the first time.
+- **Link, do not copy.** If a procedure already exists in a manual or wiki, link to it.
+- **Handing over an inbox?** Replies to pending emails are covered in [Write Better Emails and Messages with AI: Tone, Replies, and Business English](/chat/42-emails-and-messages/).
+
+## What to read next
+
+- [Using AI at Work Responsibly](/basics/18-ai-at-work/) — company policy and what not to paste
+- [Build Reusable Document Templates with AI](/automation/50-document-templates/) — turn your handover into a template
+- [Summarizing Meeting Notes and Long Documents, and Pulling Out Action Items](/chat/02-summarize-documents/) — pull action items from notes
+- [Using AI While Protecting Personal and Company Information](/basics/05-privacy-safety/) — masking basics
