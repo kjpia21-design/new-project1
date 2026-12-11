@@ -1,0 +1,237 @@
+---
+title: "Getting started with Claude Duet: a proactive agent that checks first and asks before it acts"
+description: "An official-pages-only guide to Claude Duet, now out of research preview: what it does, who can use it and where, first setup, approvals and what not to hand it, usage limits, the Team default on 2026-12-17, and how to pause, disconnect and delete"
+seoTitle: "Claude Duet: Getting Started and Staying in Control"
+seoDescription: "Claude Duet out of research preview: plans, countries, setup, approvals, usage limits, the Team default on 2026-12-17, and how to pause or delete data."
+sidebar:
+  label: "C34. Claude Duet"
+level: practical
+category: claude
+tools: ["Claude Duet", "Claude"]
+duration: "30 min"
+prerequisites:
+  - "A paid Claude plan (Pro, Max, Ultra or Team) billed in a supported country"
+  - "On Team, Claude Duet turned on for your organization"
+lastVerified: 2026-12-11
+sources:
+  - title: "Claude Duet is out of research preview (Claude changelog, 2026-12-10)"
+    url: "https://claude.com/changelog/claude-duet-out-of-research-preview"
+  - title: "Introducing Claude Duet (Claude blog, updated 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet"
+  - title: "Work has a new rhythm with Claude Duet (Claude blog, 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+  - title: "Get started with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+  - title: "Install and use Claude Duet for Mac (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/18942477-install-and-use-claude-duet-for-mac"
+  - title: "How to use Link by Stripe with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17666484-how-to-use-link-by-stripe-with-claude-duet"
+  - title: "Claude Duet safety, privacy, and security (Claude blog, updated 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../components/Summary.astro';
+import Checklist from '../../../components/Checklist.astro';
+import PromptBox from '../../../components/PromptBox.astro';
+
+<Summary>
+- **Claude Duet** is a separate app where Claude works as a **proactive agent**: it checks your connected apps every few hours, sends a **morning brief**, takes on tasks, and is designed to **ask before important actions** such as sending an email or paying. It left research preview on **2026-12-10**, with no waitlist.
+- It is included at no extra cost in **Pro, Max, Ultra and Team** plans, on iPhone, Android, Mac and the web (claude.ai/duet). Enterprise can request a private beta. It is **not available when your plan is billed in the EEA, the UK or Switzerland**. **South Korea is on the official list** of 153 countries (as of 2026-12-11).
+- It **shares your plan's usage limits**. Background work like the morning brief and check-ins counts toward your **weekly** limit (not the five-hour limit), so you may reach the weekly limit sooner.
+- **Team:** Claude Duet turns on for Team organizations in supported countries on **2026-12-17** unless an owner chooses "Keep disabled" in Organization settings > Products > Claude Duet.
+- Some actions are off-limits even with your approval (trading securities, moving money between accounts, accessing someone else's account). Routines you schedule run on their own and **won't always ask first**.
+</Summary>
+
+Most Claude features wait for you to ask. Claude Duet is different: it looks through the apps you connect and comes to you with what needs attention. That is useful, and it also means you should decide up front what it may see and do. This guide follows the official changelog, blog posts and help center pages and says plainly where they are silent. For how Duet fits with Claude's other agents, see [Claude's agent features at a glance](/agents/13-claude-agent-lineup/). For general agent safety, see [Using personal AI agents safely](/agents/05-agent-safety/).
+
+## What you'll be able to do
+
+- Check whether your plan and country can use Claude Duet.
+- Install it, sign in and connect the apps it should watch.
+- Use the morning brief, the Tasks tab and approval cards, and set standing rules carefully.
+- Understand how it uses your plan limits and how to use less.
+- As a Team owner, decide what happens on 2026-12-17.
+- Pause it, disconnect apps and delete its data.
+
+## Concepts to know first
+
+| Term | Meaning |
+| --- | --- |
+| **Proactive agent** | An agent that starts work before you ask. Duet checks your connected apps every few hours and messages you when something needs you. |
+| **Morning brief** | A message each morning with a summary of your day and top priorities. It may also start first steps, like drafting replies for you to review. |
+| **Main thread and channels** | You message Duet in one ongoing thread, by typing or voice. You can start separate channels for different topics; they share the same memory. |
+| **Tasks tab** | A to-do list you share with Duet: active tasks, saved-for-later tasks and history. Tasks that need your input are highlighted. |
+| **Approval card** | When Duet needs a decision, it shows a card with its recommendation. "Allow once" approves a single action. |
+| **Rule** | A standing instruction about which steps Duet can take without asking. You manage these in Settings > Rules (or Rules and instructions). |
+| **Routine** | A task repeated on a schedule, such as "Every Friday at 3 pm, list what I committed to this week." Routines run on their own. |
+| **Cloud browser** | Duet works on its own computer and browser in the cloud, so it keeps going after you close the app. You can take control of the browser. |
+
+## Who can use it (as of 2026-12-11)
+
+| Item | What the official pages say |
+| --- | --- |
+| Plans | Pro, Max, Ultra and Team, at no additional cost. On Team, it must be on for your organization. Enterprise can request a private beta through its account team or sales. Free is not included. |
+| Devices | iPhone, Android, Mac (Apple silicon with macOS 26.5 or later) and the web at claude.ai/duet. On other Macs, use the web. |
+| Countries | 153 countries, decided by the country your paid plan is billed in. Not available for plans billed in the EEA, the UK or Switzerland, where support is being worked on. |
+| South Korea | Listed as "South Korea" in the help center's list of countries. Support for Korean-language use is not stated on the pages we read (unconfirmed). |
+| Model | Opus 5.5 by default. On Pro plans and Team Standard seats you cannot choose a model. On Max, Ultra and most Team Premium seats you can switch to Fable 5.2 or choose an effort level in Settings; these use your limits faster. |
+
+<Aside type="note" title="Do not work around region limits">
+Availability depends on where your plan is billed. If Duet is not offered for your billing country, wait for official support. This guide does not cover VPNs or other ways around regional limits.
+</Aside>
+
+## Step-by-step
+
+<Checklist items={[
+  'I confirmed my plan is Pro, Max, Ultra or Team and that it is billed in a supported country',
+  'I installed the app or opened claude.ai/duet and signed in with my Claude account',
+  'I connected only the apps I want Duet to read, and checked which connectors carried over from Claude',
+  'I chose what Duet may read and act on among my chats, projects, Claude Code sessions and Cowork tasks',
+  'I know how approval cards, rules and routines differ, and I set no broad rules yet',
+  'I know how to pause background work and how to delete Duet data',
+]} />
+
+<Steps>
+
+1. **Check access (and, on Team, ask an owner)**
+
+   The help center lists the reasons you might not have access: you are on the Free plan, your paid plan is billed in the UK, Switzerland or the EEA, you are on Enterprise (request the private beta), or you are on Team and Duet is not on for your organization yet. In the last case, ask an owner. See the Team admin section below.
+
+2. **Get the app and sign in**
+
+   Go to the Claude Duet product page and get the app for iPhone, Android or Mac, or use claude.ai/duet on the web. Sign in with your Claude account. Duet uses your Claude account settings, so the memory, skills and connectors you set up in Claude are there from your first message. On a Mac, the app needs Apple silicon and macOS 26.5 or later; you sign in with Google, your email address or your organization's single sign-on (Sign in with Apple is not available in the Mac app).
+
+3. **Connect your apps, and only the ones you need**
+
+   Connect your email, calendar and other apps you use every day. Apps you already connected to Claude carry over, and the safety post says switching an app off in one place switches it off in both. The help center names Gmail, Google Calendar, Google Drive, Slack, QuickBooks, HubSpot, Docusign and Calendly as examples; some connectors, such as Slack, have limited features in Duet. You start every connection yourself. Before connecting, review your existing connectors in [C7. Connectors](/claude/c07-connectors/), because Duet will be able to read them in the background.
+
+   For sites with no connector, Duet uses its own cloud browser. When a site asks for a password, type it into the separate sign-in form on your device; the official pages say the form is designed to keep the password out of the chat. That form only appears inside the app during a sign-in you asked for, so treat a "Duet" password request anywhere else (a link, email or text) as phishing.
+
+4. **Choose what it can read and act on in other Claude products**
+
+   Duet can work with your projects, Claude Code sessions and Cowork tasks, for example starting a Claude Code session or posting an update in a project. It is designed to ask before it messages a session, task or project unless you choose to always allow it. It cannot message classic projects. Set this under **Change Claude's access**: on the web in Settings > General, on iPhone and Android in Settings, on Mac in Settings > Connections > Other Claude apps. For Cowork itself, see [C19. Getting started with Cowork](/claude/c19-cowork/).
+
+   Duet also searches your past chats (in Duet and in Claude) using the same **Search and reference chats** setting as Claude. To stop that, turn it off in Settings > Your Claude (or Settings > Memory in the older Settings layout).
+
+5. **Start small: the morning brief and one task**
+
+   Let the morning brief run for a few days before handing over bigger work. Then give it one clear task. Finished files, such as a research brief, financial model, slide deck or dashboard, appear in the **Make** tab, and the **Tasks** tab shows what is in progress.
+
+   <PromptBox label="A first task with clear limits">
+   Look through my inbox from the last two days and list the messages that need a reply from me this week, most urgent first. Draft replies for the top three, but do not send anything. For each item, tell me which email it came from.
+   </PromptBox>
+
+6. **Handle approvals and rules carefully**
+
+   When Duet needs a decision, it shows a card with its recommendation; "Allow once" approves just that action. You can also tell it once which steps it may take without asking (a standing rule) and change rules in Settings > Rules or Rules and instructions. The help center says it may still make small changes without asking, like saving an email draft or adding a calendar event with no guests. Routines run on their own and won't always ask first, but auto mode checks important actions. It is designed to ask before paying, even in a routine or under a rule, and the safety post says steps like paying or sending money, deleting an order or creating an account are not covered by a "don't ask me again" rule.
+
+   Read each card fully before approving: the safety post says Duet is designed to show the action, the destination and the content, including every recipient.
+
+   <PromptBox label="Set a narrow standing rule">
+   You may post status updates in the team-updates Slack channel without asking me first. This rule covers only that one channel. For any other channel, any direct message, any email and anything with an attachment, ask me every time.
+   </PromptBox>
+
+7. **Take over the browser when needed, and hand it back cleanly**
+
+   You can take control of Duet's cloud browser to finish a step yourself; while you are in control, Claude is not watching. When you hand back, Claude can read what is on the page, including anything you typed but did not submit, and use cookies and sign-ins saved during your session. Before handing back, finish or cancel any purchase or agreement yourself, submit or clear forms with sensitive details, and sign out of accounts you do not want Duet to keep using.
+
+</Steps>
+
+## What not to hand to Duet
+
+- **Off-limits even with your approval** (official): trading securities, moving money between accounts and accessing someone else's account. Duet does not make phone calls or send text messages to other people. Personal Finance is not available in Duet.
+- **Treat with extra care**: anything where a mistake cannot be undone, such as payments, deletions, messages to customers or anything legal. The help center says Duet can misread a thread or misjudge what is urgent, so review drafts and approval cards before you confirm. The blog also says personal errands, such as booking tickets, are not as strong as work tasks.
+- **Sensitive information**: the safety post describes a check that is designed never to share sign-in credentials, full card and bank account numbers or government ID numbers, and to share health or finance details only with your explicit consent. It also says these checks will occasionally miss something. Do not rely on them as your only safeguard.
+- **Prompt injection**: Duet reads email and web pages written by others, which may contain instructions meant to mislead it. The help center says no defense is perfect. This is one more reason not to approve on autopilot. See [Using personal AI agents safely](/agents/05-agent-safety/).
+- **Purchases**: in the US, Pro, Max and Ultra users can connect Link (Stripe's wallet) or Shop Pay inside Duet. Each purchase uses a one-time card up to the amount you approved. These are not available outside the US on the pages we read.
+
+## Usage and limits
+
+- Duet uses the **same usage limits** as the rest of your plan, including any five-hour session limit and your weekly limits.
+- **Proactive background work** (the morning brief and check-ins) counts toward your **weekly limit but not your five-hour limit**. Because it keeps working while you are away, you may reach your weekly limit sooner than with chat alone.
+- **Larger jobs** like a financial model or slide deck use more, and so do Fable 5.2 and higher effort levels on plans that offer them.
+- When you reach a limit, the morning brief and check-ins **pause until the limit resets**. Other work, including routines, keeps going only if usage credits are turned on. On Team, an admin can also let the brief and check-ins use usage credits.
+- To use less: turn off the morning brief or check-ins, stop routines you no longer need, or pause all proactive background work in settings.
+- Limit resets added during the research preview can be used in Settings > Usage on the web or in Claude Desktop; unused ones **expire on 2026-12-15**.
+
+For what the limits mean and what to do when you hit one, see [C2. Plans and usage limits](/claude/c02-plans-limits/) and [C32. When you hit the usage limit](/claude/c32-usage-limit-reached/).
+
+## For Team owners: on by default from 2026-12-17
+
+The help center says Claude Duet turns on for Team plans in supported countries on **December 17, 2026**. Until then, owners can turn it on early or keep it off:
+
+1. Go to **Organization settings > Products > Claude Duet**.
+2. Select **"Enable now"** to turn it on right away, or **"Keep disabled"** to keep it off after December 17.
+
+If an owner makes no selection, it turns on for the organization on December 17. Some organizations, such as those that turned off network egress or turned on trusted devices, are not turned on automatically. Owners can change the setting at any time, and can choose whether Duet can work with each user's chats, projects, Claude Code sessions and Cowork tasks.
+
+Things for owners to know before the date:
+
+- The Mac app follows the organization's Duet setting; the Mobile app restriction setting does not apply to it. Computer use and folders on the Mac follow the organization's **Computer use** setting for Claude Desktop (off by default), described in [C31. Computer use for Team and Enterprise](/claude/c31-computer-use-team/).
+- The Mac help page says Duet chats, including screenshots and text from files, are **not in the Compliance API yet**, and that turning off Cowork or auto mode for the organization does not affect Duet.
+- Owners can delete the organization's Duet data (below), though some regulated organizations do not have this option.
+
+For general admin settings, see [C29. Team and Enterprise admin basics](/claude/c29-team-admin-basics/).
+
+## Turning it off, disconnecting and your data
+
+| I want to... | How (per the help center) |
+| --- | --- |
+| Pause all background work | In Duet settings, select "Pause all scheduled tasks." This stops scheduled tasks, check-ins and the morning brief, and keeps your data. |
+| Disconnect an app | Manage access in your Claude settings. Duet stops accessing it from that point on, but what it already read can stay in your chats, tasks and memory. The safety post says disconnecting deletes Claude's copy of the sign-in token; to cancel access at the source too, remove Claude in that service's connected-apps settings. |
+| Clear what it learned | Reset Claude's memory. What Duet learned from a disconnected app stays until you reset it. |
+| Stop it searching past chats | Turn off Search and reference chats in Settings > Your Claude (or Settings > Memory). |
+| Delete my Duet data | Web: Settings > Account > Turn off Claude Duet. iPhone and Android: Settings > Turn off Claude Duet. Mac: Settings > Privacy and data. Then select "Delete data" (on Mac, "Delete Claude Duet Data") and keep the app open until it finishes. Repeat in each organization. |
+| Delete the organization's data (Team owners) | Turn off Duet for the organization, go to Organization settings > Data and privacy, select "Delete data" next to Delete Claude Duet data and type the organization's name. Deletion starts after seven days, cannot be undone, and Duet must stay off for 30 days. |
+
+When you delete your Duet data, scheduled tasks in Duet stop (scheduled tasks in projects keep running) and 1Password, Link and Shop Pay are disconnected. Your other connectors and the memory saved to your Claude account are not deleted, and some artifacts and files may be kept. If you no longer have access to Duet, use Settings > Privacy on claude.ai or contact support.
+
+<Aside type="note" title="What we could not confirm">
+We read the pages listed in the sources on 2026-12-11. We did not install or run Claude Duet, so menu names come from the official pages and your screen may differ. The pages we read do not state: Korean-language quality or interface support, how often exactly "every few hours" is, how long Duet keeps conversation history and memory after you stop using it without deleting, the full list of connectors with limited features, or the usage cost of a typical morning brief. The October blog post says over 6,000 connectors and plugins and the December post says over 15,000; we used the newer figure.
+</Aside>
+
+## Quick reference
+
+| I want to... | Where / how |
+| --- | --- |
+| Open Duet on the web | claude.ai/duet |
+| Approve one action | "Allow once" on the approval card |
+| Change standing rules | Settings > Rules (or Rules and instructions), or tell Duet |
+| Choose what it can do in other Claude products | Change Claude's access: web Settings > General, mobile Settings, Mac Settings > Connections > Other Claude apps |
+| Pause everything in the background | Duet settings > "Pause all scheduled tasks" |
+| Turn it on or off for a Team (owners) | Organization settings > Products > Claude Duet > "Enable now" or "Keep disabled" |
+| Report a problem | Tell Duet in the chat; it passes the report to the team |
+
+## Common sticking points
+
+### I cannot get into Duet
+
+- **Cause**: Free plan, a plan billed in the EEA, UK or Switzerland, an Enterprise plan without the private beta, or a Team organization where it is not on yet.
+- **Fix**: Check your plan and billing country. On Team, ask an owner to check Organization settings > Products > Claude Duet.
+
+### My weekly limit runs out faster than before
+
+- **Cause**: The morning brief and check-ins count toward your weekly limit, and large tasks use more.
+- **Fix**: Turn off the brief or check-ins, stop unneeded routines, or pause all proactive work. On Max, Ultra or Team Premium, avoid Fable 5.2 and high effort for everyday tasks.
+
+### It did something without asking
+
+- **Cause**: A routine you scheduled, a standing rule, or a small change it may make without asking (an email draft, a calendar event with no guests).
+- **Fix**: Review your rules in Settings > Rules and narrow them. Stop routines you do not need.
+
+## Practical tips
+
+- Connect one or two apps first, watch a week of briefs, then add more.
+- Keep rules narrow: one channel, one kind of action. Avoid rules like "send replies without asking."
+- Ask Duet to name the email or file a number or summary came from, and check it.
+- Team owners: decide before 2026-12-17 and tell members whether Duet will be on, so no one is surprised by background activity.
+
+## What to read next
+
+- [Claude's agent features at a glance](/agents/13-claude-agent-lineup/) — Where Duet fits with Cowork, computer use, Meetings and Tag
+- [C7. Connectors](/claude/c07-connectors/) — The connections Duet carries over from Claude
+- [C19. Getting started with Cowork](/claude/c19-cowork/) — The desktop agent Duet can coordinate with
+- [C29. Team and Enterprise admin basics](/claude/c29-team-admin-basics/) — Owner settings, data and security
+- [Using personal AI agents safely](/agents/05-agent-safety/) — General rules for agents that act for you
