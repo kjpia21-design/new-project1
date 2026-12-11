@@ -1,0 +1,179 @@
+---
+title: "Gemini 플러그인: @로 불러 쓰는 기능 묶음"
+description: "2026년 12월 10일 Gemini 앱에 플러그인이 추가됐어요. 비즈니스·여행 같은 분야별로 연결된 앱과 스킬을 묶은 기능이에요. 스킬·Gem과 무엇이 다른지, 맞춤설정에서 추가하고 @로 부르는 법, Google이 밝힌 플러그인 3가지, 쓸 수 있는 사람, 개인정보, 한계를 정리하고 확인하지 못한 부분도 밝혀요"
+seoTitle: "Gemini 앱 플러그인: 추가하고 @로 쓰는 법"
+seoDescription: "Gemini 플러그인은 연결된 앱과 스킬을 묶은 기능이에요. 맞춤설정에서 추가하고 @로 부르는 법, 이용 대상, 데이터, 한계를 정리했어요. 공식 페이지 2026-12-11 확인."
+sidebar:
+  label: "28. Gemini 플러그인"
+level: beginner
+category: chat
+tools: ["Gemini"]
+duration: "15분"
+prerequisites:
+  - "만 18세 이상 개인 Google 계정, 또는 관리자가 Gemini 앱을 켜 둔 Google Workspace 계정"
+  - "웹(gemini.google.com) 또는 Gemini 앱"
+lastVerified: 2026-12-11
+sources:
+  - title: "Get more out of the Gemini app with new plugins (Google Workspace 업데이트 블로그, 2026-12-10)"
+    url: "https://workspaceupdates.googleblog.com/2026/12/get-more-out-of-gemini-app-with-new-plugins.html"
+  - title: "Customize your Gemini chats experience (Gemini 앱 고객센터)"
+    url: "https://support.google.com/gemini/answer/18736938?hl=en"
+  - title: "Use & manage Connected Apps in Gemini (Gemini 앱 고객센터)"
+    url: "https://support.google.com/gemini/answer/13695044?hl=en"
+  - title: "Gemini Apps Privacy Hub (Gemini 앱 고객센터)"
+    url: "https://support.google.com/gemini/answer/13594961?hl=en"
+  - title: "Where you can use the Gemini web app (Gemini 앱 고객센터)"
+    url: "https://support.google.com/gemini/answer/13575153?hl=en"
+  - title: "Gemini 앱 릴리스 노트"
+    url: "https://gemini.google/release-notes"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../../components/Summary.astro';
+import Checklist from '../../../../components/Checklist.astro';
+import PromptBox from '../../../../components/PromptBox.astro';
+
+<Summary>
+- **플러그인은 기능 묶음이에요.** Google은 플러그인을 "비즈니스나 여행 같은 분야별로 연결된 앱(Connected Apps)과 스킬을 묶은 것"이라고 설명해요. 한 번 추가해 두고 채팅에서 <strong>@</strong>로 불러 써요. (2026-12-11 기준)
+- **지금 이름이 공개된 플러그인은 3개예요.** **Productivity suite**(생산성), **Travel planning & booking**(여행 계획·예약), **Business**(비즈니스)예요. (Google Workspace 업데이트 블로그, 2026년 12월 10일)
+- **추가는 맞춤설정에서 해요.** 사이드 패널 **Customize** → **Discover** 탭(또는 **Search**) → **Add**. 추가한 플러그인은 **Connectors** 탭에 보여요.
+- **지금은 직접 불러야 해요**(예: `@travel planning`). Gemini가 플러그인을 알아서 고르지 않고, 플러그인 안의 스킬은 수정할 수 없어요.
+- **이용 대상:** 로그인한 만 18세 이상, Gemini를 쓸 수 있는 언어·지역의 사용자, 모든 Google Workspace 고객과 Workspace Individual 구독자(관리자가 Gemini 앱을 켠 경우)예요. 어떤 유료 플랜이 필요한지, 한국에서 플러그인이 열렸는지는 공식 페이지에 없어요. 확인하지 못한 항목은 글 끝에 적었어요.
+</Summary>
+
+## 이 글을 읽으면
+
+- 플러그인이 스킬, 연결된 앱, Gem과 어떻게 다른지 설명할 수 있어요.
+- 플러그인을 찾아 추가하고 @로 부를 수 있어요.
+- 플러그인이 내 계정에서 무엇에 접근하는지, 앱 연결을 어떻게 끊는지 알 수 있어요.
+- 지금의 한계와 Google이 아직 밝히지 않은 부분을 알 수 있어요.
+
+플러그인은 Gem을 대신하는 스킬 위에 만들어진 기능이에요. 아직 Gem이 남아 있다면 [Gemini Gem을 스킬로 옮기기](/ko/chat/53-gems-to-skills/)를 먼저 보세요. 개인 계정의 Gem은 2026년 12월 17일에 삭제돼요.
+
+## 먼저 알아둘 용어
+
+| 용어 | 뜻 (Google 안내, 2026-12-11 기준) |
+| --- | --- |
+| **스킬** | 다시 쓸 수 있는 요청 사항(과 선택 파일)이에요. 직접 만들고, 올리고, 고칠 수 있어요. |
+| **연결된 앱** | Gmail, Google Calendar, 외부 서비스처럼 Gemini가 대신 쓸 수 있는 앱이에요. 하나씩 연결하거나 끊어요. |
+| **플러그인** | 한 분야(비즈니스, 여행 등)의 연결된 앱과 스킬을 묶은 것이에요. 추가한 뒤 @로 불러요. |
+| **Gem** | 예전 맞춤형 Gemini예요. 스킬로 바뀌는 중이에요(개인 계정은 2026년 12월 17일 삭제). |
+
+### 플러그인·스킬·Gem 비교
+
+| | 플러그인 | 스킬 | Gem |
+| --- | --- | --- | --- |
+| 만드는 쪽 | Google이 맞춤설정에 보여 줘요(직접 만드는 방법은 찾지 못했어요) | 나 또는 다른 사람, 맞춤설정에도 있어요 | 나 |
+| 들어 있는 것 | 여러 스킬과 추천 앱 | 요청 사항과 파일 | 요청 사항과 지식 파일 |
+| 수정 | 불가. 플러그인 안의 스킬은 수정할 수 없어요 | 가능 | 2026년 11월 17일부터 읽기 전용(개인) |
+| 쓰는 법 | @로 불러요(지금은 필수) | / 또는 @, 활성 스킬은 Gemini가 알아서 써요 | 삭제 예정 |
+
+Google은 플러그인 안의 스킬이 "플러그인과 함께만 쓸 수 있다"고도 안내해요. 스킬 하나만 따로 꺼내 쓸 수는 없어요.
+
+## Google이 밝힌 플러그인
+
+2026년 12월 10일 Workspace 업데이트 블로그 글은 만 18세 이상 사용자용 플러그인 3개를 소개해요.
+
+| 플러그인 | Google이 밝힌 기능 |
+| --- | --- |
+| **Productivity suite**(생산성) | 아침 요약, 받은편지함 정리, 메일 스레드의 할 일 뽑기, 캘린더 집중 시간, 주간 요약 |
+| **Travel planning & booking**(여행 계획·예약) | 여행지 추천, 항공·호텔 검색, 일정표, 예약, 가격 알림, 짐 목록, 비자·여권 확인 |
+| **Business**(비즈니스) | 경쟁사 가격·리뷰 비교, 월간 실적 검토, 고객 미팅 준비, 마케팅 게시물 |
+
+고객센터 페이지는 `@travel planning`을 예로 들고, Productivity suite 플러그인이 "Workspace 같은 앱을 써서" 캘린더와 이메일을 살펴볼 수 있다고 해요. 내 Discover 탭에는 다른 목록이 보일 수 있어요. 이 글에는 공식 페이지에 이름이 나온 것만 적었어요.
+
+## 1단계: 플러그인 추가하기
+
+고객센터 페이지의 순서예요.
+
+<Steps>
+
+1. **맞춤설정 열기.** Gemini 사이드 패널에서 **Customize**를 선택해요. (gemini.google.com에서 "Customize"가 안 보이면 먼저 **More**를 누르라고 연결된 앱 도움말에 나와요.)
+
+2. **플러그인 찾기.** **Discover** 탭에서 인기 항목이나 주제별로 둘러봐요. 위쪽의 **Search**로 찾아도 돼요.
+
+3. **설명 먼저 읽기.** 플러그인을 선택하면 무엇을 할 수 있는지 자세한 정보가 열려요.
+
+4. **추가하기.** **Add**를 선택해요.
+
+5. **추가됐는지 확인.** **Connectors** 탭에 내가 연결한 연결된 앱과 플러그인이 보여요.
+
+</Steps>
+
+## 2단계: @로 부르기
+
+Google은 "지금은 플러그인을 쓰려면 채팅에서 언급해야 한다"고 안내해요. <strong>@</strong>를 입력하고 플러그인을 고른 뒤 요청을 써요.
+
+<PromptBox label="여행 플러그인 프롬프트">
+@travel planning [월]에 [도시]로 성인 두 명이 2박 3일 여행을 가요. 예산은 [금액] 정도예요. 일정표를 제안하고 항공권과 호텔을 찾아 주세요. 예약이나 결제는 하지 말고, 먼저 선택지를 보여 준 뒤 예약할 때마다 저에게 물어봐 주세요.
+</PromptBox>
+
+<PromptBox label="생산성 플러그인 프롬프트">
+Productivity suite 플러그인을 써 줘. 오늘 캘린더와 최근 24시간 동안 읽지 않은 메일만 읽고, 할 일 세 가지를 포함한 짧은 아침 요약을 만들어 줘. 메일을 보내거나 지우거나 보관하지는 마.
+</PromptBox>
+
+"먼저 물어봐", "보내지 마"를 분명하게 적어 두세요. 플러그인에는 실제 동작을 하는 앱이 들어 있을 수 있고, 연결된 앱 도움말에도 허락하면 Gemini가 다른 앱의 콘텐츠를 수정·관리할 수 있다고 나와요.
+
+## 3단계: 플러그인에 필요한 앱 연결하기
+
+플러그인에는 "여러 스킬과 추천 앱"이 들어 있어요. 고객센터 안내는 이래요.
+
+- 포함된 앱을 이미 연결해 두었다면 Gemini가 플러그인의 일부로 그 앱을 써요.
+- 연결하지 않았다면, 채팅이나 작업에 그 앱이 필요할 때 Gemini가 연결할지 물어봐요.
+
+확실하지 않으면 거절해도 돼요. 그 앱이 필요 없는 기능은 그대로 쓸 수 있어요. 나중에 gemini.google.com에서 앱 연결을 끊으려면 사이드 패널 **Customize**(안 보이면 먼저 **More**) → **Connectors** → 앱 찾기 → **More options** → **Disconnect** 순서예요.
+
+## 누가 쓸 수 있나요
+
+| 계정 | Google 안내 (2026-12-11 기준) |
+| --- | --- |
+| 개인 Google 계정 | 로그인, 만 18세 이상, Gemini 앱을 쓸 수 있는 언어·지역 |
+| 만 18세 미만 | 쓸 수 없어요(맞춤설정은 만 18세 이상용) |
+| Google Workspace 전체 고객, Workspace Individual | 쓸 수 있어요. 2026년 12월 10일부터 Rapid Release·Scheduled Release 도메인에 배포 중이에요 |
+| Workspace 관리자 설정 | 플러그인 자체를 위한 관리자 설정은 없다고 해요. 사용자가 직접 켜요. 관리자는 Gemini 앱 자체를 켜고 끌 수만 있어요 |
+
+**플랜과 가격.** 블로그 글과 고객센터 페이지 모두 플러그인에 필요한 유료 플랜을 밝히지 않았고, 무료 계정에서 모든 플러그인을 쓸 수 있는지도 나와 있지 않아요. 확인하지 못했어요. 플랜 가격은 [Claude·ChatGPT·Gemini 요금과 무료 한도 한눈에](/ko/basics/22-ai-pricing-free-limits/)를 보세요.
+
+**한국.** Gemini 웹 앱 이용 가능 페이지에는 한국어(Korean)와 대한민국(South Korea)이 있어요. 하지만 플러그인 도움말은 "이용 가능한 언어와 지역"이라고만 하고 국가를 나열하지 않아요. 그래서 한국 계정에 플러그인이 이미 보이는지, 한국어로 잘 동작하는지는 확인하지 못했어요. 연결된 앱 도움말도 앱 목록이 "Gemini 앱, 기기, 국가 등에 따라 다르다"고 해요.
+
+**릴리스 노트.** 2026-12-11 기준으로 gemini.google/release-notes에서 플러그인 항목은 찾지 못했어요(확인한 최신 항목은 2026-11-19). 출시 내용은 Workspace 업데이트 블로그와 고객센터 페이지에 있어요.
+
+## 개인정보와 권한
+
+- **대부분의 앱은 기록(History)이 켜져 있어야 해요.** 연결된 앱 도움말에 따르면 기록이 꺼져 있으면 gemini.google.com, iOS, 스마트워치에서 연결된 앱을 쓸 수 없어요(Android는 Device assistance, Phone, Messages, WhatsApp만 가능). 그러면 Gmail이나 Calendar를 쓰는 플러그인도 그 앱을 쓰지 못해요.
+- **앱에서 가져온 정보도 채팅처럼 저장돼요.** Privacy Hub에 따르면 Gemini는 연결된 앱의 정보를 Gemini 앱 개인정보처리방침에 따라 저장·사용하고, Gemini 앱 제공과 개선에도 써요. 외부 서비스는 각자의 개인정보처리방침에 따라 데이터를 처리해요.
+- **사람 검토.** Google은 일부 채팅(연결된 앱에서 온 데이터 같은 내용 포함)을 검토자가 보고, 검토된 채팅은 최대 3년 보관한다고 해요. 검토자가 보면 곤란한 기밀 정보는 넣지 마세요.
+- **직접 연결한(MCP) 앱.** Privacy Hub는 Google이 직접 연결한 외부 앱의 데이터를 모니터링하거나 보호하지 않는다고 밝혀요.
+- **예약과 결제.** 여행 플러그인 설명에는 예약이 들어 있어요. 확정하기 전에 모든 내용을 확인하세요. 일반 원칙은 [개인 AI 에이전트 안전하게 쓰는 법](/ko/agents/05-agent-safety/)을, Gemini의 에이전트 기능은 [Gemini 태스크 시작하기](/ko/agents/14-gemini-agent/)를 보세요.
+
+<Aside type="caution" title="플러그인에게 일을 맡기기 전에">
+꼭 필요한 앱만 연결하고, 보내기·예약·구매 전에 계획을 먼저 보여 달라고 하고, 더 쓰지 않는 앱은 연결을 끊으세요.
+</Aside>
+
+## 한계 (2026-12-11 기준)
+
+- 플러그인은 @로 직접 불러야 해요. 아직 Gemini가 알아서 쓰지 않아요("지금은"이라고 안내).
+- 플러그인 안의 스킬은 수정할 수 없고 그 플러그인과 함께만 써요.
+- 플러그인이 쓸 수 있는 앱은 내가 연결한 앱, 기록 설정, 기기, 국가에 따라 달라요.
+- 만 18세 이상만 쓸 수 있어요.
+
+## 체크리스트
+
+<Checklist items={[
+  '플러그인이 연결된 앱과 스킬의 묶음이고, 안의 스킬은 수정할 수 없다는 것을 알아요',
+  'Customize → Discover에서 플러그인을 찾아 Add로 추가했어요',
+  '@로 플러그인을 부르고, 동작 전에 먼저 물어보라고 적었어요',
+  '플러그인에 꼭 필요한 앱만 연결했어요',
+  'Customize → Connectors에서 앱 연결을 끊는 법을 알아요',
+  '아직 쓰는 Gem은 12월 17일 전에 스킬로 옮겼어요',
+]} />
+
+## 확인하지 못한 것
+
+- **플랜.** 플러그인에 Google AI Pro 같은 유료 플랜이 필요한지, 무료 계정에서 모든 플러그인이 되는지.
+- **한국과 한국어.** 한국 계정에 플러그인이 이미 보이는지, 한국어 프롬프트로 잘 동작하는지.
+- **전체 목록.** 이름이 나온 3개 외에 다른 플러그인이나 외부 회사 플러그인이 있는지.
+- **플러그인 제거.** 고객센터 페이지에 플러그인을 따로 제거하는 절차가 없어요. 추가한 플러그인은 Connectors 탭에 보이지만, 앱처럼 **More options** → **Disconnect**로 제거되는지는 확인하지 못했어요.
+- **모바일 앱 절차.** 위 순서는 고객센터 페이지 기준이고, 기기별로 나눠 설명하지 않아요.
+- 실제 계정으로 플러그인을 테스트하지는 않았어요. 메뉴는 바뀔 수 있으니 화면이 다르면 연결한 공식 페이지를 따르세요.
