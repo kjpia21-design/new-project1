@@ -10,7 +10,7 @@ duration: "40분"
 prerequisites:
   - "Admin, Owner 또는 Primary Owner 역할이 있는 Claude Team·Enterprise 조직 (또는 그 역할을 가진 사람에게 요청할 준비)"
   - "SSO 설정 시: 회사 DNS 설정과 ID 공급자(IdP)에 접근할 수 있거나 IT 담당자의 도움"
-lastVerified: 2026-11-16
+lastVerified: 2026-12-10
 sources:
   - title: "Roles and permissions (Claude Help Center)"
     url: "https://support.claude.com/en/articles/9267276-roles-and-permissions"
@@ -52,6 +52,10 @@ sources:
     url: "https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label"
   - title: "Auto-connect your organization's apps to Claude"
     url: "https://support.claude.com/en/articles/15537633-auto-connect-your-organization-s-apps-to-claude"
+  - title: "Security Center is now generally available (Claude changelog)"
+    url: "https://claude.com/changelog/security-center-is-generally-available"
+  - title: "Centralized management is now generally available (Claude changelog)"
+    url: "https://claude.com/changelog/centralized-management-is-generally-available"
 status: published
 ---
 
@@ -64,7 +68,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - Claude 관리 작업은 대부분 **Organization settings**(조직 설정)에서 해요. 보이는 것과 바꿀 수 있는 것은 **역할**(User, Admin, Owner, Primary Owner)에 따라 다르고, 일부 기능은 **Enterprise에만** 있어요(2026-11-06 기준 공식 페이지).
 - 안전한 순서: Owner 역할 확인, **도메인 확인**, **SSO** 설정 후 필수 적용 전에 테스트, 구성원 **프로비저닝** 방식 선택, 그다음 데이터 보관·감사 로그·새 보안 센터 확인.
 - 되돌리기 어려운 설정이 있어요. SSO 필수 적용은 접속을 막을 수 있고, 보관 기간을 줄이면 데이터가 영구 삭제되며, 도메인 캡처는 되돌릴 수 없어요. 저장 전에 경고를 꼭 읽으세요.
-- Enterprise **보안 센터**(베타)는 내 설정을 Anthropic 권장 구성과 비교해 보여 주는 읽기 전용 페이지예요. 참고용 안내이지 보안 인증이 아니에요.
+- Enterprise **보안 센터**(2026-12-09 정식 출시)는 내 설정을 Anthropic 권장 구성과 비교해 보여 주는 읽기 전용 페이지예요. 참고용 안내이지 보안 인증이 아니에요.
 - 이 글은 기본 지도일 뿐 법률·컴플라이언스 조언이 아니에요. 설정을 바꾸기 전에 링크한 공식 페이지와 보안 담당자와 확인하세요.
 </Summary>
 
@@ -137,7 +141,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 7. **보안 센터를 열고 안내를 읽기**
 
-   Enterprise에서 계정 메뉴의 Organization settings를 열고 Security posture를 선택해요. 이 페이지(베타)는 컨트롤을 Org, chats, Cowork, Claude Code로 묶어 현재 값, 권장 값, 상태(Passed, Failed, Not attested, Shown for information)를 보여 줘요. 읽기 전용이고 Owner와 Primary Owner만 볼 수 있으며, PDF 보고서를 만들 수 있지만 페이지는 이것이 보안 인증이 아니라고 밝혀요. 기기 관리처럼 읽을 수 없는 컨트롤은 Owner가 확인 기록(attestation)을 남길 수 있어요. Failed는 명령이 아니라 해당 컨트롤 페이지를 읽어 보라는 신호로 받아들이세요.
+   Enterprise에서 계정 메뉴의 Organization settings를 열고 Security posture를 선택해요. 이 페이지(2026-12-09 정식 출시)는 컨트롤을 Org, chats, Cowork, Claude Code로 묶어 현재 값, 권장 값, 상태(Passed, Failed, Not attested, Shown for information)를 보여 줘요. 읽기 전용이고 Owner, Primary Owner, 그리고 사용자 지정 역할에 Security posture 권한이 있는 구성원이 볼 수 있으며(HIPAA 대비 조직은 사용자 지정 역할로 이 권한을 줄 수 없어요), PDF 보고서를 만들 수 있지만 페이지는 이것이 보안 인증이 아니라고 밝혀요. 기기 관리처럼 읽을 수 없는 컨트롤은 Owner가 확인 기록(attestation)을 남길 수 있어요. Failed는 명령이 아니라 해당 컨트롤 페이지를 읽어 보라는 신호로 받아들이세요.
 
    <PromptBox label="점검 회의 계획">
    다음 주에 IT 담당자와 우리 회사의 Claude 보안 설정을 점검할 거야. 30분짜리 안건을 질문 5개로 써 줘. 예를 들어 SSO는 누가 관리하는지, 퇴사자는 누가 처리하는지, 데이터를 얼마나 보관할지 같은 것들이야. Claude 기능을 지어내지 말고, 공식 도움말을 확인해야 답할 수 있는 질문에는 표시해 줘.
@@ -145,7 +149,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 8. **조직 전체 지침은 마지막에**
 
-   Team·Enterprise Owner는 모든 대화에 적용되는 조직 지침을 설정할 수 있어요(최대 3,000자, 반영까지 최대 1시간). 구성원의 개인 지침과 충돌하면 Claude는 조직 지침을 우선해요. 짧게 쓰고 테스트하세요. 큰 규모의 Enterprise 설정에는 추론 훅(모든 프롬프트와 도구 호출을 직접 운영하는 서버가 확인한 뒤에 Claude가 진행하며 Owner·Primary Owner가 관리)과 중앙 관리(베타, admin.claude.com의 상위 조직 콘솔)도 있어요. 계획하기 전에 보안팀과 함께 해당 페이지를 읽으세요. 커넥터를 관리한다면 Team·Enterprise 관리자는 Organization settings > Connectors > 커넥터 선택 > Configuration에서 **자동 연결(auto-connect)** 기능도 켤 수 있어요(2026-12-01 정식 출시). 계정이 일치하는 구성원은 처음 쓸 때 로그인 화면 없이 바로 연결돼요(커넥터 전반은 [C7](/ko/claude/c07-connectors/) 참고).
+   Team·Enterprise Owner는 모든 대화에 적용되는 조직 지침을 설정할 수 있어요(최대 3,000자, 반영까지 최대 1시간). 구성원의 개인 지침과 충돌하면 Claude는 조직 지침을 우선해요. 짧게 쓰고 테스트하세요. 큰 규모의 Enterprise 설정에는 추론 훅(모든 프롬프트와 도구 호출을 직접 운영하는 서버가 확인한 뒤에 Claude가 진행하며 Owner·Primary Owner가 관리)과 중앙 관리(2026-12-08 정식 출시, admin.claude.com의 상위 조직 콘솔)도 있어요. 계획하기 전에 보안팀과 함께 해당 페이지를 읽으세요. 커넥터를 관리한다면 Team·Enterprise 관리자는 Organization settings > Connectors > 커넥터 선택 > Configuration에서 **자동 연결(auto-connect)** 기능도 켤 수 있어요(2026-12-01 정식 출시). 계정이 일치하는 구성원은 처음 쓸 때 로그인 화면 없이 바로 연결돼요(커넥터 전반은 [C7](/ko/claude/c07-connectors/) 참고).
 
 </Steps>
 
@@ -170,13 +174,13 @@ SSO를 필수로 하면 IdP에 배정되지 않은 사람이 잠길 수 있어�
 
 ## 한계와 알아둘 점
 
-- **베타 표기**: 보안 센터, 중앙 관리, Sign out everywhere, IP 허용 목록은 공식 페이지에 베타 또는 공개 베타로 표시돼 있어요. 내용이 바뀔 수 있어요.
+- **베타 표기**: Sign out everywhere, IP 허용 목록은 공식 페이지에 베타 또는 공개 베타로 표시돼 있어요(보안 센터와 중앙 관리는 2026-12-09, 2026-12-08에 베타를 벗어났어요). 내용이 바뀔 수 있어요.
 - **Admin은 Owner가 아니에요**: 설정에 Owner 또는 Primary Owner라고 되어 있으면 Admin에게는 보이지 않아요. 계정을 공유하지 말고 알맞은 역할을 요청하세요.
 - **직원 데이터 접근**: 데이터 소유 도움말에 따르면 Primary Owner가 계정과 데이터를 관리하고, 대화가 담길 수 있는 데이터 내보내기를 요청할 수 있어요. 조직이 무엇에 접근할 수 있는지 구성원에게 알리세요.
 - **컴플라이언스 보증이 아니에요**: HIPAA, 보관, 업종 규정은 별도의 법률 문제예요. 이 글은 다루지 않아요.
 
 <Aside type="note" title="확인하지 못한 것">
-위에 적은 공식 도움말과 2026-11-06 요금 페이지를 읽었어요. 실제 조직을 관리해 보지는 않아서 모든 메뉴 이름과 동작은 해당 페이지 기준이고 직접 테스트한 것이 아니에요. 화면은 다를 수 있어요. 11-05 Enterprise 보안 기능을 발표한 Anthropic 블로그 글 전문은 뉴스 페이지에서 주소를 찾지 못해 읽지 못했고, 각 기능은 도움말 페이지 기준으로 적었어요. IdP별 설정 가이드, 사용자 지정 역할·그룹·사용 한도 페이지, Compliance API 페이지, Admin API 레퍼런스, IP 허용 목록 API 문서는 자세히 읽지 않았어요. 역할 페이지의 권한 표는 추출 과정에서 열 구분이 사라져서, 다른 페이지가 글로 밝힌 역할 요건만 적었어요. 내 조직에서 각 베타가 켜져 있는지는 확인하지 못했어요.
+위에 적은 공식 도움말과 2026-11-06 요금 페이지를 읽었어요. 실제 조직을 관리해 보지는 않아서 모든 메뉴 이름과 동작은 해당 페이지 기준이고 직접 테스트한 것이 아니에요. 화면은 다를 수 있어요. 11-05 Enterprise 보안 기능을 발표한 Anthropic 블로그 글 전문은 뉴스 페이지에서 주소를 찾지 못해 읽지 못했고, 각 기능은 도움말 페이지 기준으로 적었어요. IdP별 설정 가이드, 사용자 지정 역할·그룹·사용 한도 페이지, Compliance API 페이지, Admin API 레퍼런스, IP 허용 목록 API 문서는 자세히 읽지 않았어요. 역할 페이지의 권한 표는 추출 과정에서 열 구분이 사라져서, 다른 페이지가 글로 밝힌 역할 요건만 적었어요. 내 조직에서 각 베타가 켜져 있는지는 확인하지 못했어요. 2026-12-10에는 정식 출시 변경만 확인하려고 보안 센터 도움말과 12-08·12-09 변경 이력 항목을 다시 읽었어요.
 </Aside>
 
 ## 한눈에 보기
@@ -191,7 +195,7 @@ SSO를 필수로 하면 IdP에 배정되지 않은 사람이 잠길 수 있어�
 | 세션 길이 단축(Enterprise) | Organization and access > Session security |
 | 데이터 보관 설정(Enterprise) | Organization settings > Data and Privacy |
 | 감사 로그 내보내기(Enterprise) | Data and Privacy > Export logs |
-| 보안 센터 열기(Enterprise, 베타) | Organization settings > Security posture |
+| 보안 센터 열기(Enterprise) | Organization settings > Security posture |
 | 조직 지침 설정 | Organization and access > Organization instructions |
 | 모바일 앱 접근 제한 | Organization settings > Capabilities > Claude mobile apps |
 | Purview 민감도 레이블 차단(Enterprise) | Data and privacy > Blocked sensitivity labels |
@@ -215,7 +219,7 @@ SSO를 필수로 하면 IdP에 배정되지 않은 사람이 잠길 수 있어�
 
 ### Security posture나 Data and Privacy 옵션이 안 보여요
 
-- **원인**: Owner가 아닌 Admin이거나 Team 플랜일 수 있어요. 보안 센터는 Enterprise 기능이고 Owner와 Primary Owner만 열 수 있어요.
+- **원인**: Owner가 아닌 Admin이거나 Team 플랜일 수 있어요. 보안 센터는 Enterprise 기능이고 Owner, Primary Owner, 사용자 지정 역할에 Security posture 권한이 있는 구성원만 열 수 있어요.
 - **해결**: 내 역할과 플랜을 확인하고 Owner에게 요청하세요.
 
 ## 실전 팁
