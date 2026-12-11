@@ -73,7 +73,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 | Claude Console(Claude Platform) | Usage and Cost Analytics API(권장). 기존 Usage and Cost API는 레거시 | Admin API 키 또는 다른 Admin API 인증(예: `org:admin` 범위 OAuth 토큰) |
 | Claude Enterprise(claude.ai) | Usage and Cost Analytics API(권장). Enterprise Analytics API의 비용·사용량 엔드포인트는 레거시 | `read:analytics` 범위 키. Enterprise 상위 조직의 primary owner가 claude.ai에서 만들고, 먼저 Analytics API를 활성화해야 해요 |
 
-같은 엔드포인트, 파라미터, 응답 필드가 Console과 Enterprise 조직 모두에 쓰여요. 다만 `api_key_id`는 Console 조직에만, `slack_channel_id`는 Enterprise 조직에만 해당하는 식으로 **조직에 해당하지 않는 차원은 모든 행에서 `null`**이에요. (2026-10-31 기준)
+같은 엔드포인트, 파라미터, 응답 필드가 Console과 Enterprise 조직 모두에 쓰여요. 다만 `api_key_id`는 Console 조직에만, `slack_channel_id`는 Enterprise 조직에만 해당하는 식으로 <strong>조직에 해당하지 않는 차원은 모든 행에서 `null`</strong>이에요. (2026-10-31 기준)
 
 <Aside type="note" title="확인되지 않은 점">
 2026-12-07에 수치 하나를 확인했어요. Analytics APIs 페이지에 따르면 Claude Enterprise Analytics API는 키가 아니라 조직 단위로 요청 제한이 걸리고, 기본값은 모든 엔드포인트를 합쳐 **분당 60회**예요. Usage and Cost Analytics API 페이지는 Enterprise 연동을 이 API로 옮겨도 그 조직 단위 제한이 그대로 이어진다고 적고 있어요. Console 조직의 수치는 읽은 문서에 없어서 적지 않았어요. 레거시 문서는 "지속 사용은 분당 1회 폴링을 지원한다"고 안내하지만, 분석 API에도 같은 값이 적용되는지는 확인하지 못했어요. 어느 쪽이든 데이터가 몇 시간 단위로 갱신되니 대시보드는 하루 몇 번 가져와 저장해 두는 방식이 안전하다고 생각해요(이 부분은 문서 내용이 아니라 제 판단이에요).

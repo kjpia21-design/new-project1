@@ -31,7 +31,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 <Summary>
 - MCP(Model Context Protocol)는 Claude Code가 이슈 트래커, 데이터베이스, 디자인 도구 같은 바깥 도구를 직접 읽고 쓰게 해 주는 공개 표준이에요. 데이터를 채팅에 복사해 붙일 필요가 줄어요.
 - 서버는 `claude mcp add`로 추가해요. **원격** 서버는 `--transport http <이름> <URL>`(권장), **로컬** 프로그램은 `claude mcp add <이름> -- <명령> [인자]`(stdio)예요. `--`는 Claude의 옵션과 서버 명령을 나눠 줘요.
-- **범위(scope)**가 누가 서버를 쓰는지 정해요. `local`(기본, 나만·이 프로젝트만, `~/.claude.json`에 저장), `project`(프로젝트 루트의 `.mcp.json`으로 공유), `user`(나만·모든 프로젝트)예요.
+- <strong>범위(scope)</strong>가 누가 서버를 쓰는지 정해요. `local`(기본, 나만·이 프로젝트만, `~/.claude.json`에 저장), `project`(프로젝트 루트의 `.mcp.json`으로 공유), `user`(나만·모든 프로젝트)예요.
 - `claude mcp list`나 세션 안의 `/mcp`로 확인해요. 로그인이 필요한 서버는 `! Needs authentication`으로 보이고, `/mcp`나 `claude mcp login <이름>`으로 OAuth를 마쳐요.
 - **안전**: 공식 문서는 서버마다 믿을 수 있는지 먼저 확인하라고 해요. 바깥 내용을 가져오는 서버는 프롬프트 인젝션 위험이 있어요. `.mcp.json`의 프로젝트 서버는 먼저 승인을 물어봐요. 데이터베이스는 읽기 전용 계정을 쓰고, 토큰은 커밋하는 파일에 넣지 마세요.
 - 2026-11-02에 공식 페이지를 읽었어요. `claude mcp` 명령을 실행하거나 서버에 연결해 보지는 않았어요. 아래 명령과 출력은 모두 문서 내용이에요.

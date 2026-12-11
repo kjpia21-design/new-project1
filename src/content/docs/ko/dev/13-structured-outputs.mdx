@@ -27,7 +27,7 @@ import Checklist from '../../../../components/Checklist.astro';
 import PromptBox from '../../../../components/PromptBox.astro';
 
 <Summary>
-- **구조화 출력(Structured outputs)**은 Claude의 답이 내가 준 JSON 스키마를 따르게 하는 기능이에요(제약된 디코딩 방식). 텍스트 블록의 답이 올바른 타입과 필수 필드를 갖춘 파싱 가능한 JSON이라서, 스키마 오류 때문에 "파싱 실패 → 재시도"를 돌릴 필요가 없어요.
+- <strong>구조화 출력(Structured outputs)</strong>은 Claude의 답이 내가 준 JSON 스키마를 따르게 하는 기능이에요(제약된 디코딩 방식). 텍스트 블록의 답이 올바른 타입과 필수 필드를 갖춘 파싱 가능한 JSON이라서, 스키마 오류 때문에 "파싱 실패 → 재시도"를 돌릴 필요가 없어요.
 - 기능은 두 가지이고 따로 또는 함께 써요. **JSON 출력**(`output_config.format`, Claude가 *무엇을 말하는지*)과 **strict tool use**(도구 정의에 `strict: true`, Claude가 *내 함수를 어떻게 부르는지*)예요.
 - Python에서는 Pydantic 모델을 `client.messages.parse(..., output_format=Model)`에 넘기고 `response.parsed_output`을 읽어요. 아니면 `output_config={"format": {"type": "json_schema", "schema": ...}}`에 원본 스키마를 보내고 텍스트를 `json.loads`로 읽어요.
 - 절대 보장은 아니에요. **거부**(`stop_reason: "refusal"`)나 **중간 끊김**(`stop_reason: "max_tokens"`)이면 출력이 스키마와 안 맞을 수 있고, `enum` 값의 대소문자도 보장되지 않아요.

@@ -25,7 +25,7 @@ import Checklist from '../../../../components/Checklist.astro';
 import PromptBox from '../../../../components/PromptBox.astro';
 
 <Summary>
-- 메시지를 만들 때 `"stream": true`를 주면, 완성된 응답 하나 대신 답변을 조각조각 **서버 전송 이벤트(SSE)**로 보내줘요.
+- 메시지를 만들 때 `"stream": true`를 주면, 완성된 응답 하나 대신 답변을 조각조각 <strong>서버 전송 이벤트(SSE)</strong>로 보내줘요.
 - 공식 문서는 **SDK** 사용을 권해요. Python에서는 `client.messages.stream(...)`과 `stream.text_stream`으로 글자가 도착하는 대로 출력하고, 조각이 필요 없으면 `stream.get_final_message()`로 완성된 `Message`를 받아요.
 - 이벤트 흐름: `message_start`, 그다음 콘텐츠 블록마다 `content_block_start`, 하나 이상의 `content_block_delta`, `content_block_stop`, 이어서 하나 이상의 `message_delta`, 마지막에 `message_stop`이에요. `ping`은 어디서든 나올 수 있어요. `message_delta`의 `usage` 토큰 수는 **누적값**이에요.
 - 델타 종류: `text_delta`, `input_json_delta`(도구 입력을 **부분 JSON 문자열**로 전달), `thinking_delta`, `signature_delta`예요. 새 이벤트 종류가 나중에 추가될 수 있으니 모르는 이벤트는 무시하세요.
@@ -151,7 +151,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
    `tool_use` 블록의 델타는 `partial_json`에 문자열 조각을 담은 `input_json_delta` 이벤트예요. 최종 `tool_use.input`은 항상 객체예요. 문서는 문자열을 모았다가 `content_block_stop`을 받은 뒤 파싱하거나, SDK의 스트리밍 도우미를 쓰라고 해요(Python·TypeScript SDK에서는 파싱된 `input`을 점진적으로 볼 수도 있어요).
 
-   문서의 주의 두 가지가 더 있어요. 현재 모델은 `input`의 **키와 값을 한 쌍씩 완성해서** 내보내서, 모델이 작업하는 동안 이벤트 사이에 멈춤이 있을 수 있어요. 또 도구 사용은 매개변수 값의 **세밀한 스트리밍(fine-grained streaming)**을 지원하고, 도구마다 `eager_input_streaming`으로 켜요(쓰기 전에 공식 Fine-grained tool streaming 페이지를 확인하세요).
+   문서의 주의 두 가지가 더 있어요. 현재 모델은 `input`의 **키와 값을 한 쌍씩 완성해서** 내보내서, 모델이 작업하는 동안 이벤트 사이에 멈춤이 있을 수 있어요. 또 도구 사용은 매개변수 값의 <strong>세밀한 스트리밍(fine-grained streaming)</strong>을 지원하고, 도구마다 `eager_input_streaming`으로 켜요(쓰기 전에 공식 Fine-grained tool streaming 페이지를 확인하세요).
 
    아래는 문서의 이벤트 형식을 따라 그대로 처리하는 작은 파서예요. `assemble.py`로 저장하세요.
 
