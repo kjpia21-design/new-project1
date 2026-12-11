@@ -1,0 +1,208 @@
+---
+title: "Find, Install and Manage Claude Code Plugins"
+description: "What plugins and marketplaces are, how to find, install, turn off and remove plugins with /plugin, how to share a marketplace with your team, and what to check before you trust one. Based on the official Claude Code docs"
+seoDescription: "Find, install, disable and remove Claude Code plugins with /plugin, share a marketplace with your team, and review hooks and MCP servers first."
+sidebar:
+  label: "21. Find and manage plugins"
+level: practical
+category: coding
+tools: ["Claude Code"]
+duration: "30 min"
+prerequisites:
+  - "Claude Code installed and signed in (see Getting started with Claude Code)"
+  - "A practice project folder"
+requires: ["coding/06-claude-code-start"]
+lastVerified: 2026-12-07
+sources:
+  - title: "Claude Code: Plugins overview"
+    url: "https://code.claude.com/docs/en/plugins/overview"
+  - title: "Claude Code: Install and manage plugins"
+    url: "https://code.claude.com/docs/en/plugins/install"
+  - title: "Claude Code: Plugin security and trust"
+    url: "https://code.claude.com/docs/en/plugins/security"
+  - title: "Claude Code: Plugin commands reference"
+    url: "https://code.claude.com/docs/en/plugins/cli-reference"
+  - title: "Claude Code: Manage plugins for your organization"
+    url: "https://code.claude.com/docs/en/plugins/org"
+  - title: "Claude Code changelog (2.1.337)"
+    url: "https://code.claude.com/docs/en/changelog"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../components/Summary.astro';
+import Checklist from '../../../components/Checklist.astro';
+import PromptBox from '../../../components/PromptBox.astro';
+
+<Summary>
+- A plugin is a folder of skills, agents, hooks, MCP servers and other parts that Claude Code installs and loads as one unit. A marketplace is a catalog that lists plugins and where to fetch each one.
+- Run `/plugin` in a terminal session to browse the **Discover** tab, install with `/plugin install <plugin>@<marketplace>`, and turn plugins on, off or remove them on the **Installed** tab.
+- The official docs say a plugin you install "can execute arbitrary code on your machine with your user privileges". Read the **Will install** list and the plugin's hook and MCP files before you install, and only use sources you trust.
+- To share with a team, a repository's `.claude/settings.json` can list a marketplace and the plugins to enable, but each person still installs the plugin once in their own clone.
+- We read the official pages on 2026-12-07 (as of 2026-12-07). We did not run Claude Code or install any plugin for this tutorial, so commands and messages come from the docs.
+</Summary>
+
+## What you'll be able to do after this tutorial
+
+- Explain what a plugin and a marketplace are, and when you need one.
+- Find, install, disable, update and uninstall plugins with `/plugin` or `claude plugin` commands.
+- Add another marketplace, including your team's.
+- Check what a plugin will run before you trust it.
+
+## Concepts to know first
+
+A **plugin** packages parts you may already know: **skills** (instructions you can run as `/plugin-name:skill`), **agents** (subagents, see [12. Create your own subagents](/coding/39-claude-code-subagents/)), **hooks** (commands that run at points such as after an edit, see [10. Automate checks with hooks](/coding/37-claude-code-hooks/)) and **MCP servers** (tool servers, see [14. Connect MCP servers](/coding/41-claude-code-mcp/)). The docs note that all of these also work on their own; a plugin is for when you want several of them as one unit, installed with one command and updated from its marketplace.
+
+A **marketplace** is a catalog. Claude Code adds Anthropic's official marketplace, `claude-plugins-official`, the first time you start an interactive terminal session. Any other marketplace you add yourself once. The **install scope** decides who gets the plugin: user (you, every project), project (everyone in the repository) or local (you, this repository only).
+
+For a feature overview, see [C14. Claude Code key features](/claude/c14-claude-code-features/). To build and distribute your own plugins, see [6. Skills and plugins for teams](/dev/06-plugins-skills-team/).
+
+<Aside type="caution" title="A plugin runs as you">
+The security page says hooks, monitors and MCP or LSP server processes run outside the sandbox with your full user permissions, and your permission rules do not cover code a plugin runs by itself. Skills, commands and agents enter Claude's context as instructions. Install only from sources you trust, and read what the plugin runs first (step 3).
+</Aside>
+
+## Step-by-step guide
+
+<Checklist items={[
+  'I know which marketplace the plugin comes from',
+  'I read the Will install list in the details pane',
+  'I read the hook commands, MCP server commands and bin/ files',
+  'I chose the narrowest scope that works',
+  'I confirmed the plugin works and know how to turn it off',
+]} />
+
+<Steps>
+
+1. **Open the plugin panel**
+
+   Start Claude Code with `claude` in your project and run `/plugin`. The panel opens on the **Discover** tab, which lists plugins from your marketplaces. Type to search, and press **Enter** on a plugin to open its details. Press **Tab** to move to the **Installed**, **Marketplaces** and **Errors** tabs.
+
+   In the desktop app's **Code** tab, the docs say to click the **+** button next to the prompt box and select **Add plugins**. In VS Code, type `/plugins` to open **Manage plugins**. In `claude -p` (non-interactive) runs `/plugin` does not work; use the `claude plugin` shell commands instead.
+
+2. **Open one plugin's details**
+
+   The docs use `commit-commands` from the official marketplace as the example. It adds commands for committing, pushing and opening pull requests:
+
+   ```text
+   /plugin install commit-commands@claude-plugins-official
+   ```
+
+   In a session this does not install right away. It opens the plugin's details so you can review it and pick a scope.
+
+3. **Review before you install**
+
+   The details pane can show **Will install** (the commands, agents, skills, hooks and MCP and LSP servers it adds) and, for official-marketplace plugins, **Last updated** and a **Context cost** estimate. **Will install** shows that a hook exists but not what it runs, so the security page says to read these files in the plugin's directory (use **Open homepage** or **View on GitHub**):
+
+   - `hooks/hooks.json`: the command each hook runs
+   - `.mcp.json`: each server's command or URL
+   - `bin/`: every file in the directory
+
+   You can ask Claude to help you read them. It explains; you decide.
+
+   <PromptBox>
+   I am about to install a Claude Code plugin. Here are its hooks/hooks.json and .mcp.json files. For each hook and server, tell me in plain words what command runs, when it runs, what files or network it could touch, and anything that looks risky. Do not install anything.
+   </PromptBox>
+
+   Also remember that an enabled plugin is part of every session: the docs say the names and descriptions of its skills and agents sit in Claude's context on every turn, and its MCP servers run alongside each session.
+
+4. **Choose a scope and install**
+
+   Pick one of the three options in the pane: **Install for you (user scope)**, **Install for all collaborators on this repository (project scope)** or **Install for you, in this repo only (local scope)**. They write to `~/.claude/settings.json`, `.claude/settings.json` and `.claude/settings.local.json`. If you are only trying a plugin, local scope keeps it out of other projects.
+
+   Read the last sentence of the install summary. `Plugin is now active.` means you can use it now. `Run /reload-plugins to apply.` means a reload is needed. If it says `The plugin couldn't`, open the **Errors** tab.
+
+5. **Check that it works**
+
+   Type `/` and look for the plugin's skills as `/<plugin>:<skill>`. For the example, `/commit-commands:commit` appears. The **Installed** tab, or `claude plugin list` in your shell, lists the plugin with its scope.
+
+6. **Turn off, update or remove a plugin**
+
+   On the **Installed** tab, press **Space** to enable or disable the selected plugin, or press **Enter** for its menu: **Disable plugin**, **Update now** and **Uninstall**. Disabling keeps it installed but stops it loading. From your shell:
+
+   ```bash
+   claude plugin disable formatter@your-org
+   claude plugin enable formatter@your-org
+   claude plugin uninstall formatter@your-org --scope project
+   ```
+
+   (`formatter@your-org` is the docs' placeholder.) Plugins you have not used recently appear under **Not used recently** on the **Installed** tab, which helps you trim context cost. Auto-update is on by default for `claude-plugins-official` and off by default for third-party and community marketplaces; turn it on or off per marketplace on the **Marketplaces** tab.
+
+7. **Add another marketplace**
+
+   Only add marketplaces you trust. In a session, run `/plugin marketplace add` with a GitHub `owner/repo`, a full git URL, a local path starting with `./`, or an `https://` URL to a `marketplace.json`:
+
+   ```text
+   /plugin marketplace add your-org/plugins
+   ```
+
+   Then install with `/plugin install <plugin>@<marketplace>`. To add the marketplace and install in one step, the docs show `/plugin install deploy-helper --marketplace your-org/plugins` (v2.1.275 or later in a session; it asks you to confirm before adding). Removing a marketplace uninstalls every plugin you installed from it.
+
+8. **Install straight from a git address (new in 2.1.337)**
+
+   The changelog for 2.1.337 (December 4, 2026) says: "Added `/plugin install <git address>` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away". When we read the plugin commands reference on 2026-12-07, it still said `/plugin install <source>` with a path, URL or `owner/repo` reports a marketplace-not-found error, so the reference had not caught up yet. Check your version with `claude --version`; if the git address form does not work, use the `--marketplace` form from step 7. A plugin from a random address gets the same power as any other, so the step 3 review matters even more here.
+
+9. **Share plugins with your team**
+
+   For one repository, the organization page says to set `extraKnownMarketplaces` and `enabledPlugins` in the repository's `.claude/settings.json` and commit it. The marketplace entries apply only after a contributor accepts the workspace trust dialog for that folder, and setting `enabledPlugins` does not install the plugin: each person runs this once in their clone:
+
+   ```bash
+   claude plugin install <name>@<marketplace> --scope project
+   ```
+
+   Installing with project scope from the panel writes the `enabledPlugins` entry for you. For whole-company rollout through managed settings, allowlists and blocklists, see the organization page and [6. Skills and plugins for teams](/dev/06-plugins-skills-team/).
+
+</Steps>
+
+## Quick reference
+
+| Task | Command or place |
+| --- | --- |
+| Browse plugins | `/plugin` → **Discover** tab |
+| Open a plugin's details | `/plugin install <plugin>@<marketplace>` |
+| Install from your shell | `claude plugin install <plugin>@<marketplace>` (`--scope user/project/local`) |
+| Turn on or off | **Installed** tab (**Space**), or `claude plugin enable` / `disable` |
+| Update one plugin | **Update now**, or `claude plugin update <plugin>@<marketplace>` |
+| Remove | **Uninstall**, or `claude plugin uninstall <plugin>` |
+| Apply changes in an open session | `/reload-plugins` |
+| Add a marketplace | `/plugin marketplace add <source>` |
+| List marketplaces and their sources | `claude plugin marketplace list` |
+| See what an installed plugin contains | `claude plugin details <name>` |
+
+## Common problems
+
+### The plugin's commands do not appear after install
+
+- **Cause**: The plugin needs a reload, failed to load, or is set by its author to start turned off.
+- **Fix**: Run `/reload-plugins`, check the **Errors** tab, and enable it on the **Installed** tab or with `claude plugin enable <name>`.
+
+### A teammate committed the plugin, but it does not load for me
+
+- **Cause**: `enabledPlugins` in the repository turns it on but does not download it.
+- **Fix**: Accept the folder's trust dialog, then run `claude plugin install <name>@<marketplace> --scope project` in your clone.
+
+### Install says the marketplace was not found
+
+- **Cause**: The plugin's marketplace has not been added, or you typed a source where a plugin name was expected.
+- **Fix**: Add the marketplace first, or use the `--marketplace <source>` form.
+
+### I no longer trust a plugin I installed
+
+- **Cause**: Its source changed hands, or you found something risky.
+- **Fix**: Run `claude plugin uninstall <plugin>` with the scope you used, restart open sessions, and remove the marketplace too if you do not trust its owner. The security page says cached files stay under `~/.claude/plugins/cache/` for 14 days unless you delete them.
+
+## Practical tips
+
+- Start with local scope while you try a plugin; move to project scope only when the team agrees.
+- Fewer plugins means less context used on every turn. Disable what you do not use.
+- Keep auto-update off for marketplaces you do not control, so the files you reviewed do not change without you knowing.
+- If you only need one skill or one MCP server, setting it up on its own may be simpler than a plugin.
+- Re-check commands against the official pages, since Claude Code changes often.
+
+## Next tutorials
+
+- [10. Automate checks with hooks](/coding/37-claude-code-hooks/)
+- [12. Create your own subagents](/coding/39-claude-code-subagents/)
+- [13. Tune settings and permissions](/coding/40-settings-permissions/)
+- [14. Connect MCP servers](/coding/41-claude-code-mcp/)
+- [6. Skills and plugins for teams](/dev/06-plugins-skills-team/)
+- [Developer guide](/roles/developer/)

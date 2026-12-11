@@ -1,0 +1,162 @@
+---
+title: "Organize Your Korean Year-End Tax Settlement Papers with AI"
+description: "For employees in Korea preparing the January 2027 year-end tax settlement (yeonmal jeongsan, for 2026 income): use AI only for document checklists, plain-language term explanations, and folder organizing. Leave tax calculations and deduction decisions to the National Tax Service's Hometax and your company's payroll staff, and keep resident registration numbers, income, and medical details out of the chat"
+seoTitle: "Korean year-end tax settlement checklist with AI"
+seoDescription: "Preparing Korea's 2026 year-end tax settlement: use AI for a document checklist and term explanations, confirm the bulk-provision consent deadline with NTS, and keep personal data out."
+sidebar:
+  label: "26. Year-end tax papers (Korea)"
+level: beginner
+category: chat
+tools: ["Claude", "ChatGPT", "Gemini"]
+duration: "20 min"
+prerequisites:
+  - "Claude, ChatGPT, or Gemini (a free plan is enough)"
+  - "You are an employee in Korea whose company runs the year-end tax settlement for 2026 income in January 2027"
+  - "A way to sign in to Hometax or mobile Hometax (to check the official data)"
+lastVerified: 2026-12-07
+sources:
+  - title: "Year-end settlement bulk-provision service guide (National Tax Service press release, 2026-12-02, Korean)"
+    url: "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&bbsId=1028&nttSn=1356610"
+  - title: "Simplified year-end settlement service opens January 15 (National Tax Service press release, 2026-01-14, for 2025 income, Korean)"
+    url: "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&bbsId=1028&nttSn=1347979"
+  - title: "Year-end settlement overview (National Tax Service, Korean)"
+    url: "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2304&cntntsId=238938"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../components/Summary.astro';
+import Checklist from '../../../components/Checklist.astro';
+import PromptBox from '../../../components/PromptBox.astro';
+
+<Summary>
+- **What this is:** Korea's **year-end tax settlement (연말정산, yeonmal jeongsan)**. Each January, employers in Korea recalculate the income tax withheld from employees' pay over the previous year, refunding any overpayment or collecting any shortfall. This page is for employees settling **2026 income in January 2027**.
+- **AI is for organizing only.** Use it for document checklists, plain-language explanations of terms, and folder and file naming. **Do not let AI calculate your tax or decide what is deductible.** Confirm everything with the National Tax Service (NTS) Hometax site and your company's payroll staff.
+- **Bulk-provision consent closes January 19, 2027.** Per the NTS press release of 2026-12-02, employees can consent from December 1, 2026 to January 19, 2027 on Hometax or mobile Hometax, and NTS plans to send the simplified data to employers on January 20, 2027 (it may take one or two more days). Ask your payroll staff whether your company uses this service. (as of 2026-12-07)
+- **We could not confirm the opening date of the simplified service for 2026 income.** Check the NTS announcements.
+- **Keep sensitive data out.** Instead of your resident registration number, income amounts, clinic or treatment details, or account numbers, write **item names only**, such as "medical receipts" or "one dependent".
+</Summary>
+
+## What you'll be able to do
+
+- Build a document checklist for your situation with an AI chat.
+- Spot items that may not appear in the simplified data, and collect them early.
+- Understand terms on the withholding receipt and deduction forms in plain language.
+- Ask AI questions without handing over personal data.
+
+This page is not tax advice. Confirm eligibility and amounts with NTS guidance and your payroll staff.
+
+## Concepts first
+
+| Term | Meaning |
+| --- | --- |
+| **Year-end tax settlement (연말정산)** | Your employer recalculates a year's withheld income tax early the next year, refunding overpayment or collecting the rest. This time it covers pay received in 2026 ("2026 income"), settled in early 2027. |
+| **Income year (귀속 연도)** | The year of income the tax relates to. "2026 귀속" means 2026 income. |
+| **Simplified service (간소화 서비스)** | An NTS service on Hometax that shows deduction data collected from hospitals, card companies, schools, and others. |
+| **Bulk provision (일괄제공)** | With your consent, NTS sends your simplified data directly to your employer, so you do not have to download and submit the PDF yourself. |
+| **Dependent (부양가족)** | A family member you may claim. You must check the requirements yourself. |
+
+## Before you start: what not to put into AI
+
+<Aside type="caution" title="Mask it, and use item names only">
+- **Resident registration number, names, address:** leave them out. Refer to family by relationship: "spouse", "child 1", "mother".
+- **Income amounts, pay slips, original withholding receipts:** do not upload the files. If a term confuses you, copy only the **name of that field**.
+- **Medical information:** instead of the clinic, department, or diagnosis, write "two medical receipts".
+- **Account or card numbers, Hometax passwords, certificates:** never.
+
+See [Turn Off AI Training on Your Chats](/basics/12-privacy-settings/) and [Asking AI About Health, Legal and Money Questions Safely](/basics/13-sensitive-questions/).
+</Aside>
+
+## Steps
+
+<Steps>
+
+1. **Check the official schedule first.**
+
+   From the NTS press release of 2026-12-02 on the bulk-provision service (as of 2026-12-07):
+
+   | Who | What | By when |
+   | --- | --- | --- |
+   | Employer | Registers its employee list on Hometax | January 14, 2027 |
+   | Employee | Consents to bulk provision (Hometax or mobile Hometax, with identity verification) | December 1, 2026 to January 19, 2027 |
+   | NTS | Sends simplified data to employers | Planned for January 20, 2027 (may take one or two more days) |
+
+   The employee menu in the press release is **홈택스 → 장려금･연말정산·기부금 → 연말정산 간소화 → 연말정산 일괄제공 → (근로자용)동의･조회･취소**; on mobile, **전체메뉴 → 장려금･연말정산·기부금 → 연말정산 간소화 → (근로자용)동의･조회･취소**. Hometax is in Korean, so the menu names are given as they appear. If you stay at the same company you consent only once, and you can withdraw consent later. If electronic verification is hard, the release says you can submit a paper application at a tax office or through your payroll staff.
+
+   The **opening date of the simplified service** and your company's submission deadline are not in that release. Check the NTS announcements and your company's notice.
+
+2. **Make your document checklist with AI.**
+
+   Describe your situation with item names only.
+
+   <PromptBox label="Year-end settlement checklist">
+   I am an employee in Korea, and my company will run the year-end tax settlement for my 2026 income in January 2027. My situation: married, one child in elementary school, I rent and pay monthly rent, I bought glasses this year, and I made some donations. I will not share amounts or personal details. Make a checklist table of documents to prepare, split into "likely visible in the Hometax simplified service" and "may need to be collected separately". Do not decide whether anything is deductible or by how much. Add a column for each item saying "confirm with NTS guidance or payroll staff". If you are not sure, say so.
+   </PromptBox>
+
+   Treat the AI's split as a draft. Check on Hometax what actually appears.
+
+3. **Compare against the official list of items that may not appear.**
+
+   Last year's NTS press release (2026-01-14, for 2025 income) said the following are **voluntarily submitted, so they may not appear** in the simplified service, and should be obtained from the issuer and given to your employer:
+
+   - Glasses and contact lenses for vision correction (시력보정용 안경･콘택트렌즈 구입비용)
+   - School uniforms (교복구입비)
+   - Academy and sports facility fees for preschool children (취학전아동의 학원･체육시설교육비 납입금액)
+   - Hearing aids and medical devices (보청기･의료용구 구입비용)
+   - Special education fees for people with disabilities (장애인특수교육비 납입금액)
+   - Monthly rent paid by credit card (신용카드로 결제한 월세액)
+   - Donations other than those with electronic donation receipts (전자기부금 영수증 발행금액 이외 기부금액)
+
+   The list for 2026 income may differ, so recheck when this year's NTS guidance is out. The same release warned that non-deductible items (for example, sunglasses) can also appear and should not be selected, and that **employees must check deduction requirements themselves**. Do not hand that judgment to AI.
+
+4. **Ask about terms by name only.**
+
+   <PromptBox label="Explain settlement terms">
+   Explain these Korean year-end tax settlement terms in plain English: 결정세액, 기납부세액, 차감징수세액, 근로소득공제, and the difference between 세액공제 and 소득공제. I will not share my numbers. Do not calculate anything; explain what each means and how they relate. Where you are not sure, tell me to check the National Tax Service guidance.
+   </PromptBox>
+
+   If an explanation differs from official material, follow the official material. The NTS year-end settlement overview page links guide booklets and Q&A (in Korean).
+
+5. **Set up folders and a file naming rule.**
+
+   <PromptBox label="Organize settlement files">
+   I want to organize my year-end tax settlement documents in folders on my computer. Items: the simplified-service PDF, a glasses receipt, a school uniform receipt, my rental contract and transfer records, donation receipts, and documents about dependents. Suggest a folder structure and a file naming rule (for example year, item, issuer). Make sure file names never include a resident registration number or amounts.
+   </PromptBox>
+
+   Keep the documents themselves on your own computer; do not upload them to AI.
+
+6. **Do the final check on Hometax and with your company.**
+
+   Before submitting your deduction forms, look at your data on Hometax yourself, and ask your payroll staff how to upload it to the company's system. The NTS release also says to ask your own company about its in-house program. For deduction requirements, check NTS guidance or the NTS call center.
+
+</Steps>
+
+## Troubleshooting
+
+| Situation | What to do |
+| --- | --- |
+| The AI says "this is deductible" with confidence | Do not rely on it. Confirm with NTS guidance or payroll staff; AI may not know current tax law or your circumstances. |
+| The AI calculated a refund for you | Ignore it. Your actual tax comes from your company's settlement result and Hometax. |
+| You pasted your resident registration number by mistake | Delete that chat, and check [chat history](/basics/17-chat-history/) and [training settings](/basics/12-privacy-settings/). |
+| Medical expenses are missing from the simplified data | Get receipts from the clinic directly. Last year NTS ran a reporting center for medical expenses that do not appear (조회되지 않는 의료비 신고센터); check NTS announcements for whether and when it runs this year. |
+| You are not sure whether you consented to bulk provision | Check the (근로자용)동의･조회･취소 menu on Hometax. |
+
+## Checklist
+
+<Checklist items={[
+  'I asked payroll whether my company uses the bulk-provision service',
+  'If needed, I consented on Hometax by January 19, 2027',
+  'I gave the AI item names only, with no resident registration number, amounts, or clinic names',
+  'I collected receipts that may not appear in the simplified data (glasses, uniforms, rent, donations, and so on)',
+  'I confirmed deductions and tax with Hometax and payroll staff, not with AI',
+  'I kept the documents on my own computer and did not upload them to AI',
+]} />
+
+## What we could not confirm
+
+- **The opening date of the simplified service for 2026 income**, the final data date, and company submission deadlines: not found in NTS announcements as of 2026-12-07. Check the NTS announcements.
+- **The 2026 list of items that may not appear:** the list above is from last year's (2025 income) release.
+- **Tax law changes for 2026 income:** this page does not cover deduction items or amounts.
+- The NTS site did not open from our environment with a plain request, so we read it through a web summary tool. Menu names are copied from the press release; we did not click through the real Hometax screens.
+
+This page is not tax advice. For an authoritative check of your settlement, contact NTS and your payroll staff.

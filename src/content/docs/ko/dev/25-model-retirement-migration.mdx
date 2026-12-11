@@ -1,0 +1,240 @@
+---
+title: "모델 퇴역에 대비하고 새 Claude 모델로 옮기기"
+description: "퇴역(deprecation)·종료(retirement) 일정 확인하는 곳, 코드와 사용량에서 모델 ID 찾기, 고정 ID와 별칭의 차이, 공식 마이그레이션 가이드에 나온 달라지는 점, 바꾸기 전에 결과와 비용을 비교하는 법을 공식 문서 기준으로 정리해요"
+seoTitle: "Claude 모델 퇴역 대비와 새 모델 마이그레이션"
+seoDescription: "Claude 모델 종료 일정 확인, 코드·사용량에서 모델 ID 찾기, 고정 ID 이해, 평가와 비용 확인으로 새 모델로 옮기는 법을 정리해요."
+sidebar:
+  label: "25. 모델 퇴역과 마이그레이션"
+level: advanced
+category: dev
+tools: ["Claude API", "Messages API", "Claude Console", "Python"]
+duration: "40분"
+prerequisites:
+  - "C16. Claude API 시작하기를 끝낸 상태 (API 키, 첫 호출)"
+  - "고정된 모델 ID로 Claude API를 부르는 코드나 서비스가 있는 상태"
+  - "개발 8(평가)과 개발 20(오류와 재시도)을 읽었으면 좋아요"
+requires: ["claude/c16-api", "dev/20-errors-retries"]
+lastVerified: 2026-12-07
+sources:
+  - title: "Model deprecations"
+    url: "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  - title: "Model IDs and versioning"
+    url: "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
+  - title: "Migration guides"
+    url: "https://platform.claude.com/docs/en/about-claude/models/migration-guide"
+  - title: "Claude Sonnet 5.5 migration guide"
+    url: "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../../components/Summary.astro';
+import Checklist from '../../../../components/Checklist.astro';
+import PromptBox from '../../../../components/PromptBox.astro';
+
+<Summary>
+- 공식 문서의 모델 수명 단계는 **Active**(사용 권장), **Legacy**(더 이상 업데이트 없음), **Deprecated**(아직 동작하지만 종료일이 정해짐), **Retired**(요청이 실패함) 네 가지예요. Claude API에서 종료된 모델을 부르면 **404 `not_found_error`** 오류가 와요.
+- 2026-12-07 기준: **Sonnet 4.5(`claude-sonnet-4-5-20250929`)는 2026-11-30에 종료됐어요**(Anthropic이 운영하는 플랫폼 기준, 대체 모델 `claude-sonnet-5-5`). **Opus 4.5(`claude-opus-4-5-20251101`)는 2027-01-22에 종료돼요**(대체 모델 `claude-opus-5-5`). 두 종료 모두 날짜 없는 별칭(`claude-sonnet-4-5`, `claude-opus-4-5`)도 포함해요.
+- 일정은 **Model deprecations** 페이지에서 확인하세요. Claude API에서 해당 모델을 쓰는 고객에게는 이메일이 가고, 공개 모델은 종료 최소 60일 전에 알려 줘요. Amazon Bedrock과 Google Cloud(Google managed)는 일정을 따로 정해요.
+- 옛 모델이 어디에 남았는지 찾으세요: 코드·설정 파일에서 모델 ID를 검색하고, Console의 **Usage** 페이지에서 CSV를 내보내면 API 키별·모델별 사용량이 나와요.
+- 4.6 세대부터 `claude-sonnet-4-6` 같은 날짜 없는 ID는 최신 모델을 가리키는 포인터가 아니라 **고정된 스냅숏**이에요. ID마다 종료 일정이 따로 있어요.
+- 모델 ID만 바꾼다고 끝나지 않아요. Sonnet 5.5 마이그레이션 가이드에는 사고(thinking) 기본 켜짐, assistant prefill 불가, 강제 도구 선택 불가, 샘플링 파라미터 제거, Sonnet 4.5보다 토큰 약 30% 증가 같은 변화가 나와요. 바꾸기 전에 평가로 시험하고 비용을 다시 계산하세요.
+- 2026-12-07에 공식 페이지를 읽었어요. **API는 호출하지 못했어요**. 그래서 여기 나온 명령과 코드는 실제 계정에서 확인하지 않았어요.
+</Summary>
+
+## 이 튜토리얼로 할 수 있게 되는 것
+
+- 쓰는 모델이 언제 종료되는지, 무엇으로 바꾸라고 하는지 확인해요.
+- 코드와 API 키가 아직 옛 모델 ID를 쓰는 곳을 모두 찾아요.
+- 고정 모델 ID와 별칭의 차이를 설명할 수 있어요.
+- 공식 가이드로 마이그레이션을 계획하고, 바꾸기 전에 평가로 품질을, 토큰 수로 비용을 비교해요.
+- 모델이 종료된 뒤에 나는 오류를 알아봐요.
+
+## 먼저 알아둘 개념
+
+| 용어 | 뜻 (공식 문서) |
+| --- | --- |
+| **Active** | 완전히 지원되고 사용을 권장하는 상태예요. |
+| **Legacy** | 더 이상 업데이트되지 않고, 나중에 deprecated가 될 수 있는 상태예요. |
+| **Deprecated(퇴역 예정)** | 아직 동작하지만 권장하지 않는 상태예요. 대체 모델과 종료일이 정해져 있어요. |
+| **Retired(종료)** | 더 이상 쓸 수 없는 상태예요. 요청이 실패해요. |
+| **모델 ID** | 요청의 `model` 값이에요. 예: `claude-sonnet-5-5`. 문서에 따르면 그 ID가 있는 동안 밑의 모델은 바뀌지 않아요. |
+| **별칭(alias)** | 4.6 세대 이전 모델에 대해 Claude API가 받아 주는 짧은 이름이에요. 예: `claude-haiku-4-5`. 같은 마이너 버전의 가장 최근 날짜 스냅숏을 가리켜요. |
+
+<Aside type="note" title="이 편에서 확인한 것과 못 한 것">
+모델 ID와 날짜는 front matter에 적은 공식 페이지 5개를 2026-12-07에 읽은 내용이에요. 날짜는 Anthropic이 운영하는 플랫폼(Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Microsoft Foundry) 기준이에요. 요청은 **한 번도 보내지 못해서** 종료된 모델의 실제 404도 보지 못했어요. 검색 명령은 이 사이트의 파일에만 실행해 봤어요. 값은 이 날짜 기준으로 [C1](/ko/claude/c01-overview/)·[C16](/ko/claude/c16-api/)과 맞아요.
+</Aside>
+
+## 단계별 따라하기
+
+<Checklist items={[
+  '내 코드가 쓰는 모델 ID마다 종료일을 알고 있어요',
+  '코드, 설정 파일, 환경 변수에서 모델 ID를 검색했어요',
+  'Usage CSV를 내보내서 아직 옛 모델을 부르는 API 키를 확인했어요',
+  '지금 쓰는 모델에 해당하는 마이그레이션 가이드 부분을 읽었어요',
+  '같은 입력으로 옛 모델과 새 모델의 평가를 돌렸어요',
+  '토큰 수를 다시 세고 새 월 비용을 추정했어요',
+  '404 not_found_error가 오면 재시도하지 않고 사람에게 알리게 해 두었어요',
+]} />
+
+<Steps>
+
+1. **종료 일정 확인하기**
+
+   Claude Platform 문서의 **Model deprecations**를 여세요. **Model status** 표에 API 모델 이름별 현재 상태, deprecated 날짜, 예정 종료일이 있어요. **Deprecation history** 부분에는 공지마다 권장 대체 모델이 나와요.
+
+   지금 가장 중요한 줄 (2026-12-07 기준):
+
+   | 모델 ID | 상태 | Deprecated | 종료일 | 대체 모델 |
+   | --- | --- | --- | --- | --- |
+   | `claude-sonnet-4-5-20250929` | Retired | 2026-09-30 | 2026-11-30 | `claude-sonnet-5-5` |
+   | `claude-opus-4-5-20251101` | Deprecated | 2026-11-23 | 2027-01-22 | `claude-opus-5-5` |
+   | `claude-opus-4-1-20250805` | Retired | 2026-06-05 | 2026-08-05 | `claude-opus-4-8` |
+   | `claude-sonnet-4-20250514`, `claude-opus-4-20250514` | Retired | 2026-04-14 | 2026-06-15 | `claude-sonnet-5-5`, `claude-opus-4-8` |
+
+   현재 모델은 종료일 대신 "이 날짜보다 빠르지 않음"이 적혀 있어요. Opus 5.5는 2027-09-22, Sonnet 5.5는 2027-09-28, Haiku 5.5는 2027-10-07, Fable 5.2는 2027-11-09 이후예요. 이건 약속된 최소 기간이지 종료일이 아니에요.
+
+   페이지에는 Sonnet 4.5가 Amazon Bedrock(`bedrock-runtime`)에서는 아직 deprecated 모델로 남아 있다고도 적혀 있어요. Bedrock이나 Google Cloud(Google managed)로 Claude를 부른다면 그 플랫폼의 모델 표를 확인하세요. 날짜가 다를 수 있어요.
+
+2. **코드에서 모델 ID 모두 찾기**
+
+   `.py` 파일만이 아니라 설정 파일, 환경 변수 파일, 인프라 파일까지 찾아보세요. 프로젝트 맨 위 폴더에서:
+
+   ```bash
+   grep -rnoE "claude-[a-z0-9.@-]+" . --exclude-dir=node_modules --exclude-dir=.git | sort | uniq -c
+   ```
+
+   모델처럼 보이는 문자열을 파일·줄 번호와 함께 보여 줘요. Bedrock의 `anthropic.claude-...` 같은 ID나 Google managed의 `@`가 든 ID도 잡혀요. 다만 실행 중에 조각을 이어 붙여 만드는 ID나 데이터베이스·비밀 관리 도구에 저장된 ID는 못 찾으니 직접 확인하세요.
+
+   팁: 모델 ID를 한 곳(설정 값이나 환경 변수)에만 두면 다음 마이그레이션은 한 줄만 바꾸면 돼요.
+
+3. **실제 사용량에서 옛 모델 찾기**
+
+   코드 검색은 코드가 *부를 수 있는* 모델을 보여 줘요. 문서에는 실제로 *부른* 모델을 보는 방법이 나와요.
+
+   1. Claude Console의 **Usage** 페이지로 가요.
+   2. **Export**를 눌러요.
+   3. 받은 CSV를 열면 API 키별·모델별 사용량이 나와요.
+
+   deprecated 모델이 보이는 API 키가 있으면 그 키를 쓰는 서비스를 고쳐야 해요. 코드로 하려면 [개발 11](/ko/dev/11-usage-cost-api/)의 사용량 보고서를, 조직 전체 키 관리는 [개발 22](/ko/dev/22-admin-api/)를 보세요.
+
+4. **고정 ID와 별칭 이해하기**
+
+   **Model IDs and versioning** 페이지는 두 가지 형식을 설명해요.
+
+   | 세대 | 형식 | 예 |
+   | --- | --- | --- |
+   | 4.6 이후 | `claude-이름-메이저[-마이너]` (날짜 없음) | `claude-sonnet-4-6`, `claude-sonnet-5-5` |
+   | 4.6 이전 | `claude-이름-메이저-마이너-YYYYMMDD` | `claude-haiku-4-5-20251001` |
+
+   문서가 강조하는 점:
+
+   - 4.6 이후의 날짜 없는 ID는 **그 자체가 스냅숏**이에요. 더 새 모델로 저절로 넘어가지 않아요. 새 버전은 새 ID로 나오니 코드를 바꿔야 해요.
+   - 4.5 모델의 짧은 이름(예: `claude-sonnet-4-5`)은 별칭이에요. 고정 보장은 모델 ID에 대한 것이고 이런 별칭은 포함하지 않아요. 모델이 종료되면 별칭도 함께 종료돼요.
+   - 한 ID의 가중치는 고정이지만 그 주변의 서빙 인프라(요청 라우터, 안전 분류기, 샘플링 로직)는 바뀔 수 있어서, 같은 ID에서도 동작이 조금 달라질 수 있어요.
+   - 다른 플랫폼은 문자열이 달라요. Bedrock은 `anthropic.`과 `global.` 같은 추론 프로필 접두사를 붙이고, Google Cloud(Google managed)는 옛 모델에서 날짜를 `@`로 구분해요.
+
+5. **지금 모델에 맞는 마이그레이션 가이드 읽기**
+
+   **Migration guides** 페이지에는 현재 모델별 가이드(Fable 5.2와 Mythos 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5)가 연결돼 있어요. 가이드마다 **시작 모델별 체크리스트**가 있어요. 위에서부터 내려가다가 내 모델 이름이 나온 묶음에서 멈추면 돼요.
+
+   예를 들어 Sonnet 4.5에서 Sonnet 5.5로 옮길 때 가이드에 나오는 항목은 이래요(일부).
+
+   | 바뀌는 것 | 가이드 내용 |
+   | --- | --- |
+   | 모델 ID | `claude-sonnet-5-5`로 바꿔요(날짜 없음). |
+   | 사고 기본 켜짐 | `thinking` 필드가 없는 요청도 적응형 사고로 실행돼요. 콘텐츠 블록을 `type`으로 읽고(`content[0].text`를 읽는 코드는 깨져요), 도구 루프에서는 `thinking` 블록을 바꾸지 말고 그대로 돌려보내고, 사고와 텍스트를 함께 세는 `max_tokens`를 다시 보세요. |
+   | 사고 끄기 | `thinking: {"type": "between_tools"}`를 보내요. Sonnet 5.5에서 `{"type": "disabled"}`는 400이 나요. |
+   | 사고 예산·샘플링 | 사고 예산 대신 effort 수준을 써요. `temperature`, `top_p`, `top_k`는 지워요. |
+   | assistant prefill | 마지막 assistant 턴을 미리 채우면 400이 나요. 구조화 출력, 시스템 프롬프트, 사용자 메시지로 바꿔요. |
+   | 강제 도구 사용 | `tool_choice`의 type이 `any`나 `tool`이면 400이 나요. `auto`와 `strict: true` 도구를 써요. |
+   | 그 밖의 Sonnet 4.5 항목 | 도구 입력은 표준 JSON 파서로 읽고, `output_config.effort`를 직접 정하고, `output_format`을 `output_config.format`으로 옮기고, 일부 베타 헤더를 지워요. |
+   | 토큰 | 같은 글이 Sonnet 4.5보다 약 30% 많은 토큰이 돼요. 이미지는 더 높은 해상도 단계를 써서 토큰이 더 들 수 있어요. |
+   | 거절 | 거절 범주가 늘었고, 거절하면 `stop_reason: "refusal"`이 와요. |
+
+   이건 요약이지 전체 목록이 아니에요. 내 모델에 해당하는 부분을 직접 읽으세요. Opus 5.5와 Haiku 5.5 가이드에는 각자의 목록이 있어요. 관련 편: [개발 17](/ko/dev/17-extended-thinking/)(사고와 effort), [개발 13](/ko/dev/13-structured-outputs/)(구조화 출력). deprecations 페이지에는 파라미터 퇴역도 있어요. `temperature`, `top_p`, `top_k`는 API 버전 2026-10-21에서 제거됐어요.
+
+   <PromptBox>
+   지금 쓰는 옛 모델 ID에서 새 모델로 Claude API 코드를 옮기려고 해요. platform.claude.com에 있는 새 모델의 공식 마이그레이션 가이드를 읽고, 내 코드에서 바꿔야 하는 줄을 모두 알려 주세요: 모델 ID, thinking 설정, temperature·top_p·top_k, assistant prefill, tool_choice, max_tokens, 첫 번째 콘텐츠 블록을 텍스트로 읽는 코드. 항목마다 가이드의 규칙을 인용하고 내 코드가 해당되는지 말해 주세요. 아직 코드는 고치지 말고, 가이드에 없는 규칙은 추측하지 마세요. API 키를 지운 내 코드는 이거예요: (코드 붙여넣기)
+   </PromptBox>
+
+   마이그레이션 가이드에는 Claude API 스킬용 `/claude-api migrate this project to ...` 명령과 "list what breaks ... Don't edit code" 형태의 명령도 나와요. 저는 실행해 보지 못했어요.
+
+6. **평가로 품질 비교하기**
+
+   deprecations 페이지는 종료일보다 훨씬 전에 새 모델로 충분히 시험하라고 권해요. [개발 8](/ko/dev/08-evals/)에서 만든 평가 세트를 다시 쓰세요. 같은 입력을 옛 모델과 새 모델에 돌리고 점수를 나란히 비교해요. 위의 바뀌는 점에 걸리는 경우, 예를 들어 긴 출력(이제 사고가 `max_tokens`에 들어가요), 도구 호출, prefill을 쓰던 부분을 꼭 넣으세요.
+
+   옛 모델이 이미 종료됐다면 더는 돌릴 수 없어요. 그럴 때는 로그에 저장해 둔 출력이나 평가의 기대 답과 새 모델을 비교하세요.
+
+   Sonnet 5.5 가이드는 effort 수준도 다시 시험해 보라고 해요. 수준이 다시 조정됐고, Claude API의 기본값은 `high`예요.
+
+7. **비용 다시 확인하기**
+
+   새 모델은 세 가지로 비용을 바꿀 수 있어요: 토큰당 가격, 같은 글의 토큰 수, 그리고 출력 토큰으로 청구되는 사고 토큰이에요.
+
+   - 실제 요청의 토큰을 두 모델로 세어 보세요. [개발 14](/ko/dev/14-token-counting/)의 토큰 세기 API를 쓰면 돼요.
+   - 가격은 공식 Pricing 페이지와 [C16](/ko/claude/c16-api/)에서 확인하세요. 예전 숫자를 그대로 쓰지 마세요.
+   - 캐싱도 다시 보세요. Sonnet 5.5의 최소 캐시 가능 프롬프트는 512토큰이에요(Sonnet 4.5는 1,024). 비용 줄이는 방법은 [개발 2](/ko/dev/02-cost-optimization/)에 있어요.
+   - 바꾼 뒤에는 [개발 11](/ko/dev/11-usage-cost-api/)로 실제 숫자를 지켜보세요.
+
+8. **실패하면 어떻게 보이는지 알기**
+
+   문서에 따르면 종료 뒤에는 그 모델로 보낸 요청이 실패하고, Claude API에서는 Messages API가 **404 `not_found_error`** 오류를 돌려줘요. 재시도해도 소용없어요. [개발 20](/ko/dev/20-errors-retries/)에서 404는 "요청을 고친 뒤 다시 보내기" 묶음에 있어요. 여기서도 그게 맞아요. 사람에게 알리고 모델 ID를 바꾸세요.
+
+   코드에서 아무에게도 알리지 않고 다른 모델로 조용히 넘어가게 "고치지" 마세요. 새 모델을 먼저 평가하고, 일부러 바꾸세요.
+
+</Steps>
+
+## 한눈에 보기
+
+| 항목 | 값 (공식 문서, 2026-12-07 기준) |
+| --- | --- |
+| 일정 확인하는 곳 | Model deprecations 페이지 (Model status 표, Deprecation history) |
+| 사전 공지 | 공개 모델은 최소 60일 전, Claude API에서 쓰는 고객에게 이메일 |
+| 종료 뒤 오류 | Messages API가 404 `not_found_error` |
+| Sonnet 4.5 | 2026-11-30 종료, 대체 `claude-sonnet-5-5` |
+| Opus 4.5 | 2027-01-22 종료, 대체 `claude-opus-5-5` |
+| 사용량 찾기 | Console Usage 페이지, Export, API 키·모델별 CSV |
+| ID 형식(4.6 이후) | 날짜 없음, 고정. 예: `claude-sonnet-5-5` |
+| ID 형식(4.6 이전) | 날짜 있음. 예: `claude-haiku-4-5-20251001`. 4.5 모델은 별칭도 있음 |
+| 다른 플랫폼 | Bedrock과 Google Cloud(Google managed)는 종료 일정을 따로 정함 |
+
+## 자주 막히는 부분
+
+### 어제까지 됐는데 오늘부터 모든 호출이 404예요
+
+- **원인**: 쓰는 모델 ID가 종료됐어요. Sonnet 4.5는 `claude-sonnet-4-5` 별칭을 포함해 2026-11-30에 종료됐어요.
+- **해결**: Model deprecations 페이지를 보고 권장 대체 모델로 바꾼 뒤 그 마이그레이션 가이드를 따라가세요. 404는 ID 오타나 잘못된 엔드포인트 경로일 수도 있으니 Models overview의 ID와 비교해 보세요.
+
+### 모델 ID만 바꿨더니 400 오류가 나요
+
+- **원인**: 새 모델이 옛 모델은 받아 주던 설정을 거부해요. 예: `temperature`, 사고 예산, assistant prefill, type이 `any`인 `tool_choice`.
+- **해결**: 400 메시지를 읽고, 마이그레이션 가이드에서 내 시작 모델의 체크리스트를 확인하세요.
+
+### 응답이 일찍 끊기거나 파서가 죽어요
+
+- **원인**: 새 모델은 사고가 기본으로 켜져 있어서 첫 콘텐츠 블록이 `thinking` 블록일 수 있고, 사고가 `max_tokens`에 포함돼요.
+- **해결**: 콘텐츠 블록을 `type`으로 읽고, `max_tokens`를 올리거나 가이드대로 사고를 설정하세요. [개발 17](/ko/dev/17-extended-thinking/)을 보세요.
+
+### Bedrock을 쓰는데 이 페이지와 날짜가 달라요
+
+- **원인**: 파트너가 운영하는 플랫폼은 종료 일정을 따로 정해요.
+- **해결**: 그 플랫폼의 모델 표를 확인하세요. deprecations 페이지에 링크가 있어요.
+
+## 실전 팁
+
+- 쓰는 모델마다 다음 종료일 한 달 전을 팀 캘린더에 넣어 두세요.
+- 서비스마다 모델 ID를 설정 값 하나에만 두고, 요청마다 로그에 남기면 어떤 버전이 답했는지 알 수 있어요.
+- 작은 평가 세트를 늘 준비해 두세요. 실행 버튼만 누르면 되니 마이그레이션이 훨씬 빨라져요.
+- 한 번에 서비스 하나씩 바꾸고, 옛 모델이 종료되기 전까지는 되돌릴 방법을 남겨 두세요.
+- 도움이 필요하면 deprecations 페이지가 권하는 대로 지원팀에 문의하세요.
+
+## 다음에 볼 튜토리얼
+
+- [8. 평가(evals)](/ko/dev/08-evals/) — 같은 사례로 옛 모델과 새 모델 비교
+- [14. 토큰 세기 API(비용 미리 계산)](/ko/dev/14-token-counting/) — 새 모델 기준으로 토큰 다시 세기
+- [17. 적응형 사고·effort](/ko/dev/17-extended-thinking/) — 사고 기본값과 effort 수준
+- [20. 오류와 재시도](/ko/dev/20-errors-retries/) — 404의 뜻과 재시도하면 안 되는 이유
+- [C1. 한눈에 보기](/ko/claude/c01-overview/) — 현재 모델과 종료 약속

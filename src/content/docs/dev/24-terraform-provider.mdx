@@ -1,0 +1,247 @@
+---
+title: "Manage the Claude Platform with Terraform (Beta)"
+description: "What the official Anthropic Terraform provider can manage, how it finds credentials, a minimal configuration that creates one workspace, plan and apply, what state files hold, and how it relates to the Admin API, based on the official docs (beta since 2026-12-03)"
+seoTitle: "Claude Platform Terraform Provider (Beta)"
+seoDescription: "Use the official Anthropic Terraform provider: what it manages, credentials, a one-workspace example, plan and apply, and keeping state safe."
+sidebar:
+  label: "24. Terraform provider"
+level: advanced
+category: dev
+tools: ["Terraform", "Anthropic Terraform provider", "ant CLI", "Claude Console"]
+duration: "40 min"
+prerequisites:
+  - "You've read Dev 22, Manage your organization with the Claude Admin API (organization, workspaces, Admin keys)"
+  - "A Claude Console organization and a member with the admin role (to manage workspaces)"
+  - "Terraform installed, and the ant CLI for signing in"
+requires: ["dev/22-admin-api"]
+lastVerified: 2026-12-07
+sources:
+  - title: "Claude Platform release notes (December 3, 2026)"
+    url: "https://platform.claude.com/docs/en/release-notes/overview"
+  - title: "Terraform provider (get started)"
+    url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform"
+  - title: "Authenticate the Terraform provider"
+    url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/authentication"
+  - title: "Operate the Terraform provider"
+    url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/operations"
+  - title: "How the Terraform provider behaves"
+    url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior"
+  - title: "anthropics/anthropic on the Terraform Registry"
+    url: "https://registry.terraform.io/providers/anthropics/anthropic/latest/docs"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../components/Summary.astro';
+import Checklist from '../../../components/Checklist.astro';
+import PromptBox from '../../../components/PromptBox.astro';
+
+<Summary>
+- On **2026-12-03** Anthropic launched an official **Terraform provider in beta**. Its only official source address is `anthropics/anthropic`. The Registry listed one release, `0.1.0`, as of 2026-12-07.
+- It manages **organization resources** (workspaces, workspace members, service accounts, Workload Identity Federation issuers and rules, encryption keys, OpenTelemetry destinations) and **Claude Managed Agents resources** (agents, environments, vaults, skills, memory stores, deployments).
+- It does **not** manage Developer API keys, invites or usage reports. The docs say to call the [Admin API](/dev/22-admin-api/) directly for those.
+- Credentials: at a terminal, sign in with `ant auth login`; in pipelines, use Workload Identity Federation. For workspaces you need an Admin API key or a login with the `org:admin` scope. Never write a key in the provider block.
+- `deletion_protection` is **on by default**, and `terraform destroy` on a workspace **archives it and its Developer API keys permanently**.
+- State and plans hold your configuration **in plain text**. Use an encrypted remote backend and never commit `.tfstate` files.
+- On 2026-12-07 I read the release notes, four provider pages and the Registry docs. **I did not run Terraform** (no organization credentials). Every block below copies resource and argument names from those pages and is marked "not run".
+</Summary>
+
+## What you'll be able to do after this tutorial
+
+- Say which Claude Platform resources the provider manages and which still need the Admin API or the Console.
+- Choose a credential for a terminal or a pipeline, and understand the lookup order.
+- Write a minimal configuration that creates one workspace, and run `plan` and `apply`.
+- Keep state files and plans from leaking what you configure.
+
+## Concepts to know first
+
+| Term | Meaning |
+| --- | --- |
+| **Provider** | A Terraform plugin that talks to one service. Here it is `anthropics/anthropic`. |
+| **Resource** | One object Terraform creates and tracks, such as `anthropic_workspace`. |
+| **`terraform plan` / `apply`** | `plan` shows what would change; `apply` makes the change. |
+| **State** | Terraform's record of what it manages. It is stored in plain text. |
+| **Profile** | A named sign-in that `ant auth login` saves. The provider can use it. |
+| **`org:admin` scope** | The OAuth scope needed for organization resources such as workspaces and service accounts. |
+
+<Aside type="note" title="What this lesson did and did not verify">
+Facts come from the pages in the front matter, read on 2026-12-07 with plain curl. I had no organization credentials and did **not** run `terraform init`, `plan` or `apply`. The docs say the provider is in beta and that resource types and arguments can change, so check the Registry before you copy anything.
+</Aside>
+
+## What the provider can manage
+
+The "How the provider behaves" page lists these resources on the Claude API. It also says the provider has more resource types than the docs cover and that the Registry lists them all.
+
+| Group | Resources | What `terraform destroy` does |
+| --- | --- | --- |
+| Workspaces | `anthropic_workspace`, `anthropic_workspace_member` | Archives the workspace and its Developer API keys permanently; removes a member from the workspace |
+| Service accounts | `anthropic_service_account`, `anthropic_workspace_service_account` | Archives the account permanently; removes it from the workspace |
+| Federation | `anthropic_federation_issuer`, `anthropic_federation_rule`, `anthropic_federation_rule_workspace` | Archives the issuer or rule permanently; disables the rule in that workspace |
+| Encryption and telemetry | `anthropic_external_key`, `anthropic_beta_telemetry_destination` | Deletes the key configuration (only while no workspace uses it); deletes the destination |
+| Managed Agents | `anthropic_beta_agent`, `anthropic_beta_environment`, `anthropic_beta_vault`, `anthropic_beta_vault_credential`, `anthropic_skill`, `anthropic_beta_memory_store`, `anthropic_beta_memory`, `anthropic_beta_deployment` | Archives agents and deployments; deletes the others |
+
+On Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed) and Claude Managed Agents on Amazon Bedrock only some of these work. The behavior page has a list for each platform. This lesson uses the Claude API.
+
+## Step-by-step guide
+
+<Checklist items={[
+  'I installed the provider only from anthropics/anthropic',
+  'I signed in with a profile, not a key written in the provider block',
+  'I unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN in this shell',
+  'I read the plan before typing yes to apply',
+  'A second plan after apply reported No changes',
+  'State lives in an encrypted remote backend, and .tfstate is not committed',
+]} />
+
+<Steps>
+
+1. **Check the requirements**
+
+   The getting-started page lists Terraform 1.11 or later and the ant CLI (plus Managed Agents access, only for those resources). The Registry's overview says Terraform 1.0 or later, and 1.11 or later to set write-only secrets. To avoid the mismatch, use 1.11 or later.
+
+2. **Pick a credential**
+
+   The provider uses the **first** credential it finds, in this order:
+
+   1. `profile`, `api_key` or `auth_token` in the provider block
+   2. The `ANTHROPIC_API_KEY` environment variable
+   3. The `ANTHROPIC_AUTH_TOKEN` environment variable
+   4. The profile named by `ANTHROPIC_PROFILE`
+   5. The federation environment variables
+   6. The active profile
+
+   So an `ANTHROPIC_API_KEY` left in your shell wins over a login, and the provider prints no warning. Unset it.
+
+   Which credential works depends on the resource:
+
+   | Resources | Accepted credentials (Claude API) |
+   | --- | --- |
+   | Workspaces, workspace members, external keys, telemetry destinations | Admin API key, a login with `--scope org:admin`, or a federation rule with `org:admin` |
+   | Service accounts and federation resources | Only an `org:admin` login or federation rule (an Admin API key is **not** accepted) |
+   | Managed Agents resources | A workspace login, a workspace-scoped Developer API key, or a federation rule with `workspace:developer` |
+
+   The docs recommend Workload Identity Federation for pipelines and an `ant auth login` profile at a terminal. They also say: don't write a key or token in the provider block, because it ends up in plan files.
+
+3. **Write a minimal configuration**
+
+   In an empty directory, create `main.tf`. The `terraform` and `provider` blocks are from the getting-started page; the workspace block uses the name `research` from the docs' team example.
+
+   ```hcl
+   terraform {
+     required_providers {
+       anthropic = {
+         source = "anthropics/anthropic"
+       }
+     }
+   }
+
+   variable "organization_id" {
+     type = string
+   }
+
+   # Every plan checks that the credentials belong to this organization.
+   provider "anthropic" {
+     organization_id = var.organization_id
+   }
+
+   resource "anthropic_workspace" "research" {
+     name = "research"
+   }
+
+   output "workspace_id" {
+     value = anthropic_workspace.research.id
+   }
+   ```
+
+   Status: **not run.** On the Claude API every provider block requires `organization_id`. The Registry lists `name` as the only required argument of `anthropic_workspace`. Optional ones include `display_color`, `tags`, `data_residency` and `deletion_protection` (default `true`). The `output` block is my addition; `id` is a read-only attribute on the Registry page.
+
+4. **Sign in and run plan and apply**
+
+   The docs give the org-admin sign-in command and the run order. Find your organization ID on the Organization settings page in the Claude Console, or in the output of `ant auth status`.
+
+   ```bash
+   unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN
+   ant auth login --profile admin --scope org:admin
+   export TF_VAR_organization_id="00000000-0000-0000-0000-000000000000"
+   terraform init
+   terraform plan
+   terraform apply
+   ```
+
+   Status: **not run.** The UUID is the docs' placeholder. `ant auth login --profile admin --scope org:admin` makes `admin` the active profile; the docs say to switch back with `ant profile activate default`. If the credentials belong to another organization, the provider stops before planning.
+
+   After the apply, run `terraform plan` once more. The docs say it should report `No changes`, and that changes you didn't make should be reported as a bug.
+
+5. **Commit the lock file, not the state**
+
+   `terraform init` records the chosen release in `.terraform.lock.hcl`. The docs say to commit it so every machine uses the same release until you run `terraform init -upgrade`. This matters more during the beta, when a minor version can carry breaking changes.
+
+   Keep state in an encrypted, versioned, access-logged, access-controlled remote backend with locking, readable only by the pipeline that applies it (the docs give S3 with a KMS key, GCS with a customer-managed key, or HCP Terraform as examples). Never commit `.tfstate` files, and treat saved plans and CI artifacts as secrets.
+
+6. **Removing something takes two applies**
+
+   With deletion protection on, `terraform destroy` stops with an error. The docs' steps: set `deletion_protection = false` and apply that change **on its own**, then destroy. The provider reads the setting from state, so one apply cannot do both. Unlike `lifecycle { prevent_destroy = true }`, protection still holds after you delete the resource block.
+
+   <Aside type="caution" title="Destroying a workspace also archives its keys">
+   `terraform destroy` on `anthropic_workspace` archives the workspace **and its Developer API keys permanently**. Apps using those keys stop working. Check the key list with the Admin API (see [Dev 22](/dev/22-admin-api/)) before you turn protection off.
+   </Aside>
+
+   <PromptBox>
+   I am adopting the Anthropic Terraform provider, which is in beta. Review the Terraform configuration I paste below. Check that the provider source is anthropics/anthropic, that no API key or token is written in a provider block or a normal variable, that every workspace keeps deletion protection on, and that state goes to an encrypted remote backend. List each problem with the line it is on. Do not invent resource or argument names; where you are unsure, tell me to check the provider's page on the Terraform Registry. I have replaced every real ID with a placeholder.
+   </PromptBox>
+
+</Steps>
+
+## What state holds
+
+The behavior page says state and plan output contain everything you configure, in plain text, including in pull-request comments and CI logs. Marking a value `sensitive` hides it from plan output but not from state.
+
+- **Organization resources**: the layout of workspaces and service accounts, federation issuers and rules, encryption key identifiers, OpenTelemetry endpoint URLs and header names, and member names, emails and roles if you use the organization user data sources. No secrets, but it shows who can act in your organization.
+- **Managed Agents resources**: agent system prompts, custom tool schemas, memory content and inline skill files.
+- **Exceptions**: vault credential secrets and a deployment's GitHub repository token are **write-only** arguments (names end in `_wo`) and are never stored in state or plans. Declare the variables that supply them with `ephemeral = true`.
+
+## Terraform or the Admin API?
+
+| Task | Where to do it (as of 2026-12-07) |
+| --- | --- |
+| Create and change workspaces, workspace members, service accounts, federation | Terraform provider (it calls the Admin API for you) |
+| Agents, environments, vaults, skills, memory stores, deployments | Terraform provider |
+| Developer API keys, invites, usage and cost reports | Admin API directly ([Dev 22](/dev/22-admin-api/), [Dev 11](/dev/11-usage-cost-api/)) |
+| Federation rules with the `org:admin` scope | Claude Console (the API only accepts `workspace:developer` or `workspace:inference` rules) |
+
+Already have workspaces? The operations page says every listed resource can be imported with an `import` block and `terraform plan -generate-config-out=generated.tf`. Secrets, skill files and URLs are not imported; you add them by hand.
+
+## Common sticking points
+
+### The provider refuses to plan: credentials belong to another organization
+
+- **Cause**: `organization_id` does not match the organization of the credential it found, often because a leftover variable or another profile won the lookup order.
+- **Fix**: Run `ant auth status`, unset `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN`, or set `profile` in the provider block.
+
+### "not found" for service accounts or federation resources
+
+- **Cause**: The login or federation profile lacks `org:admin`, or the person is no longer an organization admin. An Admin API key cannot manage these at all.
+- **Fix**: Use a login with `--scope org:admin` by an organization admin.
+
+### `terraform destroy` fails
+
+- **Cause**: Deletion protection is on (the default).
+- **Fix**: Turn it off in its own apply first, as in step 6, and only if you really mean to archive.
+
+### `terraform init` looks for `hashicorp/anthropic`
+
+- **Cause**: A module uses the provider without its own `required_providers` entry.
+- **Fix**: Add `source = "anthropics/anthropic"` to that module's `required_providers` block.
+
+## Practical tips
+
+- Start with one new test workspace, not your production ones.
+- Run `terraform plan` on a schedule to catch changes made in the Console; the docs also suggest `terraform plan -refresh-only` for federation rules.
+- For debugging, `TF_LOG_PROVIDER=DEBUG terraform apply 2> provider.log` logs requests and responses; the docs say keys, tokens and sensitive fields are redacted.
+- Report bugs on the provider's GitHub repository with the request ID from the error message.
+
+## Next tutorials
+
+- [22. Admin API](/dev/22-admin-api/) — keys, invites and audits the provider does not cover
+- [4. Run it on a server with Managed Agents](/dev/04-managed-agents/) — the agents and environments the provider can also manage
+- [11. Team usage dashboard with the usage and cost API](/dev/11-usage-cost-api/) — spend per workspace

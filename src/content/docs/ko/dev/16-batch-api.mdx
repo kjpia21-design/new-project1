@@ -25,7 +25,7 @@ import Checklist from '../../../../components/Checklist.astro';
 import PromptBox from '../../../../components/PromptBox.astro';
 
 <Summary>
-- Message Batches API는 Messages 요청 목록을 받아 **비동기**로 처리하고, 입력과 출력 모두 표준 가격의 **50%**만 받아요. 공식 문서는 대부분의 배치가 1시간 안에 끝난다고 해요.
+- Message Batches API는 Messages 요청 목록을 받아 **비동기**로 처리하고, 입력과 출력 모두 표준 가격의 <strong>50%</strong>만 받아요. 공식 문서는 대부분의 배치가 1시간 안에 끝난다고 해요.
 - 요청마다 고유한 `custom_id`(1~64자, 영문·숫자·하이픈·밑줄)와 일반 Messages 매개변수가 든 `params` 객체가 있어요.
 - 문서의 한도: 배치 하나에 **요청 100,000건 또는 256MB**(먼저 닿는 쪽), 24시간 안에 끝나지 않으면 **만료**, 결과는 생성 후 **29일** 동안 내려받을 수 있어요.
 - 흐름: 배치 생성, `processing_status`가 `ended`가 될 때까지 폴링, `.jsonl` 결과 읽기. 결과는 **어떤 순서로든** 올 수 있으니 `custom_id`로 맞추세요.
@@ -178,7 +178,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 ## 배치로 얼마나 아끼나 (2026-11-02 기준)
 
-문서는 배치 사용량을 입력 토큰, 출력 토큰, 특수 토큰 모두 **표준 가격의 50%**로 청구한다고 해요. 문서 표의 배치 가격은 100만 토큰당 다음과 같아요.
+문서는 배치 사용량을 입력 토큰, 출력 토큰, 특수 토큰 모두 <strong>표준 가격의 50%</strong>로 청구한다고 해요. 문서 표의 배치 가격은 100만 토큰당 다음과 같아요.
 
 | 모델 | 표준 입력 / 출력 (개발 2) | 배치 입력 / 출력 |
 | --- | --- | --- |
