@@ -7,7 +7,7 @@ import NewsItem from '../../../components/NewsItem.astro';
 
 Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 모았어요. 모델 출시, 가격, Claude Code와 앱의 새 기능처럼 실제로 쓰는 분에게 의미 있는 것만 골랐고, 사소한 버그 수정은 뺐어요. 공식 채널을 점검해 계속 갱신해요.
 
-**마지막 업데이트: 2026-12-08**
+**마지막 업데이트: 2026-12-11**
 
 함께 보기: [이번 주 AI 변경점](/ko/weekly/), 모든 도구의 변화를 매주 정리하고 할 일을 알려 줘요.
 
@@ -20,6 +20,58 @@ Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 �
 - [Anthropic 뉴스](https://www.anthropic.com/news): 정책, 파트너십, 모델 발표
 
 ## 2026년 12월
+
+<NewsItem date="12월 10일" channel="Claude 앱" href="https://claude.com/changelog/claude-duet-out-of-research-preview" tutorial="/ko/agents/13-claude-agent-lineup/" tutorialLabel="에이전트 13. Claude 에이전트 라인업">
+이메일·캘린더 같은 연결된 도구를 먼저 살펴보는 에이전트 **Claude Duet**이 리서치 프리뷰를 마쳤고, 이제 대기자 명단 없이 쓸 수 있어요. Pro·Max·Ultra·Team 플랜에서 iOS·Android·Mac·웹으로 쓸 수 있어요. Team 플랜은 2026년 12월 17일에 켜지고, Owner가 더 일찍 켜거나 꺼 둘 수 있어요. EEA·영국·스위스에서는 아직 쓸 수 없어요. 할 일: 원하지 않는 Team Owner는 12월 17일 전에 꺼 두세요. 써 보려면 [시작 안내](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)부터 보세요.
+</NewsItem>
+
+<NewsItem date="12월 10일" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/ko/coding/40-settings-permissions/" tutorialLabel="40. 설정과 권한">
+2.1.345 버전(12월 10일). 알아 둘 변화: 이제 Claude가 Explore·Plan 에이전트를 쓸지 스스로 정하고, 접근 방법이 분명하지 않을 때만 계획 모드를 제안해요. Claude가 질문한 뒤에는 같은 답변에서 계획해 둔 다른 작업이 실행되지 않고, 답을 듣고 다시 정해요. `/release-notes`는 `/changelog`로 바뀌었고(예전 이름도 동작), `claude login`/`claude logout`은 `claude auth login`/`claude auth logout`을 안내해요. 구독자에게는 빠른 모드(fast mode)가 추가 사용량을 쓴다는 안내가 나오고, 안전장치가 암호 해독으로 판단한 메시지는 Fable 5.2 → Fable 5.1, Opus 5.5 → Opus 5로 자동 전환돼요. 자동 모드 사용자는 샌드박스 Bash 명령도 다른 명령처럼 검사받고(`sandbox.autoAllowBashIfSandboxed`로 더는 자동 승인되지 않음), 스킬·명령·에이전트의 훅이 내린 승인은 무시된다는 점을 알아 두세요. 실패하거나 멈춘 워크플로는 `/workflows`에서 `p`로 이어서 실행할 수 있어요. Node.js 18·20에서 `npm install`이 6월의 옛 버전을 설치하던 문제 등 버그도 많이 고쳤어요.
+</NewsItem>
+
+<NewsItem date="12월 10일" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/ko/claude/c29-team-admin-basics/" tutorialLabel="C29 팀 관리 기초">
+Enterprise 관리자용: 조직의 사용량과 비용을 분류하는 **프로젝트 태그**를 다루는 Admin API가 베타로 나왔어요. 태그 키 목록을 보고, 값을 추가하고, 내 시스템에서 claude.ai 프로젝트에 태그를 붙일 수 있어요([프로젝트 태그](https://platform.claude.com/docs/en/manage-claude/project-tags)). 또 API가 Message Batch의 요청마다 OpenTelemetry span을 보내므로 큰 배치에서는 많아질 수 있어요. 끄려면 sampled 플래그를 끈 `traceparent` 헤더를 보내세요.
+</NewsItem>
+
+<NewsItem date="12월 9일" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/ko/coding/40-settings-permissions/" tutorialLabel="40. 설정과 권한">
+2.1.341 버전(12월 9일). 샌드박스 명령이 저장된 SSH·클라우드 등의 로그인 정보를 기본으로 읽지 않아요. 하나만 허용하려면 `sandbox.filesystem.allowRead`, 모두 허용하려면 `sandbox.credentials.preset`을 `"none"`으로 설정하세요. `claude -p`는 다른 계정이나 API 키의 세션을 이어가기 전에 멈춰요(순차 적용, `--allow-account-switch`로 계속 가능). 신뢰하지 않은 저장소의 워크트리를 쓰기 전에 묻고, 조직이 제한한 커넥터 도구는 쓸 때마다 묻고, 대화상자의 키 안내가 소문자로 바뀌었어요(예전 문구를 찾는 스크립트는 고쳐 주세요). 압축(compaction)이 빨라졌고, 짧게 쓰는 토큰이 필요한 게이트웨이를 위해 HTTP 헤더를 붙이는 `customHeadersHelper` 설정이 생겼어요.
+</NewsItem>
+
+<NewsItem date="12월 9일" channel="Claude 앱" href="https://claude.com/changelog/microsoft-365-write-tools-turning-on" tutorial="/ko/claude/c07-connectors/" tutorialLabel="C7 커넥터">
+Team·Enterprise 조직에서 **11월 9일 이전에 Microsoft 365 커넥터를 처음 추가했다면**, 기본으로 꺼져 있던 쓰기 도구가 12월 9일부터 순차적으로 켜져요. 관리자가 막지 않은 도구는 **Always ask**(항상 묻기)로 켜지기 때문에 Claude가 쓰기 전에 먼저 물어봐요. 막아 둔 도구와 커넥터는 그대로 막혀 있지만, 누군가 **Always allow**(항상 허용)로 둔 도구는 Automatically approve 모드와 일부 예약 작업에서도 묻지 않고 실행될 수 있어요. 할 일: 관리자는 Connectors 설정에서 쓰기 도구를 살펴보고 원하지 않는 도구를 막으세요. 변경은 바로 적용돼요.
+</NewsItem>
+
+<NewsItem date="12월 9일" channel="Claude 앱" href="https://claude.com/changelog/explore-is-now-in-beta" tutorial="/ko/claude/c06-artifacts/" tutorialLabel="C6 아티팩트">
+**Explore**가 대상 Team·Enterprise 플랜의 웹과 데스크톱에서 베타로 나왔어요. claude.ai/explore에서 동료가 공유한 대시보드, 계산기 같은 아티팩트를 찾아 그대로 쓰거나, 비공개 사본을 만들어 Claude와 함께 고칠 수 있어요. Team은 기본으로 켜져 있고, Enterprise는 Owner가 Organization settings에서 켜야 해요. 회사 전체에 공유하고 **Show on Explore**를 켜 둔 아티팩트가 여기에 보여요. 동료가 내 아티팩트로 사본을 만들면 그 사본에 아티팩트 파일과 그 동료가 접근할 수 있는 저장 데이터가 들어갈 수 있다는 점은 알아 두세요.
+</NewsItem>
+
+<NewsItem date="12월 9일" channel="Claude 앱" href="https://claude.com/changelog/security-center-is-generally-available" tutorial="/ko/claude/c29-team-admin-basics/" tutorialLabel="C29 팀 관리 기초">
+Enterprise 관리자용 소식이에요. **보안 센터**(Security Center)가 베타를 마치고 정식 출시됐어요. Organization settings > Security posture에서 채팅, Cowork, Claude Code의 보안 설정을 권장 값과 함께 한 페이지에서 볼 수 있고, 이제 Owner와 Primary Owner 말고도 사용자 지정 역할에 Security posture 권한이 있는 구성원이 열 수 있어요. 참고용 안내일 뿐 규정 준수 인증은 아니고, HIPAA 대비 조직에서는 기본으로 꺼져 있어요. 같은 날 Unified Claude가 대상 Enterprise 조직의 고객 관리 암호화 키(CMEK)를 지원하기 시작했고(일부 기능은 꺼지거나 달라져요, [CMEK 적용 범위](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise)), Enterprise·Console 조직용 IP 허용 목록 API도 베타로 나왔어요([IP 허용 목록 API](https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api)).
+</NewsItem>
+
+<NewsItem date="12월 9일" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/ko/dev/01-tool-use/" tutorialLabel="01. 도구 사용">
+Messages API에 **비동기 도구**(async tools)가 나왔어요. 오래 걸리는 도구 호출에 `status`가 `"running"`인 `tool_result`로 바로 답하고, 실제 결과는 준비되면 나중에 보내면 돼요. 그동안 Claude는 계속 일해요. 새 대기(wait) 도구를 `tools`에 넣어 두면 Claude가 할 일이 없을 때 그 도구를 불러 결과를 기다려요. [지원 플랫폼과 모델](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools#availability-feature-support)을 확인하고, 타입을 쓰려면 SDK를 최신으로 올리세요. Claude Managed Agents에도 비동기 도구 베타(세션을 만들 때 `async_tools`를 `{"type": "enabled"}`로 설정), 사용자 정의 도구 권한 정책(`auto` 또는 `always_ask`, 정책이 없는 도구는 응답에 `always_allow`로 표시되니 다음 `ant apply` 전에 `ant`를 업데이트하세요), 자체 호스팅 에이전트 일시 중지 기능이 생겼어요.
+</NewsItem>
+
+<NewsItem date="12월 8일" channel="Claude 앱" href="https://claude.com/changelog/claude-tag-in-slack-is-generally-available" tutorial="/ko/claude/c28-claude-tag/" tutorialLabel="C28 Slack의 Claude Tag">
+Slack의 Claude Tag가 공개 베타를 마치고 Team·Enterprise 플랜에서 정식 출시됐어요(개인 플랜은 해당 없음). Claude가 추가된 채널에서 `@Claude`를 태그해 일을 맡기면, Claude가 스레드에 체크리스트를 올려 진행 상황을 갱신하고 결과도 같은 스레드에 공유해요. 설정은 Owner가 조직 설정 > Claude Tag에서 한 번 해요. 하루 전(12월 7일)에는 관리자가 조직 설정 > Claude Tag > Claude's access에서 GitHub 저장소별로 **Read-only**를 고를 수 있게 됐어요. 고객지원이나 영업 채널이 코드 동작을 물어봐도 Claude가 변경을 푸시하거나 풀 리퀘스트를 열 수 없게 할 수 있어요([읽기 전용 GitHub 접근](https://claude.com/changelog/claude-tag-read-only-github-access)).
+</NewsItem>
+
+<NewsItem date="12월 8일" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/ko/coding/40-settings-permissions/" tutorialLabel="40. 설정과 권한">
+2.1.340 버전이에요(12월 8일). 알아 둘 동작 변화: 편집 자동 승인(accept edits) 모드가 이제 `mv`를 실행할 때마다 물어봐요. 그래서 이 모드로 돌리는 헤드리스·백그라운드·예약 실행에는 `Bash(mv *)` 같은 허용 규칙이 필요해요(12월 9일 기준 권한 모드 문서에는 아직 `mv`가 자동 승인 목록에 있으니 변경 이력을 따르세요). 자동 모드는 안전 검사가 문제를 찾으면 Playwright 클릭 같은 MCP 서버의 브라우저·시뮬레이터 동작을 허용 규칙이 있어도 막아요. macOS 15 이상의 컴퓨터 사용은 백그라운드에서 동작해 Mac을 계속 쓸 수 있어요(되돌리려면 `/config`의 "How Claude uses the apps you allow"). Team·Enterprise 로그인이 만료되면 저장된 Console 로그인으로 넘어가지 않고 대개 멈춰요. Windows에서는 Bash 명령이 백슬래시를 Git Bash처럼 다루니, 백슬래시 두 개를 연달아 쓰는 스킬과 지시문을 확인하세요. 관리자용으로는 조직의 effort 수준을 고정하는 관리 설정 `lockedEffortLevel`이 생겼어요. 직전 업데이트로 일부 플러그인이 꺼지던 문제를 비롯해 많은 버그도 고쳤어요.
+</NewsItem>
+
+<NewsItem date="12월 8일" channel="Claude 앱" href="https://claude.com/changelog/intuit-quickbooks-in-claude" tutorial="/ko/claude/c08-skills/" tutorialLabel="C8 스킬">
+두 가지 소식이에요. **Intuit QuickBooks** 플러그인이 모든 플랜의 웹·데스크톱에서 나왔지만 미국에서만 쓸 수 있어요. 거래 분류, 송장·청구서와 거래 맞추기, 은행 명세서와 계정 대사, 청구서 관리, 손익·현금흐름 보고서 가져오기를 해 줘요. Plugins에서 QuickBooks를 검색해 추가하고, QuickBooks에서 무언가를 바꾸기 전에 Claude가 언제 물어볼지 정할 수 있어요. 또 12월 8일부터 Anthropic [이용 정책](https://www.anthropic.com/legal/aup)은 널리 쓰이는 암호를 깨는 새롭거나 개선된 방법을 Claude로 개발하는 것을 금지하고, Opus 5.5·Fable 5.2·Mythos 5.2에 모든 고객을 대상으로 새 안전장치가 적용됐어요. 앱에 암호화를 넣거나 약한 암호 코드를 고치는 일은 여전히 괜찮아요. 정당한 암호 연구가 막힐 수도 있어서, 잘못 막히면 Claude Code에서 `/feedback`으로 알릴 수 있어요([자세히](https://claude.com/changelog/cyber-safeguards-cryptanalysis)).
+</NewsItem>
+
+<NewsItem date="12월 8일" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/ko/dev/22-admin-api/" tutorialLabel="22. Admin API">
+규모가 큰 조직의 관리자용 소식이에요. Centralized Management가 베타를 마쳤어요. 상위 조직이 등록돼 있고 Claude Enterprise 조직을 포함하면, admin.claude.com에서 만든 Admin API 키가 모든 하위 조직에 통해요. claude.ai나 Claude Console에서 새로 만든 키는 여전히 한 조직만 다루고, 기존 키의 권한은 그대로예요([Centralized Management의 키](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#keys-under-centralized-management)). 한 조직으로 제한된 Compliance API 키도 이제 Activity Feed에서 로그인·로그아웃과 상위 조직의 보안 설정 변경을 볼 수 있어요(차례로 적용, `has_more`가 `false`가 될 때까지 계속 페이지를 넘기세요). 그리고 Claude Managed Agents에 workload authorization grants가 베타로 나와, 에이전트가 저장된 비밀값 없이 자기 신원으로 OAuth 보호 MCP 서버를 부를 수 있어요. 신청해야 써요.
+</NewsItem>
+
+<NewsItem date="12월 7일" channel="Claude 앱" href="https://claude.com/changelog/plugins-page-on-enterprise-plans" tutorial="/ko/claude/c08-skills/" tutorialLabel="C8 스킬">
+Plugins 페이지(claude.ai/plugins)가 Enterprise 플랜의 웹·데스크톱에 기본으로 켜진 채 차례로 적용되고 있어요. 사이드바의 Customize를 대신하고, 스킬·커넥터·플러그인을 한곳에 보여 주며 조직의 플러그인을 맨 앞에 둬요(Team 플랜은 11월 30일부터 적용). 11월 30일부터 **Plugins and skills** 스위치(예전 이름 **Skills**)를 끈 Enterprise 조직에서는 Claude Desktop의 Cowork와 Code 탭에서도 동기화된 플러그인이 막혀요. Owner가 **Plugins and skills**와 **Cloud code execution and file creation**을 켜면 다시 쓸 수 있어요.
+</NewsItem>
 
 <NewsItem date="12월 7일" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/ko/claude/c14-claude-code-features/" tutorialLabel="C14 Claude Code 핵심 기능">
 2.1.339 버전이에요(12월 7일). 먼저 알아 둘 점: Anthropic에 직접 또는 게이트웨이로 연결하면서 이를 대신할 서버 측 검사를 받지 않는 세션에서는, 자동 모드의 내장 안전 검사가 곧 끝난다는 경고가 나와요. 도구 입력을 고치는 훅이 그 뒤 어떻게 달라지는지도 경고로 알려 줘요. 그 밖의 동작 변화: Remote Control은 기본으로 켜지기 전에 터미널에서 먼저 물어봐요(관리자는 `remoteControlAtStartup`으로 계속 켤 수 있어요). 설정에 `disableRemoteControl: true`를 넣어 두었다면, Remote Control을 다시 쓰려면 그 줄을 지워야 해요. macOS의 컴퓨터 사용은 macOS 14 이상이 필요해요. `/plugin install <이름>@<마켓플레이스>`는 바로 사용자 범위로 설치되고, 열려 있는 세션이 새로 설치한 플러그인을 알아서 불러와요. 새 기능: Bedrock·Vertex·Foundry의 `/model`에 Haiku 5.5가 생겼고, 대화를 처음과 다른 계정이나 조직에서 이어 가려 하면 먼저 물어봐요. 고친 문제 중에는 쉬었다가 또는 세션을 재개한 뒤 보낸 첫 메시지가 가끔 두 번 전송되고 사용량에도 두 번 잡히던 문제, 권한 확인 화면에서 입력한 한국어·일본어·중국어 글자가 사라지던 문제(이제 메시지 입력창으로 가요)가 있어요. VS Code 확장의 새 화면에는 추천 작업과 채팅 내 찾기(Ctrl+F / Cmd+F)도 생겼어요.

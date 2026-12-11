@@ -12,7 +12,7 @@ duration: "40 min"
 prerequisites:
   - "A Claude Team or Enterprise organization where you hold the Admin, Owner or Primary Owner role (or are preparing to ask the person who does)"
   - "For SSO: access to your company's DNS settings and identity provider (or your IT administrator)"
-lastVerified: 2026-11-16
+lastVerified: 2026-12-10
 sources:
   - title: "Roles and permissions (Claude Help Center)"
     url: "https://support.claude.com/en/articles/9267276-roles-and-permissions"
@@ -54,6 +54,10 @@ sources:
     url: "https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label"
   - title: "Auto-connect your organization's apps to Claude"
     url: "https://support.claude.com/en/articles/15537633-auto-connect-your-organization-s-apps-to-claude"
+  - title: "Security Center is now generally available (Claude changelog)"
+    url: "https://claude.com/changelog/security-center-is-generally-available"
+  - title: "Centralized management is now generally available (Claude changelog)"
+    url: "https://claude.com/changelog/centralized-management-is-generally-available"
 status: published
 ---
 
@@ -66,7 +70,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 - Admin work in Claude is mostly done in **Organization settings**. What you can see and change depends on your **role** (User, Admin, Owner, Primary Owner), and several controls exist **only on Enterprise** (as of 2026-11-06, per the official pages).
 - A safe first order: confirm who holds the Owner roles, **verify your domain**, set up **SSO** and test it before requiring it, choose how members are **provisioned**, then look at data retention, audit logs and the new security center.
 - Some changes are hard to undo: requiring SSO can lock people out, a shortened retention period permanently deletes data, and domain capture cannot be reversed. Read the warning before each switch.
-- The Enterprise **security center** (beta) is a read-only page that compares your settings with Anthropic's recommended configuration. It is guidance, not a security certification.
+- The Enterprise **security center** (generally available since 2026-12-09) is a read-only page that compares your settings with Anthropic's recommended configuration. It is guidance, not a security certification.
 - This guide is a basics map, not legal or compliance advice. Check the linked official pages and your own security team before you change settings.
 </Summary>
 
@@ -139,7 +143,7 @@ If you have just been made an admin, the settings menu can look large. This guid
 
 7. **Open the security center and read what it tells you**
 
-   On Enterprise, open your account menu, choose Organization settings, then Security posture. The page (beta) groups controls into Org, chats, Cowork and Claude Code and shows each control's value, the recommended value, and a status: Passed, Failed, Not attested, or Shown for information. It is view-only, visible to Owners and the Primary Owner only, and can produce a PDF report that the page says is not a security certification. For controls it cannot read, such as device management, an Owner can record an attestation. Treat Failed as a prompt to read the control's page, not as an order to change it.
+   On Enterprise, open your account menu, choose Organization settings, then Security posture. The page (generally available since 2026-12-09) groups controls into Org, chats, Cowork and Claude Code and shows each control's value, the recommended value, and a status: Passed, Failed, Not attested, or Shown for information. It is view-only, visible to Owners, the Primary Owner and members whose custom role includes Security posture access (HIPAA-ready organizations cannot grant that through custom roles), and can produce a PDF report that the page says is not a security certification. For controls it cannot read, such as device management, an Owner can record an attestation. Treat Failed as a prompt to read the control's page, not as an order to change it.
 
    <PromptBox label="Plan a review meeting">
    I will review my company's Claude security posture with our IT lead next week. Write an agenda for 30 minutes with five questions, such as who owns SSO, who handles departures, and how long data should be retained. Do not invent Claude features; mark any question where the answer depends on checking the official help page.
@@ -147,7 +151,7 @@ If you have just been made an admin, the settings menu can look large. This guid
 
 8. **Set organization-wide guidance last**
 
-   Owners on Team and Enterprise can set organization instructions that apply to every conversation, up to 3,000 characters, and changes can take up to an hour. If a user's own instruction contradicts it, Claude favors the organization one. Keep them short and test them. For larger Enterprise setups, the help center also describes inference hooks (every prompt and tool call is checked by a server you host before Claude proceeds; Owners and Primary Owners manage it) and centralized management (beta, a parent-level console at admin.claude.com). Read those pages with your security team before planning anything. If you manage connectors, Team and Enterprise admins can also turn on **auto-connect** (generally available since 2026-12-01) under Organization settings > Connectors > a connector > Configuration, so members with a matching account are connected on first use without a sign-in screen (see [C7](/claude/c07-connectors/) for connectors in general).
+   Owners on Team and Enterprise can set organization instructions that apply to every conversation, up to 3,000 characters, and changes can take up to an hour. If a user's own instruction contradicts it, Claude favors the organization one. Keep them short and test them. For larger Enterprise setups, the help center also describes inference hooks (every prompt and tool call is checked by a server you host before Claude proceeds; Owners and Primary Owners manage it) and centralized management (generally available since 2026-12-08, a parent-level console at admin.claude.com). Read those pages with your security team before planning anything. If you manage connectors, Team and Enterprise admins can also turn on **auto-connect** (generally available since 2026-12-01) under Organization settings > Connectors > a connector > Configuration, so members with a matching account are connected on first use without a sign-in screen (see [C7](/claude/c07-connectors/) for connectors in general).
 
 </Steps>
 
@@ -172,13 +176,13 @@ The pricing page lists Team at $20 per seat per month billed annually ($25 month
 
 ## Limits and good to know
 
-- **Beta labels**: the security center, centralized management, Sign out everywhere and IP allowlisting are marked beta or public beta on the official pages. Details may change.
+- **Beta labels**: Sign out everywhere and IP allowlisting are marked beta or public beta on the official pages (the security center and centralized management left beta on 2026-12-09 and 2026-12-08). Details may change.
 - **Admin is not Owner**: if a setting says Owner or Primary Owner, an Admin will not see it. Ask for the right role instead of sharing a login.
 - **Who sees employee data**: the data-ownership help page says the Primary Owner manages the account and its data, including requesting data exports that may contain conversations. Tell your members what your organization can access.
 - **Not a compliance guarantee**: HIPAA, retention and sector rules are separate legal questions. This guide does not cover them.
 
 <Aside type="note" title="What we could not confirm">
-We read the official help pages listed above and the pricing page on 2026-11-06. We did not administer a live organization, so every menu name and behavior is from those pages, not from testing, and your screen may differ. We did not read the full Anthropic blog post announcing the 11-05 Enterprise security features (we could not find its address on the news page), so we rely on the help center pages for each feature. We did not read the per-IdP setup guides, the custom roles, groups and spend limit pages, the Compliance API pages, the Admin API reference, or the IP allowlisting API docs in detail. The roles page's permission table lost its column layout when we extracted it, so we only state role requirements that other pages say in words. Whether a given beta is on for your organization is not confirmed here.
+We read the official help pages listed above and the pricing page on 2026-11-06. We did not administer a live organization, so every menu name and behavior is from those pages, not from testing, and your screen may differ. We did not read the full Anthropic blog post announcing the 11-05 Enterprise security features (we could not find its address on the news page), so we rely on the help center pages for each feature. We did not read the per-IdP setup guides, the custom roles, groups and spend limit pages, the Compliance API pages, the Admin API reference, or the IP allowlisting API docs in detail. The roles page's permission table lost its column layout when we extracted it, so we only state role requirements that other pages say in words. Whether a given beta is on for your organization is not confirmed here. On 2026-12-10 we re-read the security center help page and the 12-08/12-09 changelog entries for the general-availability changes only.
 </Aside>
 
 ## Quick reference
@@ -193,7 +197,7 @@ We read the official help pages listed above and the pricing page on 2026-11-06.
 | Set a shortened session length (Enterprise) | Organization and access > Session security |
 | Set data retention (Enterprise) | Organization settings > Data and Privacy |
 | Export audit logs (Enterprise) | Data and Privacy > Export logs |
-| Open the security center (Enterprise, beta) | Organization settings > Security posture |
+| Open the security center (Enterprise) | Organization settings > Security posture |
 | Set organization instructions | Organization and access > Organization instructions |
 | Restrict mobile app access | Organization settings > Capabilities > Claude mobile apps |
 | Block Purview sensitivity labels (Enterprise) | Data and privacy > Blocked sensitivity labels |
@@ -217,7 +221,7 @@ We read the official help pages listed above and the pricing page on 2026-11-06.
 
 ### I do not see Security posture or Data and Privacy options
 
-- **Cause**: You may be an Admin rather than an Owner, or your plan may be Team. The security center is Enterprise and limited to Owners and the Primary Owner.
+- **Cause**: You may be an Admin rather than an Owner, or your plan may be Team. The security center is Enterprise only and limited to Owners, the Primary Owner and members whose custom role includes Security posture access.
 - **Fix**: Check your role and plan, then ask an Owner.
 
 ## Practical tips
