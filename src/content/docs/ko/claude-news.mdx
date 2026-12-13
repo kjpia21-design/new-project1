@@ -7,7 +7,7 @@ import NewsItem from '../../../components/NewsItem.astro';
 
 Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 모았어요. 모델 출시, 가격, Claude Code와 앱의 새 기능처럼 실제로 쓰는 분에게 의미 있는 것만 골랐고, 사소한 버그 수정은 뺐어요. 공식 채널을 점검해 계속 갱신해요.
 
-**마지막 업데이트: 2026-12-11**
+**마지막 업데이트: 2026-12-14**
 
 함께 보기: [이번 주 AI 변경점](/ko/weekly/), 모든 도구의 변화를 매주 정리하고 할 일을 알려 줘요.
 
@@ -20,6 +20,22 @@ Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 �
 - [Anthropic 뉴스](https://www.anthropic.com/news): 정책, 파트너십, 모델 발표
 
 ## 2026년 12월
+
+<NewsItem date="12월 11일" channel="Claude 앱" href="https://claude.com/changelog/dispatch-is-now-retired" tutorial="/ko/claude/c19-cowork/" tutorialLabel="C19 Cowork">
+**Claude Cowork의 Dispatch가 모든 사용자에게 종료됐어요.** 이제 Dispatch로 메시지를 보낼 수 없고, Dispatch에서 만든 예약 작업도 내 컴퓨터에서 더는 실행되지 않아요. Dispatch의 메모리와 대화는 자동으로 옮겨지지 않아요. 할 일: Dispatch를 쓰던 컴퓨터에서 <strong>설정(Settings) > 데스크톱 앱(Desktop app)</strong>을 열어 Dispatch 메모리·대화·작업 목록을 내려받으세요(조직이 허용하면 모든 플랜). Pro·Max·Ultra는 비공개 프로젝트로 복사할 수도 있어요. 이 옵션은 공지 후 최소 30일 동안 남아 있어요. 휴대폰에서 작업을 맡기고 확인하려면 [클라우드의 Cowork](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile)나, 해당 플랜이라면 프로젝트(베타)를 쓰세요.
+</NewsItem>
+
+<NewsItem date="12월 11일" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/ko/coding/40-settings-permissions/" tutorialLabel="40. 설정과 권한">
+2.1.346 버전(12월 11일). 알아 둘 변화: `claude mcp get`이 `Authorization` 토큰 같은 비밀 헤더·환경 변수 값을 가리고(이 값을 읽던 스크립트는 `[REDACTED]`를 받아요), 텍스트·JSON 출력의 `claude -p`는 스킬이나 사용자 명령이 프롬프트를 만들지 못하면 상태 코드 1로 끝나요. 백그라운드 MCP 도구 결과가 50,000자를 넘으면 파일로 저장되고, 자동 모드는 `PreToolUse`·`PermissionRequest` 훅이 실행하는 스크립트를 Claude가 고칠 때도 검사해요. macOS·Linux에서는 샌드박스가 Claude Code 자체 프로그램을 읽기 전용으로 두므로, 프로젝트가 Claude Code나 Agent SDK를 설치한다면 `npm ci`나 해당 패키지 업데이트는 샌드박스 밖에서 실행하세요. macOS에는 샌드박스 명령이 프로젝트 안에서 git 저장소를 복제하거나 만들 수 있게 하는 `sandbox.allowNewRepositories` 설정이 생겼어요. `/compact`에서 Esc를 누른 뒤 다음 메시지를 자주 무시하던 문제 등 버그도 많이 고쳤어요. 데스크톱 앱에서는 지운 코딩 대화를 되돌릴 수도 있게 됐어요([이번 주 함께 나온 기능](https://claude.com/changelog/also-shipped-december-7-2026)).
+</NewsItem>
+
+<NewsItem date="12월 11일" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/ko/claude/c29-team-admin-basics/" tutorialLabel="C29 팀 관리 기초">
+Enterprise 관리자용: [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api)로 새 프로젝트 환경의 프로젝트와 그 파일을 삭제할 수 있어요. 이런 프로젝트를 지우면 원격 세션도 함께 지워져 그 세션에서 이어지는 대화에 영향을 줄 수 있으니, 남겨야 할 내용은 먼저 내보내세요([삭제 방식](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience)).
+</NewsItem>
+
+<NewsItem date="12월 10일" channel="Claude 앱" href="https://claude.com/changelog/accept-artifact-invites-existing-account" tutorial="/ko/claude/c06-artifacts/" tutorialLabel="C6 아티팩트">
+이제 Claude에서 쓰지 않는 이메일 주소로 **아티팩트 초대**를 받았더라도, 지금 쓰는 Claude 계정으로 로그인한 채 초대를 열면 수락할 수 있어요. 아티팩트 소유자가 Pro·Max·Ultra 플랜일 때 되고, 회사 도메인 제한은 그대로 적용돼요.
+</NewsItem>
 
 <NewsItem date="12월 10일" channel="Claude 앱" href="https://claude.com/changelog/claude-duet-out-of-research-preview" tutorial="/ko/agents/13-claude-agent-lineup/" tutorialLabel="에이전트 13. Claude 에이전트 라인업">
 이메일·캘린더 같은 연결된 도구를 먼저 살펴보는 에이전트 **Claude Duet**이 리서치 프리뷰를 마쳤고, 이제 대기자 명단 없이 쓸 수 있어요. Pro·Max·Ultra·Team 플랜에서 iOS·Android·Mac·웹으로 쓸 수 있어요. Team 플랜은 2026년 12월 17일에 켜지고, Owner가 더 일찍 켜거나 꺼 둘 수 있어요. EEA·영국·스위스에서는 아직 쓸 수 없어요. 할 일: 원하지 않는 Team Owner는 12월 17일 전에 꺼 두세요. 써 보려면 [시작 안내](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)부터 보세요.

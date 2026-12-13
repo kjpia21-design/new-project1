@@ -7,7 +7,7 @@ import NewsItem from '../../components/NewsItem.astro';
 
 This collects Claude updates from Anthropic's official channels, newest first. We picked only what matters to people who actually use Claude, such as model releases, pricing, and new features in Claude Code and the app, and left out minor bug fixes. We keep checking the official channels and updating this page.
 
-**Last updated: 2026-12-11**
+**Last updated: 2026-12-14**
 
 See also: [This week in AI](/weekly/), a weekly summary across all tools with what to do about each change.
 
@@ -20,6 +20,22 @@ See also: [This week in AI](/weekly/), a weekly summary across all tools with wh
 - [Anthropic News](https://www.anthropic.com/news): policy, partnerships, model announcements
 
 ## December 2026
+
+<NewsItem date="Dec 11" channel="Claude app" href="https://claude.com/changelog/dispatch-is-now-retired" tutorial="/claude/c19-cowork/" tutorialLabel="C19 Cowork">
+**Dispatch in Claude Cowork is retired** for everyone: you can no longer send Dispatch messages, and scheduled tasks created in Dispatch no longer run on your computer. Dispatch memory and chats don't move over on their own. What to do: on the computer you used with Dispatch, open **Settings > Desktop app** to download your Dispatch memory, chats and task list (on any plan, where your organization allows it), or on Pro, Max and Ultra copy them to a private project. These options stay for at least 30 days after the notice. To start and check tasks from your phone instead, use [Cowork in the cloud](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile) or Projects (beta) on eligible plans.
+</NewsItem>
+
+<NewsItem date="Dec 11" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" tutorial="/coding/40-settings-permissions/" tutorialLabel="40. Settings and permissions">
+Version 2.1.346 (December 11). Changes to know: `claude mcp get` now hides secret header and environment values such as `Authorization` tokens (scripts that read them get `[REDACTED]`); `claude -p` with text or JSON output exits with status 1 when a skill or custom command can't build its prompt; results of background MCP tools over 50,000 characters are saved to a file; auto mode now checks Claude's edits to scripts your `PreToolUse` and `PermissionRequest` hooks run; and on macOS and Linux the sandbox keeps Claude Code's own program read-only, so if your project installs Claude Code or the Agent SDK, run `npm ci` or update that package outside the sandbox. On macOS, the new `sandbox.allowNewRepositories` setting lets sandboxed commands clone or create git repositories inside your project. Many bugs are fixed, including Claude often ignoring your next message after you press Esc on `/compact`. In the desktop app you can now also undo clearing a coding conversation ([also shipped this week](https://claude.com/changelog/also-shipped-december-7-2026)).
+</NewsItem>
+
+<NewsItem date="Dec 11" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/claude/c29-team-admin-basics/" tutorialLabel="C29 Team admin basics">
+For Enterprise admins: the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) can now delete projects in the new projects experience, along with their files. Deleting such a project also deletes its remote sessions, which can affect chats that continue in them, so export what you must keep first ([how deletion works](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience)).
+</NewsItem>
+
+<NewsItem date="Dec 10" channel="Claude app" href="https://claude.com/changelog/accept-artifact-invites-existing-account" tutorial="/claude/c06-artifacts/" tutorialLabel="C6 Artifacts">
+You can now accept an **artifact invite** with your existing Claude account, even if it was sent to an email address you don't use with Claude: open the invite while signed in. This works for artifacts whose owner is on a Pro, Max or Ultra plan, and company domain restrictions still apply.
+</NewsItem>
 
 <NewsItem date="Dec 10" channel="Claude app" href="https://claude.com/changelog/claude-duet-out-of-research-preview" tutorial="/agents/13-claude-agent-lineup/" tutorialLabel="Agents 13. Claude agent lineup">
 **Claude Duet**, the proactive agent that checks your connected tools such as email and calendar, is out of research preview and no longer has a waitlist. It's available on Pro, Max, Ultra and Team plans, on iOS, Android, Mac and the web. On Team plans it turns on on December 17, 2026, and Owners can turn it on sooner or keep it off. It isn't available in the EEA, the UK or Switzerland yet. What to do: Team Owners who don't want it should turn it off before December 17; everyone else can start from the [getting started guide](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet).
