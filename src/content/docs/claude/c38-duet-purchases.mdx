@@ -1,0 +1,212 @@
+---
+title: "Paying with Claude Duet: Link by Stripe and Shop Pay, step by step"
+description: "An official-pages-only guide to purchases in Claude Duet: who can use Link by Stripe and Shop Pay (US only, per the help center), how to connect them, how approval and one-time cards work, current limitations, who to contact about refunds and problems, how to disconnect, and payment safety habits"
+seoTitle: "Claude Duet Purchases: Link by Stripe and Shop Pay"
+seoDescription: "How Claude Duet pays with Link by Stripe and Shop Pay: US-only availability, setup, approval flow, one-time cards, limitations, refunds and safety tips."
+sidebar:
+  label: "C38. Claude Duet purchases"
+level: practical
+category: claude
+tools: ["Claude Duet", "Link by Stripe", "Shop Pay"]
+duration: "20 min"
+prerequisites:
+  - "Claude Duet on a Pro, Max or Ultra plan in the US"
+  - "A US payment method in a Link or Shop Pay account"
+lastVerified: 2026-12-13
+sources:
+  - title: "How to use Link by Stripe with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17666484-how-to-use-link-by-stripe-with-claude-duet"
+  - title: "How to use Shop Pay with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17666489-how-to-use-shop-pay-with-claude-duet"
+  - title: "Get started with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+  - title: "Claude Duet safety, privacy, and security (Claude blog, updated 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security"
+  - title: "Introducing Claude Duet (Claude blog, updated 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../components/Summary.astro';
+import Checklist from '../../../components/Checklist.astro';
+import PromptBox from '../../../components/PromptBox.astro';
+
+<Summary>
+- Claude Duet can pay for purchases you approve with **Link** (Stripe's digital wallet) or **Shop Pay** (Shopify's wallet). Both are available **only in Claude Duet, on Pro, Max and Ultra plans in the US**, and **a US payment method is required**. They aren't available in Claude, Cowork or Claude Code for now.
+- **South Korea**: the help pages name only the US. They don't say anything specific about South Korea, so per the official pages you can't count on these payment features there, even though Claude Duet itself is available in South Korea.
+- Duet is designed to **ask before each purchase**, and it **can't pay until you approve in the Link app or in Shop Pay**. Each purchase uses a **one-time card** that works once, up to the amount you approved.
+- Duet sees the **last four digits** of your saved payment methods and your billing address, not your full card or bank account numbers.
+- **Refunds, returns and order problems go to the store.** Wallet charges go to Link Support or Shop support. If Duet picked the wrong product, store, quantity or option, contact Claude Support or tell Duet in the chat.
+</Summary>
+
+Paying is where an agent's mistake costs real money, so the official pages describe several safeguards. This guide lists them exactly as the help center and safety post describe them (as of 2026-12-13), and is clear about what they don't say. For the basics of Claude Duet, start with [C34. Claude Duet](/claude/c34-claude-duet/).
+
+## What you'll be able to do
+
+- Check whether you can use Link or Shop Pay in Claude Duet.
+- Connect a wallet, make a purchase and approve it.
+- Know what the one-time card does and what Duet can and can't see.
+- Know who to contact for a refund, a wrong item or an unknown charge.
+- Disconnect a wallet and keep safe payment habits.
+
+## Concepts to know first
+
+| Term | Meaning |
+| --- | --- |
+| **Link** | Stripe's digital wallet. Separate from the **Stripe connector**, which lets Claude work in your Stripe account (for example, checking unpaid invoices). You can use either one without the other. |
+| **Shop Pay** | Shopify's wallet. Separate from the **Shopify connector**, which lets Claude work in your Shopify store. You can use either one without the other. |
+| **Spend Request** | In Link, the request you approve in the Link mobile app or at app.link.com before Duet can pay. |
+| **"Review in Shop Pay"** | In Shop Pay, the button you click to review and approve a purchase. |
+| **One-time card** | A card created for one purchase that works once, up to the amount you approved. The safety post says it is limited to that merchant and amount, and your real card number isn't shared. |
+| **Temporary authorization** | With Link, a hold that may be placed on your selected payment method when you approve. The final charge happens only if the merchant completes the purchase. |
+
+## Who can use it (as of 2026-12-13)
+
+| Item | Link by Stripe | Shop Pay |
+| --- | --- | --- |
+| Plans | Pro, Max and Ultra | Pro, Max and Ultra |
+| Where | US only | US only |
+| Payment method | A US payment method is required | A US payment method is required |
+| Products | Claude Duet only (not Claude, Cowork or Claude Code for now) | Claude Duet only (not Claude, Cowork or Claude Code for now) |
+| Team plans | Not listed | Not listed |
+| South Korea | Not mentioned | Not mentioned |
+
+<Aside type="caution" title="If you are outside the US">
+The help pages say Link and Shop Pay in Claude Duet are available only in the US with a US payment method. They don't say whether or when other countries, including South Korea, will be added. Outside the US, finish purchases yourself. This guide does not cover VPNs, foreign addresses or other ways around regional limits.
+</Aside>
+
+## Step-by-step
+
+<Checklist items={[
+  'I confirmed I am on Pro, Max or Ultra in the US with a US payment method',
+  'I connected Link or Shop Pay inside Claude Duet, not in the connectors directory',
+  'I read the item, store, quantity and total on the approval card before approving',
+  'I approved the exact amount in the Link app or in Shop Pay myself',
+  'I know who to contact for refunds, wallet charges and wrong items',
+  'I know how to disconnect the wallet',
+]} />
+
+<Steps>
+
+1. **Connect a wallet inside Claude Duet**
+
+   Link and Shop Pay aren't listed in the connectors directory; they are built into Claude Duet.
+
+   1. In Claude Duet, select the **Plugins** icon next to your account. If you don't see it, select your account, then select **Connections** or **Plugins**.
+   2. Scroll to the bottom, select **Payments**, then select **Link** or **Shop Pay**.
+   3. Sign in to your Link or Shop Pay account and approve access.
+
+   Claude Duet also suggests connecting a wallet when you ask for something that needs a payment. Once connected, it can see the last four digits of your saved payment methods and your billing address. It doesn't have access to your full card or bank account numbers.
+
+2. **Ask for a specific purchase**
+
+   Describe what you want clearly. The help pages use examples like "Reorder ink for the office printer" and "Order more shipping labels, same as last time." Adding a store, quantity and price limit helps you check the approval card.
+
+   <PromptBox label="A purchase request with clear limits">
+   Reorder the same black ink cartridge for the office printer that I bought last time. Quantity 2. Only from the same store, and only if the total with shipping is under 60 dollars. Before asking me to approve, show me the product name, store, quantity, unit price, shipping and total. Do not choose a substitute product without asking me.
+   </PromptBox>
+
+3. **Check the approval card in Duet**
+
+   Duet finds the item and asks you to approve the purchase. The safety post says that before paying, Duet is designed to show you the action, the destination and the content, and for purchases you see the item and the total. Compare them with what you asked for.
+
+4. **Approve in the wallet itself**
+
+   - **Link**: Create or sign in to your Link account using the Link mobile app or app.link.com, then approve your **Spend Request**. Duet is designed not to submit the Link payment until you approve the maximum amount. When you approve, Link may place a temporary authorization on your selected payment method; the final charge happens only if the merchant completes the purchase.
+   - **Shop Pay**: Click **"Review in Shop Pay,"** then approve the purchase.
+
+   Duet then pays with a one-time card limited to the amount you approved.
+
+5. **After the purchase**
+
+   Check the order confirmation from the store. If something went wrong, see "Who to contact" below.
+
+</Steps>
+
+## How the approval rules work
+
+- Duet is **designed to ask before each purchase**, and it **can't pay** with Link until you approve the amount in the Link app, or with Shop Pay until you approve in Shop Pay.
+- The getting-started page says Duet is designed to ask before paying **even in a routine or if you've set a rule**.
+- The safety post says paying or sending money is one of the steps **not covered by a "don't ask me again" rule**, however often you have approved it.
+- The safety post also says the approval card and a separate check sit outside the model, so nothing the agent reads can answer the card.
+- Some money actions are **off-limits even with your approval**, such as trading securities and moving money between accounts.
+
+## Current limitations (from the help pages)
+
+| Limitation | Link | Shop Pay |
+| --- | --- | --- |
+| Only in Claude Duet, on Pro, Max and Ultra in the US | Yes | Yes |
+| A US payment method is required | Yes | Yes |
+| Can't pay until you approve in the wallet | Yes | Yes |
+| A business may decline or block checkout after you approve | Yes | Yes |
+| Can't make recurring payments | Yes | Yes |
+| Some sites can block Duet from paying; you may need to finish the purchase yourself | Yes | Yes |
+| A failed purchase may temporarily appear as pending on the funding method | Stated | Not stated |
+
+The pages don't describe a separate spending cap, a daily limit or a cancel button in Duet. The limit they describe is the **amount you approve** for each one-time card.
+
+## Who to contact about charges, refunds and problems
+
+| Problem | Contact (per the help pages) |
+| --- | --- |
+| Order status, delivery, cancellations, returns, damaged or incorrect products, product refunds | The store you bought from |
+| Link account, approval or payment-method problems, duplicate or incorrect amounts, an unrecognized Link payment, an authorization still pending after a failed purchase | Link Support (or "Get help" in the Link app) |
+| Shop Pay account or charge questions | Shop support |
+| Duet chose a different product, store, quantity or option than you asked for, or Duet itself didn't work correctly | Claude Support, or tell Duet in the chat and it passes your report to the team |
+
+**If you don't recognize a purchase** (Link): deny any pending approval requests, disconnect Link from Claude Duet, and contact Link Support promptly.
+
+## Disconnecting a wallet
+
+1. In Claude Duet, select the **Plugins** icon next to your account (or your account, then **Connections** or **Plugins**).
+2. Select **"Payments,"** then choose **"Link"** or **"Shop Pay."**
+3. Select **"Disconnect."**
+
+Deleting your Claude Duet data also disconnects 1Password, Link and Shop Pay (see [C34. Claude Duet](/claude/c34-claude-duet/)).
+
+## Payment safety habits
+
+- **Approve in the wallet, not on autopilot.** The amount you approve is the most the one-time card can spend. Approve the number you expect, not a rounded-up one.
+- **Read every field on the card**: product, store, quantity, options and total. Wrong choices by Duet are a Claude Support issue, but it is easier to catch them before paying.
+- **Watch for prompt injection.** Duet reads web pages and email written by others. The help center says no defense is perfect, which is one reason it waits for your approval.
+- **Finish payments yourself when you take over the browser.** Before handing the cloud browser back, finish or cancel any purchase, subscription or agreement yourself, and submit or clear forms with payment details. The browser tries to hide card number and security code fields, but may not catch every one.
+- **Don't pay through anything else claiming to be Duet.** The sign-in form appears only inside the app during a sign-in you asked for; treat a "Duet" link, email or text asking for card or account details as phishing.
+- **Personal errands need extra care.** The blog says personal errands such as booking tickets are not as strong as work tasks.
+
+<PromptBox label="Ask for a purchase plan, not a purchase">
+I need to reorder office supplies this month. Do not buy anything yet. Make a list of what I bought last time, with store, quantity and price for each item, and mark anything that is out of stock or more expensive now. I will choose what to buy and approve each purchase separately.
+</PromptBox>
+
+<Aside type="note" title="What we could not confirm">
+We read the pages listed in the sources on 2026-12-13. We did not connect a wallet or make a purchase, so button names come from the official pages and your screen may differ. The pages we read do not state: whether Link or Shop Pay will come to Team plans or to countries other than the US (including South Korea), a maximum amount per purchase, how long a temporary authorization stays pending, whether Duet can cancel an order for you, or whether Shop Pay shows a pending charge after a failed purchase.
+</Aside>
+
+## Common sticking points
+
+### I can't find Link or Shop Pay in the connectors directory
+
+- **Cause**: They are built into Claude Duet, not listed as connectors.
+- **Fix**: Use the Plugins icon (or Connections or Plugins) > Payments in Claude Duet.
+
+### Duet asked me to approve, but nothing was paid
+
+- **Cause**: Duet can't pay until you approve in the Link app or in Shop Pay, and a business may decline or block checkout after you approve.
+- **Fix**: Approve the Spend Request or "Review in Shop Pay." If the store blocked it, finish the purchase yourself.
+
+### I see a pending charge but no order
+
+- **Cause**: A failed purchase may temporarily appear as pending on the selected funding method (Link).
+- **Fix**: If it stays pending, contact Link Support.
+
+### Duet ordered the wrong size
+
+- **Cause**: Duet chose a different option than you intended.
+- **Fix**: Contact the store about a return or refund, and report the wrong choice to Claude Support or tell Duet in the chat.
+
+## What to read next
+
+- [C34. Claude Duet](/claude/c34-claude-duet/) — The overview and the start of this series
+- [C35. Duet approvals and safety](/claude/c35-duet-approvals-safety/) — How approvals, rules and routines work
+- [C37. Claude Duet for Mac](/claude/c37-duet-mac/) — Installing the Mac app and choosing permissions
+- [C39. Duet playbook](/claude/c39-duet-playbook/) — Everyday ways to use Duet

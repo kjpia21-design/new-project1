@@ -1,0 +1,241 @@
+---
+title: "Claude Duet for Mac: install it, then give it as little access as you can"
+description: "An official-pages-only guide to the Claude Duet Mac app: what you need, installing, signing in and updating, choosing what the app can use, voice calls, Calendar and Reminders, apps and folders, what the Mac app can't do yet, removing it, and managing it for an organization"
+seoTitle: "Claude Duet for Mac: Setup, Permissions and Admin Settings"
+seoDescription: "Install Claude Duet for Mac, choose its permissions, use calls, Calendar, Reminders, apps and folders safely, and manage it for a Team or Enterprise organization."
+sidebar:
+  label: "C37. Claude Duet for Mac"
+level: practical
+category: claude
+tools: ["Claude Duet", "Claude"]
+duration: "25 min"
+prerequisites:
+  - "A Mac with Apple silicon and macOS 26.5 or later"
+  - "A plan that includes Claude Duet, billed in a country where Claude Duet is available"
+lastVerified: 2026-12-13
+sources:
+  - title: "Install and use Claude Duet for Mac (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/18942477-install-and-use-claude-duet-for-mac"
+  - title: "Get started with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+  - title: "Work has a new rhythm with Claude Duet (Claude blog, 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+  - title: "Claude Duet product page"
+    url: "https://claude.com/product/claude-duet"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../components/Summary.astro';
+import Checklist from '../../../components/Checklist.astro';
+import PromptBox from '../../../components/PromptBox.astro';
+
+<Summary>
+- **Claude Duet for Mac** gives Duet its own window, with the same account, chats and tasks as on your phone and the web. It needs a Mac with **Apple silicon and macOS 26.5 or later**; on other Macs, use claude.ai/duet.
+- macOS asks before the app uses notifications, the microphone, camera, photos, location, calendars or reminders. You change these in **System Settings**.
+- **Calls** keep listening for up to an hour while you use other apps, and Claude may act on what it hears without waiting for "Send." **Calendar and Reminders** are available on Pro, Max and Ultra plans **in the United States** only, per the help page.
+- **Apps and folders** (computer use) are in **beta and off by default**. With full control Claude can see your whole screen, and it can change or delete files anywhere the allowed apps can. Start with these off.
+- On Team and Enterprise, the Mac app follows the organization's Claude Duet setting, and apps and folders follow the **Computer use** setting for Claude Desktop (off by default).
+</Summary>
+
+This guide follows the official help page for the Mac app (as of 2026-12-13) and says plainly where it is silent. For what Claude Duet is and who can use it, start with [C34. Claude Duet](/claude/c34-claude-duet/). The Mac app adds things the phone and web versions don't have, such as computer use and folder access, so the main goal here is to **turn on only what you need**.
+
+## What you'll be able to do
+
+- Check that your Mac and plan can run Claude Duet for Mac.
+- Install, sign in, update and remove the app.
+- Decide which macOS permissions to allow, and where to change them later.
+- Use voice calls, Calendar and Reminders, apps and folders with a clear idea of the risks.
+- As an owner or IT admin, know which organization settings and configuration keys apply.
+
+## Concepts to know first
+
+| Term | Meaning |
+| --- | --- |
+| **Settings > This Mac** | The place in the Duet app where you choose Mac-only features: whether Calendar and Reminders ask first, computer use, folders, and "Use this Mac from your other devices." |
+| **Call** | A voice conversation with Claude started with "Talk with Claude" or Control-Command-T. It keeps listening while you use other apps, for up to an hour. |
+| **Apps (computer use)** | Claude can see, click and type in apps you allow. You approve each app, not each step. In beta and off by default. |
+| **Folders** | Folders you add so Claude can search and read their files. Adding a folder doesn't let Claude change the files in it. |
+| **Trusted devices** | The first time you use your Mac from your phone, Claude asks to limit that chat to your trusted devices. This can't be undone. |
+| **Prompt injection** | Instructions hidden in what Claude sees on screen, meant to mislead it. The help page warns about this for computer use. |
+
+## What you need (as of 2026-12-13)
+
+| Item | What the help page says |
+| --- | --- |
+| Mac | Apple silicon with macOS 26.5 or later. On other Macs, use claude.ai/duet. |
+| Plan | Pro, Max, Ultra and Team, and Enterprise in the private beta. On Team and Enterprise, Claude Duet must be on for your organization. |
+| Country | A country where Claude Duet is available. The getting-started page lists 153 countries, including "South Korea," decided by where your paid plan is billed. |
+| Age | You must be 18 or older. macOS may ask to share your age range first. |
+
+<Aside type="caution" title="Some Mac features have their own limits">
+Calendar and Reminders are listed for Pro, Max and Ultra plans **in the United States**. The help page names only the United States and does not say they are available in South Korea. For calls, the help page states no country limit, and it does not say whether calls work in Korean. This guide does not cover VPNs or other ways around regional limits.
+</Aside>
+
+## Step-by-step
+
+<Checklist items={[
+  'I confirmed my Mac has Apple silicon and macOS 26.5 or later',
+  'I installed the app in Applications and signed in',
+  'I allowed only the macOS permissions I need right now',
+  'I left Show Claude Duet in the menu bar, computer use and folders off for the first week',
+  'I know a call can act on what it hears and can save what people nearby say',
+  'I know how to remove the app and that my chats stay in my Claude account',
+]} />
+
+<Steps>
+
+1. **Install the app**
+
+   Download Claude Duet for Mac (from the Claude Duet product page), open the downloaded file, drag Claude Duet to Applications, then open it from Applications.
+
+   If the app asks you to move it to Applications, it is running from the download and **can't update itself there**. Click "Quit and show in Finder," drag the app to Applications, and open it again. If your Mac asks for an administrator's password, drag it to your home folder instead.
+
+2. **Sign in**
+
+   Sign in with Google, your email address or your organization's single sign-on. To sign in by email, click "Sign in" in the email you receive; the page that opens shows a six-digit code to type into Claude Duet.
+
+   If sign-in fails, the help page suggests:
+   - Google blocks your work account: sign in with your email instead.
+   - You made your account with Apple: Sign in with Apple isn't available in the Mac app, so use the email address shown in your Claude account settings.
+   - Your Mac uses Reduced Security on macOS 27, or your organization requires a specific browser for single sign-on: use claude.ai/duet for now.
+
+   Plans and usage credits are bought on the web, not in the app. The app opens claude.ai for you.
+
+3. **Keep it updated**
+
+   The app downloads updates by itself and usually installs them when you quit. To check now, choose **Claude Duet > Check for Updates**. If your Mac account isn't an administrator, click "Install Update," enter an administrator's password, and click "Install and Relaunch" if asked. If you see "Can't update on this Mac," follow the alert; if your organization manages updates, ask your admin.
+
+4. **Choose what the app can use, starting small**
+
+   macOS asks you before the app sends notifications or uses your microphone, camera, photos, location, calendars or reminders. Allow only what you need today. You can change any of these later in **System Settings > Privacy & Security** and **System Settings > Notifications**.
+
+   To share a file, attach it, drop it in, or open it with the app. To attach a picture of another app's window, click "+" and choose **"Take Window Screenshot."** The picture uploads when you pick the window, and Claude sees it when you send it. This is a narrower way to show Claude something than turning on computer use.
+
+   **Show your status in the menu bar** (Settings > General) is off by default. If you turn on Show Claude Duet in the menu bar, a short status like "In a call" appears only in your menu bar. To do this, the app checks when you last typed, clicked or scrolled, the app in front, other apps' microphone use and calls, screen mirroring, lock, sleep, the screen saver and user switching, and connected displays, power and time zone. Leave it off unless you want it.
+
+5. **Use calls with care**
+
+   Choose "Talk with Claude" or press **Control-Command-T** to start a voice call. The call keeps listening while you use other apps, for up to an hour, even after you minimize or close the window or hide the app. It ends sooner if nobody speaks, and locking your Mac or putting it to sleep ends it.
+
+   Two points from the help page matter most:
+   - Claude **may act on requests it hears without waiting for you to click "Send."** On Enterprise plans and in some organizations, requests it hears while you're in other apps wait for "Send."
+   - What's said on a call, **including by people nearby, can be saved in the chat**. Tell them before you start.
+
+6. **Calendar and Reminders (US, Pro, Max and Ultra)**
+
+   Where available, Claude can read, add, change and delete events and reminders on your Mac after you allow it. Choose whether it asks first in **Settings > This Mac**. Even with **Always**, Claude still asks before deleting, changing more than five items at once, changing an event with invitees, or changing a whole repeating series. It can also ask when the chat isn't on screen, for example for a message from your phone.
+
+   The help page lists this for the United States only. If you are outside the US, the calendar apps you connect through connectors (see [C34. Claude Duet](/claude/c34-claude-duet/)) are a separate feature.
+
+7. **Apps and folders: only when you have a clear reason**
+
+   **Apps.** Claude can see, click and type in apps you allow. You approve each app, not each step, and Claude can see your whole screen when it has full control. This is in beta and off by default. To use it, turn it on in **Settings > This Mac** and allow **Accessibility** and **Screen Recording** in System Settings. On Team and Enterprise plans, an Owner must turn on computer use for the organization first.
+
+   The help page is direct about the risks: Claude takes screenshots as it works, **even if your Mac is locked**, and saves them with your conversation. It can do anything the apps you allow can do, **including changing or deleting files anywhere on your computer**. What it sees on screen can contain prompt injection, Claude can make mistakes, no safeguards are perfect, and some actions can't be undone.
+
+   **Folders.** Claude can search and read files in folders you add in Settings > This Mac, even while your Mac is locked. It's designed to ask first unless "Always allow" is on. Adding a folder doesn't let Claude change the files in it. You can add your home folder (except its Library and hidden files), but not system or source code folders. Files Claude uses are processed on Anthropic's servers, and what it finds **stays with your conversation even if you remove the folder**.
+
+   <PromptBox label="Ask for a read-only look at one folder">
+   I added one folder, Invoices 2026, in Settings > This Mac. Only search that folder. List the invoices that have no matching payment note, with the file name for each. Do not open any other folder, do not use any apps, and do not change or move any file.
+   </PromptBox>
+
+8. **Using your Mac from your phone (optional)**
+
+   To use apps and folders from your phone, turn on **"Use this Mac from your other devices"** in Settings > This Mac and allow computer use there. You can use one Mac at a time. It must be awake with Claude Duet open, and unlocked to use apps. To keep your Mac available, confirm it's you on the Mac every 18 hours. On Team and Enterprise plans, the organization must also have **Remote Control** (a Claude Code setting that's off by default) and **Computer access** turned on.
+
+   The first time, Claude asks to limit the chat to your trusted devices. This **can't be undone**. To keep using that chat, verify each device every 18 hours with your face, fingerprint or passkey, or by signing in again. Some features, such as routines, work differently in that chat.
+
+</Steps>
+
+## Practice: start with the smallest set of permissions
+
+Try this order for your first two weeks. Each step adds one thing, so you can see what changed.
+
+| Stage | Turn on | Keep off |
+| --- | --- | --- |
+| Days 1–3 | Notifications only. Share files by attaching them or with "Take Window Screenshot." | Microphone, calendars, reminders, menu bar status, computer use, folders |
+| Days 4–7 | Microphone, if you want calls. Use calls when you are alone or have told people nearby. | Computer use, folders, "Use this Mac from your other devices" |
+| Week 2 | One narrow folder (not your home folder), with "Always allow" off so Claude asks first. | Computer use, unless a task truly needs a specific app |
+| Later, if needed | Computer use for **one** app at a time. Close or hide anything you don't want in screenshots. | Apps that can delete or send things you can't undo |
+
+<PromptBox label="Check what Claude Duet can reach on this Mac">
+Before we start, list what you can currently use on this Mac: which folders I added, whether computer use is on and for which apps, and whether you ask before changing calendar events or reminders. Do not change any setting. Just tell me, and I will adjust them myself in Settings > This Mac.
+</PromptBox>
+
+<Aside type="tip" title="Undoing a permission">
+macOS permissions: System Settings > Privacy & Security, and System Settings > Notifications. Duet's Mac features: Settings > This Mac. Remember that what Claude already found in a folder stays with your conversation after you remove the folder.
+</Aside>
+
+## What's not in the Mac app yet
+
+The help page lists one thing: **you can't look up people in your Mac's contacts yet**. The getting-started page also notes that Duet can't see files on your computer except files you attach, drop in or open with the Mac app, plus apps and folders you allow.
+
+## Remove the app
+
+1. Log out of each account.
+2. Quit the app.
+3. Move the app from Applications to the Trash.
+
+Your chats stay in your Claude account. Removing the app does not delete your Duet data; for that, see "Turning it off, disconnecting and your data" in [C34. Claude Duet](/claude/c34-claude-duet/) (on Mac: Settings > Privacy and data > "Delete Claude Duet Data").
+
+## For owners and IT admins
+
+**Settings that apply**
+
+- The Mac app follows the organization's **Claude Duet** setting. The **Mobile app restriction** setting doesn't apply to it.
+- Apps and folders follow the organization's **Computer use** setting for Claude Desktop, which is off by default. An Owner or Primary Owner turns it on in **Organization settings > Capabilities > Claude Desktop > Computer use**. Members with a custom role also need the Computer use permission. If it's already on for Claude Desktop, it's on for Claude Duet too, and each member still chooses whether to use it. See [C31. Computer use for Team and Enterprise](/claude/c31-computer-use-team/).
+- The **App access** list also applies to Claude Duet, except when a member shares their screen on a call.
+- Computer use and folders aren't available to organizations with the HIPAA-ready configuration, zero data retention (ZDR) for Claude Code, customer-managed encryption keys (CMEK), a custom data retention period, or FERPA or K-12 settings. If you limit Claude Desktop's folders, folders aren't available in Claude Duet. If your organization blocks unattended use, computer use and folders aren't available.
+
+**Records and monitoring**
+
+- Claude Duet chats, including screenshots and text from files, **aren't in the Compliance API yet**. Don't rely on Cowork monitoring for a record of these chats.
+- Turning off Cowork or auto mode for your organization doesn't affect Claude Duet.
+- Using hooks to restrict computer use or folders isn't supported, and rules for other tools, such as Read, don't apply to either feature.
+
+**Configuration profiles**
+
+Computer use and folders follow the computer use, folder and organization limits in Claude Desktop's configuration profile, but not its tool policies. To apply other settings, deploy a second profile for the preference domain `com.anthropic.aibo.macOS`, with the same key names.
+
+| Key | Effect (per the help page) |
+| --- | --- |
+| `forceLoginOrgUUID` | Only users in the listed organizations can sign in. |
+| `disableMultiAccount` | `true` allows one account at a time and removes the others from the Mac. |
+| `disableAutoUpdates` | `true` turns automatic updates off and also turns off Check for Updates, so deploy new versions yourself. |
+| `computerUseEnabled` | `false` turns computer use off. It doesn't turn off folders. |
+
+To block all Claude accounts, set `inferenceProvider` or `bootstrapUrl`, together with `deploymentMode` set to `3p` or `disableDeploymentModeChooser` set to `true`. `bootstrapUrl` doesn't count when `bootstrapEnabled` is false, and `deploymentMode` set to `1p` lifts the block. Values count only when the profile enforces them, sign-in limits apply the next time the app opens, and Claude Duet doesn't read Claude Desktop's other keys, such as its proxy settings.
+
+<Aside type="note" title="What we could not confirm">
+We read the pages listed in the sources on 2026-12-13. We did not install or run the Mac app, so menu names come from the official pages and your screen may differ (the Korean help page shows translated names such as 설정 > 이 Mac). The pages we read do not state: whether voice calls are offered in every supported country or understand Korean, whether Calendar and Reminders will come to other countries or to Team plans, or how long screenshots saved with a conversation are kept.
+</Aside>
+
+## Common sticking points
+
+### The app keeps asking me to move it to Applications
+
+- **Cause**: It is running from the download folder and can't update itself there.
+- **Fix**: Click "Quit and show in Finder," drag it to Applications (or your home folder if your Mac asks for an administrator's password), and open it again.
+
+### I can't sign in
+
+- **Cause**: Google blocking a work account, an account made with Apple, Reduced Security on macOS 27, or an organization that requires a specific browser for single sign-on.
+- **Fix**: Use email sign-in, or the email address in your Claude account settings. For the last two cases, use claude.ai/duet for now.
+
+### I can't find computer use or folders
+
+- **Cause**: On Team and Enterprise, the organization's Computer use setting is off, or your organization has one of the configurations listed above.
+- **Fix**: Ask an Owner. If it is on, turn it on in Settings > This Mac and allow Accessibility and Screen Recording.
+
+### I don't see Calendar and Reminders
+
+- **Cause**: The help page lists them for Pro, Max and Ultra plans in the United States only.
+- **Fix**: Use calendar connectors instead, as described in [C34. Claude Duet](/claude/c34-claude-duet/).
+
+## What to read next
+
+- [C34. Claude Duet](/claude/c34-claude-duet/) — The overview and the start of this series
+- [C36. Duet connections and coordination](/claude/c36-duet-connections/) — Connecting apps and working with other Claude products
+- [C38. Claude Duet purchases](/claude/c38-duet-purchases/) — Paying with Link by Stripe and Shop Pay
+- [C31. Computer use for Team and Enterprise](/claude/c31-computer-use-team/) — The organization setting that apps and folders follow

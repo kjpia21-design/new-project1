@@ -1,0 +1,249 @@
+---
+title: "Claude Duet connections: apps, partner services, past chats and your other Claude work"
+description: "An official-pages-only guide to what Claude Duet connects to: apps and plugins carried over from Claude, Stripe, Link and Shop Pay, past-chat search, working with projects, Claude Code and Cowork, the Tasks tab, and its current limitations"
+seoTitle: "Claude Duet Connections and Coordination"
+seoDescription: "Connect apps to Claude Duet with care: partner services, past-chat search, projects, Claude Code and Cowork, the Tasks tab and current limitations."
+sidebar:
+  label: "C36. Duet connections and coordination"
+level: practical
+category: claude
+tools: ["Claude Duet", "Claude", "Claude Code", "Claude Cowork"]
+duration: "25 min"
+prerequisites:
+  - "Claude Duet set up as in C34 (a paid plan billed in a supported country)"
+lastVerified: 2026-12-13
+sources:
+  - title: "Get started with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+  - title: "Work has a new rhythm with Claude Duet (Claude blog, 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+  - title: "Claude Duet safety, privacy, and security (Claude blog, updated 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security"
+  - title: "Introducing Claude Duet (Claude blog, updated 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet"
+  - title: "Claude Duet (product page)"
+    url: "https://claude.com/product/claude-duet"
+  - title: "Install and use Claude Duet for Mac (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/18942477-install-and-use-claude-duet-for-mac"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../components/Summary.astro';
+import Checklist from '../../../components/Checklist.astro';
+import PromptBox from '../../../components/PromptBox.astro';
+
+<Summary>
+- Claude Duet uses the **apps you connected in Claude** (the help center names Gmail, Google Calendar, Google Drive, Slack, QuickBooks, HubSpot, Docusign and Calendly). They carry over, and switching an app off in one place switches it off in both. **You start every connection yourself** and can disconnect at any time.
+- Disconnecting stops new access, but **what Duet already read can stay** in your chats, tasks and memory until you reset memory or delete Duet data.
+- **Partner services**: Stripe (a connector, for invoices), and **Link** and **Shop Pay** for purchases you approve. Link and Shop Pay are for now only in Duet, on **Pro, Max and Ultra in the US**, and you connect them inside Duet.
+- Duet **searches your past chats** in Duet and Claude using the **Search and reference chats** setting.
+- It can work with your **projects, Claude Code sessions and Cowork tasks**. Choose what it may read and act on in **Change Claude's access**. It cannot message classic projects.
+- **Limitations** include checking at set intervals, no access to files on your computer unless you share them (or allow it in the Mac app), and limited features for some connectors such as Slack. All as of 2026-12-13.
+</Summary>
+
+Duet is only as useful as what it can reach, and only as safe as what you let it reach. This guide covers what Duet connects to, how it coordinates with the rest of your Claude work, and what it cannot do yet. Approvals and safety are in [C35. Duet approvals and safety](/claude/c35-duet-approvals-safety/); setup basics are in [C34. Claude Duet](/claude/c34-claude-duet/). Everything here comes from the official pages listed in the sources, and we say where they are silent.
+
+## What you'll be able to do
+
+- Know which apps Duet uses and where you manage them.
+- Understand what disconnecting does and does not remove.
+- Tell apart the Stripe connector, Link and Shop Pay.
+- Control whether Duet searches your past chats.
+- Decide how Duet may work with your projects, Claude Code sessions and Cowork tasks.
+- Use the Tasks tab to see and steer what Duet is doing.
+- Pick a minimal first set of apps and check each one.
+
+## Concepts to know first
+
+| Term | Meaning |
+| --- | --- |
+| **Connector** | A link between Claude and another app (email, calendar, files). Duet uses the ones in your Claude account. See [C7. Connectors](/claude/c07-connectors/). |
+| **Plugin** | An add-on that gives Claude extra skills for a kind of work. The help center names the small business plugin as an example Duet supports. |
+| **Partner integration** | Services the help center lists separately: Stripe, Link (Stripe's wallet) and Shop Pay (Shopify's wallet). |
+| **Search and reference chats** | The Claude setting that lets Claude, and Duet, search your earlier chats for context. |
+| **Change Claude's access** | Where you choose what Duet may read and act on in your projects, Claude Code sessions and Cowork tasks. |
+| **Classic project** | An older type of project. The help center says Duet can't message classic projects. |
+| **Tasks tab** | A to-do list you share with Duet: active tasks, saved-for-later tasks and history. |
+
+## 1. Connect your apps
+
+What the help center and safety post say:
+
+- Duet works with the apps you've connected in Claude. Examples named: **Gmail, Google Calendar, Google Drive, Slack, QuickBooks, HubSpot, Docusign and Calendly**. You manage access in your Claude settings.
+- Apps you connected in Claude **carry over**, and switching an app off in one place **switches it off in both** (safety post).
+- **You start every connection yourself**, and you can disconnect any app at any time.
+- Disconnecting stops Duet from accessing the app **from that point on**, and the safety post says it deletes Claude's copy of the sign-in token. Information it **already read can stay** in your chats, tasks and memory. You can reset what Claude remembers, and what Duet learned stays until you delete your Duet data. To cancel access at the source too, remove Claude in that service's own connected-apps settings.
+- **Plugins**: Duet supports plugins, such as the small business plugin, and can suggest ones that fit your work. The 2026-12-10 blog says Duet can use over 15,000 connectors and plugins in the Claude Marketplace.
+- **Sites with no connector**: Duet uses its own browser in the cloud. You can take control of it to finish a step (what Claude sees when you hand back is in C35).
+- **Other ways in**: the 2026-12-10 blog says you can opt into computer use on the Mac, or give Duet read-only access to files you pick. The product page says that, with your permission, it can switch to your Chrome browser and navigate sites you're signed into. The pages we read do not say where that Chrome option is set or which plans it covers.
+- **Limited connectors**: some connectors, such as Slack, have limited features in Duet. The official pages do not list which other connectors are limited or exactly what is missing.
+
+The product page describes what Duet can do in connected apps: read and search them, draft in them, and create docs, spreadsheets, slides and prototypes for you to review. It is designed to ask before important actions like sending (see [C35](/claude/c35-duet-approvals-safety/)).
+
+## 2. Partner integrations
+
+| Service | What it does in Duet | Availability (help center) |
+| --- | --- | --- |
+| **Stripe** | Checks your Stripe account for unpaid invoices and drafts reminder emails for you to approve. Uses the **Stripe connector**, which is separate from Link. | The help center gives no separate country or plan limit for it. |
+| **Link** | Pays for purchases you approve with Link, Stripe's digital wallet. | Only in Duet for now, on Pro, Max and Ultra plans **in the US**. Connected **in Duet**, not in the connectors directory. |
+| **Shop Pay** | Pays for purchases you approve with Shop Pay, Shopify's wallet. | Same as Link. |
+
+Duet is designed to ask before each purchase, and each purchase uses a **one-time card that works once, up to the amount you approved**. The pages we read say Link and Shop Pay are US only; they say nothing about South Korea or other countries for these two services. Setup and the approval flow are in [C38. Claude Duet purchases](/claude/c38-duet-purchases/).
+
+## 3. Search your past chats
+
+- Duet can search your past chats to pick up context, so you don't have to repeat yourself. It searches **both your Duet chats and your chats in Claude**.
+- When you delete a chat, it's removed from search.
+- It uses the same **Search and reference chats** setting as Claude. To stop it, turn that off in **Settings > Your Claude** (or **Settings > Memory** in the older Settings layout). Because it is one setting, turning it off affects Claude too.
+- Duet also uses the memory from your Claude account, so details Claude remembered from earlier chats are visible to it (safety post). For memory settings, see [C9. Memory and personal settings](/claude/c09-memory-settings/).
+
+## 4. Work with projects, Claude Code and Cowork
+
+Duet can act as one place to coordinate your other Claude work.
+
+- **Examples** (help center): start a Claude Code session, or post an update in a project. The 2026-12-10 blog adds that you can start a project or Claude Code session from the app.
+- **Asking first**: the help center says Duet is designed to ask before it messages a session, task or project, **unless you choose to always allow it**. The 2026-12-10 blog describes it messaging Claude Code sessions and projects without a permission card each time, with **auto mode checking each one**, and still asking about significant requests. This guide follows the help center: what you choose decides whether it asks.
+- **Sessions on your computer**: for a session on your computer, Duet may first ask you to **limit the chat to your trusted devices**. The Mac help page describes the same trusted-devices step for using your Mac from your phone and says it can't be undone; the help center does not say whether that also applies here.
+- **Not supported**: Duet **can't message classic projects**.
+- **Where to choose what it can read and act on**, under **Change Claude's access**:
+
+| Device | Location |
+| --- | --- |
+| Web | Settings > General |
+| iPhone and Android | Settings |
+| Mac | Settings > Connections > Other Claude apps |
+
+- **On Team**, owners choose whether Duet can work with each user's own chats, projects, Claude Code sessions and Cowork tasks. If an option is missing for you, your owner may have turned it off.
+
+For the products themselves, see [C5. Projects](/claude/c05-projects/), [C12. Claude Code overview](/claude/c12-claude-code-overview/) and [C19. Getting started with Cowork](/claude/c19-cowork/).
+
+<PromptBox label="Ask before touching other Claude work">
+Look at my open projects and Claude Code sessions and tell me which ones have had no activity this week. Only report; do not post in any project or send a message to any session. If you think one needs an update, draft it here and ask me first.
+</PromptBox>
+
+## 5. Keep track of tasks
+
+- The **Tasks** tab is a to-do list you share with Duet. Active tasks, tasks saved for later and your history are in one place. **Tasks that need your input are highlighted.**
+- Add a task or accept a suggested one, and Duet **starts on it right away**.
+- Duet posts in your **main thread** when a task is done or needs a decision.
+- Each task has its own page, and you can **steer it mid-task** (safety post).
+- **Channels vs Tasks** (2026-12-10 blog): channels are where you talk about the work; Tasks is the shared to-do list where you see what's in progress.
+- Finished files such as a research brief, financial model, slide deck or dashboard appear in the **Make** tab.
+
+Because accepting a suggested task starts it right away, read the suggestion before accepting.
+
+## 6. Limitations (as of 2026-12-13)
+
+From the help center's Limitations section:
+
+| Limitation | What it means for you |
+| --- | --- |
+| On Pro and Team Standard seats you can't choose a model | Duet runs on Opus 5.5 and decides the effort. On Max, Ultra and most Team Premium seats you can switch to Fable 5.2 or choose an effort level; these use limits faster. |
+| It checks your accounts at set intervals | It might not see something urgent right away. Don't rely on it as an alarm. |
+| It can't see files on your computer | Except files you attach, drop in or open with the Mac app. The Mac app can also use apps and read folders you allow; on Team and Enterprise an owner must turn this on first. You can choose which projects it sees. |
+| No phone calls or texts to other people | With your approval, it can send emails from the accounts you've connected. |
+| Some actions are off-limits even with approval | Trading securities, moving money between accounts, accessing someone else's account. |
+| Some connectors have limited features | Slack is the named example. |
+| Personal Finance isn't available | Duet does not offer it. The pages we read don't say more. |
+
+The help center adds that Duet can make mistakes, such as misreading a thread or misjudging what's urgent, so review drafts and approval requests before you confirm. The 2026-10-21 blog also says personal errands, such as booking tickets, aren't quite as strong as work tasks.
+
+## Hands-on: choose a minimal first set of apps
+
+<Checklist items={[
+  'I listed every app already connected to my Claude account, since all of them carry over',
+  'I turned off apps Duet does not need for my first week',
+  'I kept at most two apps: usually email and calendar',
+  'I decided whether Duet may search my past chats',
+  "I chose in Change Claude's access which projects, Claude Code sessions and Cowork tasks it may read and act on",
+  'I wrote down the date I connected each app',
+]} />
+
+<Steps>
+
+1. **See what already carries over**
+
+   Open your Claude connector settings and list every connected app. All of them reach Duet unless you switch them off, and switching off affects Claude too.
+
+   <PromptBox label="What can you reach?">
+   List every app and service you can access for me right now, and for each one say whether you can only read it or can also draft, send or change things. Also tell me whether you can search my past chats and which projects you can see. Do not open or change anything.
+   </PromptBox>
+
+2. **Start with one job, not one app**
+
+   Pick one job you want help with (for example, "know what needs a reply each morning") and connect only the apps that job needs. For that job, email and calendar are usually enough.
+
+3. **Keep coordination read-only at first**
+
+   In Change Claude's access, start with reading only where the options allow it, and don't choose "always allow" for messaging projects or sessions until you have seen how Duet uses it.
+
+4. **Add one app at a time**
+
+   After a week, add the next app only if a specific task needs it, and run the per-connection checklist below each time.
+
+</Steps>
+
+## Hands-on: per-connection checklist
+
+Run this for every app you connect to Duet.
+
+<Checklist items={[
+  'I know why Duet needs this app and which task uses it',
+  'I know what Duet can do in it: read only, or also draft, send or change',
+  "I checked the app's own permissions for Claude in that service's connected-apps settings",
+  'I know whether this connector has limited features in Duet',
+  'If it can send or pay, I set no broad standing rule for it (see C35)',
+  'I know that disconnecting stops new access but does not erase what Duet already read',
+  'I know how to remove Claude at the source if I stop using it',
+]} />
+
+<PromptBox label="Check one connection">
+For my Google Calendar connection, tell me what you have used it for in the last week, what you can do in it without asking me, and what you always ask me about first. Do not change any event while answering.
+</PromptBox>
+
+<Aside type="note" title="What we could not confirm">
+We read the pages in the sources on 2026-12-13 and did not run Claude Duet, so screen names come from the official pages and yours may differ. The official pages do not state: the full list of connectors with limited features or exactly what Slack lacks, where the Chrome browser option is set and on which plans, the exact interval for "every few hours", whether Link and Shop Pay will come to South Korea, or Korean-language support. The help center and the 2026-12-10 blog describe messaging Claude Code sessions and projects slightly differently; we followed the help center.
+</Aside>
+
+## Quick reference
+
+| I want to... | Where / how |
+| --- | --- |
+| Manage connected apps | Your Claude settings (they carry over to Duet) |
+| Stop Duet searching past chats | Settings > Your Claude (or Settings > Memory) > Search and reference chats off |
+| Choose access to projects, Claude Code, Cowork | Change Claude's access: web Settings > General, mobile Settings, Mac Settings > Connections > Other Claude apps |
+| Connect Link or Shop Pay (US) | Inside Duet, not the connectors directory |
+| See what Duet is working on | Tasks tab; finished files in the Make tab |
+| Cancel access at the source | Remove Claude in that service's connected-apps settings |
+
+## Common sticking points
+
+### I turned off an app in Duet and now Claude can't use it either
+
+- **Cause**: Connections are shared. Switching an app off in one place switches it off in both.
+- **Fix**: That is expected. Decide whether you want the app for both or neither.
+
+### Duet still knows things from an app I disconnected
+
+- **Cause**: Disconnecting stops new access only. What it already read can stay in chats, tasks and memory.
+- **Fix**: Reset Claude's memory, or delete your Duet data (see [C35](/claude/c35-duet-approvals-safety/)).
+
+### Duet can't post in one of my projects
+
+- **Cause**: It may be a classic project, or Change Claude's access does not allow it, or (on Team) your owner turned it off.
+- **Fix**: Check Change Claude's access, then ask your owner.
+
+## Practical tips
+
+- Every app in your Claude account is also in Duet. Review that list first.
+- Connect for a job, not for completeness.
+- Keep "always allow" off for projects and sessions until you trust how Duet uses them.
+- Accepting a suggested task starts it at once, so read it first.
+
+## What to read next
+
+- [C35. Duet approvals and safety](/claude/c35-duet-approvals-safety/) — Approval cards, rules, routines and data deletion
+- [C37. Claude Duet for Mac](/claude/c37-duet-mac/) — The Mac app, its permissions, calls, Calendar, apps and folders
+- [C34. Claude Duet](/claude/c34-claude-duet/) — Getting started, plans, countries and usage limits
+- [C7. Connectors](/claude/c07-connectors/) — The connections Duet carries over from Claude

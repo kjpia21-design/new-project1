@@ -1,0 +1,288 @@
+---
+title: "Claude Duet playbook: recipes for briefs, follow-ups and goals, and a two-week start"
+description: "Practical ways to use Claude Duet based only on official pages: the official example requests, shaping the morning brief, keeping track of what needs you, turning goals into tasks, situation-by-situation prompt recipes, saving your weekly limit, sending feedback, and a two-week plan"
+seoTitle: "Claude Duet Playbook: Prompt Recipes and a Two-Week Plan"
+seoDescription: "Use Claude Duet well: morning brief, follow-ups, goals into tasks, prompt recipes for work and home, weekly-limit tips, feedback, and a two-week start plan."
+sidebar:
+  label: "C39. Duet playbook"
+level: practical
+category: claude
+tools: ["Claude Duet", "Claude"]
+duration: "25 min"
+prerequisites:
+  - "Claude Duet set up and signed in (see C34)"
+  - "At least one connected app, such as email or calendar"
+lastVerified: 2026-12-13
+sources:
+  - title: "Get started with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+  - title: "Work has a new rhythm with Claude Duet (Claude blog, 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+  - title: "Claude Duet (product page)"
+    url: "https://claude.com/product/claude-duet"
+  - title: "Introducing Claude Duet (Claude blog, updated 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet"
+  - title: "Claude Duet safety, privacy, and security (Claude blog, updated 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security"
+  - title: "Claude Duet is out of research preview (Claude changelog, 2026-12-10)"
+    url: "https://claude.com/changelog/claude-duet-out-of-research-preview"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../components/Summary.astro';
+import Checklist from '../../../components/Checklist.astro';
+import PromptBox from '../../../components/PromptBox.astro';
+
+<Summary>
+- Official pages describe four everyday patterns for **Claude Duet**: **start each day a step ahead** (the morning brief), **stay on top of what needs you** (time-sensitive messages and your own commitments), **keep work moving while you're away**, and **talk through goals big and small** (Claude breaks them into tasks).
+- The help center's own example requests are a good first test: clearing your inbox of what you don't need to read, checking Stripe for unpaid invoices and drafting reminders to approve, and pulling together a brief on a company before a meeting.
+- The recipes below stay inside what official pages say Duet does: read, search and draft in connected apps, set reminders and routines, build files, and **ask before important actions**. Most of them ask for drafts, not sends.
+- Background work such as the morning brief and check-ins counts toward your **weekly** limit. To save it, turn off what you don't read, stop routines you no longer need, and keep Fable 5.2 and higher effort for work that needs them.
+- To send feedback or report a problem, **just tell Duet in the chat**; it passes the report to the team. As of 2026-12-13.
+</Summary>
+
+[C34. Getting started with Claude Duet](/claude/c34-claude-duet/) covers who can use Duet, setup, approvals and data. This guide is the practical part: what to ask for, in what words, and how to build the habit over your first two weeks without burning through your plan limits. Everything here comes from the official help center, blog posts and product page; where they are silent, this guide says so. Duet is still an agent that reads other people's messages and can make mistakes, so keep the approval habits from [C35. Duet approvals and safety](/claude/c35-duet-approvals-safety/) in mind as you go.
+
+## What you'll be able to do
+
+- Use the official example requests as a first test.
+- Shape the morning brief and check-ins around what you actually need.
+- Hand Duet follow-ups, meeting prep and goals with prompts that ask for drafts and sources.
+- Adapt recipes for office work, freelancing, family schedules and learning goals.
+- Use less of your weekly limit, and send feedback when something goes wrong.
+- Follow a simple two-week plan to start small and grow.
+
+## Concepts to know first
+
+| Term | Meaning |
+| --- | --- |
+| **Morning brief** | A message each morning with a summary of your day and top priorities. The help center says it can also start first steps, like drafting replies for you to review. |
+| **Check-ins** | Throughout the day Duet checks your connected apps every few hours, moves work along and follows up on threads that have gone quiet. The blog says it checks every few hours rather than nonstop because nonstop checking would use your limits much faster. |
+| **Reminders and routines** | Ask Duet to remind you about something, or to repeat a task on a schedule, like "Every Friday at 3 pm, list what I committed to this week." Routines run on their own and won't always ask first. |
+| **Tasks tab** | A to-do list you share with Duet: active tasks, tasks saved for later and history. Tasks that need your input are highlighted. Add a task or accept a suggested one and Duet starts right away. |
+| **Make tab** | Where finished work appears, such as a research brief, a financial model, a slide deck or a dashboard. |
+| **Channels** | Separate threads for different topics that share the same memory as your main thread. |
+
+## What official pages say Duet is for
+
+| Pattern (official wording) | What the official pages describe |
+| --- | --- |
+| **Start each day a step ahead** | The morning brief pulls together what you need for the day, for example the proposal you are meant to read, who will be on your calls, and a recap of the latest discussions. The product page adds quick decisions and prep for each meeting, including the latest from Slack. It flags calendar conflicts ahead of time, like a meeting scheduled over a trip to the airport, and offers to make adjustments. |
+| **Stay on top of what needs you** | Duet follows the connected chats and channels you're in and flags what's time-sensitive, even when you weren't tagged. It keeps track of what you've committed to, like an update you promised your manager, and can draft one for you to review. |
+| **Keep work moving while you're away** (product page) | While you're in meetings or away, it works through tasks that have piled up, such as finding transcripts, doing deep research and updating docs. |
+| **Talk through goals big and small** | It handles simple admin like managing your calendar as well as larger work like dashboards, financial or sales forecasts, and prototyping web apps. The product page says that when you talk through your goals, Claude breaks them down into tasks. |
+
+The help center lists three **example requests**:
+
+- "Clear out anything in my inbox that I don't need to read."
+- "Check Stripe for unpaid invoices and draft reminder emails for me to approve."
+- "Pull together a brief on this company before my 2 pm meeting."
+
+The blog also gives connector examples, such as finding missed Gmail and Slack messages, checking QuickBooks or Stripe for unpaid invoices, and drafting follow-up emails from HubSpot contact and deal history. You can message Duet by typing or by voice; one tester in the blog talks through a mental to-do list on walks.
+
+## Step-by-step
+
+<Checklist items={[
+  "I tried one official example request and checked where each item came from",
+  "I told Duet what I want in the morning brief and how often I want check-ins",
+  "I used at least one recipe that asks for drafts instead of sends",
+  "I turned off any background work I was not reading",
+  "I know how to send feedback from the chat",
+]} />
+
+<Steps>
+
+1. **Start with one official example request**
+
+   Pick the example closest to your day. If you don't use Stripe, the meeting brief is a safe first test because it only reads and writes a summary. Ask Duet to cite its sources: the help center says that when Duet gives you a number or a summary, it tells you which email, file or spreadsheet it came from if it thinks that would help, and asking makes that explicit.
+
+   <PromptBox label="Meeting brief (official example, with sources)">
+   Pull together a brief on this company before my 2 pm meeting. Include who from my calendar invite will be there, the latest email threads with them, and any open questions. For each point, tell me which email, file or page it came from. Don't send anything to anyone.
+   </PromptBox>
+
+2. **Shape the morning brief and check-ins**
+
+   The blog says you can tell Duet what you want to hear about and how often. Do this in plain words in your main thread. Keep the brief short at first; you can always add more.
+
+   <PromptBox label="Tune the morning brief">
+   For my morning brief, keep it short: my meetings today with a one-line prep note for each, any calendar conflicts, emails that need a reply from me today, and anything I promised someone that is due. Skip newsletters and automated notifications. During the day, only message me about things that are time-sensitive.
+   </PromptBox>
+
+3. **Let it track your commitments**
+
+   The blog describes Duet keeping track of what you've committed to and drafting an update for you to review. Ask for drafts, then review and send yourself or approve the card.
+
+   <PromptBox label="Track what I promised">
+   Keep track of things I say I will do in email and in the Slack channels you can see, like sending an update or a file. When one is due tomorrow, remind me and draft the message for me to review. Don't send it without asking me.
+   </PromptBox>
+
+4. **Hand over a goal and let it break the goal into tasks**
+
+   Describe the outcome, not every step. Duet works out which apps to use and how much effort the job takes, puts tasks in the Tasks tab, and posts in your main thread when a task is done or needs a decision. Larger jobs produce files in the Make tab.
+
+   <PromptBox label="Goal into tasks">
+   My goal this month is to prepare for our product launch at the end of the month. Break this into tasks in the Tasks tab, with what you can do yourself and what needs me. Start with the tasks that only involve reading and drafting. Ask me before anything is sent, posted or deleted.
+   </PromptBox>
+
+5. **Add one routine, then review it after a week**
+
+   Routines run on their own and won't always ask first, and they use your limits. Start with one that only reads and summarizes.
+
+   <PromptBox label="Weekly routine (official example)">
+   Every Friday at 3 pm, list what I committed to this week, mark which ones are done based on my email and calendar, and suggest what to carry over to next week. Only send the list to me.
+   </PromptBox>
+
+</Steps>
+
+## Recipes by situation
+
+These recipes stay within features official pages describe: reading and searching connected apps, drafting, reminders and routines, adding calendar events, building files, and asking before important actions. Change the names and times to fit your day. None of them ask Duet to pay, trade or move money.
+
+### Office worker: a calmer morning
+
+<PromptBox label="Morning triage">
+Look at my inbox and calendar for today. Group my emails into three lists: needs my reply today, can wait until this week, and doesn't need me. For the first list, draft replies for me to review, but don't send them. Then tell me if any of today's meetings overlap or leave no time between them.
+</PromptBox>
+
+The help center's own example goes further ("Clear out anything in my inbox that I don't need to read"). Start with a list you can check before you let Duet tidy anything up, because the help center says Duet can misread a thread or misjudge what's urgent.
+
+### Freelancer: schedule and invoices
+
+<PromptBox label="Unpaid invoices (official example)">
+Check Stripe for unpaid invoices and draft reminder emails for me to approve. Use a friendly tone, include the invoice number and amount, and list the invoices from oldest to newest. Don't send anything until I approve each email.
+</PromptBox>
+
+<PromptBox label="Client week planner">
+Look at my calendar for next week and my recent emails with clients. Tell me which client deadlines fall next week, where I have no focus time, and which client threads have gone quiet for more than a week. Draft short follow-ups for the quiet threads for me to review.
+</PromptBox>
+
+The Stripe example uses the **Stripe connector**, which the help center says is separate from Link, Stripe's wallet for purchases. Purchases are covered in [C38. Claude Duet purchases](/claude/c38-duet-purchases/). The blog also mentions checking QuickBooks for unpaid invoices.
+
+### Family schedule
+
+The blog says Duet's core functionality is built around work, and personal errands such as booking tickets "aren't quite as strong." Keep family use to calendar and reminders.
+
+<PromptBox label="Family week at a glance">
+Look at the family calendar for this week. List the pickups, appointments and school events by day, and flag any two events that overlap or leave no time to travel between them. Remind me the evening before each appointment. Don't invite or email anyone.
+</PromptBox>
+
+The help center says Duet may add a calendar event with no guests without asking, and that it doesn't make phone calls or send text messages to other people. If you want it to email someone, it is designed to ask first.
+
+### Learning goal
+
+<PromptBox label="Learning plan">
+I want to learn the basics of spreadsheet formulas in the next four weeks, with about 30 minutes on weekdays. Break this into weekly tasks in the Tasks tab, add a 30-minute block to my calendar on weekdays with no guests, and every Sunday evening ask me what I finished and adjust next week's tasks.
+</PromptBox>
+
+The product page says Claude breaks goals into tasks and can create things like whiteboards, spreadsheets and prototypes for you to review. A weekly check-in like this is a routine, so it counts toward your limits.
+
+### Talking it through by voice
+
+You can record a voice message instead of typing. A short spoken brain dump works well: say what's on your mind, then ask Duet to turn it into tasks and show you the list before it starts anything.
+
+## Saving your weekly limit
+
+Official facts first (help center, as of 2026-12-13):
+
+- Duet uses the **same usage limits** as the rest of your plan, including any five-hour session limit and your weekly limits. Pricing: it is included in Pro, Max, Ultra and Team at no additional cost.
+- **Proactive background work** (the morning brief and check-ins) counts toward your **weekly limit but not your five-hour limit**. Because Duet keeps working while you're away, you may reach your weekly limit sooner than with chat alone.
+- **Larger jobs** like a financial model or slide deck use more, and so do Claude Fable 5.2 and higher effort levels, on plans that offer them. On Pro and Team Standard seats you can't choose a model.
+- When you reach a limit, the morning brief and check-ins **pause until the limit resets**. Other work, including routines, keeps going only if **usage credits** are turned on. On Team plans an admin can let the brief and check-ins use usage credits too.
+- To use less: turn off the morning brief or check-ins, ask Duet to stop a routine you no longer need, or pause all proactive background work in settings ("Pause all scheduled tasks"). You can turn it back on any time.
+- Limit resets added during the research preview are in Settings > Usage on the web or in Claude Desktop, and unused ones **expire on 2026-12-15**.
+
+Practical habits that follow from those facts:
+
+| Habit | Why |
+| --- | --- |
+| Keep only the routines you read | Each routine runs on its own schedule and uses your limits. |
+| Ask for a short brief | A brief you skim is still background work. Tell Duet what to leave out. |
+| Batch large jobs | Decks, models and dashboards use more; ask for one when you will actually review it. |
+| Leave model and effort on default for daily work | Fable 5.2 and higher effort use limits faster (Max, Ultra and most Team Premium seats). |
+| Pause before a trip or a quiet week | "Pause all scheduled tasks" stops the brief, check-ins and scheduled tasks and keeps your data. |
+
+Official pages don't say how much one morning brief or check-in uses (not verified). For what the limits mean and what to do when you hit one, see [C2. Plans and usage limits](/claude/c02-plans-limits/) and [C32. When you hit a usage limit](/claude/c32-usage-limit-reached/).
+
+## Sending feedback and teaching it how you work
+
+- **Report a problem or send feedback:** the help center says you can do this directly from the chat. Tell Duet what happened and it passes the report to the team. The safety blog says the same: tell Duet in plain words what you'd like to see or what went wrong, and it files a report.
+- **Teach it your preferences:** the product page says you can give feedback like you would to a colleague, and with persistent memory it remembers from one conversation to the next. The December blog says it asks before it learns your writing style.
+- **Purchase problems** go to different places (store, Link, Shop or Anthropic) depending on the problem; see [C38. Claude Duet purchases](/claude/c38-duet-purchases/).
+
+<PromptBox label="Feedback report">
+I want to report a problem. This morning you flagged an email as urgent, but it was a newsletter. Please pass this to the team, and from now on treat emails from that sender as not urgent.
+</PromptBox>
+
+## Your first two weeks
+
+This plan is a suggestion built from the official features above, not an official schedule.
+
+| When | What to do | What to check |
+| --- | --- | --- |
+| Day 1 | Connect one or two apps you use daily (usually email and calendar). Ask "What can you help me with?" | Which apps carried over from Claude ([C36. Duet connections and coordination](/claude/c36-duet-connections/)) |
+| Days 2–3 | Read the morning brief. Try one official example request. | Are the sources right? What was missing or unneeded? |
+| Day 4 | Tell Duet what to put in the brief and when to message you. | Fewer, more useful messages |
+| Days 5–7 | Hand over one goal or follow-up task with "draft, don't send." | The Tasks tab and the approval cards you got |
+| Week 2, start | Add one read-only routine. Consider one narrow standing rule (one channel, one action). | Whether the routine is worth what it uses |
+| Week 2, middle | Add one more app only if a real task needs it. | Disconnect anything Duet hasn't needed |
+| Day 14 | Review: keep, change or stop each routine, rule and app. Send feedback on what didn't work. | Your weekly usage ([C2](/claude/c02-plans-limits/)) |
+
+## What not to expect
+
+From the help center's Limitations and the blog:
+
+- It checks your accounts at set intervals, so it **might not see something urgent right away**. Don't rely on it for emergencies.
+- It doesn't make phone calls or send text messages to other people. With your approval, it can send emails from accounts you've connected.
+- Some connectors, such as Slack, have **limited features** in Duet. Personal Finance isn't available.
+- It can't see files on your computer, except files you attach, drop in, or open with the Mac app (and folders you allow on Mac; see [C37. Claude Duet for Mac](/claude/c37-duet-mac/)).
+- Personal errands such as booking tickets aren't as strong as work tasks.
+- It can misread a thread or misjudge what's urgent. Review drafts and approval requests before you confirm them.
+
+<Aside type="note" title="What we couldn't verify">
+The official pages were read on 2026-12-13. We did not install or use Claude Duet, so menu names follow the official pages and the real screens may differ. The official pages don't say: how much a single brief, check-in or routine uses; how many routines or channels you can have; whether there is a separate setting screen for brief content (the blog only says you can tell Duet what you want to hear about and how often); or how well Duet handles requests in Korean. The recipes are examples written for this guide, not official templates.
+</Aside>
+
+## Quick reference
+
+| I want to | How |
+| --- | --- |
+| Change what's in the morning brief | Tell Duet in the chat what to include, skip, and how often to message you |
+| Hand over a goal | Describe the outcome; follow it in the Tasks tab, finished files in the Make tab |
+| Set a reminder or routine | Ask in plain words, with a day and time |
+| Stop a routine | Ask Duet to stop it |
+| Pause all background work | Duet settings > "Pause all scheduled tasks" |
+| Send feedback or report a problem | Tell Duet in the chat |
+
+## Common sticking points
+
+### The morning brief is too long
+
+- **Cause:** Duet doesn't know yet what matters to you.
+- **Fix:** Tell it what to include and what to skip (the "Tune the morning brief" recipe). Give feedback on specific items it got wrong.
+
+### My weekly limit runs out midweek
+
+- **Cause:** Background work counts toward the weekly limit, and routines and large jobs add up.
+- **Fix:** Turn off check-ins or the brief if you don't read them, stop routines you don't need, and leave model and effort on default for daily work.
+
+### It missed something urgent
+
+- **Cause:** It checks at set intervals, and it can misjudge what's urgent.
+- **Fix:** Tell it which senders or channels are always urgent, and keep your usual notifications for real emergencies.
+
+## Practical tips
+
+- Ask for drafts and lists first; move to sending only after you trust the results.
+- Ask "where did this come from?" whenever a number or summary matters.
+- One routine and one narrow rule at a time, reviewed after a week.
+- Use channels to keep projects separate so the main thread stays readable.
+
+## What to read next
+
+- [C34. Getting started with Claude Duet](/claude/c34-claude-duet/) — Who can use it, setup, approvals and data
+- [C38. Claude Duet purchases](/claude/c38-duet-purchases/) — Link by Stripe and Shop Pay, the previous guide in this series
+- [C35. Duet approvals and safety](/claude/c35-duet-approvals-safety/) — When Duet asks first, and what to check before you approve
+- [C36. Duet connections and coordination](/claude/c36-duet-connections/) — Connecting apps and working with other Claude products
+- [C37. Claude Duet for Mac](/claude/c37-duet-mac/) — Calls, Calendar, Reminders, apps and folders on Mac
+- [C2. Plans and usage limits](/claude/c02-plans-limits/) — How plan limits work

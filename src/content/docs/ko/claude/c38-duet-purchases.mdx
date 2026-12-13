@@ -1,0 +1,210 @@
+---
+title: "Claude Duet으로 결제하기: Link by Stripe와 Shop Pay 따라 하기"
+description: "Claude Duet의 결제 기능을 공식 페이지만 근거로 안내해요. Link by Stripe와 Shop Pay를 누가 쓸 수 있는지(도움말 기준 미국만), 연결 방법, 승인과 일회용 카드, 현재 제한, 환불·문제 문의처, 연결 해제, 결제 안전 수칙을 다뤄요"
+sidebar:
+  label: "C38. Claude Duet 결제"
+level: practical
+category: claude
+tools: ["Claude Duet", "Link by Stripe", "Shop Pay"]
+duration: "20분"
+prerequisites:
+  - "미국의 Pro, Max 또는 Ultra 플랜에서 쓰는 Claude Duet"
+  - "Link 또는 Shop Pay 계정에 등록한 미국 결제 수단"
+lastVerified: 2026-12-13
+sources:
+  - title: "How to use Link by Stripe with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17666484-how-to-use-link-by-stripe-with-claude-duet"
+  - title: "How to use Shop Pay with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17666489-how-to-use-shop-pay-with-claude-duet"
+  - title: "Get started with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+  - title: "Claude Duet safety, privacy, and security (Claude blog, updated 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security"
+  - title: "Introducing Claude Duet (Claude blog, updated 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../../components/Summary.astro';
+import Checklist from '../../../../components/Checklist.astro';
+import PromptBox from '../../../../components/PromptBox.astro';
+
+<Summary>
+- Claude Duet은 내가 승인한 구매를 **Link**(Stripe의 디지털 지갑)나 **Shop Pay**(Shopify의 지갑)로 결제할 수 있어요. 둘 다 **Claude Duet 안에서만, 미국의 Pro, Max, Ultra 플랜**에서 쓸 수 있고, **미국 결제 수단이 필요해요.** 지금은 Claude, Cowork, Claude Code에서는 쓸 수 없어요.
+- **한국**: 도움말에는 미국만 나와요. 한국에 대해서는 따로 말하지 않아요. Claude Duet 자체는 한국에서 쓸 수 있지만, 공식 페이지 기준으로 이 결제 기능은 한국에서 쓸 수 있다고 기대할 수 없어요.
+- Duet은 **구매할 때마다 먼저 묻도록** 설계됐고, **Link 앱이나 Shop Pay에서 내가 승인하기 전에는 결제할 수 없어요.** 구매마다 승인한 금액까지 한 번만 쓰이는 **일회용 카드**를 써요.
+- Duet은 저장된 결제 수단의 **마지막 네 자리**와 청구 주소를 볼 수 있어요. 카드나 계좌 전체 번호는 볼 수 없어요.
+- **환불, 반품, 주문 문제는 상점에 문의해요.** 지갑 결제 문제는 Link Support나 Shop support에, Duet이 다른 상품·상점·수량·옵션을 골랐다면 Claude 지원팀에 문의하거나 채팅에서 Duet에게 알려요.
+</Summary>
+
+결제는 에이전트의 실수가 바로 돈이 되는 곳이라, 공식 페이지는 여러 안전장치를 설명해요. 이 글은 도움말과 안전 안내 글(2026-12-13 기준)이 말하는 그대로 정리하고, 말하지 않는 부분은 분명히 밝혀요. Claude Duet 기본은 [C34. Claude Duet](/ko/claude/c34-claude-duet/)부터 보세요.
+
+## 이 글을 마치면 할 수 있는 것
+
+- Claude Duet에서 Link나 Shop Pay를 쓸 수 있는지 확인해요.
+- 지갑을 연결하고, 구매를 요청하고, 승인해요.
+- 일회용 카드가 무엇을 하는지, Duet이 무엇을 보고 무엇을 못 보는지 알아요.
+- 환불, 잘못된 상품, 모르는 결제가 생겼을 때 어디에 연락할지 알아요.
+- 지갑 연결을 끊고, 안전한 결제 습관을 들여요.
+
+## 먼저 알아둘 개념
+
+| 용어 | 뜻 |
+| --- | --- |
+| **Link** | Stripe의 디지털 지갑이에요. Claude가 내 Stripe 계정에서 일하게 하는 **Stripe 커넥터**(예: 미결제 청구서 확인)와는 별개예요. 둘 중 하나만 써도 돼요. |
+| **Shop Pay** | Shopify의 지갑이에요. Claude가 내 Shopify 스토어에서 일하게 하는 **Shopify 커넥터**와는 별개예요. 둘 중 하나만 써도 돼요. |
+| **지출 요청(Spend Request)** | Link에서, Duet이 결제하기 전에 내가 Link 모바일 앱이나 app.link.com에서 승인하는 요청이에요. |
+| **"Review in Shop Pay"** | Shop Pay에서 구매를 검토하고 승인하려고 누르는 버튼이에요(한국어 도움말: Shop Pay에서 검토). |
+| **일회용 카드** | 구매 한 번을 위해 만들어지고, 승인한 금액까지 한 번만 쓰이는 카드예요. 안전 안내 글은 그 상점과 금액으로 제한되고, 내 실제 카드 번호는 공유되지 않는다고 해요. |
+| **임시 승인(temporary authorization)** | Link에서 내가 승인하면 선택한 결제 수단에 걸릴 수 있는 일시적인 보류예요. 최종 청구는 판매자가 구매를 끝냈을 때만 이뤄져요. |
+
+## 누가 쓸 수 있나요 (2026-12-13 기준)
+
+| 항목 | Link by Stripe | Shop Pay |
+| --- | --- | --- |
+| 플랜 | Pro, Max, Ultra | Pro, Max, Ultra |
+| 지역 | 미국만 | 미국만 |
+| 결제 수단 | 미국 결제 수단 필요 | 미국 결제 수단 필요 |
+| 제품 | Claude Duet만(지금은 Claude, Cowork, Claude Code 안 됨) | Claude Duet만(지금은 Claude, Cowork, Claude Code 안 됨) |
+| Team 플랜 | 목록에 없음 | 목록에 없음 |
+| 한국 | 언급 없음 | 언급 없음 |
+
+<Aside type="caution" title="미국 밖에서 쓰고 있다면">
+도움말은 Claude Duet의 Link와 Shop Pay를 미국에서, 미국 결제 수단으로만 쓸 수 있다고 해요. 한국을 포함한 다른 나라에 언제 생기는지, 생기는지 자체도 말하지 않아요. 미국 밖이라면 결제는 직접 하세요. 이 글은 VPN, 해외 주소 등 지역 제한을 피하는 방법을 다루지 않아요.
+</Aside>
+
+## 단계별 따라 하기
+
+<Checklist items={[
+  '미국의 Pro, Max 또는 Ultra 플랜이고 미국 결제 수단이 있는지 확인했다',
+  'Link나 Shop Pay를 커넥터 디렉터리가 아니라 Claude Duet 안에서 연결했다',
+  '승인하기 전에 상품, 상점, 수량, 총액을 승인 카드에서 읽었다',
+  'Link 앱이나 Shop Pay에서 정확한 금액을 내가 직접 승인했다',
+  '환불, 지갑 결제, 잘못된 상품을 어디에 문의할지 안다',
+  '지갑 연결을 끊는 법을 안다',
+]} />
+
+<Steps>
+
+1. **Claude Duet 안에서 지갑 연결하기**
+
+   Link와 Shop Pay는 커넥터 디렉터리에 없어요. Claude Duet에 들어 있는 기능이에요.
+
+   1. Claude Duet에서 계정 옆의 **Plugins** 아이콘을 골라요. 안 보이면 계정을 고른 뒤 **Connections**나 **Plugins**를 골라요.
+   2. 맨 아래로 내려가 **Payments**를 고르고, **Link**나 **Shop Pay**를 골라요.
+   3. Link나 Shop Pay 계정에 로그인하고 접근을 승인해요.
+
+   결제가 필요한 일을 부탁하면 Claude Duet이 먼저 지갑 연결을 제안하기도 해요. 연결하면 Duet은 저장된 결제 수단의 마지막 네 자리와 청구 주소를 볼 수 있어요. 카드나 계좌 전체 번호에는 접근하지 못해요.
+
+2. **살 것을 구체적으로 부탁하기**
+
+   원하는 것을 분명히 말해요. 도움말은 "사무실 프린터 잉크 다시 주문해 줘", "지난번과 같은 배송 라벨 더 주문해 줘" 같은 예를 들어요. 상점, 수량, 가격 상한을 함께 말하면 승인 카드를 확인하기 쉬워요.
+
+   <PromptBox label="범위를 정한 구매 요청">
+   지난번에 산 사무실 프린터용 검은색 잉크 카트리지를 다시 주문해 줘. 수량은 2개. 같은 상점에서만, 배송비 포함 총액이 60달러 미만일 때만이야. 승인을 요청하기 전에 상품 이름, 상점, 수량, 개당 가격, 배송비, 총액을 보여 줘. 나에게 묻지 않고 다른 상품으로 바꾸지 마.
+   </PromptBox>
+
+3. **Duet의 승인 카드 확인하기**
+
+   Duet이 상품을 찾고 구매 승인을 요청해요. 안전 안내 글은 결제 전에 Duet이 행동, 보낼 곳, 내용을 보여 주도록 설계됐고, 구매라면 상품과 총액을 보여 준다고 해요. 내가 부탁한 것과 맞는지 비교하세요.
+
+4. **지갑에서 직접 승인하기**
+
+   - **Link**: Link 모바일 앱이나 app.link.com에서 Link 계정을 만들거나 로그인한 뒤, <strong>지출 요청(Spend Request)</strong>을 승인해요. Duet은 내가 최대 금액을 승인하기 전에는 Link 결제를 제출하지 않도록 설계됐어요. 승인하면 Link가 선택한 결제 수단에 임시 승인을 걸 수 있고, 최종 청구는 판매자가 구매를 끝냈을 때만 이뤄져요.
+   - **Shop Pay**: <strong>"Review in Shop Pay"</strong>를 누르고 구매를 승인해요.
+
+   그러면 Duet이 승인한 금액으로 제한된 일회용 카드로 결제해요.
+
+5. **구매 뒤 확인하기**
+
+   상점에서 온 주문 확인을 살펴보세요. 문제가 있으면 아래 "누구에게 연락하나요"를 보세요.
+
+</Steps>
+
+## 승인 규칙은 이렇게 작동해요
+
+- Duet은 **구매마다 먼저 묻도록** 설계됐고, Link는 Link 앱에서 금액을 승인하기 전에, Shop Pay는 Shop Pay에서 승인하기 전에 **결제할 수 없어요.**
+- 시작하기 도움말은 **루틴이나 규칙이 있어도** 결제 전에는 묻도록 설계됐다고 해요.
+- 안전 안내 글은 결제나 송금은 아무리 여러 번 승인했어도 **"다시 묻지 않기" 규칙의 대상이 아니라고** 해요.
+- 안전 안내 글은 승인 카드와 별도 검사가 모델 밖에 있어서, 에이전트가 읽은 어떤 내용도 승인 카드에 대신 답할 수 없다고도 해요.
+- 증권 거래, 계좌 간 이체 같은 돈 관련 행동은 **승인해도 할 수 없어요.**
+
+## 현재 제한 (도움말 기준)
+
+| 제한 | Link | Shop Pay |
+| --- | --- | --- |
+| Claude Duet에서만, 미국의 Pro·Max·Ultra에서만 | 예 | 예 |
+| 미국 결제 수단 필요 | 예 | 예 |
+| 지갑에서 승인하기 전에는 결제 불가 | 예 | 예 |
+| 승인한 뒤에도 업체가 결제를 거절하거나 막을 수 있음 | 예 | 예 |
+| 반복 결제(정기 결제) 불가 | 예 | 예 |
+| 일부 사이트는 Duet의 결제를 막을 수 있어서, 직접 구매를 끝내야 할 수 있음 | 예 | 예 |
+| 실패한 구매가 결제 수단에 잠시 보류 중으로 보일 수 있음 | 적혀 있음 | 적혀 있지 않음 |
+
+공식 페이지는 Duet 안의 별도 지출 한도, 하루 한도, 취소 버튼을 설명하지 않아요. 페이지가 말하는 한도는 일회용 카드마다 **내가 승인한 금액**이에요.
+
+## 누구에게 연락하나요
+
+| 문제 | 연락처(도움말 기준) |
+| --- | --- |
+| 주문 상태, 배송, 취소, 반품, 손상되거나 잘못된 상품, 상품 환불 | 구매한 상점 |
+| Link 계정·승인·결제 수단 문제, 중복되거나 잘못된 금액, 모르는 Link 결제, 실패한 구매 뒤에도 남아 있는 결제 승인 | Link Support(또는 Link 앱의 "Get help") |
+| Shop Pay 계정이나 결제 관련 질문 | Shop support |
+| Duet이 내가 부탁한 것과 다른 상품, 상점, 수량, 옵션을 골랐거나 Duet 자체가 제대로 작동하지 않음 | Claude 지원팀, 또는 채팅에서 Duet에게 말하면 팀에 전달해요 |
+
+**모르는 구매가 보이면**(Link): 대기 중인 승인 요청을 모두 거절하고, Claude Duet에서 Link 연결을 끊고, 바로 Link Support에 연락하세요.
+
+## 지갑 연결 끊기
+
+1. Claude Duet에서 계정 옆의 **Plugins** 아이콘을 골라요(또는 계정을 고른 뒤 **Connections**나 **Plugins**).
+2. <strong>"Payments"</strong>를 고르고 <strong>"Link"</strong>나 <strong>"Shop Pay"</strong>를 골라요.
+3. <strong>"Disconnect"</strong>를 골라요.
+
+Claude Duet 데이터를 지워도 1Password, Link, Shop Pay 연결이 끊겨요([C34. Claude Duet](/ko/claude/c34-claude-duet/) 참고).
+
+## 결제 안전 수칙
+
+- **습관처럼 승인하지 말고, 지갑에서 확인하고 승인하세요.** 승인한 금액이 일회용 카드가 쓸 수 있는 최대 금액이에요. 넉넉하게 올린 숫자가 아니라 예상한 숫자를 승인하세요.
+- **카드의 모든 항목을 읽으세요.** 상품, 상점, 수량, 옵션, 총액이요. Duet이 잘못 고른 것은 Claude 지원팀에 알리면 되지만, 결제 전에 잡는 게 훨씬 쉬워요.
+- **프롬프트 인젝션을 조심하세요.** Duet은 다른 사람이 쓴 웹 페이지와 메일을 읽어요. 도움말은 완벽한 방어는 없고, 그래서 Duet이 내 승인을 기다리도록 설계됐다고 해요.
+- **브라우저를 넘겨받았다면 결제는 직접 끝내세요.** 클라우드 브라우저를 돌려주기 전에 구매, 구독, 계약은 직접 끝내거나 취소하고, 결제 정보가 든 양식은 제출하거나 지우세요. 브라우저가 카드 번호와 보안 코드 칸을 숨기려 하지만, 모두 잡아내지 못할 수 있어요.
+- **"Duet"을 사칭하는 결제 요청에 응하지 마세요.** 로그인 양식은 내가 요청한 로그인 중에 앱 안에서만 나타나요. 링크, 메일, 문자로 카드나 계정 정보를 묻는 "Duet"은 피싱으로 보세요.
+- **개인 용무는 더 조심하세요.** 블로그는 티켓 예매 같은 개인 용무가 업무만큼 강하지 않다고 해요.
+
+<PromptBox label="구매 대신 구매 계획부터 받기">
+이번 달에 사무용품을 다시 주문해야 해. 아직 아무것도 사지 마. 지난번에 산 것을 상점, 수량, 가격과 함께 정리하고, 지금 품절이거나 더 비싸진 것은 표시해 줘. 살 것은 내가 고르고, 구매마다 따로 승인할게.
+</PromptBox>
+
+<Aside type="note" title="확인하지 못한 것">
+출처의 페이지들을 2026-12-13에 읽었어요. 지갑을 연결하거나 실제로 결제해 보지 않았으므로 버튼 이름은 공식 페이지 기준이고, 실제 화면은 다를 수 있어요. 버튼 이름은 영어 도움말을 따랐어요. 읽은 페이지에 다음은 적혀 있지 않아요(확인하지 못함): Link나 Shop Pay가 Team 플랜이나 미국 밖(한국 포함)에 생기는지, 구매 한 번의 최대 금액, 임시 승인이 얼마나 오래 보류되는지, Duet이 주문을 대신 취소할 수 있는지, Shop Pay에서도 실패한 구매가 보류 중으로 보이는지.
+</Aside>
+
+## 자주 막히는 곳
+
+### 커넥터 디렉터리에서 Link나 Shop Pay를 못 찾겠어요
+
+- **원인**: 둘은 커넥터가 아니라 Claude Duet에 들어 있는 기능이에요.
+- **해결**: Claude Duet에서 Plugins 아이콘(또는 Connections나 Plugins) > Payments로 가세요.
+
+### Duet이 승인을 요청했는데 결제가 안 됐어요
+
+- **원인**: Link 앱이나 Shop Pay에서 승인하기 전에는 결제할 수 없고, 승인한 뒤에도 업체가 결제를 거절하거나 막을 수 있어요.
+- **해결**: 지출 요청이나 "Review in Shop Pay"를 승인하세요. 상점이 막았다면 직접 구매를 끝내세요.
+
+### 주문은 없는데 보류 중인 결제가 보여요
+
+- **원인**: 실패한 구매가 선택한 결제 수단에 잠시 보류 중으로 보일 수 있어요(Link).
+- **해결**: 계속 보류 중이면 Link Support에 연락하세요.
+
+### Duet이 다른 사이즈를 주문했어요
+
+- **원인**: Duet이 내가 원한 것과 다른 옵션을 골랐어요.
+- **해결**: 반품이나 환불은 상점에 문의하고, 잘못 고른 일은 Claude 지원팀에 알리거나 채팅에서 Duet에게 말하세요.
+
+## 다음에 읽을 글
+
+- [C34. Claude Duet](/ko/claude/c34-claude-duet/) — 개요이자 이 시리즈의 입구
+- [C35. Duet 승인과 안전](/ko/claude/c35-duet-approvals-safety/) — 승인, 규칙, 루틴이 작동하는 방식
+- [C37. Mac용 Claude Duet](/ko/claude/c37-duet-mac/) — Mac 앱 설치와 권한 고르기
+- [C39. Duet 실전 활용법](/ko/claude/c39-duet-playbook/) — Duet을 매일 쓰는 방법
