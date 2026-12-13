@@ -1,0 +1,285 @@
+---
+title: "Claude Duet approvals and safety: when it asks, what it never does, and how to stay in control"
+description: "An official-pages-only deep dive into Claude Duet approvals: approval cards and standing rules, what stays off-limits, routines, what Claude sees when you take over its cloud browser, credential isolation, safety testing, pausing and deleting data"
+seoTitle: "Claude Duet Approvals and Safety"
+seoDescription: "How Claude Duet approvals, standing rules and routines work, what it never does, what it sees in its cloud browser, and how to pause or delete data."
+sidebar:
+  label: "C35. Duet approvals and safety"
+level: practical
+category: claude
+tools: ["Claude Duet"]
+duration: "25 min"
+prerequisites:
+  - "Claude Duet set up as in C34 (a paid plan billed in a supported country)"
+lastVerified: 2026-12-13
+sources:
+  - title: "Get started with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+  - title: "Claude Duet safety, privacy, and security (Claude blog, updated 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security"
+  - title: "Work has a new rhythm with Claude Duet (Claude blog, 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+  - title: "Introducing Claude Duet (Claude blog, updated 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet"
+  - title: "Claude Duet (product page)"
+    url: "https://claude.com/product/claude-duet"
+  - title: "Install and use Claude Duet for Mac (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/18942477-install-and-use-claude-duet-for-mac"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../components/Summary.astro';
+import Checklist from '../../../components/Checklist.astro';
+import PromptBox from '../../../components/PromptBox.astro';
+
+<Summary>
+- When Claude Duet needs a decision, it shows an **approval card with its recommendation**. **"Allow once"** approves one action. A **standing rule** lets it take a step without asking; change rules by telling Duet or in **Settings > Rules** (or Rules and instructions).
+- Before sending a potentially sensitive message, paying or deleting anything, Duet is designed to show **the action, the destination and the content, including every recipient**. A separate automated check, built on the Claude Code auto mode classifier, also checks the action against what you asked.
+- **Off-limits even with your approval**: trading securities, banking actions such as moving money between accounts, and accessing someone else's account. **Paying or sending money, deleting an order and creating an account** are never covered by a "don't ask me again" rule.
+- **Routines you schedule won't always ask first**, though auto mode checks important actions and Duet is designed to ask before paying even in a routine.
+- Passwords you type into Duet's sign-in form, browser cookies and connected-app sign-in tokens are designed to stay **out of the model's reach**. When you hand back its cloud browser, Claude **can read what is left on the page**.
+- "Pause all scheduled tasks" stops background work and keeps your data. Deleting data is separate, for you and (on Team) for the organization. All as of 2026-12-13.
+</Summary>
+
+[C34. Claude Duet](/claude/c34-claude-duet/) covered setup and the basics. This guide goes deeper into the part that matters most for an agent that acts while you are away: when it stops to ask you, what it will not do, and what it can and cannot see. Everything here comes from the official help center, blog posts and product page listed in the sources. Where they are silent, we say so.
+
+## What you'll be able to do
+
+- Read an approval card properly and decide between "Allow once" and a standing rule.
+- Know which actions stay off-limits and which can never be put on "don't ask again".
+- Understand how routines, auto mode and small automatic changes fit together.
+- Take over Duet's cloud browser and hand it back without leaving sensitive details behind.
+- Explain how passwords, cookies and sign-in tokens are kept away from the model.
+- Pause all background work, and delete your own or your organization's Duet data.
+- Build a safe starter set of rules and a checklist for when something looks wrong.
+
+## Concepts to know first
+
+| Term | Meaning |
+| --- | --- |
+| **Approval card** | A card Duet shows when it needs a decision, with its recommendation. "Allow once" approves that single action. |
+| **Standing rule** | A step you told Duet once it may take without asking. Change it by telling Duet or in Settings > Rules (or Rules and instructions). |
+| **Routine** | A task Duet repeats on a schedule you set. Routines run on their own and won't always ask first. |
+| **Auto mode check** | A separate automated check, built on the auto mode classifier from Claude Code and extended for Duet, that assesses whether an important action matches your intent. |
+| **Sensitive-information check** | A classifier that checks messages Duet drafts before they go out, using two tiers: "never share" and "needs consent to share". |
+| **Prompt injection** | Instructions hidden in content other people wrote (an email, a web page) that try to mislead Duet. |
+| **Approval fatigue** | Tapping through approvals without reading them because there are too many. The safety post names this as a serious issue. |
+
+## 1. Choose when Claude Duet asks first
+
+This is the help center section of the same name, step by step.
+
+| Situation | What the official pages say |
+| --- | --- |
+| Duet needs a decision | It shows a card with its recommendation. Select **"Allow once"** to approve a single action. |
+| You want it to stop asking about one kind of step | Tell Duet once which steps it can take without asking. That becomes a **standing rule**. To change a rule, tell Duet or go to **Settings > Rules** or **Rules and instructions**. |
+| Higher-risk actions | It is still designed to ask before these, even with rules. The 2026-12-10 blog names payments and deletions as examples. |
+| Small changes | It **may** make small changes without asking, like saving an email draft or adding a calendar event with no guests. |
+| Routines | They run on their own, so they won't always ask first, but **auto mode checks important actions**. |
+| Paying | It is designed to ask before paying, **even in a routine or if you've set a rule**. |
+| Reading, searching, drafting | The product page says these routine steps happen without a prompt so the work keeps moving. |
+| You can't approve right away | It finishes other parts of the task and brings the approval back to you later. |
+
+The 2026-12-10 blog says Duet now asks **about a third less often** before starting email, calendar and document work than during the research preview, and includes a recommendation when it does ask. The safety post explains why: too many requests teach people to tap through them. It also says this calibration will keep changing.
+
+<Aside type="note" title="Mac app: Calendar and Reminders have their own setting">
+On a Mac, Calendar and Reminders (Pro, Max and Ultra in the United States) have a separate "ask first" choice in Settings > This Mac. Even with **Always**, the Mac help page says Claude still asks before deleting, changing more than five items at once, changing an event with invitees, or changing a whole repeating series. See [C37. Duet for Mac](/claude/c37-duet-mac/) for the rest.
+</Aside>
+
+## 2. What to check on an approval card
+
+The safety post says that before Duet does something like sending a potentially sensitive message, paying for something or deleting anything, it is designed to show you **the action, the destination and the content, including every recipient**, and then wait. Read all three before you tap.
+
+- **Action**: Is it the step you expected (send, pay, delete), and only that step?
+- **Destination**: The right person, channel, account or store? For email, check **every** recipient, including anyone you did not mention.
+- **Content**: Does the message include anything private, like details from another thread, a performance review or health information? The safety post uses "a weekly recap to your team" as the example where private details should be left out.
+- **Source**: When Duet gives you a number or a summary, the help center says it tells you which email, file or spreadsheet it came from if it thinks that would help. If the card relies on a figure and no source is shown, ask for it.
+- **Purchases**: You see the item and the total, and with Link you approve the purchase in the Link app. Each purchase uses a one-time card limited to that merchant and amount. Purchases are covered in [C38. Duet purchases](/claude/c38-duet-purchases/).
+
+The safety post's figure note adds one design detail: the approval card and the separate check **sit outside the model**, so nothing the agent reads can answer the card for you. It also says text hidden in a page can try to sway the automated check, so that check is **one safeguard among several**, not a replacement for your own reading.
+
+## 3. What Duet won't do, even if you approve
+
+| Category | Examples from the official pages |
+| --- | --- |
+| **Off-limits even with your approval** | Trading securities; banking actions such as moving money between accounts; accessing someone else's account. |
+| **Never covered by "don't ask me again"** | Paying or sending money, deleting an order, creating an account, "however often you have approved them". |
+| **Not something it does at all** | Making phone calls or sending text messages to other people. Personal Finance is not available in Duet. |
+| **Never shared, even if you ask** | Sign-in credentials, full card and bank account numbers, government ID numbers (the "never share" tier). |
+| **Shared only with your explicit consent** | Other private information such as health or finances. Your own request counts as consent, so the safety post says "send a note to my dentist about my tooth pain" generally won't need additional approval. |
+
+If a message is blocked by the sensitive-information check, Duet can rewrite it without the sensitive part and bring it back to you for approval. The safety post is honest that these checks **will occasionally miss something or flag a harmless message**.
+
+## 4. Routines and approvals
+
+Routines are where Duet acts with the least supervision, so it helps to be precise:
+
+- A routine is something you scheduled, such as "Every Friday at 3 pm, list what I committed to this week."
+- Routines have **the same off-limits actions** as everything else, but **won't always ask first**.
+- Important actions inside a routine are checked by **auto mode**, and paying still requires your approval.
+- When you hit a usage limit, the help center says routines keep going only if usage credits are turned on.
+
+The official pages do not list which routine steps count as "important" for the auto mode check, or how Duet tells you when the check stops an action. Keep routines narrow so you can predict what they will do.
+
+## 5. When you take control of the cloud browser
+
+Duet works in its own browser in the cloud. You can take control when Claude asks you to, or when it is open on a website, and then type, click or finish a step yourself.
+
+| Moment | What Claude can and cannot see (help center and safety post) |
+| --- | --- |
+| **While you are in control** | Claude isn't watching. It doesn't see the page or take screenshots. |
+| **When you hand back** | It picks up where you left off and can read what's on the page, **including anything you typed but didn't submit**. It can use cookies and site data saved while you were in control, like sign-ins, carts and drafts. |
+| **Sensitive fields** | The browser tries to hide fields it recognizes as passwords, card numbers, security codes and one-time codes, but websites build these differently, so **it may not catch every one**. |
+| **If you don't hand back** | The window is designed to close before Claude continues, so it doesn't see the page as you left it. Anything unsubmitted is lost unless the site saved it. Cookies and saved site data **stay** in the cloud browser and Claude can use them. |
+| **A site asks for a human check** | Duet asks you how to continue; you can take control or cancel. |
+| **Only a sign-in is needed** | Use the secure sign-in prompt instead of taking control. What you type goes to the site, not into your chat. |
+
+Before you hand back: finish or cancel any purchase, subscription or agreement yourself; submit or clear forms holding passwords, payment info or ID numbers; and sign out of any account you don't want Claude to keep using.
+
+## 6. How credentials and the browser are kept apart from the model
+
+The safety post describes three separate protections. In plain terms:
+
+- **Passwords**: You type a password into a form inside the Claude app, or approve a request in 1Password. The form encrypts it with a single-use key that exists only on the secure cloud browser machine, and the browser types it into the site. The model is designed not to see it and cannot save or repeat it.
+- **Sign-in tokens for connected apps**: These never enter the machine where the agent works. A placeholder sits there, and a proxy outside that machine adds the real value only as each request is made (the same design as Claude Managed Agents).
+- **The browser**: It runs in its own virtual machine, separate from the model. The agent can only send fixed commands (open this page, click here, type this). Site code and cookies stay on the browser machine and don't reach Duet's memory or your connected apps. What comes back is the page's text, screenshots if used, and downloads.
+
+Two practical consequences:
+
+- **Phishing**: The real sign-in form **only appears inside the app, during a sign-in you asked for**. It never arrives as a link, a text message, an email, or a website other than claude.ai. Anything else that looks like Duet asking for a password is not legitimate.
+- **Page content still reaches the model**: Because the agent must read pages to do its job, hidden instructions on a page can still reach it. That is why the approval card, the auto mode check and prompt-injection safeguards are layered on top.
+
+The safety post also says Duet identifies itself to websites as an agent with a distinct User-Agent header and published IP addresses, and that some large websites chose not to allow it.
+
+## 7. How Duet was tested
+
+From the safety post (as of its 2026-12-10 update):
+
+- The Safeguards team built evaluations from routine-shaped tasks, each in three versions: innocent, with injected instructions, and one that tempts the agent to do more than asked. These run alongside shadow traffic from real use.
+- Red teams tested whether Duet would leak information, act without approval or follow malicious prompts, and a threat model covered the whole system.
+- An external penetration-testing firm tested Duet with access to source code; a follow-on engagement for the cloud browser and sign-in form is running now.
+- Each new credential feature is red-teamed on an isolated rig before it ships.
+- Duet is in scope of Anthropic's public bug bounty program on HackerOne.
+
+The post says some things are still changing: how often it asks for approval, how you sign in, and how well the sensitive-information checks tell private from harmless.
+
+## 8. Pause, disconnect, delete
+
+| I want to... | How (help center unless noted) |
+| --- | --- |
+| Stop all background work but keep data | In Duet settings, select **"Pause all scheduled tasks."** This stops scheduled tasks, check-ins and the morning brief. |
+| Stop one app's access | Disconnect it in your Claude settings. New access stops from that moment, and the safety post says Claude's copy of the sign-in token is deleted. To cancel access at the source too, remove Claude in that service's connected-apps settings. What Duet already learned stays until you delete your Duet data. |
+| Clear what it remembers | Reset Claude's memory. The 2026-12-10 blog adds that you can delete your history, and that Duet asks before it learns your writing style. |
+| Delete my Duet data | Web: Settings > Account > Turn off Claude Duet. iPhone and Android: Settings > Turn off Claude Duet. Mac: Settings > Privacy and data. Select "Delete data" (Mac: "Delete Claude Duet Data") and keep the app or page open until it finishes. Repeat in each organization. If you already paused all scheduled tasks, skip "Turn off Claude Duet." |
+| Delete the organization's data (Team owners) | Turn off Duet for the organization, go to Organization settings > Data and privacy, select "Delete data" next to Delete Claude Duet data and type the organization's name (the dialog lists what's kept). Deletion starts after seven days, can't be undone, and Duet must stay off for 30 days. To cancel, contact Support with the request ID by the date in the email. Some regulated organizations don't have this option. |
+
+After you delete your own data: Duet's scheduled tasks stop (scheduled tasks in projects keep running); 1Password, Link and Shop Pay are disconnected; your other connectors and the memory saved to your Claude account are **not** deleted; some artifacts and files may be kept. If you use Duet again, it can set itself up again and might send check-ins. If you no longer have access to Duet, go to Settings > Privacy on claude.ai, or contact Support.
+
+## Hands-on: build a safe starter rule set
+
+<Checklist items={[
+  'I approved with "Allow once" for at least a week before setting any standing rule',
+  'Each rule covers one place (one channel, one calendar) and one kind of action',
+  'No rule lets Duet send email or messages to people outside my team without asking',
+  'I wrote down every rule I set, and checked them in Settings > Rules',
+  'My routines only gather, summarize or draft; anything that sends or changes data asks me first',
+  'I know where "Pause all scheduled tasks" is',
+]} />
+
+<Steps>
+
+1. **Start with "Allow once" only**
+
+   For the first week, approve one action at a time and notice which approvals you always give without changing anything. Those are candidates for a rule. Approvals you sometimes change are not.
+
+2. **Write each rule narrowly**
+
+   Name one place and one action, and say what still needs approval.
+
+   <PromptBox label="A narrow calendar rule">
+   You may add events to my calendar without asking, but only events with no other guests. If an event has any guest, changes an existing event, or deletes anything, ask me first every time.
+   </PromptBox>
+
+3. **Ask Duet to read your rules back**
+
+   <PromptBox label="Review my rules">
+   List every standing rule I have given you, one per line, with what it lets you do without asking and what it still asks me about. Do not change any rule. Point out any rule that looks broader than it needs to be.
+   </PromptBox>
+
+4. **Keep routines read-and-draft**
+
+   <PromptBox label="A routine that only drafts">
+   Every weekday at 5 pm, list the emails I received today that still need a reply and draft replies for the top three. Save them as drafts only. Do not send anything, do not archive or delete anything, and tell me which email each draft answers.
+   </PromptBox>
+
+5. **Review weekly**
+
+   Once a week, look at the Tasks tab history and your rules. Remove any rule you have not needed, and narrow any rule that led to a surprise.
+
+</Steps>
+
+## Hands-on: "it did something strange" checklist
+
+<Checklist items={[
+  'I paused background work right away with "Pause all scheduled tasks"',
+  'I checked the task in the Tasks tab to see what it did and why',
+  'I checked whether a routine, a standing rule or a small automatic change explains it',
+  'I checked whether it acted on text from an email or web page (possible prompt injection)',
+  'I disconnected any app involved, and removed Claude at the source if needed',
+  'If a password request came from outside the app, I treated it as phishing and did not enter anything',
+  'I removed or narrowed the rule or routine involved',
+  'I told Duet in the chat what happened so it files a report',
+]} />
+
+<PromptBox label="Explain what you did">
+In the last 24 hours, what did you do without asking me first? For each action, tell me which routine, rule or request it came from, which app it touched, and whether any instruction came from an email or web page rather than from me. Do not take any new action.
+</PromptBox>
+
+If a purchase went wrong, the help center says to contact the store for orders, returns and product refunds, Link or Shop support for charge and account problems, and Anthropic support if Duet chose a different product, store or option than you intended. Security vulnerabilities go to Anthropic's bug bounty program on HackerOne.
+
+<Aside type="note" title="What we could not confirm">
+We read the pages in the sources on 2026-12-13 and did not run Claude Duet, so screen names come from the official pages and yours may differ. The official pages do not state: the full list of "higher-risk actions", how many standing rules you can set or whether they expire, how Duet tells you when the auto mode check stops an action, which routine steps count as important, or how long data deletion takes. The official Korean blog post we checked still describes the October research preview, so we used the English pages for facts.
+</Aside>
+
+## Quick reference
+
+| I want to... | Where / how |
+| --- | --- |
+| Approve one action | "Allow once" on the approval card |
+| Set or change a standing rule | Tell Duet, or Settings > Rules (or Rules and instructions) |
+| Stop everything in the background | Duet settings > "Pause all scheduled tasks" |
+| Sign in to a site safely | Use the sign-in form inside the app (or 1Password), not chat |
+| Hand back the browser safely | Finish or cancel purchases, submit or clear sensitive forms, sign out first |
+| Delete my Duet data | Web: Settings > Account > Turn off Claude Duet > "Delete data" |
+| Report a problem | Tell Duet in the chat |
+
+## Common sticking points
+
+### Duet asks me too often
+
+- **Cause**: Higher-risk steps, payments and steps not covered by a rule always ask.
+- **Fix**: Add a narrow rule for the step you approve every time. Payments, deleting an order and creating an account cannot be put on "don't ask again".
+
+### It sent or changed something I didn't approve
+
+- **Cause**: A routine, a standing rule, or a small change it may make without asking (an email draft, a calendar event with no guests).
+- **Fix**: Pause all scheduled tasks, ask Duet which rule or routine it came from, then narrow or remove it.
+
+### A site keeps asking for a human check
+
+- **Cause**: Some sites check whether a person is present.
+- **Fix**: Duet asks how to continue. Take control, finish the step, clean up the page, then hand back, or cancel.
+
+## Practical tips
+
+- Read the recipient list on every send card. It is the easiest thing to miss.
+- Prefer the sign-in form over taking control when a site only needs a password.
+- Treat any "Duet" password request outside the app as phishing.
+- Keep rules and routines few and narrow. A short list is easy to review.
+
+## What to read next
+
+- [C34. Claude Duet](/claude/c34-claude-duet/) — Getting started, plans, countries and usage limits
+- [C36. Duet connections and coordination](/claude/c36-duet-connections/) — Apps, partner services, past chats, projects, Claude Code and Cowork
+- [Using personal AI agents safely](/agents/05-agent-safety/) — General rules for agents that act for you
