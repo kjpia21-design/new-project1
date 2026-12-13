@@ -1,0 +1,247 @@
+---
+title: "Claude Duet 연결과 조율: 앱, 파트너 서비스, 지난 채팅, 다른 Claude 작업"
+description: "공식 페이지만 근거로 Claude Duet이 무엇과 연결되는지 안내해요. Claude에서 넘어오는 앱과 플러그인, Stripe·Link·Shop Pay, 지난 채팅 검색, 프로젝트·Claude Code·Cowork와 함께 쓰기, Tasks 탭, 현재 한계를 다뤄요"
+sidebar:
+  label: "C36. Duet 연결과 조율"
+level: practical
+category: claude
+tools: ["Claude Duet", "Claude", "Claude Code", "Claude Cowork"]
+duration: "25분"
+prerequisites:
+  - "C34처럼 Claude Duet을 설정해 두었어요(지원 국가에서 결제한 유료 플랜)"
+lastVerified: 2026-12-13
+sources:
+  - title: "Get started with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+  - title: "Work has a new rhythm with Claude Duet (Claude blog, 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+  - title: "Claude Duet safety, privacy, and security (Claude blog, updated 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security"
+  - title: "Introducing Claude Duet (Claude blog, updated 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet"
+  - title: "Claude Duet (product page)"
+    url: "https://claude.com/product/claude-duet"
+  - title: "Install and use Claude Duet for Mac (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/18942477-install-and-use-claude-duet-for-mac"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../../components/Summary.astro';
+import Checklist from '../../../../components/Checklist.astro';
+import PromptBox from '../../../../components/PromptBox.astro';
+
+<Summary>
+- Claude Duet은 **Claude에 연결해 둔 앱**을 그대로 써요(도움말 예시: Gmail, Google Calendar, Google Drive, Slack, QuickBooks, HubSpot, Docusign, Calendly). 한쪽에서 앱을 끄면 양쪽에서 꺼져요. **연결은 언제나 내가 직접 시작**하고, 언제든 끊을 수 있어요.
+- 연결을 끊으면 새 접근은 멈추지만, **이미 읽은 내용은 남을 수 있어요**(채팅, 작업, 메모리). 메모리를 재설정하거나 Duet 데이터를 지울 때까지요.
+- **파트너 서비스**: Stripe(청구서용 커넥터), 그리고 승인한 구매를 결제하는 **Link**와 **Shop Pay**. Link와 Shop Pay는 지금은 Duet에서만, **미국의 Pro, Max, Ultra**에서 쓰고, Duet 안에서 연결해요.
+- Duet은 **Search and reference chats** 설정으로 Duet과 Claude의 **지난 채팅을 검색**해요.
+- **프로젝트, Claude Code 세션, Cowork 작업**과 함께 일할 수 있어요. 무엇을 읽고 다룰지는 **Change Claude's access**에서 정해요. 클래식 프로젝트에는 메시지를 보낼 수 없어요.
+- **한계**: 정해진 간격으로만 확인해요. 내 컴퓨터의 파일은 내가 공유하지 않으면(또는 Mac 앱에서 허용하지 않으면) 보지 못해요. Slack 같은 일부 커넥터는 기능이 제한돼요. 모두 2026-12-13 기준이에요.
+</Summary>
+
+Duet은 닿을 수 있는 곳만큼 쓸모 있고, 닿게 해 준 곳만큼만 안전해요. 이 글은 Duet이 무엇과 연결되는지, 다른 Claude 작업과 어떻게 맞춰 일하는지, 아직 못 하는 일은 무엇인지 다뤄요. 승인과 안전은 [C35. Duet 승인과 안전](/ko/claude/c35-duet-approvals-safety/), 설정 기본은 [C34. Claude Duet](/ko/claude/c34-claude-duet/)을 보세요. 내용은 모두 출처에 적은 공식 페이지에서 가져왔고, 공식 문서에 나오지 않는 부분은 그렇다고 적었어요.
+
+## 이 글을 마치면 할 수 있는 것
+
+- Duet이 어떤 앱을 쓰고, 어디서 관리하는지 알아요.
+- 연결을 끊으면 무엇이 지워지고 무엇이 남는지 알아요.
+- Stripe 커넥터, Link, Shop Pay를 구분해요.
+- Duet이 지난 채팅을 검색할지 정해요.
+- 프로젝트, Claude Code 세션, Cowork 작업을 Duet이 어디까지 다룰지 정해요.
+- Tasks 탭으로 Duet이 하는 일을 보고 방향을 바꿔요.
+- 처음 연결할 앱을 최소로 고르고, 연결마다 점검해요.
+
+## 먼저 알아둘 개념
+
+| 용어 | 뜻 |
+| --- | --- |
+| **커넥터** | Claude와 다른 앱(이메일, 캘린더, 파일)을 잇는 연결이에요. Duet은 Claude 계정의 커넥터를 써요. [C7. 커넥터](/ko/claude/c07-connectors/)를 보세요. |
+| **플러그인** | 특정한 일에 맞는 기능을 Claude에 더해 주는 추가 기능이에요. 도움말은 Duet이 지원하는 예로 small business 플러그인을 들어요. |
+| **파트너 연동(Partner integrations)** | 도움말이 따로 묶어 소개하는 서비스예요. Stripe, Link(Stripe의 지갑), Shop Pay(Shopify의 지갑)예요. |
+| **Search and reference chats** | Claude와 Duet이 예전 채팅을 검색해 맥락을 가져오게 하는 Claude 설정이에요. |
+| **Change Claude's access** | 프로젝트, Claude Code 세션, Cowork 작업에서 Duet이 무엇을 읽고 다룰지 정하는 곳이에요. |
+| **클래식 프로젝트** | 예전 방식의 프로젝트예요. 도움말에 따르면 Duet은 클래식 프로젝트에 메시지를 보낼 수 없어요. |
+| **Tasks 탭** | Duet과 함께 쓰는 할 일 목록이에요. 진행 중, 나중에 할 일, 기록이 있어요. |
+
+## 1. 앱 연결하기 (Connect your apps)
+
+도움말과 안전 안내 글의 내용이에요.
+
+- Duet은 Claude에 연결한 앱과 함께 일해요. 예시는 **Gmail, Google Calendar, Google Drive, Slack, QuickBooks, HubSpot, Docusign, Calendly**예요. 접근 관리는 Claude 설정에서 해요.
+- Claude에 연결한 앱은 **그대로 넘어오고**, 한쪽에서 앱을 끄면 **양쪽에서 꺼져요**(안전 안내 글).
+- **연결은 언제나 내가 직접 시작**하고, 어떤 앱이든 언제든 끊을 수 있어요.
+- 연결을 끊으면 **그 순간부터** Duet이 그 앱에 접근하지 못하고, 안전 안내 글에 따르면 Claude 쪽 로그인 토큰 사본도 지워져요. 하지만 **이미 읽은 정보는** 채팅, 작업, 메모리에 **남을 수 있어요**. Claude가 기억하는 내용은 재설정할 수 있고, Duet이 알게 된 내용은 Duet 데이터를 지울 때까지 남아요. 원래 서비스에서도 접근을 끊으려면 그 서비스의 연결된 앱 설정에서 Claude를 지우세요.
+- **플러그인**: Duet은 small business 플러그인 같은 플러그인을 지원하고, 내 일에 맞는 플러그인을 제안하기도 해요. 2026-12-10 블로그는 Claude Marketplace의 커넥터와 플러그인 15,000개 이상을 쓸 수 있다고 해요.
+- **커넥터가 없는 사이트**: Duet이 클라우드에 있는 자체 브라우저를 써요. 넘겨받아 한 단계를 직접 끝낼 수 있어요(돌려줄 때 Claude가 보는 것은 C35에 있어요).
+- **다른 방법**: 2026-12-10 블로그는 Mac에서 컴퓨터 사용을 켜거나, 내가 고른 파일에 읽기 전용 접근을 줄 수 있다고 해요. 제품 페이지는 내가 허락하면 내 Chrome 브라우저로 바꿔서 로그인해 둔 사이트를 돌아다닐 수 있다고 해요. 이 Chrome 옵션을 어디서 켜는지, 어떤 플랜에서 되는지는 읽은 페이지에 나오지 않아요.
+- **기능이 제한된 커넥터**: Slack 같은 일부 커넥터는 Duet에서 기능이 제한돼요. 다른 어떤 커넥터가 제한되는지, 정확히 무엇이 빠지는지는 공식 문서에 나오지 않아요.
+
+제품 페이지는 Duet이 연결한 앱에서 하는 일을 이렇게 설명해요. 앱을 읽고 검색하고, 그 안에 초안을 쓰고, 내가 검토할 문서·스프레드시트·슬라이드·프로토타입을 만들어요. 보내기 같은 중요한 행동 전에는 묻도록 설계됐어요([C35](/ko/claude/c35-duet-approvals-safety/) 참고).
+
+## 2. 파트너 연동 (Partner integrations)
+
+| 서비스 | Duet에서 하는 일 | 쓸 수 있는 범위 (도움말) |
+| --- | --- | --- |
+| **Stripe** | Stripe 계정에서 미결제 청구서를 찾고, 내가 승인할 독촉 이메일 초안을 써요. Link와는 별개인 **Stripe 커넥터**를 써요. | 도움말에 따로 적힌 국가·플랜 제한은 없어요. |
+| **Link** | 내가 승인한 구매를 Stripe의 디지털 지갑 Link로 결제해요. | 지금은 Duet에서만, **미국**의 Pro, Max, Ultra 플랜. 커넥터 디렉터리가 아니라 **Duet 안에서** 연결해요. |
+| **Shop Pay** | 내가 승인한 구매를 Shopify의 지갑 Shop Pay로 결제해요. | Link와 같아요. |
+
+Duet은 구매할 때마다 묻도록 설계됐고, 구매마다 **승인한 금액까지 한 번만 쓰이는 일회용 카드**를 써요. 읽은 페이지는 Link와 Shop Pay가 미국 전용이라고만 하고, 한국이나 다른 나라에서 쓸 수 있는지는 말하지 않아요. 설정과 승인 흐름은 [C38. Claude Duet 결제](/ko/claude/c38-duet-purchases/)에서 다뤄요.
+
+## 3. 지난 채팅 검색하기 (Search your past chats)
+
+- Duet은 같은 말을 되풀이하지 않아도 되도록 지난 채팅을 검색해 맥락을 가져와요. **Duet 채팅과 Claude 채팅을 모두** 검색해요.
+- 채팅을 지우면 검색에서도 빠져요.
+- Claude와 같은 **Search and reference chats** 설정을 써요. 막으려면 **Settings > Your Claude**(예전 설정 화면은 **Settings > Memory**)에서 끄세요. 설정이 하나라서, 끄면 Claude에도 적용돼요.
+- Duet은 Claude 계정의 메모리도 써서, Claude가 예전 채팅에서 기억한 내용을 볼 수 있어요(안전 안내 글). 메모리 설정은 [C9. 메모리와 개인 설정](/ko/claude/c09-memory-settings/)을 보세요.
+
+## 4. 프로젝트, Claude Code, Cowork와 함께 쓰기
+
+Duet은 다른 Claude 작업을 한곳에서 맞춰 보는 자리가 될 수 있어요.
+
+- **예시**(도움말): Claude Code 세션 시작하기, 프로젝트에 업데이트 올리기. 2026-12-10 블로그는 앱에서 프로젝트나 Claude Code 세션을 시작할 수 있다고 덧붙여요.
+- **먼저 묻기**: 도움말에 따르면 Duet은 세션, 작업, 프로젝트에 메시지를 보내기 전에 묻도록 설계됐고, **항상 허용을 고르면** 묻지 않아요. 2026-12-10 블로그는 Claude Code 세션과 프로젝트에 매번 권한 카드 없이 메시지를 보내고 **auto mode가 하나하나 점검**하며, 중요한 요청은 여전히 묻는다고 설명해요. 이 글은 도움말을 따라요. 내가 무엇을 고르느냐에 따라 묻는지가 정해져요.
+- **내 컴퓨터의 세션**: 내 컴퓨터에서 도는 세션이라면, Duet이 먼저 **채팅을 신뢰하는 기기로 제한**하자고 물을 수 있어요. Mac 도움말은 휴대폰에서 Mac을 쓸 때 같은 신뢰 기기 단계를 설명하며 되돌릴 수 없다고 해요. 이 경우에도 똑같은지는 도움말에 나오지 않아요.
+- **안 되는 것**: Duet은 **클래식 프로젝트에 메시지를 보낼 수 없어요**.
+- **무엇을 읽고 다룰지 정하는 곳**은 **Change Claude's access**예요.
+
+| 기기 | 위치 |
+| --- | --- |
+| 웹 | Settings > General |
+| iPhone·Android | Settings |
+| Mac | Settings > Connections > Other Claude apps |
+
+- **Team**에서는 Owner가 Duet이 각 사용자의 채팅, 프로젝트, Claude Code 세션, Cowork 작업과 함께 일할 수 있는지 정해요. 옵션이 보이지 않으면 Owner가 꺼 두었을 수 있어요.
+
+각 제품은 [C5. 프로젝트](/ko/claude/c05-projects/), [C12. Claude Code 개요](/ko/claude/c12-claude-code-overview/), [C19. Cowork 시작하기](/ko/claude/c19-cowork/)를 보세요.
+
+<PromptBox label="다른 Claude 작업은 먼저 묻고 건드리기">
+열려 있는 프로젝트와 Claude Code 세션을 살펴보고, 이번 주에 활동이 없었던 것을 알려 줘. 보고만 해 줘. 어느 프로젝트에도 글을 올리지 말고, 어느 세션에도 메시지를 보내지 마. 업데이트가 필요해 보이는 곳이 있으면 여기에 초안을 쓰고 먼저 물어봐.
+</PromptBox>
+
+## 5. 할 일 추적하기 (Keep track of tasks)
+
+- **Tasks** 탭은 Duet과 함께 쓰는 할 일 목록이에요. 진행 중인 작업, 나중에 할 작업, 기록이 한곳에 있고, **내 입력이 필요한 작업은 강조돼요.**
+- 작업을 추가하거나 제안된 작업을 받아들이면 Duet이 **바로 시작해요**.
+- 작업이 끝나거나 결정이 필요하면 Duet이 **메인 스레드**에 글을 남겨요.
+- 작업마다 페이지가 있고, **도중에 방향을 바꿀 수 있어요**(안전 안내 글).
+- **채널과 Tasks의 차이**(2026-12-10 블로그): 채널은 일에 대해 이야기하는 곳이고, Tasks는 진행 상황을 보는 공유 할 일 목록이에요.
+- 리서치 요약, 재무 모델, 슬라이드, 대시보드 같은 완성 파일은 **Make** 탭에 나와요.
+
+제안된 작업은 받아들이는 순간 바로 시작되니, 먼저 읽어 보고 받아들이세요.
+
+## 6. 한계 (2026-12-13 기준)
+
+도움말의 Limitations 절 내용이에요.
+
+| 한계 | 나에게 뜻하는 것 |
+| --- | --- |
+| Pro와 Team Standard 좌석은 모델을 고를 수 없어요 | Duet은 Opus 5.5로 돌고 노력 수준을 스스로 정해요. Max, Ultra, 대부분의 Team Premium 좌석은 Fable 5.2로 바꾸거나 effort 수준을 고를 수 있지만, 한도를 더 빨리 써요. |
+| 정해진 간격으로 계정을 확인해요 | 급한 일을 바로 못 볼 수 있어요. 알람처럼 믿지 마세요. |
+| 내 컴퓨터의 파일은 보지 못해요 | 내가 첨부하거나, 끌어다 놓거나, Mac 앱으로 연 파일은 예외예요. Mac 앱은 내가 허용한 앱을 쓰고 폴더를 읽을 수도 있어요. Team·Enterprise는 Owner가 먼저 켜야 해요. 어떤 프로젝트를 볼지는 내가 골라요. |
+| 다른 사람에게 전화나 문자를 하지 않아요 | 내가 승인하면 연결한 계정에서 이메일은 보낼 수 있어요. |
+| 승인해도 할 수 없는 일이 있어요 | 증권 거래, 계좌 간 이체, 남의 계정 접근. |
+| 일부 커넥터는 기능이 제한돼요 | 예로 든 것은 Slack이에요. |
+| Personal Finance는 쓸 수 없어요 | Duet에서는 제공하지 않아요. 읽은 페이지에 더 자세한 설명은 없어요. |
+
+도움말은 Duet이 스레드를 잘못 읽거나 급한 일을 잘못 판단하는 실수를 할 수 있으니, 확인하기 전에 초안과 승인 요청을 검토하라고 해요. 2026-10-21 블로그도 티켓 예약 같은 개인 용무는 업무만큼 잘하지 못한다고 해요.
+
+## 실습: 처음 연결할 앱을 최소로 고르기
+
+<Checklist items={[
+  'Claude 계정에 이미 연결된 앱을 모두 적어 봤다(전부 Duet으로 넘어오니까)',
+  '첫 주에 Duet이 쓸 필요 없는 앱은 껐다',
+  '앱은 많아야 두 개만 남겼다(보통 이메일과 캘린더)',
+  'Duet이 지난 채팅을 검색해도 되는지 정했다',
+  "Change Claude's access에서 Duet이 읽고 다룰 프로젝트, Claude Code 세션, Cowork 작업을 골랐다",
+  '앱마다 연결한 날짜를 적어 두었다',
+]} />
+
+<Steps>
+
+1. **이미 넘어오는 앱부터 확인하기**
+
+   Claude 커넥터 설정을 열고 연결된 앱을 모두 적어 보세요. 끄지 않으면 모두 Duet에 닿고, 끄면 Claude에서도 꺼져요.
+
+   <PromptBox label="지금 어디에 닿을 수 있어?">
+   지금 나 대신 접근할 수 있는 앱과 서비스를 모두 적어 줘. 각각 읽기만 하는지, 초안 쓰기·보내기·바꾸기도 할 수 있는지 알려 줘. 내 지난 채팅을 검색할 수 있는지, 어떤 프로젝트를 볼 수 있는지도 알려 줘. 아무것도 열거나 바꾸지 마.
+   </PromptBox>
+
+2. **앱 하나가 아니라 일 하나로 시작하기**
+
+   도움받고 싶은 일 하나를 고르세요(예: "아침마다 답장할 메일 알기"). 그 일에 필요한 앱만 연결해요. 이 일이라면 보통 이메일과 캘린더면 충분해요.
+
+3. **처음엔 다른 Claude 작업을 읽기만 하게 하기**
+
+   Change Claude's access에서 옵션이 허락하는 한 읽기부터 시작하세요. Duet이 어떻게 쓰는지 보기 전에는 프로젝트나 세션 메시지에 "항상 허용"을 고르지 마세요.
+
+4. **앱은 하나씩 늘리기**
+
+   일주일 뒤, 특정 작업에 꼭 필요할 때만 다음 앱을 연결하고, 그때마다 아래 연결별 점검표를 돌리세요.
+
+</Steps>
+
+## 실습: 연결별 점검표
+
+Duet에 앱을 연결할 때마다 확인하세요.
+
+<Checklist items={[
+  'Duet이 왜 이 앱이 필요한지, 어떤 작업에 쓰는지 안다',
+  'Duet이 이 앱에서 할 수 있는 일을 안다(읽기만, 또는 초안·보내기·바꾸기까지)',
+  '그 서비스의 연결된 앱 설정에서 Claude에 준 권한을 확인했다',
+  '이 커넥터가 Duet에서 기능이 제한되는지 안다',
+  '보내거나 결제할 수 있는 앱이라면 넓은 상시 규칙을 정하지 않았다(C35 참고)',
+  '연결을 끊어도 새 접근만 멈추고 이미 읽은 내용은 지워지지 않는다는 걸 안다',
+  '그만 쓸 때 원래 서비스에서 Claude를 지우는 법을 안다',
+]} />
+
+<PromptBox label="연결 하나 점검하기">
+내 Google Calendar 연결을 지난 일주일 동안 무엇에 썼는지, 거기서 묻지 않고 할 수 있는 일은 무엇인지, 늘 먼저 묻는 일은 무엇인지 알려 줘. 답하는 동안 일정은 하나도 바꾸지 마.
+</PromptBox>
+
+<Aside type="note" title="확인하지 못한 것">
+2026-12-13에 출처의 페이지를 읽었고, Claude Duet을 직접 실행하지는 않았어요. 화면 이름은 공식 페이지 표기를 따랐으니 실제 화면과 다를 수 있어요. 다음은 공식 문서에 나오지 않아요. 기능이 제한된 커넥터의 전체 목록과 Slack에서 정확히 무엇이 빠지는지, Chrome 브라우저 옵션을 켜는 곳과 해당 플랜, "몇 시간마다"의 정확한 간격, Link와 Shop Pay가 한국에서 쓰일지, 한국어 지원 여부. Claude Code 세션과 프로젝트에 메시지를 보내는 방식은 도움말과 2026-12-10 블로그의 설명이 조금 달라서, 이 글은 도움말을 따랐어요.
+</Aside>
+
+## 한눈에 보기
+
+| 하고 싶은 일 | 위치 / 방법 |
+| --- | --- |
+| 연결한 앱 관리하기 | Claude 설정(Duet으로 그대로 넘어가요) |
+| 지난 채팅 검색 막기 | Settings > Your Claude(또는 Settings > Memory) > Search and reference chats 끄기 |
+| 프로젝트·Claude Code·Cowork 접근 정하기 | Change Claude's access: 웹 Settings > General, 모바일 Settings, Mac Settings > Connections > Other Claude apps |
+| Link·Shop Pay 연결하기(미국) | 커넥터 디렉터리가 아니라 Duet 안에서 |
+| Duet이 하는 일 보기 | Tasks 탭, 완성 파일은 Make 탭 |
+| 원래 서비스에서 접근 끊기 | 그 서비스의 연결된 앱 설정에서 Claude 지우기 |
+
+## 자주 막히는 지점
+
+### Duet에서 앱을 껐더니 Claude에서도 못 써요
+
+- **원인**: 연결은 공유돼요. 한쪽에서 끄면 양쪽에서 꺼져요.
+- **해결**: 정상이에요. 그 앱을 둘 다에서 쓸지, 둘 다에서 끌지 정하세요.
+
+### 연결을 끊은 앱의 내용을 Duet이 아직 알아요
+
+- **원인**: 연결 해제는 새 접근만 막아요. 이미 읽은 내용은 채팅, 작업, 메모리에 남을 수 있어요.
+- **해결**: Claude 메모리를 재설정하거나 Duet 데이터를 지우세요([C35](/ko/claude/c35-duet-approvals-safety/) 참고).
+
+### Duet이 내 프로젝트에 글을 못 올려요
+
+- **원인**: 클래식 프로젝트이거나, Change Claude's access에서 허용하지 않았거나, (Team이라면) Owner가 꺼 두었을 수 있어요.
+- **해결**: Change Claude's access를 확인하고, 그래도 안 되면 Owner에게 물어보세요.
+
+## 실전 팁
+
+- Claude 계정에 있는 앱은 모두 Duet에도 있어요. 그 목록부터 점검하세요.
+- 다 연결하려 하지 말고, 할 일에 필요한 만큼만 연결하세요.
+- Duet이 어떻게 쓰는지 믿을 수 있을 때까지 프로젝트와 세션의 "항상 허용"은 꺼 두세요.
+- 제안된 작업은 받아들이면 바로 시작되니 먼저 읽어 보세요.
+
+## 다음에 읽을 글
+
+- [C35. Duet 승인과 안전](/ko/claude/c35-duet-approvals-safety/) — 승인 카드, 규칙, 루틴, 데이터 삭제
+- [C37. Mac용 Claude Duet](/ko/claude/c37-duet-mac/) — Mac 앱의 권한, 통화, 캘린더, 앱과 폴더
+- [C34. Claude Duet](/ko/claude/c34-claude-duet/) — 시작하기, 플랜, 국가, 사용량 한도
+- [C7. 커넥터](/ko/claude/c07-connectors/) — Duet이 Claude에서 이어받는 연결
