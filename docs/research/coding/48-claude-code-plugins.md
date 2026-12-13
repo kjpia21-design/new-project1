@@ -41,3 +41,12 @@
 - 한국어 UI 메뉴 이름: 공식 문서는 영어 메뉴명만 있음. 본문은 영어 그대로 표기.
 - 데스크톱 앱에서 플러그인 끄기·지우기 상세(desktop 문서는 읽지 않음).
 - PromptBox의 "훅 파일 읽어 달라" 프롬프트와 "local 범위로 시작" 팁은 우리 조언이며 공식 문구가 아님.
+
+## 재점검 2026-12-14
+- 다시 읽음: plugins/overview, plugins/install, plugins/security, plugins/cli-reference, plugins/org, changelog(2.1.337~2.1.346).
+- 변경: 2.1.339(2026-12-07)부터 세션에서 `/plugin install <plugin>@<marketplace>`(또는 추천 목록에서 고른 이름)는 확인 단계 없이 바로 사용자 범위로 설치됨. 상세 화면을 열려면 이름만 입력(`/plugin install commit-commands`)하거나 Discover에서 Enter (https://code.claude.com/docs/en/plugins/install). 2단계·요약·빠른 참조 표 수정.
+- 변경: 설치 요약이 `Run /reload-plugins to apply.`이면 패널이 닫히고 Claude Code가 다시 불러오기를 대신 실행(프롬프트 캐시를 무효화하면 경고 후 대기, `/reload-plugins --force`). 4단계에 반영.
+- 변경: `--marketplace` 한 번에 설치는 v2.1.339 이상에서 git 주소면 확인 없이 사용자 범위 설치, 로컬 경로·호스팅 marketplace.json이면 확인 후 범위 선택. 7단계 반영.
+- 변경: git 주소 설치(2.1.337)가 이제 install 문서("Install from a git address")와 cli-reference(`/plugin install <git address>`)에 모두 실림. 저장소에 플러그인 하나면 사용자 범위 설치 후 `/reload-plugins` 실행, 여럿이면 이름 목록. 경로는 여전히 `Marketplace "<name>" not found`. 8단계의 "참조 문서가 아직 갱신되지 않음" 문장 교체.
+- 변경 없음: 세 가지 범위 이름과 설정 파일, Will install/Context cost, 보안 문서의 "arbitrary code" 문장과 샌드박스 밖 실행, hooks/hooks.json·.mcp.json·bin/ 검토, 캐시 14일, 자동 업데이트 기본값(공식 켜짐, 그 외 꺼짐), 팀 공유(extraKnownMarketplaces·enabledPlugins, 신뢰 대화상자, 각자 `--scope project` 설치).
+- 참고(본문 미반영): 2.1.346(2026-12-11) `claude plugin uninstall`·`/plugin`이 저장된 옵션·비밀이 남았을 수 있을 때 경고.

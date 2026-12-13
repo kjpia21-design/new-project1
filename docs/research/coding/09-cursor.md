@@ -61,3 +61,6 @@
 - 바뀐 것: 가격 단락에 '도움말·문서가 docs.grok.com에서 Grok Build / The X Subscription으로 안내됨' 한 문장 추가(2026-12-07 기준, 시작 시점은 단정하지 않음). 근거: https://cursor.com/help/account-and-billing/pricing (→ docs.grok.com/build/agents-window/help/account-and-billing/pricing).
 - 바뀐 것: `.cursorignore` 차단 대상에서 Inline Edit 삭제(공식 목록: Agent·Tab, @ 멘션). Agent 도움말: "Cmd+K / Ctrl+K used to open inline edit, which has been replaced by this workflow." 근거: https://cursor.com/docs/context/ignore-files (→ docs.grok.com/build/agents-window/reference/ignore-file), https://cursor.com/help/ai-features/agent
 - 참고: .md 주소(codebase-indexing.md, ignore-files.md)는 리다이렉트 후 404. 확장자 없는 주소는 정상(각각 agent/tools/search, reference/ignore-file로 이동). frontmatter 주소는 그대로 둠.
+
+## 재점검 2026-12-14 (부분)
+- cursor.com/help/account-and-billing/pricing → docs.grok.com/build/agents-window/help/account-and-billing/pricing 로 이동. Free $0, Plus $8, Premium $30(4x), Super $100(15x), Ultra $200(50x), Teams $30/$100/$200 좌석, 연간 $80/$300/$1,000/$2,000, 레거시(Hobby, Start ₹649, Pro $20, Pro+ $60, Ultra $200, Teams Standard $40, Teams Premium $120) 모두 본문과 일치. Plus는 Cloud Agents 제외, Premium 이상 포함 일치. 본문 수정 없음. 다른 출처는 읽지 않아 lastVerified 유지.

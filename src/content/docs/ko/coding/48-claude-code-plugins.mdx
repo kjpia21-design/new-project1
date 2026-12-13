@@ -11,7 +11,7 @@ prerequisites:
   - "Claude Code가 설치되고 로그인된 상태 (Claude Code 시작하기 참고)"
   - "연습용 프로젝트 폴더"
 requires: ["coding/06-claude-code-start"]
-lastVerified: 2026-12-07
+lastVerified: 2026-12-14
 sources:
   - title: "Claude Code: Plugins overview"
     url: "https://code.claude.com/docs/en/plugins/overview"
@@ -23,7 +23,7 @@ sources:
     url: "https://code.claude.com/docs/en/plugins/cli-reference"
   - title: "Claude Code: Manage plugins for your organization"
     url: "https://code.claude.com/docs/en/plugins/org"
-  - title: "Claude Code changelog (2.1.337)"
+  - title: "Claude Code changelog (2.1.337, 2.1.339)"
     url: "https://code.claude.com/docs/en/changelog"
 status: published
 ---
@@ -35,10 +35,10 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 <Summary>
 - 플러그인은 스킬, 에이전트, 훅, MCP 서버 같은 구성 요소를 담은 폴더로, Claude Code가 한 단위로 설치하고 불러와요. 마켓플레이스는 플러그인 목록과 각 플러그인을 받을 위치를 적어 둔 카탈로그예요.
-- 터미널 세션에서 `/plugin`을 실행하면 **Discover** 탭에서 찾아볼 수 있고, `/plugin install <plugin>@<marketplace>`로 설치하고, **Installed** 탭에서 켜고 끄고 지울 수 있어요.
+- 터미널 세션에서 `/plugin`을 실행하면 **Discover** 탭에서 찾아볼 수 있고, `/plugin install <plugin>@<marketplace>`로 설치하고(v2.1.339 이상에서는 바로 사용자 범위로 설치돼요), **Installed** 탭에서 켜고 끄고 지울 수 있어요.
 - 공식 문서는 설치한 플러그인이 "내 사용자 권한으로 내 컴퓨터에서 임의의 코드를 실행할 수 있다"고 해요. 설치 전에 **Will install** 목록과 플러그인의 훅·MCP 파일을 읽고, 믿을 수 있는 출처만 쓰세요.
 - 팀과 공유할 때는 저장소의 `.claude/settings.json`에 마켓플레이스와 켤 플러그인을 적을 수 있지만, 각자 자기 클론에서 한 번은 직접 설치해야 해요.
-- 2026-12-07에 공식 페이지를 읽었어요(2026-12-07 기준). 이 튜토리얼을 위해 Claude Code를 실행하거나 플러그인을 설치하지는 않았으므로 명령과 메시지는 문서 내용이에요.
+- 2026-12-14에 공식 페이지를 읽었어요(2026-12-14 기준). 이 튜토리얼을 위해 Claude Code를 실행하거나 플러그인을 설치하지는 않았으므로 명령과 메시지는 문서 내용이에요.
 </Summary>
 
 ## 이 튜토리얼로 할 수 있게 되는 것
@@ -83,10 +83,10 @@ import PromptBox from '../../../../components/PromptBox.astro';
    문서는 공식 마켓플레이스의 `commit-commands`를 예로 들어요. 커밋, 푸시, 풀 리퀘스트 열기 명령을 추가하는 플러그인이에요.
 
    ```text
-   /plugin install commit-commands@claude-plugins-official
+   /plugin install commit-commands
    ```
 
-   세션 안에서는 바로 설치되지 않아요. 플러그인 상세 화면이 열려서 내용을 확인하고 범위를 고를 수 있어요.
+   추천 목록에서 고르지 말고 플러그인 이름만 입력하면 상세 화면이 열려서 내용을 확인하고 범위를 고를 수 있어요. 설치 문서(2026-12-14 기준)에 따르면 Claude Code v2.1.339 이상에서는 `/plugin install commit-commands@claude-plugins-official`처럼 `@마켓플레이스`까지 입력하거나 추천 목록에서 이름을 고르면 확인 단계 없이 바로 사용자 범위로 설치돼요. 먼저 살펴보고 싶다면 이름만 입력하는 방식을 쓰세요.
 
 3. **설치 전에 확인하기**
 
@@ -108,7 +108,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
    상세 화면의 세 가지 중 하나를 고르세요. **Install for you (user scope)**, **Install for all collaborators on this repository (project scope)**, **Install for you, in this repo only (local scope)**. 각각 `~/.claude/settings.json`, `.claude/settings.json`, `.claude/settings.local.json`에 기록돼요. 시험 삼아 써 보는 거라면 local 범위가 다른 프로젝트에 영향을 주지 않아요.
 
-   설치 요약의 마지막 문장을 읽으세요. `Plugin is now active.`면 바로 쓸 수 있어요. `Run /reload-plugins to apply.`면 다시 불러오기가 필요해요. `The plugin couldn't`가 보이면 **Errors** 탭을 여세요.
+   설치 요약의 마지막 문장을 읽으세요. `Plugin is now active.`면 바로 쓸 수 있어요. `Run /reload-plugins to apply.`면 다시 불러오기가 필요해요. 문서에 따르면 이때 패널이 닫히고 Claude Code가 다시 불러오기를 대신 실행해요. 다만 프롬프트 캐시가 무효화되는 경우에는 경고만 하고 대기 상태로 두니, `/reload-plugins --force`로 적용하세요. `The plugin couldn't`가 보이면 **Errors** 탭을 여세요.
 
 5. **동작 확인하기**
 
@@ -134,11 +134,11 @@ import PromptBox from '../../../../components/PromptBox.astro';
    /plugin marketplace add your-org/plugins
    ```
 
-   그다음 `/plugin install <plugin>@<marketplace>`로 설치해요. 추가와 설치를 한 번에 하려면 문서의 `/plugin install deploy-helper --marketplace your-org/plugins` 형태를 써요(세션에서는 v2.1.275 이상, 추가 전에 확인을 물어요). 마켓플레이스를 지우면 거기서 설치한 플러그인이 모두 제거돼요.
+   그다음 `/plugin install <plugin>@<marketplace>`로 설치해요. 추가와 설치를 한 번에 하려면 문서의 `/plugin install deploy-helper --marketplace your-org/plugins` 형태를 써요(세션에서는 v2.1.275 이상). v2.1.339 이상에서 `owner/repo` 같은 git 주소를 주면 확인 단계 없이 사용자 범위로 설치되고, 로컬 경로나 호스팅된 `marketplace.json` URL이거나 이전 버전이면 새 마켓플레이스를 확인한 뒤 범위를 골라요. 마켓플레이스를 지우면 거기서 설치한 플러그인이 모두 제거돼요.
 
 8. **git 주소로 바로 설치하기 (2.1.337 새 기능)**
 
-   2.1.337(2026년 12월 4일) 변경 기록에는 "Added `/plugin install <git address>` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away"라고 나와요. 터미널에서 git 주소를 입력하거나 붙여 넣어 플러그인을 설치하고 바로 쓸 수 있다는 뜻이에요. 다만 2026-12-07에 읽은 플러그인 명령 참조 문서에는 아직 `/plugin install <source>`에 경로·URL·`owner/repo`를 주면 마켓플레이스를 찾을 수 없다는 오류가 난다고 적혀 있어서, 참조 문서가 아직 갱신되지 않은 상태였어요. `claude --version`으로 버전을 확인하고, git 주소 방식이 안 되면 7단계의 `--marketplace` 방식을 쓰세요. 아무 주소에서 받은 플러그인도 다른 플러그인과 같은 권한을 가지니, 이때는 3단계 확인이 더 중요해요.
+   2.1.337(2026년 12월 4일) 변경 기록에는 "Added `/plugin install <git address>` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away"라고 나와요. 터미널에서 git 주소를 입력하거나 붙여 넣어 플러그인을 설치하고 바로 쓸 수 있다는 뜻이에요. 2026-12-14 기준으로 설치 문서와 플러그인 명령 참조 문서 모두 이 방식을 안내해요. GitHub `owner/repo`, 사용자 이름이 없는 `https://` 클론 URL, `git@` 주소를 쓸 수 있어요. 저장소에 플러그인이 하나면 확인 단계 없이 사용자 범위로 설치하고 `/reload-plugins`를 실행해요. 여러 개면 이름 목록이 나오니 `/plugin install <plugin>@<marketplace>`로 하나를 설치하세요. 로컬 경로를 주면 여전히 마켓플레이스를 찾을 수 없다는 오류가 나요. v2.1.337 이상이 필요하니 `claude --version`으로 확인하고, 이전 버전이면 7단계의 `--marketplace` 방식을 쓰세요. 설치 문서는 먼저 저장소를 클론해서 플러그인 소스를 읽어 보라고 안내해요. 아무 주소에서 받은 플러그인도 다른 플러그인과 같은 권한을 가지니, 이때는 3단계 확인이 더 중요해요.
 
 9. **팀과 플러그인 공유하기**
 
@@ -157,7 +157,8 @@ import PromptBox from '../../../../components/PromptBox.astro';
 | 할 일 | 명령이나 위치 |
 | --- | --- |
 | 플러그인 둘러보기 | `/plugin` → **Discover** 탭 |
-| 플러그인 상세 열기 | `/plugin install <plugin>@<marketplace>` |
+| 플러그인 상세 열기 | `/plugin install <plugin>`(이름만), 또는 **Discover** → **Enter** |
+| 바로 사용자 범위로 설치 (v2.1.339+) | `/plugin install <plugin>@<marketplace>` |
 | 셸에서 설치 | `claude plugin install <plugin>@<marketplace>` (`--scope user/project/local`) |
 | 켜기·끄기 | **Installed** 탭(**Space**), 또는 `claude plugin enable` / `disable` |
 | 플러그인 하나 업데이트 | **Update now**, 또는 `claude plugin update <plugin>@<marketplace>` |

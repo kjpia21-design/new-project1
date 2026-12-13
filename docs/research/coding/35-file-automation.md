@@ -43,3 +43,8 @@
 - 다시 읽음: permission-modes, checkpointing, overview, best-practices.
 - 그대로: acceptEdits 자동 승인 명령(mkdir, touch, rm, rmdir, mv, cp, sed, 작업 폴더 안), 체크포인트 100개·약 30일, Bash 변경 미추적.
 - changelog 2.1.326 "some cp and mv commands to ask first"는 일부 경우에 대한 변경이고 문서 목록은 그대로라 손대지 않음.
+
+## 재점검 2026-12-14
+- 확인: changelog 2.1.340(2026-12-08) "Changed accept edits mode to ask before every `mv`; headless, background and scheduled runs in that mode now need an allow rule such as `Bash(mv *)`" (https://code.claude.com/docs/en/changelog). permission-modes 문서는 아직 acceptEdits 자동 승인 목록에 `mv`를 포함(2026-12-14 열람).
+- 변경: "자동 승인 모드는 천천히" 단락에 2.1.340 변경과 문서 불일치를 적고, "이름 변경·삭제가 바로 실행" → "삭제(이전 버전에서는 이름 변경도)"로 수정. 출처에 changelog 추가.
+- 이번에 다른 출처(checkpointing, overview, quickstart, best-practices, permissions)는 다시 읽지 않아 lastVerified는 그대로 둠.

@@ -12,7 +12,7 @@ prerequisites:
   - "Claude Code installed and signed in (see Getting started with Claude Code)"
   - "A practice project folder"
 requires: ["coding/06-claude-code-start"]
-lastVerified: 2026-12-07
+lastVerified: 2026-12-14
 sources:
   - title: "Claude Code: Plugins overview"
     url: "https://code.claude.com/docs/en/plugins/overview"
@@ -24,7 +24,7 @@ sources:
     url: "https://code.claude.com/docs/en/plugins/cli-reference"
   - title: "Claude Code: Manage plugins for your organization"
     url: "https://code.claude.com/docs/en/plugins/org"
-  - title: "Claude Code changelog (2.1.337)"
+  - title: "Claude Code changelog (2.1.337, 2.1.339)"
     url: "https://code.claude.com/docs/en/changelog"
 status: published
 ---
@@ -36,10 +36,10 @@ import PromptBox from '../../../components/PromptBox.astro';
 
 <Summary>
 - A plugin is a folder of skills, agents, hooks, MCP servers and other parts that Claude Code installs and loads as one unit. A marketplace is a catalog that lists plugins and where to fetch each one.
-- Run `/plugin` in a terminal session to browse the **Discover** tab, install with `/plugin install <plugin>@<marketplace>`, and turn plugins on, off or remove them on the **Installed** tab.
+- Run `/plugin` in a terminal session to browse the **Discover** tab, install with `/plugin install <plugin>@<marketplace>` (on v2.1.339 or later this installs at user scope right away), and turn plugins on, off or remove them on the **Installed** tab.
 - The official docs say a plugin you install "can execute arbitrary code on your machine with your user privileges". Read the **Will install** list and the plugin's hook and MCP files before you install, and only use sources you trust.
 - To share with a team, a repository's `.claude/settings.json` can list a marketplace and the plugins to enable, but each person still installs the plugin once in their own clone.
-- We read the official pages on 2026-12-07 (as of 2026-12-07). We did not run Claude Code or install any plugin for this tutorial, so commands and messages come from the docs.
+- We read the official pages on 2026-12-14 (as of 2026-12-14). We did not run Claude Code or install any plugin for this tutorial, so commands and messages come from the docs.
 </Summary>
 
 ## What you'll be able to do after this tutorial
@@ -84,10 +84,10 @@ The security page says hooks, monitors and MCP or LSP server processes run outsi
    The docs use `commit-commands` from the official marketplace as the example. It adds commands for committing, pushing and opening pull requests:
 
    ```text
-   /plugin install commit-commands@claude-plugins-official
+   /plugin install commit-commands
    ```
 
-   In a session this does not install right away. It opens the plugin's details so you can review it and pick a scope.
+   Type the plugin's name alone, without picking a suggestion, and the details pane opens so you can review it and pick a scope. As of 2026-12-14, the install page says that on Claude Code v2.1.339 or later, `/plugin install commit-commands@claude-plugins-official` (with the `@marketplace` part, or a name picked from the suggestion list) installs at user scope right away, with no confirmation step. Use the name-only form when you want to review first.
 
 3. **Review before you install**
 
@@ -109,7 +109,7 @@ The security page says hooks, monitors and MCP or LSP server processes run outsi
 
    Pick one of the three options in the pane: **Install for you (user scope)**, **Install for all collaborators on this repository (project scope)** or **Install for you, in this repo only (local scope)**. They write to `~/.claude/settings.json`, `.claude/settings.json` and `.claude/settings.local.json`. If you are only trying a plugin, local scope keeps it out of other projects.
 
-   Read the last sentence of the install summary. `Plugin is now active.` means you can use it now. `Run /reload-plugins to apply.` means a reload is needed. If it says `The plugin couldn't`, open the **Errors** tab.
+   Read the last sentence of the install summary. `Plugin is now active.` means you can use it now. `Run /reload-plugins to apply.` means a reload is needed; the docs say the panel then closes and Claude Code runs the reload for you, unless it would invalidate the prompt cache, in which case it warns and leaves the plugin pending (`/reload-plugins --force` applies it anyway). If it says `The plugin couldn't`, open the **Errors** tab.
 
 5. **Check that it works**
 
@@ -135,11 +135,11 @@ The security page says hooks, monitors and MCP or LSP server processes run outsi
    /plugin marketplace add your-org/plugins
    ```
 
-   Then install with `/plugin install <plugin>@<marketplace>`. To add the marketplace and install in one step, the docs show `/plugin install deploy-helper --marketplace your-org/plugins` (v2.1.275 or later in a session; it asks you to confirm before adding). Removing a marketplace uninstalls every plugin you installed from it.
+   Then install with `/plugin install <plugin>@<marketplace>`. To add the marketplace and install in one step, the docs show `/plugin install deploy-helper --marketplace your-org/plugins` (v2.1.275 or later in a session). On v2.1.339 or later, a git address source such as `owner/repo` installs at user scope without a confirmation step; with a local path or a hosted `marketplace.json` URL, or on earlier versions, you confirm the new marketplace and then choose a scope. Removing a marketplace uninstalls every plugin you installed from it.
 
 8. **Install straight from a git address (new in 2.1.337)**
 
-   The changelog for 2.1.337 (December 4, 2026) says: "Added `/plugin install <git address>` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away". When we read the plugin commands reference on 2026-12-07, it still said `/plugin install <source>` with a path, URL or `owner/repo` reports a marketplace-not-found error, so the reference had not caught up yet. Check your version with `claude --version`; if the git address form does not work, use the `--marketplace` form from step 7. A plugin from a random address gets the same power as any other, so the step 3 review matters even more here.
+   The changelog for 2.1.337 (December 4, 2026) says: "Added `/plugin install <git address>` in the terminal: type or paste a `git@`, `https://` or `owner/repo` address to install a plugin and use it right away". As of 2026-12-14 the install page and the plugin commands reference both document it: use a GitHub `owner/repo`, an `https://` clone URL without a username, or a `git@` address. When the repository holds one plugin, it installs at user scope with no confirmation step and runs `/reload-plugins`; with several, you see their names and install one with `/plugin install <plugin>@<marketplace>`. A local path still gives a marketplace-not-found error. It needs v2.1.337 or later, so check `claude --version`; on older versions use the `--marketplace` form from step 7. The install page says to clone the repository and read the plugin's source first. A plugin from a random address gets the same power as any other, so the step 3 review matters even more here.
 
 9. **Share plugins with your team**
 
@@ -158,7 +158,8 @@ The security page says hooks, monitors and MCP or LSP server processes run outsi
 | Task | Command or place |
 | --- | --- |
 | Browse plugins | `/plugin` → **Discover** tab |
-| Open a plugin's details | `/plugin install <plugin>@<marketplace>` |
+| Open a plugin's details | `/plugin install <plugin>` (name only), or **Discover** → **Enter** |
+| Install at user scope right away (v2.1.339+) | `/plugin install <plugin>@<marketplace>` |
 | Install from your shell | `claude plugin install <plugin>@<marketplace>` (`--scope user/project/local`) |
 | Turn on or off | **Installed** tab (**Space**), or `claude plugin enable` / `disable` |
 | Update one plugin | **Update now**, or `claude plugin update <plugin>@<marketplace>` |

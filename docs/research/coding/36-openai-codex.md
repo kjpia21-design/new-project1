@@ -50,3 +50,11 @@
 - 변경: 본문 sources와 officialUrl을 learn.chatgpt.com 주소로 교체. 가격 페이지에 "Codex는 Free·Go·Plus·Pro·Business·Edu·Enterprise 모든 플랜에서 사용 가능"이 명시되어 반영(Free·Go 한도 수치와 클라우드의 플랜별 제공 여부는 여전히 문서에 없음). 인증 문서의 Device Code 로그인(베타, codex login --device-auth) 한 문장 추가. 비교표의 Cursor 칸을 9편에 맞춰 수정(무료 Free, Plus 월 $8부터, 클라우드 에이전트는 Premium 이상).
 - 변경 없음: Free $0, Go $8, Plus $20, Pro $100/$200/$500, Business $20(연)·$25(월), Pro 5시간 제한 없음, Plus·Standard Business 로컬 메시지 5시간 범위(GPT-6.1 Sol 15-160 등), 설치 명령, /permissions, 네트워크 기본 꺼짐, Auto 프리셋, untrusted 중단, AGENTS.md 32 KiB, 클라우드 환경 생성 순서.
 - 재확인 못 함: "GPT-5.5가 2026-10-14에 ChatGPT 로그인 Codex에서 종료" 공지(이번에 읽은 가격·CLI 페이지에서는 찾지 못함, 본문은 유지).
+
+## 재점검 2026-12-14
+- 다시 읽음(curl, learn.chatgpt.com): docs/pricing, docs/codex/cli, docs/auth, docs/agent-approvals-security, docs/cloud, docs/app, docs/codex/ide, docs/agent-configuration/agents-md. claude.com/pricing.
+- 변경: 가격 페이지 문구가 "ChatGPT Work and Codex share pricing, credits, and usage limits."로 바뀜(인용 교체). Pro 카드의 Ultrafast가 "Ultrafast (on eligible tiers)"로 바뀜("Pro $500에서" 삭제). Plus 모델 표기는 GPT-6.3 Astra, GPT-6.2 Sol, GPT-6 Luna(본문은 모델 이름 미기재). 로컬 메시지 5시간 추정치 표에 GPT-6.1 Sol 15-160 유지, Pro 5시간 제한 없음 유지.
+- 변경: GPT-5.5 종료(2026-10-14) 공지가 가격 페이지에서 사라짐 → 본문을 "2026년 10월 문서에 있었던 공지, 2026-12-14 가격 페이지에는 없음"으로 수정. 가격 페이지에는 대신 GPT-5.6 Sol 크레딧 프로모션(2026-11-21까지) 종료 안내가 있음.
+- 변경: 클라우드 빠른 시작이 "Work in > Cloud 선택(모바일은 Codex 열기) → 환경 선택(기본 환경이면 저장소 없이 시작, 또는 게시된 환경) → 첫 작업"으로 바뀜. 환경 만들기·게시는 재사용용 다음 단계. GitHub 또는 GitLab 연결 언급. 형태 표·1단계 표·8단계 도입 문장 수정 (https://learn.chatgpt.com/docs/cloud).
+- 변경 없음: Free $0, Go $8, Plus $20, Pro $100/$200/$500, Business $20(연)/$25(월), Enterprise & Edu 문의, API Key 클라우드 기능 없음, 모든 플랜에서 Codex 제공 문구, 인증(ChatGPT/API 키, 클라우드는 ChatGPT 필수, Device Code 베타·`codex login --device-auth`·보안 설정에서 켜기), 네트워크 기본 꺼짐, Auto 프리셋, `/permissions`, `untrusted` 중단, AGENTS.md 32 KiB, IDE(VS Code·Cursor·Windsurf, Xcode·JetBrains 별도), 데스크톱 앱 macOS·Windows·Linux, CLI의 macOS/Linux 설치 명령, Git 체크포인트 권장, `codex resume`·`--image`·`--search`·`codex exec`.
+- 확인 못 함: CLI 페이지의 Windows·npm·Homebrew 탭 명령 문자열(정적 HTML에 없음, 2026-10-15 확인 유지). 한국 제공·원화 가격, Free/Go의 클라우드 제공 여부는 여전히 문서에 없음.
