@@ -39,3 +39,6 @@
 - 다시 연 출처: Gamma 크레딧(7834324: 무료 400·추천 200·최대 2,000, Plus 1,500, 이월 2배), 구독(8077107: Pro 4,000, Ultra 20,000 월간), 내보내기(8022861: PDF·PNG·PPTX·Google Slides(웹만), 무료는 'Made by Gamma' 배지), 학습 사용(12281928), Agent(15002203: Plan/Express/Research, Research는 Pro 이상), Microsoft Copilot 새 프레젠테이션 도움말(모델 선택 Auto, Select brand), Claude 아티팩트(17153992)·파일 생성(12111783).
 - 변경: 크레딧 소모 설명을 '슬라이드·이미지 단위'에서 '작업·모델·길이/복잡도에 따라, 직접 편집 무료, 실패·오류·되묻기 무과금'으로 수정, Gamma 내보내기에 Google Slides(웹만) 추가(EN/KO).
 - 미확인: 7838093(새 프레젠테이션 만들기) 재열람 안 함, Gamma 가격.
+
+## 재점검 2026-12-14
+- Gamma 내보내기 범위가 'All slides'/'Custom range'로 안내됨 → 'All cards' 문장 수정. 크레딧·배지·학습 설정·Copilot 24MB 동일. 상세: recheck-2026-12-14.md

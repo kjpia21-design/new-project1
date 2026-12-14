@@ -8,3 +8,6 @@ Fetched one page at a time with plain curl (default options, -L, no UA change). 
 - Not confirmed: free daily image limits (both services), output aspect ratios/pixel sizes, whether "landscape" in prompt is honored, ChatGPT image AI markers (C2PA etc.), any card template, Korean (Hangul) text rendering quality.
 - Site's own advice (not official): message first then image, tone by recipient group, text-free image + overlay text, proofread every letter, ask print shop for size/resolution/bleed, test print, phone check and text in chat bubble, no real people/characters/logos, optional "made with AI" line.
 - Links: media/30, media/11, media/36, basics/22, basics/09, basics/10 (both languages). Nothing generated; no screenshots. Build: npx astro build --outDir /tmp/build-n5.
+
+## 재점검 2026-12-14
+- Nano Banana 3 반영: 이미지 생성·편집(Redo with Pro→편집기 도구)·한도·다운로드 해상도 행, 글자 확인 단계 문장 수정. 상세: recheck-2026-12-14.md

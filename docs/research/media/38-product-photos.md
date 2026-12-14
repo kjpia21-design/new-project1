@@ -9,3 +9,6 @@ Fetched one page at a time with plain curl (default options, -L, no UA change); 
 ## 2026-12-07 재확인
 - 다시 연 출처: Gemini 이미지 도움말(14286560), learn.chatgpt.com image-generation, Claude 9002504.
 - 변경(EN/KO): 2K/1K 다운로드 문구, 'local edits' 관련 용어·비교표·빠른 참조 수정. Nano Banana 2 다중 참고 이미지 문구는 그대로 유효.
+
+## 재점검 2026-12-14
+- 다운로드 해상도(1K/2K) 반영, 여러 참고 이미지 문장을 현재 도움말 표현으로 수정(Nano Banana 3). 상세: recheck-2026-12-14.md

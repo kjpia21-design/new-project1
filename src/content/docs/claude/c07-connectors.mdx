@@ -67,7 +67,7 @@ import FlowSteps from '../../../components/FlowSteps.astro';
 | **Connector directory** | The list of connectors you can connect. It's in Customize > Connectors. |
 | **MCP** | Model Context Protocol. A standard for connecting tools and AI. Custom connectors link a remote MCP server. |
 | **Custom connector** | A way to connect a service that isn't in the directory directly by its server URL. Free is limited to 1. |
-| **Always allow / Needs approval / Blocked** | The permission levels a Team/Enterprise Owner sets for each connector tool. |
+| **Always allow / Always ask (formerly Needs approval) / Blocked** | The permission levels a Team/Enterprise Owner sets for each connector tool. |
 
 ### What the Google Workspace connectors do
 
@@ -138,12 +138,12 @@ Salesforce in Claude appeared as a beta in the 2026-09-15 release notes. It's av
    <FlowSteps title="How to add a custom connector (remote MCP server)" officialUrl="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" steps={[
      { where: 'Customize > Connectors', action: 'Click + Add' },
      { where: 'Add menu', action: 'Choose Add custom connector' },
-     { where: 'Connector input', action: 'Enter the name and server URL, and pick the authentication method', result: 'Follow the on-screen guidance for login and permission approval' },
+     { where: 'Connector input', action: 'Enter the server URL and click Continue, check the name, then pick the sign-in method (OAuth, API key, or No sign-in) and click Add', result: 'Follow the on-screen guidance for login and permission approval' },
    ]} />
 
 5. **(Optional) Connect a remote MCP server such as Notion**
 
-   The Notion connector is at claude.com/connectors/notion, the server address is `https://mcp.notion.com/mcp`, and it requires login (per the connector page). You can also add it with the "Add to Claude" button on that page. If it's in the directory, use that; if it isn't, or if you want to connect it yourself, go to Customize > Connectors > Add > Custom on the web and enter the server URL. The general procedure is to choose the authentication method (Sign in now / when needed / No sign in) and, if needed, request headers. For the actual on-screen wording and the login and permission approval steps, **follow the on-screen guidance.** MCP tools act with the permissions of the user who connected them.
+   The Notion connector is at claude.com/connectors/notion, the server address is `https://mcp.notion.com/mcp`, and it requires login (per the connector page). You can also add it with the "Add to Claude" button on that page. If it's in the directory, use that; if it isn't, or if you want to connect it yourself, go to Customize > Connectors > Add > Custom on the web and enter the server URL. The procedure is now: enter the server URL and click **Continue**, check the name Claude fills in, then under **Sign-in method** check the detected option (**OAuth**, **API key**, or **No sign-in**) and click **Add**. For OAuth, "Sign in when needed" (so tools that don't need an account work right away) is under **Other options**. For an API key, choose how it's sent under **Send as**; extra headers such as a tenant ID go under Other options > **Add extra header**. The server must be publicly reachable on the standard HTTPS port (443) (per the custom connectors help, as of 2026-12-14). For the actual on-screen wording and the login and permission approval steps, **follow the on-screen guidance.** MCP tools act with the permissions of the user who connected them.
 
    In Claude Code, add it like this and authenticate with OAuth using `/mcp`.
 
@@ -169,7 +169,7 @@ Salesforce in Claude appeared as a beta in the 2026-09-15 release notes. It's av
 | Find, connect, and disconnect connectors | Customize > Connectors (directory) |
 | Add a custom connector | Customize > Connectors > Add > Custom (web) |
 | Turn on a connector for the organization (Team/Enterprise) | Organization settings > Connectors > Browse connectors > Add to your team |
-| Set tool permissions (Owner) | Always allow / Needs approval / Blocked |
+| Set tool permissions (Owner) | Always allow / Always ask (formerly Needs approval) / Blocked |
 
 ### How claude.ai and Claude Code relate
 
@@ -208,7 +208,7 @@ Salesforce in Claude appeared as a beta in the 2026-09-15 release notes. It's av
 ### The custom connector won't connect
 
 - **Cause**: The connection goes out from Anthropic's cloud, so the server must be reachable from the public internet.
-- **Fix**: Internal-network and local addresses won't work, so check the server address and authentication method.
+- **Fix**: Internal-network and local addresses won't work (connections come from Anthropic's cloud, and the server must be reachable on HTTPS port 443), so check the server address and sign-in method.
 
 ### I can't share connector data in a team Project
 
