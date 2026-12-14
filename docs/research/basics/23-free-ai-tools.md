@@ -26,3 +26,9 @@ Unconfirmed (stated as such in the page):
 - 수정: Gemini 무료 행. 구독 페이지 Free 카드가 "Access to Gemini, 15 GB"로 줄어 도움말 기능 표(HTML 체크 아이콘 판독)로 다시 적음: 플랜 없이 Canvas, Skills, Deep Research, 연결된 앱, Nano Banana 2 이미지, 음악 생성 / 동영상·예약 작업은 플랜 필요. 구독 페이지 비교표: Gemini Live 포함, Google Flow 크레딧 월 100 + 하루 50. "자동 모델 선택", "Gemini Notebook" 표현은 근거가 불명확해 삭제.
 - 수정: "Gemini 기능 표 아이콘을 읽지 못함" 미확인 항목 → 판독 완료로 제거, 대신 Daily Brief 표기 충돌(구독 페이지 Free 포함 vs 도움말 미포함)을 미확인으로 추가.
 - 동일: Copilot Free(제한된 기능, AI Credits 수량 미기재, 자동 모델 선택만, 조직 미소속 개인 대상), DeepL 무료(월 50,000자, 파일 1개·5MB, 용어집 1개·5항목), Papago(Text/Image/Document/Voice/Website, Plus-only 표시), Kanana(iPhone 14 Pro 이상·Galaxy S22 이상, 가격 없음, 온디바이스 처리 문구).
+
+
+## 재점검 2026-12-14
+- 재열람: claude.com/pricing, gemini.google/subscriptions/, 16275805, chatgpt.com/pricing, learn.chatgpt.com/docs/pricing, voice.md, image-generation.md, GitHub Copilot plans(무료, 인라인 제안 월 2000회), DeepL(월 5만 자, 파일 1개 5MB, 용어집 1개 5항목), papago.naver.com(가격 표기 없음), kanana.kakao.com(iPhone 14 Pro 이후, Galaxy S22 이후, 가격 없음, 온디바이스 처리).
+- 수정: Gemini 무료 이미지 생성 Nano Banana 2 → 3 (https://support.google.com/gemini/answer/16275805). 기준일 → 2026-12-14.
+- 그대로: Daily Brief(US only) 충돌 — 요금제 비교표는 Free 포함, 도움말 표는 미포함.

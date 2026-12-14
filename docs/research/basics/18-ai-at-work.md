@@ -10,3 +10,8 @@ All pages fetched one at a time with plain curl, no UA change.
 - NOT confirmed: personal ChatGPT training default and retention (help.openai.com 403, not bypassed); any particular company's policy or agreement; whether deleting a chat removes all copies in work plans; Claude/Gemini work-plan retention figures beyond what is quoted; legal requirements (page states not legal advice).
 - privacy.claude.com home read (index only).
 - Not run: no code/commands; build only.
+
+
+## 재점검 2026-12-14
+- 재열람: 8325621, 12109829, 9265372(10-30자), claude.com/pricing(Team·Enterprise "No model training on your content by default"), Gemini 13594961, Workspace 개인정보 허브(2026-12-07 팀 플랜, 12-10 Notebook 보관 갱신), learn llms-full, help.openai.com 7730893(이제 열림).
+- 수정: Gemini Keep Activity → History(예전 이름 병기). ChatGPT 개인 학습 기본값(Free·Plus·Pro 켜짐, Settings > Data controls > Improve the model for everyone) 새로 확인해 '확인 못 함' 칸·Aside 교체 (https://help.openai.com/en/articles/7730893-data-controls-faq). 기준일 → 2026-12-14.

@@ -22,3 +22,8 @@ Gemini
 Unconfirmed (stated in the page)
 - File format inside Claude and Gemini exports; official time estimate for Claude export; fixed retention for non-deleted Claude chats.
 - No export, deletion or setting change was tested with a real account.
+
+
+## 재점검 2026-12-14
+- 재열람: OpenAI 7260999·7730893·8809935, Claude 9450526(링크 24시간·1회, 업로드 원본 미포함)·8230524, privacy 10023548·12109829, Gemini 16920332·13278892·13594961.
+- 변경 없음(12-07에 이미 Gemini History·약 2개월 반영됨). lastVerified만 갱신.

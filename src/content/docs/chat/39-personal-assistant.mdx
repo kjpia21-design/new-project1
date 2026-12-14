@@ -15,6 +15,8 @@ prerequisites:
 lastVerified: 2026-12-07
 status: published
 sources:
+  - title: "Gemini Apps Privacy Hub (History setting)"
+    url: "https://support.google.com/gemini/answer/13594961"
   - title: "Claude Help Center: Use Google Workspace connectors"
     url: "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
   - title: "Claude Help Center: Use Claude's chat search and memory"
@@ -147,11 +149,11 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
    | Service | What we confirmed (as of 2026-10-15) |
    | --- | --- |
    | **Claude** | Gmail, Google Calendar, and Google Drive connectors are described as available to all users. It says you can view, create, edit, and delete events, find mutual free time, and set up recurring events in the calendar. By default, Claude asks for your approval for actions it takes on your behalf. For how to connect, see [the connectors tutorial](/claude/c07-connectors/). |
-   | **Gemini** | You can ask it to create, find, and edit events in Google Calendar and elsewhere. You need to turn on Keep Activity and connect Google Workspace. You can specify the calendar by putting `@Google Calendar` in your prompt. For calendar apps other than Google Calendar, it can't edit some event details, such as the location or description (as of 2026-11-16). |
+   | **Gemini** | You can ask it to create, find, and edit events in Google Calendar and elsewhere. You need to turn on History (formerly Keep Activity) and connect Google Workspace. You can specify the calendar by putting `@Google Calendar` in your prompt. For calendar apps other than Google Calendar, it can't edit some event details, such as the location or description (as of 2026-11-16). |
    | **ChatGPT** | It's described as letting you install plugins from the Plugins tab on web and desktop. The official docs' examples are the Gmail and Google Drive plugins. We **couldn't confirm** Google Calendar. |
 
    <FlowSteps title="Adding an event to your calendar in Gemini (per the help pages)" officialUrl="https://support.google.com/gemini/answer/15305236?hl=en" steps={[
-     { where: 'Gemini settings', action: 'Turn on Keep Activity', result: 'If it\'s off, you can\'t connect to the calendar' },
+     { where: 'Gemini settings', action: 'Turn on History', result: 'If it\'s off, you can\'t connect to the calendar' },
      { where: 'gemini.google.com (same Google account as Workspace)', action: 'Enter an event request, for example: "Create a doctor\'s appointment for next Wednesday at 3 p.m."', result: 'If it isn\'t connected, a connection prompt appears' },
      { where: 'Connection prompt screen', action: 'Follow the instructions shown and approve the Google Workspace connection' },
      { where: 'Below the reply', action: 'Check the event that was created. If it\'s wrong, use "Undo" or open the event and edit it', result: 'Fix details Gemini can\'t edit directly in the calendar app' },
@@ -197,7 +199,7 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 
    This is a feature where the AI summarizes your schedule and to-dos at a set time and tells you. There are conditions, so check first.
 
-   - **Gemini**: It's described as letting you schedule daily, weekly, and monthly recurring tasks. The help page's examples include "a daily summary of your calendar, to-do list, and email." It works with a personal Google account or a work or school account on a qualifying Google Workspace edition, but it is still rolling out gradually to personal accounts (as of 2026-12-07), so **some accounts can't use it yet.** The setting called History must be on (this page now uses that name instead of Keep Activity), and you can have up to 10 active schedules. Results are prepared in advance, so fast-changing information may not be current when you receive it. You manage them at gemini.google.com by clicking Scheduled in the sidebar (as of 2026-11-16).
+   - **Gemini**: It's described as letting you schedule daily, weekly, and monthly recurring tasks. The help page's examples include "a daily summary of your calendar, to-do list, and email." It works with a personal Google account or a work or school account on a qualifying Google Workspace edition, but it is still rolling out gradually to personal accounts (as of 2026-12-07), so **some accounts can't use it yet.** The setting called History must be on (this page now uses that name instead of History), and you can have up to 10 active schedules. Results are prepared in advance, so fast-changing information may not be current when you receive it. You manage them at gemini.google.com by clicking Scheduled in the sidebar (as of 2026-11-16).
    - **ChatGPT**: It's described as letting you schedule recurring tasks and view their status and run history under **Scheduled**. As noted above, we couldn't confirm the plan requirements. The official docs recommend testing the prompt in a regular chat before scheduling, and reviewing the results of the first few runs.
    - **Claude**: Recurring runs are covered in [Automating recurring tasks](/claude/c18-automate-recurring/) and [Morning briefing from Gmail and Calendar](/automation/17-morning-briefing/).
 
@@ -241,8 +243,8 @@ A schedule holds more information than you might think, because it reveals who y
 
 ### When I try to connect to my calendar, it says "unavailable"
 
-- **Cause**: Gemini says you can't connect if Keep Activity is off. It also says supported calendar apps can't be used from Gemini in Google Messages. Work and school accounts can be affected by admin settings.
-- **Fix**: Turn on Keep Activity in settings (newer Gemini help pages call this setting History) and sign in at gemini.google.com with the same account as Workspace. For a work account, check the admin settings.
+- **Cause**: Gemini says you can't connect if History is off. It also says supported calendar apps can't be used from Gemini in Google Messages. Work and school accounts can be affected by admin settings.
+- **Fix**: Turn on the History setting (formerly Keep Activity) and sign in at gemini.google.com with the same account as Workspace. For a work account, check the admin settings.
 
 ### The event was created but the attendees or location are empty
 

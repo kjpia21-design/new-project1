@@ -13,3 +13,9 @@
 - 8809935 (Deleting and archiving chats): web sidebar "•••" > Delete > "Delete chat" (optional "Also delete files uploaded or created in this chat"); iOS/Android press and hold title > Delete; removed from view immediately, scheduled for permanent deletion within 30 days (exceptions: de-identified, security/legal); cannot be restored, incl. via Support. Delete all: Settings > Data controls > Delete all (iOS "Delete all chats", Android "Clear chat history").
 - 7260999 (Exporting): web profile menu > Settings > Data controls > Export data "Export" > "Confirm export"; iOS/Android Data controls > Export data; Free/Go/Plus/Pro + eligible Edu; not Business/Enterprise/Healthcare; email or SMS, up to 7 days; "Download data export" link expires 24h after receipt; ZIP with index.html viewer, conversations JSON. Alternative: Privacy Portal.
 - Still NOT confirmed: renaming a ChatGPT chat (not in the pages read). Added link to basics/24 in "What to read next".
+
+
+## 재점검 2026-12-14
+- 재열람: 11817273(채팅 검색 Pro~Enterprise; 2026-12-08 이후 생성 Team·Enterprise 조직은 기본 켜짐), 8230524, 9450526, Gemini 13278892·16920332·18560919, learn llms-full, OpenAI 10056348·8809935·7260999.
+- 수정: Gemini 기록 위치 Settings & help > Activity → 설정 > Gemini History, 용어 Gemini Apps Activity → Gemini History, "Don't auto-delete activity" → "Don't auto-delete history" (https://support.google.com/gemini/answer/13278892). Claude 삭제 경로: 사이드바나 claude.ai/recents, 여러 개 삭제는 recents에서 Select, Android 여러 개 삭제는 사이드 메뉴 Chats에서 길게 눌러 휴지통 (https://support.claude.com/en/articles/8230524). 'Chats and tasks' 표현 정리.
+- 참고: 9450526에는 여전히 "Exported data can't be imported into another personal Claude account" 문구 있음.

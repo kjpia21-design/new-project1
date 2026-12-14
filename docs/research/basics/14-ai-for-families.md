@@ -4,3 +4,9 @@
 - ChatGPT: NOT confirmed. openai.com 403, help.openai.com 403 (not bypassed). learn.chatgpt.com/llms-full.txt only has Edu admin "Apply teen content filters" and Sites rule against targeting children under 13.
 - Not verified: support.claude.com search for other teen policies; Claude for Teachers (search snippet only, not used).
 - Homework principles in the article are the author's advice (labelled as such), not official.
+
+
+## 재점검 2026-12-14
+- 재열람: consumer-terms(18세 이상, 2025-10-08 시행), 15171100(나이 확인 업체 Yoti **또는 Persona**), 13117299(앱스토어 18세 미만 신호로 차단, 주별 단계 적용), families 16109150(Controls > Gemini > Gemini Apps, EEA·스위스·영국 제외), Gemini 13278668(개인·학교 13세, 업무 18세), 16448384, 16275805, learn llms-full.
+- 수정: 나이 확인 업체 Yoti → Yoti 또는 Persona (https://support.claude.com/en/articles/15171100-age-assurance-on-claude). 기준일 2026-11-01 → 2026-12-14.
+- 확인 못 함: ChatGPT 최소 연령(openai.com 약관은 이번에도 읽지 않음).
