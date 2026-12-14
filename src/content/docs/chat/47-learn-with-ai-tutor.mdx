@@ -1,6 +1,6 @@
 ---
 title: "Learn a New Subject with an AI Tutor: Ask Questions, Practice, and Check What You Learned"
-description: "How to use an AI assistant as a tutor for a new subject: set your goal and level, learn by explaining back and being quizzed, and verify what you learned, with the learning modes the official pages confirm for Claude and Gemini and what we could not confirm"
+description: "How to use an AI assistant as a tutor for a new subject: set your goal and level, learn by explaining back and being quizzed, and verify what you learned, with the learning modes the official pages confirm for Claude, Gemini, and ChatGPT and what we could not confirm"
 seoTitle: "Learn a New Subject with an AI Tutor"
 seoDescription: "Use an AI assistant as a tutor: set your goal and level, learn by explaining back and being quizzed, and verify what you learned, with Claude and Gemini."
 sidebar:
@@ -12,7 +12,7 @@ duration: "40 min"
 prerequisites:
   - "One AI account (any of Claude, Gemini, or ChatGPT)"
   - "A subject you want to learn and roughly how much time you have"
-lastVerified: 2026-12-07
+lastVerified: 2026-12-14
 sources:
   - title: "Introducing Claude for Education (Anthropic)"
     url: "https://www.anthropic.com/news/introducing-claude-for-education"
@@ -22,6 +22,10 @@ sources:
     url: "https://support.google.com/gemini/answer/16448384"
   - title: "Learn in creative ways with generative AI (Gemini Apps Help)"
     url: "https://support.google.com/gemini/answer/15216790"
+  - title: "Create quizzes, flashcards, practice tests & more in Gemini Apps (Gemini Apps Help)"
+    url: "https://support.google.com/gemini/answer/16275879"
+  - title: "Using study mode in ChatGPT (OpenAI Help Center)"
+    url: "https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt"
 status: published
 ---
 
@@ -33,8 +37,8 @@ import PromptBox from '../../../components/PromptBox.astro';
 <Summary>
 - An AI assistant can act like a **patient tutor**: it explains at your level, asks you questions, gives practice, and answers "why" as many times as you like. It can also be wrong, so you stay in charge of checking.
 - Five habits: **state your goal and level, ask for a short plan, learn by explaining back, get quizzed, and verify with a trusted source.** Below are 6 prompts you can copy.
-- Learning modes exist but differ by service. Anthropic describes a "Learning mode" in Claude for Education that guides with questions instead of giving answers (announced 2025-04-02). Google's Gemini Apps Help describes "Guided Learning" (Add Files, More tools, Guided Learning on the web). (as of 2026-11-02)
-- We **could not confirm** a ChatGPT study mode, because the official pages we tried would not open with plain curl. We also could not confirm how to turn on Claude's learning mode on a personal account. You can get a similar effect with the prompts below on any service.
+- Learning modes exist but differ by service. Anthropic describes a "Learning mode" in Claude for Education that guides with questions instead of giving answers (announced 2025-04-02). Google's Gemini Apps Help describes "Guided Learning" (Add Files, More tools, Guided Learning on the web). OpenAI Help describes ChatGPT's "study mode" (type @study or choose Study from the + menu). (as of 2026-12-14)
+- We **could not confirm** how to turn on Claude's learning mode on a personal account. You can get a similar effect with the prompts below on any service.
 - Do not hand the thinking over. Copying answers you do not understand does not teach you. Follow your school's or employer's rules on AI use.
 </Summary>
 
@@ -44,7 +48,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 - Make the AI teach by asking you questions instead of only handing over answers.
 - Practice with quizzes, flashcards, and explain-it-back checks.
 - Spot when an explanation may be wrong and check it against a reliable source.
-- Know what the official pages say about learning modes for Claude and Gemini, and what is still unconfirmed.
+- Know what the official pages say about learning modes for Claude, Gemini, and ChatGPT, and what is still unconfirmed.
 
 This tutorial is about **learning a new subject**. For how to ask well, see [Asking Well: The Basics Worth Remembering](/basics/03-asking-well/). For checking answers, see [Can You Trust AI Answers? How to Fact-Check](/basics/04-fact-checking/). For turning books and long texts into notes, see [Summarize Books and Long Reads into Study Notes](/chat/43-reading-notes/). For language study specifically, see [Studying English and Other Foreign Languages with AI](/chat/31-language-learning/).
 
@@ -59,18 +63,18 @@ This tutorial is about **learning a new subject**. For how to ask well, see [Ask
 | **Retrieval practice** | Trying to recall something from memory (quiz, flashcard) before looking at the answer. |
 | **Verify** | Checking an explanation against a textbook, official source, or teacher before you rely on it. |
 
-### Learning modes: the scope we confirmed (as of 2026-11-02)
+### Learning modes: the scope we confirmed (as of 2026-12-14)
 
 | Item | Claude | Gemini | ChatGPT |
 | --- | --- | --- | --- |
-| Named feature | "Learning mode" in Claude for Education (Anthropic announcement, 2025-04-02) | "Guided Learning" in Gemini Apps | Not confirmed |
-| What the page says it does | Guides reasoning rather than giving answers: asks questions like "How would you approach this problem?", uses Socratic questioning, emphasizes core concepts, offers templates such as study guides and outlines. The announcement says it works within Projects | Gemini Apps can act as a tutor with guided learning, visual aids, and educational resources | Not confirmed |
-| How to start | Not confirmed for personal accounts. The announcement describes it inside Claude for Education | On a computer at gemini.google.com: click Add Files, then More tools, then Guided Learning; type a question or prompt about your topic; optionally upload files or an image | Not confirmed |
-| Sign-in and rollout | Not confirmed | You must be signed in. The page says features are being released gradually in the mobile app; if you do not see them, try again later or use gemini.google.com | Not confirmed |
-| Extras | Claude's education page says its learning mode "works like a good tutor" that asks questions to help you find answers yourself | Ask for images or diagrams; Gemini may include YouTube videos when Gemini Apps Activity is on; ask for practice questions with feedback and hints; type @OpenStax to use OpenStax textbooks. The OpenStax and practice features are, for now, English and US only, and not for users under 18 or on work or school accounts | Not confirmed |
+| Named feature | "Learning mode" in Claude for Education (Anthropic announcement, 2025-04-02) | "Guided Learning" in Gemini Apps | "Study mode" in ChatGPT |
+| What the page says it does | Guides reasoning rather than giving answers: asks questions like "How would you approach this problem?", uses Socratic questioning, emphasizes core concepts, offers templates such as study guides and outlines. The announcement says it works within Projects | Gemini Apps can act as a tutor with guided learning, visual aids, and educational resources | Instead of only giving a final answer, it can ask questions, guide your thinking step by step, and check your understanding; it can reference course materials, images, or PDFs you upload |
+| How to start | Not confirmed for personal accounts. The announcement describes it inside Claude for Education | On a computer at gemini.google.com: click Add Files, then More tools, then Guided Learning; type a question or prompt about your topic; optionally upload files or an image | In a regular chat or a Temporary Chat (select Chat if you see Chat and Work), type @study at the start of your message, or on the web select + and search for Study. On the web you can also go to chatgpt.com/studymode. To turn it off, remove Study from the message box |
+| Sign-in and rollout | Not confirmed | You must be signed in. The page says features are being released gradually in the mobile app; if you do not see them, try again later or use gemini.google.com | Available across ChatGPT plans on the web, iOS, and Android. Not available in Work, custom GPTs, or projects. In some Edu and K-12 workspaces, an admin can require it |
+| Extras | Claude's education page says its learning mode "works like a good tutor" that asks questions to help you find answers yourself | Ask for images or diagrams; Gemini may include YouTube videos when Gemini Apps Activity is on. A separate help page describes creating quizzes, flashcards, practice tests, and study guides at gemini.google.com. (The OpenStax note we cited earlier was not on the learning page on 2026-12-14.) | It can quiz you one question at a time and give feedback. The page says to follow your school's or organization's AI-use policies for graded work |
 
 <Aside type="note" title="What we couldn't confirm">
-We could not open ChatGPT's official study-mode pages with plain curl (they returned a block page), so we make no claim about a ChatGPT study mode, its name, or its plans. We also did not find an official help page that says how to switch on Claude's learning mode in a personal Claude account, or which plans include it. We did not test how well any learning mode teaches. Check each service's current help page before relying on a feature name.
+ChatGPT's study-mode help page opened on 2026-12-14, so the ChatGPT column now follows it; we did not try study mode ourselves. We also did not find an official help page that says how to switch on Claude's learning mode in a personal Claude account, or which plans include it. We did not test how well any learning mode teaches. Check each service's current help page before relying on a feature name.
 </Aside>
 
 <Aside type="caution" title="Wrong explanations and your own rules">
@@ -127,7 +131,7 @@ An AI tutor can state wrong facts with confidence, mix up steps in math, or inve
    Quiz me on what we covered so far: 8 questions, mixed multiple choice and short answer, one at a time. Don't show the answer until I reply. After the quiz, list the topics I missed and make 5 flashcards (question on one side, answer on the other) for them. Tomorrow I will ask you to quiz me again on the missed topics only.
    </PromptBox>
 
-   Gemini's help page also describes asking for practice questions with feedback and hints. Spaced repetition, meaning quizzing yourself again after a day or a week, is something you can ask for in any service.
+   Gemini's help pages also describe creating quizzes, flashcards, and practice tests, and ChatGPT's study mode can quiz you one question at a time. Spaced repetition, meaning quizzing yourself again after a day or a week, is something you can ask for in any service.
 
 6. **Verify and mark what to double-check**
 
@@ -148,7 +152,7 @@ An AI tutor can state wrong facts with confidence, mix up steps in math, or inve
 | To test your understanding | Explain-back prompt |
 | To remember it later | Quiz prompt with flashcards for the topics you missed |
 | To lower the risk of wrong facts | Verify prompt, then check a textbook or official source |
-| A built-in learning mode | Gemini: Add Files, More tools, Guided Learning (web). Claude: Learning mode is described for Claude for Education; ChatGPT: not confirmed |
+| A built-in learning mode | Gemini: Add Files, More tools, Guided Learning (web). Claude: Learning mode is described for Claude for Education. ChatGPT: type @study or choose Study (not in Work or projects) |
 
 ## Common sticking points
 
