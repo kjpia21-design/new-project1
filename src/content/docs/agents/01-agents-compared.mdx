@@ -1,16 +1,16 @@
 ---
 title: "Personal AI Agents at a Glance: Muse, Grok Bot, Dots, Gemini, and Claude"
-description: "Learn how personal AI agents differ from chat AI, and compare Meta Muse, Grok Bot, ChatGPT Dots, Google Gemini Tasks, and Claude from the perspective of users in Korea"
-seoTitle: "AI Agents Compared: Muse, Grok, Gemini, Claude"
+description: "Learn how personal AI agents differ from chat AI, and compare Meta Muse, Grok Bot, ChatGPT Dots, Google Gemini Tasks, and Claude Duet from the perspective of users in Korea, including availability, Korean support, payments and approvals"
+seoTitle: "AI Agents Compared: Muse, Grok, Dots, Gemini, Claude Duet"
 sidebar:
   label: "1. At a glance"
 level: beginner
 category: agents
-tools: ["Meta Muse", "Grok Bot", "ChatGPT Dots", "Gemini Tasks", "Claude"]
+tools: ["Meta Muse", "Grok Bot", "ChatGPT Dots", "Gemini Tasks", "Claude Duet", "Claude"]
 duration: "20 min"
 prerequisites:
   - "Have used an AI chat tool (ChatGPT, Claude, etc.) at least once"
-lastVerified: 2026-12-11
+lastVerified: 2026-12-14
 sources:
   - title: "Cursor is now Grok Build (Grok News, 2026-11-30)"
     url: "https://grok.com/news/cursor-is-now-grok-build"
@@ -80,6 +80,18 @@ sources:
     url: "https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork"
   - title: "Use connectors to extend Claude's capabilities"
     url: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+  - title: "Claude Duet is out of research preview (Claude changelog, 2026-12-10)"
+    url: "https://claude.com/changelog/claude-duet-out-of-research-preview"
+  - title: "Get started with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+  - title: "Claude Duet (product page)"
+    url: "https://claude.com/product/claude-duet"
+  - title: "Claude Duet safety, privacy, and security (Claude blog, updated 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security"
+  - title: "Install and use Claude Duet for Mac (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/18942477-install-and-use-claude-duet-for-mac"
+  - title: "How to use Link by Stripe with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17666484-how-to-use-link-by-stripe-with-claude-duet"
 status: published
 ---
 
@@ -89,7 +101,9 @@ import Checklist from '../../../components/Checklist.astro';
 
 <Summary>
 - A **personal AI agent** doesn't stop at answering questions. Give it a goal and it **makes a plan, does the work directly in your services, and keeps working even after you close the app**.
-- For users in Korea, **Claude**, **Gemini Tasks** and, since 2026-12-10, **Muse** are the ones with clear official availability right now. Korea is on Anthropic's list of supported countries, and Google says tasks are free for users 18+ wherever Gemini Apps are supported except the EEA, Nigeria, Switzerland and the UK (as of 2026-12-07).
+- **Claude Duet** is Anthropic's personal agent. It left research preview on **2026-12-10** with no waitlist, is included in **Pro, Max, Ultra and Team** plans, and runs on iPhone, Android, Mac and the web (claude.ai/duet). It **checks your connected apps every few hours**, sends a **morning brief**, and is designed to **ask before important actions** such as sending an email or paying. **South Korea is on its official list of supported countries**; plans billed in the EEA, the UK or Switzerland can't use it yet (as of 2026-12-14). See [C34. Claude Duet](/claude/c34-claude-duet/).
+- For users in Korea, **Claude Duet**, **Gemini Tasks** and, since 2026-12-10, **Muse** are the ones with clear official availability right now. Google says tasks are free for users 18+ wherever Gemini Apps are supported except the EEA, Nigeria, Switzerland and the UK (as of 2026-12-07).
+- **Duet's purchases (Link by Stripe and Shop Pay)** and its **Mac Calendar and Reminders** features are for **Pro, Max and Ultra in the US only**, so in Korea you get Duet without its payment features. Its background work counts toward your plan's **weekly** limit.
 - **Muse** launched in Korea on 2026-12-10 for users 18 and older (iOS, Android, muse.ai), per Meta's Korean newsroom. It was already offered in the US, Canada, Japan, Singapore, Australia, the UK, and the EU (as of 2026-12-14). Korean language support isn't stated officially.
 - **Grok Bot** is listed on the Korean App Store and Google Play. But pricing is tied to subscriptions like Grok Build (formerly Cursor, renamed 2026-11-30) or SuperGrok, so you need to check for yourself whether you can sign up in Korea.
 - **Dots** is a feature of ChatGPT Pro (from $100/month) and OpenAI's 2026-12-02 release note says it is now available to Plus (18+, supported regions; as of 2026-12-11), and Business Standard members can create one personal dot (see [OpenAI Dots](/agents/04-openai-dots/)). South Korea is on OpenAI's list of supported countries, but the rollout is gradual, so it varies by account.
@@ -100,7 +114,8 @@ import Checklist from '../../../components/Checklist.astro';
 ## What you'll be able to do after this tutorial
 
 - Explain in one sentence how a personal AI agent differs from a chat AI.
-- Compare Muse, Grok Bot, Dots, Gemini Tasks, and Claude from the point of view of a user in Korea.
+- Compare Muse, Grok Bot, Dots, Gemini Tasks, and Claude Duet from the point of view of a user in Korea.
+- Tell Claude Duet apart from Claude's other agent features (Cowork, Claude in Chrome, computer use, routines).
 - Use the "Which one is right for me" guide to decide which product to start with now and which to wait for.
 
 ## Concepts to know first
@@ -127,6 +142,7 @@ The last row is the important one. The more convenient an agent is, the more **p
 | **Connector / plugin** | A connection that lets the agent access services like email, calendar, and collaboration tools. |
 | **Computer use** | Operating sites or apps that have no connection tool, by clicking and typing on the screen like a person. |
 | **Approval** | A step where the agent asks a person "Is it okay to do this?" before a sensitive action. |
+| **Proactive** | The agent checks your apps on its own and comes to you first, without waiting for a request. Claude Duet's check-ins and morning brief work this way. |
 
 ### How to read the confidence labels
 
@@ -139,42 +155,44 @@ Every cell in these tables ends with a confidence label.
 | **[Unconfirmed]** | We couldn't confirm this in official sources. It doesn't mean "it doesn't exist." |
 
 <Aside type="note" title="The as-of date matters">
-This table was rechecked against official pages on 2026-12-06. Official pages say that Grok Bot launched in beta, Dots is rolling out gradually, and Muse is rolling out region by region. The Gemini Tasks column is as of 2026-11-23; Google calls the feature experimental. When news comes out, check the latest in the source links of each product's guide.
+The Claude Duet column was checked against Anthropic's official pages on 2026-12-14. The other columns were rechecked on 2026-12-06 (Gemini Tasks as of 2026-11-23, with later updates noted in the cells). Official pages say that Grok Bot launched in beta, Dots is rolling out gradually, Muse is rolling out region by region, and Google calls Gemini Tasks experimental. When news comes out, check the latest in the source links of each product's guide.
 </Aside>
 
 ## Side-by-side comparison
 
+The last column is **Claude Duet**, Anthropic's personal agent app. Claude's other agent features, such as Cowork, Claude in Chrome, computer use and routines, are mentioned in the same cells where they matter; for a full side-by-side of those, see [Claude's Agent Features at a Glance](/agents/13-claude-agent-lineup/).
+
 ### Basics
 
-| Item | Meta Muse | Grok Bot | ChatGPT Dots | Gemini Tasks | Claude |
+| Item | Meta Muse | Grok Bot | ChatGPT Dots | Gemini Tasks | Claude Duet |
 | --- | --- | --- | --- | --- | --- |
 | Made by | Meta [Official] | xAI (operated and billed through a Grok Build account, formerly Cursor) [Official] | OpenAI [Official] | Google [Official] | Anthropic [Official] |
-| Launch | 2026-09-08, US rollout [Official] | 2026-08-11 beta [Official] | Announced at DevDay 2026-09-29 (per press), official docs say "gradual rollout" with no date, and the enterprise admin guide calls the current period a "preview" (as of 2026-12-06) [Partial] | No launch date on the help pages we read. Google calls it "experimental" and describes availability "for now" (as of 2026-11-23) [Official] | Varies by feature (Cowork, routines, computer use, etc.). Computer use is in beta and routines are a research preview. The help page doesn't label Claude in Chrome as beta; its Cowork-based side panel is rolling out in stages (as of 2026-11-16) [Official] |
-| Platforms | iOS, Android, web, Mac app, chat in WhatsApp. AI glasses planned [Official] | macOS, Windows, and Linux desktop, iOS 18+, Android 9+ (as of 2026-12-06) [Official] | ChatGPT mobile app, desktop app, desktop browser. Not on mobile web. Also chat via Slack and Teams [Official] | Gemini web app, Gemini mobile app, and the Gemini app on Mac. Chrome auto browse (local browser) is desktop only [Official] | Web, desktop (macOS, Windows; Linux in beta, as of 2026-11-16), iOS and Android apps. Cowork and computer use are centered on the desktop app [Official] |
-| Price | Free with usage limits. Paid Power $20/month, Maximum $100/month (US dollars, may vary by region and account; checked in the Meta Help Center text) [Official] | No separate subscription. Included in Premium, Super, and Ultra of The X Subscription (not Plus; as of 2026-12-06), or included in existing Cursor Pro, Pro+, Ultra, and Teams, or by linking SuperGrok or X Premium+. The X Subscription is Premium $30/month, Super $100/month, Ultra $200/month (as of 2026-12-06). Legacy Cursor Pro $20/month, Pro+ $60/month, Ultra $200/month, Teams $40/user/month (Premium seat $120). In-app purchases on the Korean App Store show Pro ₩44,000, Pro+ ₩129,000, Ultra ₩449,000 (KRW). SuperGrok and X Premium+ prices are [Unconfirmed] because the x.ai pricing page was blocked [Official] | No separate charge. Included in ChatGPT Pro ($100, $200, $500/month; the Korean App Store shows ₩159,000, ₩299,000, ₩790,000 in KRW), Business Premium, and Enterprise; rolling out gradually to Plus. Not on Free or Go (as of 2026-12-06) [Official] | No separate charge. Free for users 18+ wherever Gemini Apps are supported, except the EEA, Nigeria, Switzerland and the UK (as of 2026-12-07; the earlier six-country list was removed). Paid plans raise limits, such as 50 active scheduled tasks on Pro and Ultra versus 10 on Plus and free. US page: Plus $4.99, Pro $19.99/month (USD). Korean-won prices [Unconfirmed] [Official] | Free has no Cowork or Code. Pro $20/month ($17/month billed annually), Max $100/month, Ultra $200/month. Computer use is Pro, Max, and Ultra only (as of 2026-11-16) [Official] |
+| Launch | 2026-09-08, US rollout [Official] | 2026-08-11 beta [Official] | Announced at DevDay 2026-09-29 (per press), official docs say "gradual rollout" with no date, and the enterprise admin guide calls the current period a "preview" (as of 2026-12-06) [Partial] | No launch date on the help pages we read. Google calls it "experimental" and describes availability "for now" (as of 2026-11-23) [Official] | Out of research preview on 2026-12-10, with no waitlist. On Team plans it turns on by default on 2026-12-17 unless an owner chooses "Keep disabled." (Claude's other agent features vary: computer use is in beta and routines are a research preview.) [Official] |
+| Platforms | iOS, Android, web, Mac app, chat in WhatsApp. AI glasses planned [Official] | macOS, Windows, and Linux desktop, iOS 18+, Android 9+ (as of 2026-12-06) [Official] | ChatGPT mobile app, desktop app, desktop browser. Not on mobile web. Also chat via Slack and Teams [Official] | Gemini web app, Gemini mobile app, and the Gemini app on Mac. Chrome auto browse (local browser) is desktop only [Official] | A separate app: iPhone, Android, Mac (Apple silicon, macOS 26.5 or later) and the web at claude.ai/duet. No Windows app is mentioned; on Windows or older Macs, use the web. (Cowork and computer use live in the Claude desktop app.) [Official] |
+| Price | Free with usage limits. Paid Power $20/month, Maximum $100/month (US dollars, may vary by region and account; checked in the Meta Help Center text) [Official] | No separate subscription. Included in Premium, Super, and Ultra of The X Subscription (not Plus; as of 2026-12-06), or included in existing Cursor Pro, Pro+, Ultra, and Teams, or by linking SuperGrok or X Premium+. The X Subscription is Premium $30/month, Super $100/month, Ultra $200/month (as of 2026-12-06). Legacy Cursor Pro $20/month, Pro+ $60/month, Ultra $200/month, Teams $40/user/month (Premium seat $120). In-app purchases on the Korean App Store show Pro ₩44,000, Pro+ ₩129,000, Ultra ₩449,000 (KRW). SuperGrok and X Premium+ prices are [Unconfirmed] because the x.ai pricing page was blocked [Official] | No separate charge. Included in ChatGPT Pro ($100, $200, $500/month; the Korean App Store shows ₩159,000, ₩299,000, ₩790,000 in KRW), Business Premium, and Enterprise; rolling out gradually to Plus. Not on Free or Go (as of 2026-12-06) [Official] | No separate charge. Free for users 18+ wherever Gemini Apps are supported, except the EEA, Nigeria, Switzerland and the UK (as of 2026-12-07; the earlier six-country list was removed). Paid plans raise limits, such as 50 active scheduled tasks on Pro and Ultra versus 10 on Plus and free. US page: Plus $4.99, Pro $19.99/month (USD). Korean-won prices [Unconfirmed] [Official] | No separate charge. Included in Pro ($20/month, $17/month billed annually), Max ($100/month), Ultra ($200/month) and Team. Not on Free; Enterprise can request a private beta. It shares your plan's usage limits, and background work (morning brief, check-ins) counts toward the **weekly** limit, not the five-hour limit (as of 2026-12-14) [Official] |
 
 ### The two rows that matter most for users in Korea
 
-| Item | Meta Muse | Grok Bot | ChatGPT Dots | Gemini Tasks | Claude |
+| Item | Meta Muse | Grok Bot | ChatGPT Dots | Gemini Tasks | Claude Duet |
 | --- | --- | --- | --- | --- | --- |
-| **Available in Korea** | **Yes, since 2026-12-10.** Meta's Korean newsroom announced the Korea launch for users 18+ on iOS, Android, and muse.ai, with basic features free and paid plans available (as of 2026-12-14). Won prices aren't given [Official] | **The app is.** It's listed on the Korean App Store and Google Play. In-app purchases for Cursor Pro, Pro+, and Ultra show in KRW on the Korean App Store. Whether SuperGrok and X Premium+ subscriptions work in Korea is [Unconfirmed]. The @bot tag is excluded in some regions, but Korea isn't on the exclusion list [Official] | **Yes, gradually.** The docs offer Pro in supported ChatGPT regions (now including the EEA, UK, and Switzerland), and South Korea is on OpenAI's supported-countries list (as of 2026-12-06). Since the rollout is gradual, it varies by account [Official] | **Yes.** Google's help and product pages say tasks are free wherever Gemini Apps are supported except the EEA, Nigeria, Switzerland and the UK, so Korea is covered (as of 2026-12-07). Needs a personal account, age 18+, and History on [Official] | **Yes.** South Korea is on Anthropic's list of supported countries and regions. Regional limits on individual features such as Cowork are [Unconfirmed] [Official] |
-| **Korean language** | Meta's Korean launch posts are in Korean but don't name supported languages, so how well Muse handles Korean is [Unconfirmed] | The app UI supports Korean (included in App Store languages). No official statement on the quality of the Bot working in Korean [Official] / quality [Unconfirmed] | The ChatGPT app supports Korean (Korean App Store). Dots' own Korean support (chat and voice) couldn't be confirmed officially [Unconfirmed] | Google publishes Korean help and intro pages that call it "Gemini의 태스크." How well tasks handle Korean instructions, and the supported-languages page, couldn't be confirmed (page blocked) [Partial] | Korean is included in the official multilingual performance table. We didn't separately check how much of the app's UI is available in Korean for this comparison [Partial] |
+| **Available in Korea** | **Yes, since 2026-12-10.** Meta's Korean newsroom announced the Korea launch for users 18+ on iOS, Android, and muse.ai, with basic features free and paid plans available (as of 2026-12-14). Won prices aren't given [Official] | **The app is.** It's listed on the Korean App Store and Google Play. In-app purchases for Cursor Pro, Pro+, and Ultra show in KRW on the Korean App Store. Whether SuperGrok and X Premium+ subscriptions work in Korea is [Unconfirmed]. The @bot tag is excluded in some regions, but Korea isn't on the exclusion list [Official] | **Yes, gradually.** The docs offer Pro in supported ChatGPT regions (now including the EEA, UK, and Switzerland), and South Korea is on OpenAI's supported-countries list (as of 2026-12-06). Since the rollout is gradual, it varies by account [Official] | **Yes.** Google's help and product pages say tasks are free wherever Gemini Apps are supported except the EEA, Nigeria, Switzerland and the UK, so Korea is covered (as of 2026-12-07). Needs a personal account, age 18+, and History on [Official] | **Yes, without payments.** "South Korea" is on the help center's list of 153 countries, which is decided by the country your paid plan is billed in. Not available for plans billed in the EEA, the UK or Switzerland. Purchases with Link or Shop Pay and the Mac app's Calendar and Reminders are **US only**, so they aren't available in Korea per the official pages (as of 2026-12-14) [Official] |
+| **Korean language** | Meta's Korean launch posts are in Korean but don't name supported languages, so how well Muse handles Korean is [Unconfirmed] | The app UI supports Korean (included in App Store languages). No official statement on the quality of the Bot working in Korean [Official] / quality [Unconfirmed] | The ChatGPT app supports Korean (Korean App Store). Dots' own Korean support (chat and voice) couldn't be confirmed officially [Unconfirmed] | Google publishes Korean help and intro pages that call it "Gemini의 태스크." How well tasks handle Korean instructions, and the supported-languages page, couldn't be confirmed (page blocked) [Partial] | The Duet help center, product page and changelog don't list supported languages, so Duet's Korean support and app UI language are [Unconfirmed]. Claude's models list Korean in the official multilingual performance table [Partial] |
 
-<Aside type="caution" title="Sign up for Muse through official channels only">
-The Muse terms say you can't use the service where it's not permitted under applicable law, and they explicitly give Meta the right to suspend or terminate accounts. Since Muse is now offered in Korea (from 2026-12-10), use the official app stores or muse.ai rather than a VPN or a foreign store account.
+<Aside type="caution" title="Sign up through official channels only">
+The Muse terms say you can't use the service where it's not permitted under applicable law, and they explicitly give Meta the right to suspend or terminate accounts. Since Muse is now offered in Korea (from 2026-12-10), use the official app stores or muse.ai rather than a VPN or a foreign store account. The same goes for Claude Duet: availability follows the country your plan is billed in, and its US-only payment features aren't something to work around.
 </Aside>
 
 ### Agent capabilities
 
-| Item | Meta Muse | Grok Bot | ChatGPT Dots | Gemini Tasks | Claude |
+| Item | Meta Muse | Grok Bot | ChatGPT Dots | Gemini Tasks | Claude Duet |
 | --- | --- | --- | --- | --- | --- |
-| Always-on | Yes. Works from a cloud VM on schedules and events even with the app closed [Official] | Yes. Runs on a persistent cloud computer even with the app closed, and runs routines [Official] | Yes. Keeps running in the cloud and wakes itself up to continue working [Official] | **Partially.** The remote browser keeps working if you close your device, but the local Chrome browser needs your device and Chrome awake, and schedules don't run while your device or task mode is off [Official] | **Partially.** Cloud sessions and routines run even when your computer is off, but they center on GitHub repository work. Computer use requires your computer to be awake with the desktop app open [Official] |
-| Service integrations | Email, calendar, Instagram, Shopify, Slack, Notion, GitHub, and more, plus custom connectors [Official] | Marketplace plugins, plus direct control of sites without connectors via computer use [Official] | Plugins such as Gmail, Google Drive, and GitHub, plus Slack, Teams, and your own computers (optional; each thread uses one computer at a time, as of 2026-11-16) [Official] | Gmail, Calendar, Drive, Docs, Sheets, Slides, Photos, YouTube, Maps and more, 50+ third-party apps (such as OpenTable, Instacart), and custom apps. Off by default [Official] | Connectors (Gmail, Calendar, Drive, Notion, custom MCP, etc.), Claude in Chrome, and computer use [Official] |
-| Payments | Yes. Stripe Link one-time cards (eligible purchase protection), with human approval before purchases [Official] | Yes. A card saved in the Bot's Vault fills in at checkout without a separate approval each time (as of 2026-11-16); steps like bank card verification are handed to you. No spending cap found in the docs [Official] | Couldn't find payment or purchase features in official docs (we're not saying they don't exist) [Unconfirmed] | It can shop and book on websites, but purchases and financial transactions need your confirmation each time. We found no separate payment feature [Official] | No purchase feature. Claude in Chrome doesn't make purchases, create accounts, or handle card details, regardless of permissions [Official] |
-| Approvals | Human approval for sensitive actions like sending email and purchases. Activity log provided [Official] | Approval cards (Allow once, Always allow, Deny) and Auto Review [Official] | Four levels of user rules (run without asking through hand it to me) and automatic review [Official] | Always asks before sending, deleting, purchases, form submission, and sign-in; asks before sharing sensitive info; asks before browsing; "take control" for passwords and payment details [Official] | Connectors ask for approval before sending or deleting. Chrome has Manual, Auto, and Skip modes. Routines run autonomously without approval [Official] |
+| Always-on | Yes. Works from a cloud VM on schedules and events even with the app closed [Official] | Yes. Runs on a persistent cloud computer even with the app closed, and runs routines [Official] | Yes. Keeps running in the cloud and wakes itself up to continue working [Official] | **Partially.** The remote browser keeps working if you close your device, but the local Chrome browser needs your device and Chrome awake, and schedules don't run while your device or task mode is off [Official] | **Yes.** Works on its own computer and browser in the cloud, so it keeps going after you close the app. It checks connected apps every few hours, sends a morning brief, and runs routines you schedule. Checks happen at set intervals, so it can miss something urgent in between. (Claude's computer use, by contrast, needs your computer awake with the desktop app open.) [Official] |
+| Service integrations | Email, calendar, Instagram, Shopify, Slack, Notion, GitHub, and more, plus custom connectors [Official] | Marketplace plugins, plus direct control of sites without connectors via computer use [Official] | Plugins such as Gmail, Google Drive, and GitHub, plus Slack, Teams, and your own computers (optional; each thread uses one computer at a time, as of 2026-11-16) [Official] | Gmail, Calendar, Drive, Docs, Sheets, Slides, Photos, YouTube, Maps and more, 50+ third-party apps (such as OpenTable, Instacart), and custom apps. Off by default [Official] | Connectors you set up in Claude carry over (the help center names Gmail, Google Calendar, Google Drive, Slack, QuickBooks, HubSpot, Docusign and Calendly; Slack has limited features). The product page says it works with 15,000+ tools. A cloud browser handles sites with no connector. It can also work with your projects, Claude Code sessions and Cowork tasks, and the Mac app can use apps and folders you allow (beta, off by default) [Official] |
+| Payments | Yes. Stripe Link one-time cards (eligible purchase protection), with human approval before purchases [Official] | Yes. A card saved in the Bot's Vault fills in at checkout without a separate approval each time (as of 2026-11-16); steps like bank card verification are handed to you. No spending cap found in the docs [Official] | Couldn't find payment or purchase features in official docs (we're not saying they don't exist) [Unconfirmed] | It can shop and book on websites, but purchases and financial transactions need your confirmation each time. We found no separate payment feature [Official] | **US only.** Link by Stripe or Shop Pay, on Pro, Max and Ultra in the US with a US payment method. It can't pay until you approve in the Link app or Shop Pay, and each purchase uses a one-time card up to the approved amount. Not offered in Korea per the official pages. (Claude in Chrome itself doesn't make purchases.) See [C38](/claude/c38-duet-purchases/) [Official] |
+| Approvals | Human approval for sensitive actions like sending email and purchases. Activity log provided [Official] | Approval cards (Allow once, Always allow, Deny) and Auto Review [Official] | Four levels of user rules (run without asking through hand it to me) and automatic review [Official] | Always asks before sending, deleting, purchases, form submission, and sign-in; asks before sharing sensitive info; asks before browsing; "take control" for passwords and payment details [Official] | An approval card with its recommendation ("Allow once") showing the action, destination and content, including every recipient. You can set standing rules (Settings > Rules). Paying or sending money, deleting an order and creating an account always need approval; trading securities, moving money between accounts and accessing someone else's account are off-limits even with approval. Routines you schedule won't always ask first (an auto mode check reviews important actions), and it may make small changes such as saving a draft without asking. See [C35](/claude/c35-duet-approvals-safety/) [Official] |
 
-<Aside type="tip" title="Claude is deliberately conservative in some ways">
-Unlike Muse or Dots, Claude isn't heading toward letting you hand off purchases. It uses the safest tool first, in the order connector, then browser, then screen control, and it doesn't make purchases or create accounts. It's less convenient, but you can use it in Korea today and it's easier to keep the permission scope narrow.
+<Aside type="tip" title="How Claude Duet differs in practice">
+Duet is closest to Dots and Muse in shape: one agent that works in the cloud and comes to you first. Where it differs is in what it asks about. Paying, deleting an order and creating an account can never be put on "don't ask me again," and some actions stay off-limits even if you approve. In Korea, Duet's payment features aren't offered, so you start with reading, drafting and organizing, which is also the safest way to begin with any agent.
 </Aside>
 
 ## One line per product
@@ -183,7 +201,8 @@ Unlike Muse or Dots, Claude isn't heading toward letting you hand off purchases.
 - **Grok Bot**: "AI teammates" you hand work to by message, as several named Bots. All Bots share one cloud computer, and your account and billing are tied to Grok Build (formerly Cursor). See [Getting Started with Grok Bot](/agents/03-grok-bot/).
 - **ChatGPT Dots**: An always-on agent inside ChatGPT. Give it a responsibility and it tracks progress on its own and contacts you first when needed. See [Getting Started with ChatGPT Dots](/agents/04-openai-dots/).
 - **Gemini Tasks**: Google's agent inside the Gemini app. You switch from chat to Task, hand over a goal, and it uses your connected Google apps, a Chrome or cloud browser, and a remote computer, and asks for confirmation before sensitive actions. Korea is covered by Google's free availability (everywhere Gemini Apps are supported except the EEA, Nigeria, Switzerland and the UK, as of 2026-12-07). See [Getting Started with Gemini Tasks](/agents/14-gemini-agent/).
-- **Claude**: Less a single "agent product" like the ones above and more a **bundle of features**. You pick what you need: Cowork for multi-step tasks, the Chrome extension for browser control, computer use for screen control, and routines for automatic cloud runs. They're covered in [C3. Getting started](/claude/c03-getting-started/), [C7. Connectors](/claude/c07-connectors/), [C11. Chrome and computer use](/claude/c11-chrome-computer-use/), and [C13. Cloud sessions and routines](/claude/c13-cloud-sessions/). For a side-by-side look at Claude's agent features, see [Claude's Agent Features at a Glance](/agents/13-claude-agent-lineup/).
+- **Claude Duet**: Anthropic's proactive personal agent in its own app. It checks your connected apps every few hours, sends a morning brief, takes on tasks in its cloud browser, and asks before important actions. Included in Pro, Max, Ultra and Team, and available in Korea (payments are US only). Start with [C34. Claude Duet](/claude/c34-claude-duet/), then [C35. Duet approvals and safety](/claude/c35-duet-approvals-safety/), [C36. Duet connections and coordination](/claude/c36-duet-connections/), [C37. Claude Duet for Mac](/claude/c37-duet-mac/), [C38. Claude Duet purchases](/claude/c38-duet-purchases/) and [C39. Duet playbook](/claude/c39-duet-playbook/).
+- **Claude's other agent features**: If you want to pick tools yourself rather than hand everything to one agent, Claude also has Cowork for multi-step desktop tasks, Claude in Chrome for browser control, computer use for screen control, and routines for automatic cloud runs. See [Claude's Agent Features at a Glance](/agents/13-claude-agent-lineup/), [C11. Chrome and computer use](/claude/c11-chrome-computer-use/), and [C13. Cloud sessions and routines](/claude/c13-cloud-sessions/).
 
 ## Which one is right for me
 
@@ -191,19 +210,21 @@ These are recommendations by situation for users in Korea. Every recommendation 
 
 | My situation | Recommendation | Why and what to watch for |
 | --- | --- | --- |
-| I want to start now, with certainty, in Korea | **Claude** | Korea is on the supported countries list. You can start by connecting email and calendar through connectors and getting approval for every write action. Many features need a paid plan (Pro $20/month). |
+| I want an agent that checks my email and calendar first and tells me what needs me, in Korea | **Claude Duet** | South Korea is on its supported-countries list, and it's included in Pro (from $20/month), Max, Ultra and Team. Connect one or two apps, read the morning brief for a week, then hand over a task. Korean-language support isn't stated officially, so test with a small task. See [C34](/claude/c34-claude-duet/) and [C39](/claude/c39-duet-playbook/). |
+| My company is on Claude Team | **Claude Duet (check with your owner)** | It turns on for Team organizations in supported countries on 2026-12-17 unless an owner chooses "Keep disabled." Owners should decide before then. See [C34](/claude/c34-claude-duet/). |
 | I want to automate code or GitHub repository work | **Claude (cloud sessions, routines)** | It keeps running even with your computer off. Routines run autonomously without approval, so keep the scope narrow. See [C13](/claude/c13-cloud-sessions/). |
-| I want to hand off browser tasks | **Claude in Chrome** | It doesn't make purchases or create accounts, and asks before sensitive input. See [C11](/claude/c11-chrome-computer-use/). |
+| I want to hand off browser tasks while I watch | **Claude in Chrome** | It doesn't make purchases or create accounts, and asks before sensitive input. See [C11](/claude/c11-chrome-computer-use/). |
 | I want "AI teammates" I can hand multiple jobs to by message | **Grok Bot** | The app is on the Korean stores. Before signing up, check whether you can pay for a Grok Build (formerly Cursor) or SuperGrok subscription from Korea. Usage is capped weekly, and overage may be billed pay-as-you-go. |
 | I want an agent inside Gemini and my Google apps, and I'm in Korea | **Gemini Tasks** | Free in Korea per Google's pages (personal account, 18+, History on; as of 2026-12-07). Korean-language quality isn't confirmed, so test with a small task. See [14](/agents/14-gemini-agent/). |
 | I'm already on ChatGPT Pro | **Dots** | It's included at no extra charge. Check whether it shows up in your ChatGPT app (gradual rollout). Plus is also eligible since 2026-12-02; Free and Go are not. |
-| I'm most curious about an agent that handles purchases and bookings | **Muse** | Available in Korea since 2026-12-10, with Korean partners such as 11st, Musinsa, and MyRealTrip. Korean-language quality isn't confirmed, and you're responsible for purchases you approve, so start with read-only tasks. See [2](/agents/02-meta-muse/). |
-| I'm nervous about connecting a payment method | **Claude, or start without payment features** | Start with read-focused tasks (summarizing, organizing). Grant payment and account permissions only after going through the checklist in [Part 5](/agents/05-agent-safety/). |
+| I'm most curious about an agent that handles purchases and bookings | **Muse** | Available in Korea since 2026-12-10, with Korean partners such as 11st, Musinsa, and MyRealTrip. Korean-language quality isn't confirmed, and you're responsible for purchases you approve, so start with read-only tasks. Claude Duet's purchase feature is US only. See [2](/agents/02-meta-muse/) and [15](/agents/15-agent-shopping/). |
+| I'm nervous about connecting a payment method | **Claude Duet, or start without payment features** | In Korea, Duet has no payment features to connect, and even in the US it asks every time before paying. Start with read-focused tasks (summarizing, organizing). Grant payment and account permissions only after going through the checklist in [Part 5](/agents/05-agent-safety/). |
 
 <Checklist items={[
   'I picked one task I want to hand off to an agent',
   'I wrote down the minimum permissions that task needs (read-only email, calendar only, etc.)',
   'I confirmed on the official page that sign-up and payment work in Korea',
+  'I checked how the agent counts against my plan limits (for Claude Duet, background work uses the weekly limit)',
   'I read the Part 5 safety checklist',
 ]} />
 
@@ -212,6 +233,21 @@ The amount of public information and the confidence level differ by product. A c
 </Aside>
 
 ## Common sticking points
+
+### I can't get into Claude Duet
+
+- **Cause**: The Free plan isn't included, plans billed in the EEA, the UK or Switzerland aren't supported yet, Enterprise needs the private beta, and on Team it has to be on for your organization (on by default from 2026-12-17 unless an owner keeps it off).
+- **Fix**: Check your plan and the country it's billed in. On Team, ask an owner to check Organization settings > Products > Claude Duet. See [C34](/claude/c34-claude-duet/).
+
+### My Claude weekly limit runs out faster after turning on Duet
+
+- **Cause**: Duet shares your plan's limits, and the morning brief and check-ins count toward the weekly limit even while you're away.
+- **Fix**: Turn off what you don't read, stop routines you no longer need, or pause all scheduled tasks in Duet settings. See [C39](/claude/c39-duet-playbook/) and [Agent costs and usage limits](/agents/09-agent-usage-limits/).
+
+### Duet won't offer to pay for something
+
+- **Cause**: Link and Shop Pay are only for Pro, Max and Ultra plans in the US with a US payment method.
+- **Fix**: In Korea, have Duet find options and draft a cart or list, then buy it yourself. Don't use a VPN or a foreign account to work around this. See [C38](/claude/c38-duet-purchases/).
 
 ### Dots doesn't show up in my app
 
@@ -232,14 +268,17 @@ The amount of public information and the confidence level differ by product. A c
 
 - **Read first, write later.** After a few days of read tasks like summarizing and organizing, consider permissions for sending email, deleting, and payments.
 - **One job per product.** Connecting several services all at once makes it hard to trace what happened.
-- **Look at what the price "includes."** Dots counts against ChatGPT Pro, Grok Bot against your Grok Build (formerly Cursor) or SuperGrok account, Gemini Tasks against your Gemini plan's usage limits, and Claude against the usage of plans like Pro and Max. The more you run agents, the faster your limit shrinks.
-- **Official docs are mostly in English.** We couldn't find Korean versions of the official docs for Dots or Grok Bot (Google publishes Korean pages for Gemini Tasks, and Meta published Korean launch posts for Muse on 2026-12-10). Even if you use a translator, check the original for important terms and permission screens.
+- **Look at what the price "includes."** Dots counts against ChatGPT Pro, Grok Bot against your Grok Build (formerly Cursor) or SuperGrok account, Gemini Tasks against your Gemini plan's usage limits, and Claude Duet against your Claude plan's limits, with background work counting toward the weekly limit. The more you run agents, the faster your limit shrinks.
+- **Keep standing rules narrow.** Whether it's Duet's rules, Dots' user rules or Grok Bot's "Always allow," start with one-time approvals and only turn repeat approvals into rules for one place and one kind of action.
+- **Official docs are mostly in English.** We couldn't find Korean versions of the official docs for Dots, Grok Bot or Claude Duet (Google publishes Korean pages for Gemini Tasks, and Meta published Korean launch posts for Muse on 2026-12-10). Even if you use a translator, check the original for important terms and permission screens.
 
 ## What to read next
 
 - [Using Personal AI Agents Safely](/agents/05-agent-safety/): a checklist before granting payment, email, and account permissions
+- [C34. Getting started with Claude Duet](/claude/c34-claude-duet/)
+- [C35. Duet approvals and safety](/claude/c35-duet-approvals-safety/)
 - [Getting to Know Meta Muse](/agents/02-meta-muse/)
 - [Getting Started with Grok Bot](/agents/03-grok-bot/)
 - [Getting Started with ChatGPT Dots](/agents/04-openai-dots/)
 - [Getting Started with Gemini Tasks](/agents/14-gemini-agent/)
-- [C3. Getting started with Claude](/claude/c03-getting-started/)
+- [Claude's Agent Features at a Glance](/agents/13-claude-agent-lineup/)

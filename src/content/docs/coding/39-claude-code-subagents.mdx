@@ -14,10 +14,12 @@ prerequisites:
   - "A practice project folder with a few Markdown or code files (a copy is best)"
   - "A first look at CLAUDE.md, hooks, and subagents in C14"
 requires: ["coding/06-claude-code-start", "claude/c14-claude-code-features"]
-lastVerified: 2026-12-07
+lastVerified: 2026-12-14
 sources:
   - title: "Create custom subagents"
     url: "https://code.claude.com/docs/en/sub-agents"
+  - title: "Claude Code changelog (2.1.340)"
+    url: "https://code.claude.com/docs/en/changelog"
 status: published
 ---
 
@@ -88,7 +90,7 @@ Claude Code ships built-in subagents it uses on its own, such as **Explore** (re
 
    Open a terminal in your practice folder and start `claude`. We'll save the subagents in the project's `.claude/agents/` folder so they can be committed and shared with a team. For a personal helper available everywhere, use `~/.claude/agents/` instead.
 
-   If the `.claude/agents/` folder doesn't exist yet, create it **before** you start the session, or restart Claude Code after adding the first file. The official docs explain that a running session doesn't detect a newly created `agents` directory. Once the folder exists, edits to files in it are picked up within a few seconds.
+   The official docs (checked 2026-12-14) say Claude Code watches `.claude/agents/` and `~/.claude/agents/`, so a file you add or edit is picked up within a few seconds with no restart. Earlier versions of the docs said a running session didn't detect a newly created `agents` directory, so if your new subagent doesn't show up, restart Claude Code once.
 
 2. **Write a read-only reviewer by hand**
 
@@ -224,7 +226,7 @@ Claude Code picks a subagent's model in this order: (1) the model Claude passes 
 | Item | Value (official docs) |
 | --- | --- |
 | Combined subagent descriptions | Warning at startup above 15,000 tokens (built-ins excluded); everything still loads |
-| Concurrent subagents | At least 20 by default (as of 2026-12-07); at the limit, another spawn fails with `Concurrent subagent limit reached` (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` changes it) |
+| Concurrent subagents | At least 20 by default (as of 2026-12-14); at the limit, another spawn fails with `Concurrent subagent limit reached` (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` changes it) |
 | Nesting | A subagent can spawn subagents up to three layers below the main conversation by default (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`; 1 turns nesting off) |
 | Default run mode | Subagents Claude spawns start in the **background** with a smaller built-in tool set |
 
@@ -232,8 +234,8 @@ Claude Code picks a subagent's model in this order: (1) the model Claude passes 
 
 ### Claude can't find my new subagent
 
-- **Cause**: you created `.claude/agents/` (or `~/.claude/agents/`) after the session started, or the file is skipped.
-- **Fix**: restart Claude Code, then check the frontmatter (step 6).
+- **Cause**: the file is skipped (for example, its frontmatter doesn't parse, or since v2.1.340 its frontmatter is over 64 KB), or it sits in a folder Claude Code doesn't watch. The docs (checked 2026-12-14) say Claude Code watches `.claude/agents/` and `~/.claude/agents/` and picks up new or edited files within a few seconds with no restart, except in folders added with `--add-dir` or `/add-dir` and in sessions started with `--disable-slash-commands`.
+- **Fix**: check the frontmatter (step 6). For an `--add-dir` folder, restart Claude Code.
 
 ### Claude never delegates automatically
 

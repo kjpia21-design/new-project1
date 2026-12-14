@@ -9,7 +9,7 @@ category: chat
 tools: ["Claude", "ChatGPT"]
 duration: "30 min"
 prerequisites: ["An account for the chat AI you plan to use", "A practice CSV or Excel file (made-up data recommended)"]
-lastVerified: 2026-12-07
+lastVerified: 2026-12-14
 sources:
   - title: "Create and edit files with Claude"
     url: "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
@@ -68,7 +68,7 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 According to Claude's official help pages, this feature is on by default for Free, Pro, Max, and Ultra. It's also on by default for Team and new Enterprise organizations, but an Owner can turn it off. On a personal account, look under Settings > Capabilities for "Code execution and file creation" (labeled "Create and edit files" in the updated layout, as of 2026-11-09). For Team and Enterprise, check Organization settings > Capabilities. The screens may change, so follow the on-screen guidance.
 
 <Aside type="note" title="Formats used for data analysis">
-The official help pages specifically name CSV and TSV as uploads for data analysis. To upload XLSX, code execution and file creation must be turned on. Files it can create include .xlsx, .pptx, .docx, PDF, and PNG charts, and uploads and downloads are both limited to 30MB per file.
+The official help pages specifically name CSV and TSV as uploads for data analysis. To upload XLSX, code execution and file creation must be turned on. Files it can create include .xlsx, .pptx, .docx, PDF, and PNG charts, and the file creation page limits uploads and downloads to 30MB per file. The general upload page lists a larger limit for chat uploads (500MB per file, up to 20 files per chat, as of 2026-12-14), so the two pages differ; if a large file fails in an analysis, split it or keep it under 30MB.
 </Aside>
 
 ## Step-by-step
@@ -151,7 +151,7 @@ The official help pages specifically name CSV and TSV as uploads for data analys
 | Where to turn it on (Team, Enterprise) | Organization settings > Capabilities |
 | Uploads for analysis | CSV, TSV (XLSX can be uploaded only when this feature is on) |
 | Files it creates | .xlsx, .pptx, .docx, PDF, PNG charts, Python scripts |
-| File size | 30MB per file for both upload and download |
+| File size | File creation page: 30MB per file for both upload and download. Upload page: 500MB per file for chat uploads (the two pages differ, as of 2026-12-14) |
 | Model training entry (pricing page, as of 2026-12-07) | Free, Pro, Max, Ultra: "Opt-out"; Team, Enterprise: "None by default" |
 | Gemini | Can create charts from uploaded spreadsheets; 10 files per prompt, 100MB per file (Gemini Help) |
 | ChatGPT (per OpenAI docs) | The docs say that picking Work in the Chat/Work switch lets you hand off file analysis, code execution, and creating documents, presentations, spreadsheets, and PDFs. For charts, you can request them with `@Visualize` (under Plugins), but it's rolling out in stages by account and platform, so you might not see it |

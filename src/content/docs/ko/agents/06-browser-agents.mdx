@@ -6,13 +6,13 @@ sidebar:
   label: "6. 브라우저 에이전트 비교"
 level: practical
 category: agents
-tools: ["Claude in Chrome", "ChatGPT", "Gemini"]
+tools: ["Claude in Chrome", "ChatGPT", "Gemini", "Claude Duet"]
 duration: "25분"
 prerequisites:
   - "개인 AI 에이전트가 무엇인지 알고 있기 (1편)"
   - "에이전트 안전 점검표 읽어 보기 (5편)"
 requires: ["agents/01-agents-compared", "agents/05-agent-safety"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
@@ -30,6 +30,10 @@ sources:
     url: "https://support.google.com/gemini/answer/16596215"
   - title: "Where you can use the Gemini web app"
     url: "https://support.google.com/gemini/answer/13575153"
+  - title: "Get started with Claude Duet (Claude 고객센터)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+  - title: "Claude Duet safety, privacy, and security (Claude 블로그, 2026-12-10 업데이트)"
+    url: "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security"
 status: published
 ---
 
@@ -41,7 +45,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 <Summary>
 - **브라우저 에이전트**는 웹페이지를 읽고, 클릭하고, 입력하고, 이동하며 일을 대신 해 주는 AI예요. 세 회사 모두 만들고 있지만 **이름과 구성이 서로 달라요.**
 - 큰 갈래는 둘이에요. **내 브라우저를 쓰는 방식**(로그인된 내 사이트를 그대로 쓰지만 위험도 같이 커져요)과 **클라우드의 별도 브라우저를 쓰는 방식**(내 로그인과 분리되지만, 로그인할 때 내가 직접 끼어들어야 해요).
-- 모두 2026-10-15 기준 공식 문서에서 직접 읽은 내용이에요. 제공 플랜과 지역은 **문서에 적힌 것만** 썼고, 품질 순위는 매기지 않아요. 확인하지 못한 칸은 그렇게 적었어요.
+- 모두 2026-10-15 기준 공식 문서에서 직접 읽은 내용이고, 2026-12-14에 다시 확인했어요(Claude in Chrome, ChatGPT Browser, Gemini 태스크). 제공 플랜과 지역은 **문서에 적힌 것만** 썼고, 품질 순위는 매기지 않아요. 확인하지 못한 칸은 그렇게 적었어요.
 - 공통 원칙은 같아요. **결제·메시지 발송·삭제는 내가 승인하고, 로그인과 비밀번호는 채팅에 쓰지 않고, 웹페이지 속 지시는 믿지 않아요.**
 </Summary>
 
@@ -86,7 +90,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 | 이럴 때 | 맞는 방식 |
 | --- | --- |
 | 내가 이미 로그인한 업무 사이트에서 일해야 해요 | 내 브라우저 방식 (Claude in Chrome, ChatGPT 확장, Gemini의 Chrome auto browse) |
-| 컴퓨터를 꺼도 돌아가야 해요 | 클라우드 브라우저 방식 (ChatGPT Work, Gemini 원격 브라우저) |
+| 컴퓨터를 꺼도 돌아가야 해요 | 클라우드 브라우저 방식 (ChatGPT Work, Gemini 원격 브라우저, Claude Duet의 클라우드 브라우저) |
 | 내 탭·쿠키·저장된 비밀번호를 건드리지 않았으면 해요 | 클라우드 브라우저 방식 또는 ChatGPT 내장 브라우저(별도 프로필) |
 
 ### 3. 첫 작업은 읽기 전용으로
@@ -108,13 +112,17 @@ import PromptBox from '../../../../components/PromptBox.astro';
 | 항목 | Claude in Chrome | ChatGPT | Gemini |
 | --- | --- | --- | --- |
 | **방식** | Chrome 확장. 내 브라우저에서 읽기·클릭·입력·이동·양식 작성. Cowork 기반 사이드 패널은 순차 제공 중이고, 도움말에 베타 표기는 없어요(2026-11-16 기준) | 데스크톱 앱의 **내장 브라우저**(내 일반 브라우저와 별도 프로필), **브라우저 확장**(내 브라우저 사용), **ChatGPT Work**(클라우드의 별도 브라우저) | <strong>작업(Tasks)</strong>이 내 데스크톱 **Chrome(auto browse)** 또는 클라우드 **원격 브라우저**를 사용 |
-| **제공 플랜** | 모든 유료 플랜 (Pro, Max, Ultra, Team, Enterprise). Cowork 시작 가이드(2026-10-31 기준)는 Chrome 사이드 패널을 모든 유료 플랜으로 안내해요 | Browser는 웹과 데스크톱 앱에서 제공(플랜 조건은 해당 페이지에 없음). Work의 사이트 로그인은 웹·모바일의 Plus와 Pro. 클라우드 브라우징은 Free와 Go를 뺀 유료 플랜 | Google AI Pro 또는 Ultra 구독, 개인 Google 계정(회사·학교 계정 불가), 만 18세 이상 |
+| **제공 플랜** | 모든 유료 플랜 (Pro, Max, Ultra, Team, Enterprise). Cowork 시작 가이드(2026-10-31 기준)는 Chrome 사이드 패널을 모든 유료 플랜으로 안내해요 | Browser는 웹과 데스크톱 앱에서 제공(플랜 조건은 해당 페이지에 없음). Work의 사이트 로그인은 웹·모바일의 Plus와 Pro. 클라우드 브라우징은 Free와 Go를 뺀 유료 플랜 | 현재 도움말은 필요한 요금제를 따로 적지 않아요. 개인 Google 계정(회사·학교 계정 불가), 만 18세 이상, 기록 켜짐이 필요하고, 상위 Google AI 요금제일수록 사용 한도가 높아요(2026-12-14 기준. 예전에는 Google AI Pro 또는 Ultra가 필요했어요) |
 | **지역** | Anthropic 제공 국가 목록에 South Korea가 있어요 | 클라우드 브라우징은 "유료 플랜에서 모든 지역"이라고 문서에 적혀 있어요. 확장·내장 브라우저의 지역 조건은 해당 문서에 없어요 | Gemini 앱이 지원되는 곳 중 EEA·나이지리아·스위스·영국은 제외. Gemini 웹앱 지원 국가 목록에 South Korea가 있어요 |
-| **기기** | Chrome 데스크톱. 모바일 불가. Claude Cowork·Claude Code에서도 연결 | 내장 브라우저: 웹·데스크톱 앱. 확장: 데스크톱 앱과 Chrome, Edge, Brave, Opera, Vivaldi. Work: 웹·모바일 | 작업: Gemini 모바일 앱, Mac 앱, 웹. Chrome auto browse는 데스크톱만 |
-| **승인 방식** | Manually approve, Automatically approve, Skip all approvals. 사이트별 Allow this action, Always allow, Decline | 새 사이트마다 묻는 것이 기본. 확장: Allow once, Allow for this site, Allow for all sites, Decline. Work: Always ask, Auto approve, Always allow | 장치에서 처음 쓸 때 Chrome이 연결 허락을 묻고, 이후 브라우징 작업마다 확인을 물어요 |
+| **기기** | Chrome 데스크톱. 모바일과 다른 Chromium 브라우저는 불가지만, 사이드 패널 세션은 Claude 모바일 앱에서 이어 갈 수 있어요(2026-12-14 기준). Claude Cowork·Claude Code에서도 연결 | 내장 브라우저: 웹·데스크톱 앱. 확장: 데스크톱 앱과 Chrome, Edge, Brave, Opera, Vivaldi. Work: 웹·모바일 | 작업: Gemini 모바일 앱, Mac 앱, 웹. Chrome auto browse는 데스크톱만 |
+| **승인 방식** | Manually approve, Automatically approve, Skip all approvals. 도움말에 따르면 사이드 패널 기본값은 Automatically approve라서(2026-12-14 기준), 처음 작업은 Manually approve로 바꿔 시작하세요. 사이트별 Allow this action, Always allow, Decline | 새 사이트마다 묻는 것이 기본. 확장: Allow once, Allow for this site, Allow for all sites, Decline. Work: Always ask, Auto approve, Always allow | 장치에서 처음 쓸 때 Chrome이 연결 허락을 묻고, 이후 브라우징 작업마다 확인을 물어요 |
 | **로그인** | 내 브라우저의 로그인 상태를 사용. 1Password 로그인 요청은 macOS 베타이고 Claude는 비밀번호를 볼 수 없어요 | Work는 로그인 화면에서 멈추고 보안 로그인 양식에 내가 입력. 모델은 아이디·비밀번호를 볼 수 없어요 | 로컬 브라우저는 내가 로그인한 사이트를 모두 쓸 수 있고, 허락하면 Password Manager 저장 정보로 로그인도 가능. 원격 브라우저는 로그인 단계에서 멈추고 내가 인수 |
 | **하지 않는/확인하는 일** | 권한과 상관없이 구매·계정 생성·카드·신분증 처리·영구 삭제를 하지 않아요 | 제출·구매·권한 변경·삭제 같은 민감한 행동 전에 확인을 요청해요. 내장 브라우저는 파일 업로드를 자동화하지 못해요 | 일부 작업은 완료 전에 내 확인이 필요해요. 오프라인 예약 실행은 내가 못 막을 수 있다고 경고해요 |
 | **끄는 법** | 확장 설정에서 사이트 승인 목록 검토·취소 | Computer Use 설정에서 브라우저 관리, Cloud browser 설정에서 사이트별 허용·차단과 브라우저 데이터 삭제 | Chrome 설정 > AI Innovations > Gemini in Chrome에서 auto browse 끄기. 작업 중 Stop으로 중단 |
+
+<Aside type="note" title="Claude Duet에도 클라우드 브라우저가 있어요">
+Anthropic의 별도 개인 에이전트 앱인 [Claude Duet](/ko/claude/c34-claude-duet/)은 커넥터가 없는 사이트에서 클라우드의 자체 브라우저를 써서, 앱을 닫아도 계속 일해요. 이 브라우저를 내가 넘겨받아 조작할 수 있는데, 내가 조작하는 동안 Claude는 보지 않지만 다시 넘기면 화면에 남은 내용(입력하고 제출하지 않은 내용 포함)을 읽고 그동안 저장된 쿠키를 쓸 수 있어요. 비밀번호는 앱 안의 별도 로그인 양식에 입력해요. Duet은 웹사이트에 에이전트라고 밝히고 접속하고, 안전 안내 글에 따르면 일부 대형 사이트는 허용하지 않기로 했어요. Pro·Max·Ultra·Team에 포함되고 한국에서도 쓸 수 있어요(2026-12-14 기준). 자세한 내용은 [C35](/ko/claude/c35-duet-approvals-safety/)에 있어요.
+</Aside>
 
 <Aside type="caution" title="이 표의 한계">
 - ChatGPT 내장 브라우저·확장의 플랜 조건과 가격은 이번에 읽은 사용자 문서에 없었어요.
@@ -167,4 +175,5 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - [5편 개인 AI 에이전트 안전하게 쓰는 법](/ko/agents/05-agent-safety/) — 권한·승인·결제 점검표
 - [C11. Chrome과 컴퓨터 사용](/ko/claude/c11-chrome-computer-use/) — Claude in Chrome 설치와 권한 모드
 - [C19. Cowork 시작하기](/ko/claude/c19-cowork/) — Claude의 데스크톱 에이전트
+- [C35. Duet 승인과 안전](/ko/claude/c35-duet-approvals-safety/) — Claude Duet의 클라우드 브라우저를 안전하게 넘겨받기
 - [직장인(사무직) 가이드](/ko/roles/office/) — 업무에 AI를 붙이는 방법

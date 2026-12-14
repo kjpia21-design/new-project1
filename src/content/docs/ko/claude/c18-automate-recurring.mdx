@@ -12,7 +12,7 @@ prerequisites:
   - "C13(클라우드 세션과 루틴 기본)을 읽어 봤다면 더 수월해요"
   - "자동으로 돌리고 싶은 반복 업무 하나 (한 번은 손으로 해 본 것)"
 requires: ["claude/c13-cloud-sessions"]
-lastVerified: 2026-11-24
+lastVerified: 2026-12-14
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
@@ -26,6 +26,8 @@ sources:
     url: "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork"
   - title: "Claude Code changelog"
     url: "https://code.claude.com/docs/en/changelog"
+  - title: "Get started with Claude Duet"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 status: published
 ---
 
@@ -68,6 +70,10 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 
 <Aside type="note" title="Claude 앱 예약 작업과 Claude Code는 다른 기능이에요">
 앱의 예약 작업은 Claude(Cowork)에서 프롬프트를 저장해 정해진 주기로 실행하고, 연결한 커넥터·스킬·플러그인을 쓸 수 있어요. 한 번 돌 때마다 별도 세션이 생겨요. 반면 루틴은 Claude Code 기능으로 **저장소와 환경**을 중심으로 돌아요. 문서·요약·리포트 업무는 앱 예약 작업, 코드·저장소 업무는 루틴이 자연스러워요.
+</Aside>
+
+<Aside type="tip" title="Claude Duet으로 반복 업무 맡기기">
+[Claude Duet](/ko/claude/c34-claude-duet/)은 지원 국가의 Pro·Max·Ultra·Team 플랜에서 쓰는 별도 앱이에요. "매주 금요일 오후 3시에 이번 주에 약속한 일을 정리해 줘"처럼 말로 알림과 **루틴**을 맡길 수 있고, 아침 요약도 알아서 보내요. 공식 도움말은 Duet의 루틴이 스스로 실행되므로 **항상 먼저 묻지는 않는다**고 설명해요(중요한 행동은 자동 모드가 점검하고, 결제 전에는 묻도록 설계돼 있어요). 이런 백그라운드 작업은 **주간** 한도에 포함돼요. 메일·일정에 걸친 개인 후속 확인에 잘 맞고, 저장소 작업은 루틴이 맞아요. 요청 예시는 [C39. Duet 실전 활용법](/ko/claude/c39-duet-playbook/)을 보세요(2026-12-14 기준).
 </Aside>
 
 ### 어느 걸 고를까요?
@@ -159,9 +165,9 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 | 루틴 사용량 | 대화형 세션처럼 구독 사용량을 써요. 사용량 한도에 닿으면 추가 사용량(usage credits)이 켜져 있을 때만 이어서 돌고, 아니면 한도가 리셋될 때까지 거부돼요. |
 | 루틴 GitHub 연결 | 연결이 끊기거나 만료되면 최대 72시간 동안 실행을 건너뛰어요. 그 안에 다시 연결하면 자동으로 재개되고, 72시간이 지나면 꺼져서 직접 켜야 해요. |
 | 루틴 정지 | 구독이 일시중지된 동안은 보류돼요. 다시 활성화된 뒤 직접 켜야 해요. Team/Enterprise Owner가 조직 전체에서 끌 수도 있어요. |
-| `/loop`(세션 예약) | 반복 작업은 만든 지 **7일 뒤 마지막으로 한 번 실행되고 삭제**돼요. Claude Code 변경 이력에 따르면 v2.1.330(2026-11-20)부터는 세션이 계속 실행되는 동안 반복 작업과 `/loop`가 최대 30일까지 돌고, 그 전 버전에서 만든 작업은 그대로 7일에 끝나요. 예약 작업 공식 문서는 2026-11-24 기준 아직 7일로 적혀 있어요. 세션당 최대 50개. Claude Code가 실행 중이고 대기 상태일 때만 돌고, 놓친 실행은 따라잡지 않고 한 번만 실행돼요. 정각 설정은 몇 분 늦어질 수 있어요. |
+| `/loop`(세션 예약) | 반복 작업은 만든 지 **30일 뒤 마지막으로 한 번 실행되고 삭제**돼요. v2.1.330 전에는 7일이었고, 그 전 버전에서 만든 반복 작업은 그대로 7일에 끝나요(예약 작업 공식 문서도 이제 30일로 적고 있어요, 2026-12-14 기준). 세션당 최대 50개. Claude Code가 실행 중이고 대기 상태일 때만 돌고, 놓친 실행은 따라잡지 않고 한 번만 실행돼요. 정각 설정은 몇 분 늦어질 수 있어요. |
 | 데스크톱 | 앱이 열려 있고 컴퓨터가 깨어 있을 때만 실행돼요. 잠자는 동안 놓치면 깨어난 뒤 가장 최근 놓친 시각에 대해 **한 번만** 따라잡아 실행하고(최근 7일 이내), 오래된 것은 버려요. |
-| 앱 예약 작업 | 로컬 파일·앱이 필요한 작업은 로컬에서만 실행돼요. |
+| 앱 예약 작업 | 로컬 파일·앱이 필요한 작업은 로컬에서만 실행돼요(폴더를 고르면 Require this computer가 켜져요). Pro·Max·Ultra와, 클라우드 Cowork를 켠 Team·Enterprise에서는 내 컴퓨터에서 만든 예약 작업이 자동으로 클라우드로 옮겨져요(2026-12-14 기준). |
 
 ### 정각을 피하세요
 
@@ -224,7 +230,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 
 ### `/loop`가 일주일 뒤 사라졌어요
 
-- **원인**: 세션 예약 반복 작업은 7일 뒤 만료돼요(변경 이력에 따르면 v2.1.330 이후에 만든 작업은 최대 30일).
+- **원인**: 세션 예약 반복 작업은 만든 지 30일 뒤 만료되지만, v2.1.330 전에 만든 작업은 예전처럼 7일에 끝나요.
 - **해결**: 오래 가야 하는 작업은 루틴이나 데스크톱 예약 작업으로 옮기세요.
 
 ## 실전 팁
@@ -245,5 +251,6 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 - [C13. Claude Code 클라우드 세션: GitHub 연동, 환경, 루틴](/ko/claude/c13-cloud-sessions/) — 루틴 만들기와 환경 설정
 - [C14. Claude Code 핵심 기능](/ko/claude/c14-claude-code-features/) — 훅, 서브에이전트, MCP로 자동화 확장
 - [C17. Claude로 업무 하루 굴리기](/ko/claude/c17-workday-workflow/) — 하루 흐름 안에서 기능 조합하기
+- [C34. Claude Duet 시작하기](/ko/claude/c34-claude-duet/) — 먼저 살펴보는 에이전트에게 아침 요약·알림·루틴 맡기기
 - [C2. 요금제와 사용량 한도](/ko/claude/c02-plans-limits/) — 자동 실행이 쓰는 사용량 이해하기
 - [반복 업무를 에이전트에게 맡기기: 스킬, 루틴, 서브에이전트](/ko/coding/10-delegate-agents/) — 실습형 튜토리얼

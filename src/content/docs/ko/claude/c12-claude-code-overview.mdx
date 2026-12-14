@@ -11,7 +11,7 @@ prerequisites:
   - "Claude 유료 플랜 (Pro, Max, Ultra, Team, Enterprise) 또는 Anthropic Console 계정"
   - "작업할 코드 프로젝트 폴더 하나"
   - "터미널 (macOS, Linux, WSL, Windows PowerShell 또는 CMD)"
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Use Claude Code with your Pro, Max, or Ultra plan"
     url: "https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan"
@@ -25,6 +25,10 @@ sources:
     url: "https://claude.com/pricing"
   - title: "CLI reference"
     url: "https://code.claude.com/docs/en/cli-reference"
+  - title: "Set up Claude Code"
+    url: "https://code.claude.com/docs/en/setup"
+  - title: "Claude Code Desktop"
+    url: "https://code.claude.com/docs/en/desktop"
   - title: "Agent view"
     url: "https://code.claude.com/docs/en/agent-view"
   - title: "Model configuration"
@@ -183,8 +187,8 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 | --- | --- | --- |
 | 네이티브 (권장) macOS/Linux/WSL | `curl -fsSL https://claude.ai/install.sh \| bash` | 됨 |
 | 네이티브 Windows PowerShell | `irm https://claude.ai/install.ps1 \| iex` | 됨 |
-| Homebrew | `brew install --cask claude-code` (`claude-code@latest`는 latest 채널) | 안 됨 |
-| WinGet | `winget install Anthropic.ClaudeCode` | 안 됨 |
+| Homebrew | `brew install --cask claude-code` (`claude-code@latest`는 latest 채널) | 기본은 안 됨(`CLAUDE_CODE_PACKAGE_MANAGER_AUTO_UPDATE=1`로 켤 수 있어요, 2026-12-14 기준) |
+| WinGet | `winget install Anthropic.ClaudeCode` | 기본은 안 됨(같은 설정으로 켤 수 있어요) |
 | 리눅스 패키지 | apt, dnf, apk도 가능 (공식 문서 참고) | 공식 문서 참고 |
 
 ### 자주 쓰는 명령
@@ -211,7 +215,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 | --- | --- |
 | Remote Control | 휴대폰·브라우저에서 내 컴퓨터의 로컬 세션을 조작해요. |
 | `claude --teleport` | 웹·모바일 세션을 터미널로 가져와요. |
-| `/desktop` | 터미널 세션을 데스크톱 앱으로 옮겨요. macOS와 x64 Windows, 구독이 필요해요. |
+| `/desktop` | 터미널 세션을 데스크톱 앱으로 옮겨요. 구독이 필요해요. macOS, Windows(ARM64는 v2.1.334 이상), 그래픽 데스크톱이 있는 Linux(v2.1.335 이상, WSL·Docker·SSH·백그라운드 세션에서는 안 돼요)에서 쓸 수 있어요(2026-12-14 기준). |
 | `claude --cloud` | 터미널에서 클라우드 세션을 시작해요. |
 | Claude 앱에서 포크 | `claude --remote-control`이나 `/remote-control`로 시작한 세션을 Claude 앱에서 포크할 수 있어요. 포크는 내 컴퓨터의 백그라운드 세션으로 돌아가요(v2.1.273 이상). |
 

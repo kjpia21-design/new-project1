@@ -7,13 +7,13 @@ sidebar:
   label: "11. Agents for a small business"
 level: practical
 category: agents
-tools: ["Claude Cowork", "ChatGPT dots", "Gemini"]
+tools: ["Claude Cowork", "Claude Duet", "ChatGPT dots", "Gemini"]
 duration: "25 min"
 prerequisites:
   - "Have used an AI chat tool at least once"
   - "It helps to have read the agent safety checklist (Part 5) and the briefing template (Part 10)"
 requires: ["agents/05-agent-safety", "agents/10-briefing-agents"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Get started with Claude Cowork"
     url: "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork"
@@ -25,6 +25,8 @@ sources:
     url: "https://learn.chatgpt.com/docs/dots/controls"
   - title: "Manage your tasks & workflows in Gemini Apps"
     url: "https://support.google.com/gemini/answer/16596215"
+  - title: "Get started with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 status: published
 ---
 
@@ -66,6 +68,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 | ChatGPT dot docs | Describe the result you need and the sources to use. Tell the dot which results deserve an update and which decisions need your input. Recurring work needs a saved schedule: what to check or update, when (with time zone and end date), which changes deserve a notification, where to deliver results. A completed run does not by itself confirm that the result was achieved or delivered, so review output and errors. |
 | ChatGPT dot docs (controls) | An automatic review checks actions that could affect your accounts or share information. Asking a dot to draft replies does not give it permission to send them. Optional custom rules include "Ask before taking action" (the page gives sending messages to customers as an example) and "Hand off to you". Stopping work does not undo completed actions; pausing does not cancel future scheduled runs. |
 | Gemini task help | Tasks need a personal Google Account, age 18 or older, and History turned on; they're available everywhere Gemini Apps are supported except the EEA, Nigeria, Switzerland, and the UK, with no Google AI subscription required (as of 2026-12-07). Do not enter sign-in info, payment details, or sensitive info into the task thread. Avoid scheduling tasks you find sensitive; if a schedule runs while you are offline, you may not be able to stop an unintended action. Gemini can create files such as PDF, DOCX, XLSX, and PPTX. |
+| Claude Duet help center | Duet works with apps you connect, with QuickBooks, HubSpot, Docusign and Calendly among the examples alongside Gmail, Google Calendar, Google Drive and Slack. One example request: check Stripe for unpaid invoices and draft reminders for you to approve. It is designed to ask before important actions, but routines you schedule won't always ask first. Included in Pro, Max, Ultra and Team; on Team it turns on by default on 2026-12-17 unless an owner keeps it off (as of 2026-12-14). |
 
 <Aside type="note" title="Official guidance vs. this site's recommendations">
 The table reflects what the pages say. The sorting of chores, the example tasks, and the "draft first" habit are **our recommendations**. None of the three pages describes a small-business use case, and we did not confirm which plan, region, or Korean-language support applies to each product for your situation. Check the current plan and availability pages before you pay.
@@ -122,6 +125,10 @@ Using only the table in the file "bookings-table.csv", write a short, polite rep
 
 You read each draft, fill in the facts yourself, and send it from your own account. For OpenAI, the controls page says drafting does not give permission to send; for Claude, the safety guide recommends manual approval for sending messages.
 
+<Aside type="tip" title="If you use Claude Duet">
+[Claude Duet](/claude/c34-claude-duet/) checks connected apps on its own every few hours, which suits a shop owner who can't watch the inbox all day. Keep the same split as above: let it gather and draft (unpaid invoices, booking requests, a reorder list), and approve each send yourself with "Allow once." Don't set a standing rule that lets it message customers without asking. Its purchase feature is US only, and its background work counts toward your plan's weekly limit. Recipes are in [C39](/claude/c39-duet-playbook/).
+</Aside>
+
 ### 6. Quotes and stock: let the agent calculate, you confirm
 
 For a quote or stock list, give the agent a copy of your price list and quantities, and ask it to show its calculation. Then check totals, taxes, and discounts yourself. Prices, tax treatment, and terms are your business decisions (see [the solo-business guide](/roles/solo-business/)).
@@ -158,7 +165,7 @@ Every Monday at 8 AM Seoul time until the end of next month, read the file "stoc
 
 ### Usage runs out quickly
 
-- **Cause**: Multi-step tasks use more of your usage than a quick question (Claude page).
+- **Cause**: Multi-step tasks use more of your usage than a quick question (Claude page). Claude Duet's morning brief and check-ins also count toward your weekly limit.
 - **Fix**: Group related work into one task. See [Part 9](/agents/09-agent-usage-limits/).
 
 ### The agent can't reach my files or the result is somewhere unexpected
@@ -172,7 +179,7 @@ Every Monday at 8 AM Seoul time until the end of next month, read the file "stoc
 - **You are responsible for what goes out under your name.** Claude's safety guide says so explicitly for messages, purchases, and scheduled tasks.
 - **Run a small sample first**, such as 3 requests instead of 15.
 - **Keep a short list of what the agent may never do** and paste it into every task.
-- **Check current plans and regions.** Gemini tasks are limited to certain accounts and regions, and we did not confirm plan or region availability for dots. This article is as of 2026-11-06 and menu names may differ on your screen.
+- **Check current plans and regions.** Gemini tasks are limited to certain accounts and regions, and we did not confirm plan or region availability for dots. This article is as of 2026-11-06 (rechecked 2026-12-14) and menu names may differ on your screen.
 - **Not legal, tax, or accounting advice.** Confirm those matters with an expert.
 
 ## What to read next
@@ -183,3 +190,4 @@ Every Monday at 8 AM Seoul time until the end of next month, read the file "stoc
 - [Part 9: Agent costs and usage limits](/agents/09-agent-usage-limits/): why agent tasks use more
 - [Part 10: How to Write a Clear Brief for an AI Agent](/agents/10-briefing-agents/): the five-part brief
 - [C19. Getting started with Cowork](/claude/c19-cowork/): Claude's desktop agent
+- [C34. Claude Duet](/claude/c34-claude-duet/): a proactive agent that checks your apps and drafts for approval

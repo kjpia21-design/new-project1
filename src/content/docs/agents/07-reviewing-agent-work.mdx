@@ -7,13 +7,13 @@ sidebar:
   label: "7. Reviewing agent work"
 level: practical
 category: agents
-tools: ["Claude Cowork", "Claude in Chrome", "ChatGPT dots", "Gemini"]
+tools: ["Claude Cowork", "Claude in Chrome", "Claude Duet", "ChatGPT dots", "Gemini"]
 duration: "25 min"
 prerequisites:
   - "Have handed an AI agent at least one task (Part 1 or Part 6)"
   - "It helps to have read the agent safety checklist (Part 5)"
 requires: ["agents/01-agents-compared", "agents/05-agent-safety"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Use Claude Cowork safely"
     url: "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely"
@@ -25,6 +25,8 @@ sources:
     url: "https://learn.chatgpt.com/docs/dots/tasks-and-memory"
   - title: "Manage your tasks & workflows in Gemini Apps"
     url: "https://support.google.com/gemini/answer/16596215"
+  - title: "Get started with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 status: published
 ---
 
@@ -37,7 +39,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 - [Part 5](/agents/05-agent-safety/) is about **what to allow before you start**. This article is about **what to check after the agent says it's done**.
 - All three companies say in their official docs that the AI can make mistakes. OpenAI's dot docs go as far as saying that **a finished run doesn't by itself confirm the result was achieved or delivered.**
 - Review in three passes: **(1) what it did (the record), (2) whether the result is right (spot checks), (3) what else it touched (side effects)**.
-- Each service has a place to look at progress, files, and results afterward: the Claude task screen and the "Scheduled" page, the ChatGPT dot's **Activity** and **Scheduled**, and the Gemini task thread's work panel.
+- Each service has a place to look at progress, files, and results afterward: the Claude task screen and the "Scheduled" page, Claude Duet's **Tasks** and **Make** tabs, the ChatGPT dot's **Activity** and **Scheduled**, and the Gemini task thread's work panel.
 - The checklists and "how much to check" rules below are **this site's recommendations**, not official requirements. Official statements are labeled as such.
 </Summary>
 
@@ -63,6 +65,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 | Claude Cowork safety guide | You shouldn't expect to validate every individual command. Instead, watch for unexpected patterns: is Claude accessing files or websites you didn't mention, and is the task scope creeping beyond what you asked? If something feels off, stop the task immediately. |
 | Claude Cowork safety guide | For scheduled tasks, review the output after each run (you can look at past runs on the "Scheduled" page), and pause or delete tasks you no longer need. |
 | Claude in Chrome permissions guide | No mode replaces your judgment. For work with real consequences (money, messages sent as you, important files), stay close and review what Claude does, or switch back to "Manually approve." |
+| Claude Duet help center | Duet can misread a thread or misjudge what's urgent, so review drafts and approval cards before you confirm. When it gives you a number or summary, it tells you which email, file or spreadsheet it came from if it thinks that would help. |
 | ChatGPT dot docs | Review the output and any reported errors even after a run completes. A completed run doesn't by itself confirm that the requested result was achieved or delivered. |
 | ChatGPT dot docs | Stopping work doesn't undo completed actions. |
 | Gemini docs | Gemini is still learning and can make mistakes. If a schedule runs while you're offline, you may not be able to stop an unintended action. You can review the files Gemini read or updated in the task thread's work panel. |
@@ -103,6 +106,7 @@ Each service has a place to look back at progress and results. Names may differ 
 | --- | --- | --- |
 | **Claude Cowork** | The task screen shows progress and reasoning. Scheduled tasks: the "Scheduled" page in the left sidebar | Files or sites you didn't mention, scope growing beyond the request |
 | **Claude in Chrome** | Watch the actions in the side panel while it runs. In Manual mode you approve each action | Sites you didn't expect, requests for permissions you don't recognize |
+| **Claude Duet** | The **Tasks** tab lists active tasks, saved-for-later tasks and history, with tasks that need your input highlighted. Finished files (a brief, a model, a deck) appear in the **Make** tab | Messages sent or events changed by a routine or standing rule, numbers with no source, routines you forgot |
 | **ChatGPT dot** | In the desktop app, open the dot's profile and select **Activity** to see progress, files, and results. **Scheduled** shows scheduled tasks, including instructions, timing, and destination | Tasks waiting on a decision, delegated tasks, schedules you forgot |
 | **Gemini** | Open the task thread, then the work panel (progress chip) to see steps and progress. Under "Files" you can review the files Gemini read or updated | Files you didn't expect it to touch, steps that were skipped |
 
@@ -204,5 +208,6 @@ A task you reviewed once can break later when a website, file format, or schedul
 - [Part 6: Browser Agents Compared](/agents/06-browser-agents/): approval modes and limits by product
 - [C19. Getting started with Cowork](/claude/c19-cowork/): approval modes and reviewing results in Claude's desktop agent
 - [C11. Chrome and computer use](/claude/c11-chrome-computer-use/): permission modes in Claude in Chrome
+- [C35. Duet approvals and safety](/claude/c35-duet-approvals-safety/): approval cards, rules and routines in Claude Duet
 - [Basics 4: Fact-checking AI answers](/basics/04-fact-checking/): how to verify claims
 - [Office workers guide](/roles/office/): how to bring AI into your work

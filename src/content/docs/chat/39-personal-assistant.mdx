@@ -12,7 +12,7 @@ duration: "30 min"
 prerequisites:
   - "An account for at least one of Claude, Gemini, or ChatGPT"
   - "For calendar sync, a Google account with Google Calendar makes it easier to follow along (steps 1 to 3 and 5 to 6 still work without one)"
-lastVerified: 2026-12-07
+lastVerified: 2026-12-14
 status: published
 sources:
   - title: "Gemini Apps Privacy Hub (History setting)"
@@ -33,6 +33,8 @@ sources:
     url: "https://learn.chatgpt.com/docs/personalize.md"
   - title: "ChatGPT docs: Plugins"
     url: "https://learn.chatgpt.com/docs/plugins.md"
+  - title: "Claude Help Center: Get started with Claude Duet"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -46,7 +48,8 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 - The key to an AI assistant is **telling it about your situation once: your fixed commitments, how much time you have per day, and what you want to avoid.** Then its plans fit your real life much better.
 - Chat alone is enough. **Connecting your calendar is optional.** Once connected, you can check and add events by conversation (confirmed in the official help pages as of 2026-10-15).
 - The Gemini help pages say it can **create, find, and edit** calendar events, but for calendar apps other than Google Calendar it **can't edit some details, such as the location or description** (as of 2026-11-16).
-- Claude's Gmail, Google Calendar, and Drive connectors are described as available to all users. By default, Claude asks for your approval each time before it does something on your behalf.
+- Claude's Gmail, Google Calendar, and Drive connectors are described as available to all users. By default, outside Auto mode, Claude asks for your approval each time before it does something on your behalf.
+- If you want an assistant that keeps an eye on things without being asked, **Claude Duet** is a separate app on Pro, Max, Ultra, and Team plans (South Korea is on its country list). It sends a morning brief, checks your connected apps every few hours, and is designed to ask before important actions like sending an email or paying (as of 2026-12-14). See [C34. Claude Duet](/claude/c34-claude-duet/).
 - The AI can get opening hours, prices, and booking availability wrong in a trip itinerary. **Check them directly on official sites.**
 - The AI reads the content of connected apps. Don't put national ID numbers, passport numbers, or card numbers into the conversation.
 </Summary>
@@ -148,7 +151,7 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 
    | Service | What we confirmed (as of 2026-10-15) |
    | --- | --- |
-   | **Claude** | Gmail, Google Calendar, and Google Drive connectors are described as available to all users. It says you can view, create, edit, and delete events, find mutual free time, and set up recurring events in the calendar. By default, Claude asks for your approval for actions it takes on your behalf. For how to connect, see [the connectors tutorial](/claude/c07-connectors/). |
+   | **Claude** | Gmail, Google Calendar, and Google Drive connectors are described as available to all users. It says you can view, create, edit, and delete events, find mutual free time, and set up recurring events in the calendar. By default, outside Auto mode, Claude asks for your approval for actions it takes on your behalf. For how to connect, see [the connectors tutorial](/claude/c07-connectors/). |
    | **Gemini** | You can ask it to create, find, and edit events in Google Calendar and elsewhere. You need to turn on History (formerly Keep Activity) and connect Google Workspace. You can specify the calendar by putting `@Google Calendar` in your prompt. For calendar apps other than Google Calendar, it can't edit some event details, such as the location or description (as of 2026-11-16). |
    | **ChatGPT** | It's described as letting you install plugins from the Plugins tab on web and desktop. The official docs' examples are the Gmail and Google Drive plugins. We **couldn't confirm** Google Calendar. |
 
@@ -202,6 +205,7 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
    - **Gemini**: It's described as letting you schedule daily, weekly, and monthly recurring tasks. The help page's examples include "a daily summary of your calendar, to-do list, and email." It works with a personal Google account or a work or school account on a qualifying Google Workspace edition, but it is still rolling out gradually to personal accounts (as of 2026-12-07), so **some accounts can't use it yet.** The setting called History must be on (this page now uses that name instead of History), and you can have up to 10 active schedules. Results are prepared in advance, so fast-changing information may not be current when you receive it. You manage them at gemini.google.com by clicking Scheduled in the sidebar (as of 2026-11-16).
    - **ChatGPT**: It's described as letting you schedule recurring tasks and view their status and run history under **Scheduled**. As noted above, we couldn't confirm the plan requirements. The official docs recommend testing the prompt in a regular chat before scheduling, and reviewing the results of the first few runs.
    - **Claude**: Recurring runs are covered in [Automating recurring tasks](/claude/c18-automate-recurring/) and [Morning briefing from Gmail and Calendar](/automation/17-morning-briefing/).
+   - **Claude Duet**: This separate app sends a **morning brief** with a summary of your day and top priorities, and checks your connected apps every few hours. It's included in Pro, Max, Ultra, and Team plans billed in a supported country (South Korea is listed; plans billed in the EEA, the UK, or Switzerland aren't supported yet). Background work like the brief counts toward your weekly usage limit, and routines you set run on their own, so they won't always ask first (as of 2026-12-14). Setup is in [C34. Claude Duet](/claude/c34-claude-duet/), and brief and routine recipes are in [C39. Duet playbook](/claude/c39-duet-playbook/).
 
    <PromptBox label="Morning briefing request (example for Gemini scheduled actions)">
    Prepare today's briefing for me every morning by [7:30 a.m.]. Summarize today's calendar events, the 3 to-dos with the nearest deadlines, and things I need to bring, in 5 lines or fewer. Mark any information that isn't accurate "needs confirmation."
@@ -214,7 +218,7 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
    The more you use an assistant, the more the AI knows about you. Review these once in a while.
 
    - **Disconnecting**: Gemini says you can connect or disconnect at any time in the connected apps settings (web: sidebar > Customize > Connectors, then More options > Disconnect on the app; mobile: Menu > Customize > Connectors. Menu names vary by device and account). For Claude, disconnecting is covered in [the connectors tutorial](/claude/c07-connectors/).
-   - **Memory**: In Claude, memory is on by default for Free, Pro, Max, and Ultra, and you can turn it off with "Generate memory from chats" under Settings > Your Claude (on older screens, under Settings > Memory), as of 2026-11-09. For chats you don't want recorded, you can use an incognito chat with the ghost icon at the upper right of a new chat, and it's described as available to all users, including the free plan. Details are in [Memory and personal settings](/claude/c09-memory-settings/).
+   - **Memory**: In Claude, memory is on by default for Free, Pro, Max, and Ultra, and you can turn it off with "Generate memory from chats" under Settings > Your Claude (on older screens, under Settings > Memory), as of 2026-11-09. For chats you don't want recorded, you can use an incognito chat with the ghost icon at the upper right of a new chat, and it's described as available to all users, including the free plan. Claude Duet also uses and adds to the same memory. Details are in [Memory and personal settings](/claude/c09-memory-settings/).
    - **ChatGPT**: The official docs say you can turn personalization and memory on or off in Settings.
    - Each service's training and history settings are covered in [Tutorial 5: Privacy and safety](/basics/05-privacy-safety/).
 
@@ -280,6 +284,8 @@ A schedule holds more information than you might think, because it reveals who y
 - [Writing work prompts](/chat/01-prompt-basics/) — getting more out of your assistant setup
 - [Connecting Gmail, Calendar, Drive, and Notion with connectors](/claude/c07-connectors/) — connecting your calendar in Claude
 - [Connecting Gmail and Calendar to AI for a morning briefing](/automation/17-morning-briefing/) — recurring briefings in depth
+- [C34. Claude Duet](/claude/c34-claude-duet/) — a personal agent that checks your apps and sends a morning brief
+- [C39. Duet playbook](/claude/c39-duet-playbook/) — recipes for briefs, follow-ups, and routines
 - [Using AI while keeping personal and company information safe](/basics/05-privacy-safety/) — information you shouldn't enter
 - [A guide for office workers](/roles/office/) — when using AI for work schedules
 - [An AI guide for solo business owners and small shops](/roles/solo-business/) — schedule management for people working alone

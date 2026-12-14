@@ -5,13 +5,13 @@ sidebar:
   label: "7. 에이전트 결과 검수"
 level: practical
 category: agents
-tools: ["Claude Cowork", "Claude in Chrome", "ChatGPT dots", "Gemini"]
+tools: ["Claude Cowork", "Claude in Chrome", "Claude Duet", "ChatGPT dots", "Gemini"]
 duration: "25분"
 prerequisites:
   - "AI 에이전트에게 작업을 한 번이라도 맡겨 본 적이 있기 (1편 또는 6편)"
   - "에이전트 안전 점검표를 읽어 두면 좋아요 (5편)"
 requires: ["agents/01-agents-compared", "agents/05-agent-safety"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Use Claude Cowork safely"
     url: "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely"
@@ -23,6 +23,8 @@ sources:
     url: "https://learn.chatgpt.com/docs/dots/tasks-and-memory"
   - title: "Manage your tasks & workflows in Gemini Apps"
     url: "https://support.google.com/gemini/answer/16596215"
+  - title: "Get started with Claude Duet (Claude 고객센터)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 status: published
 ---
 
@@ -35,7 +37,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - [5편](/ko/agents/05-agent-safety/)은 **시작 전에 무엇을 허용할지**를 다뤘어요. 이 글은 **에이전트가 "다 했어요"라고 한 뒤 무엇을 확인할지**를 다뤄요.
 - 세 회사 모두 공식 문서에서 AI가 실수할 수 있다고 말해요. OpenAI의 dot 문서는 한 걸음 더 나아가 **실행이 끝났다는 것만으로는 요청한 결과가 달성되거나 전달됐다고 확인되지 않는다**고 해요.
 - 검수는 세 번에 나눠요. **(1) 무엇을 했는지(기록), (2) 결과가 맞는지(표본 확인), (3) 그 밖에 무엇을 건드렸는지(부작용)**.
-- 서비스마다 나중에 진행 상황·파일·결과를 볼 곳이 있어요. Claude의 작업 화면과 "Scheduled" 페이지, ChatGPT dot의 **Activity**와 **Scheduled**, Gemini 작업 스레드의 작업 패널이에요.
+- 서비스마다 나중에 진행 상황·파일·결과를 볼 곳이 있어요. Claude의 작업 화면과 "Scheduled" 페이지, Claude Duet의 **Tasks** 탭과 **Make** 탭, ChatGPT dot의 **Activity**와 **Scheduled**, Gemini 작업 스레드의 작업 패널이에요.
 - 아래 점검표와 "얼마나 확인할지" 기준은 공식 요구가 아니라 **이 사이트의 권장 사항**이에요. 공식 문서의 말은 그렇게 표시했어요.
 </Summary>
 
@@ -63,6 +65,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 | Claude in Chrome 권한 가이드 | 어떤 모드도 사용자의 판단을 대신하지 못해요. 돈, 내 이름으로 나가는 메시지, 중요한 파일처럼 결과가 큰 일은 가까이서 지켜보며 확인하거나 "Manually approve"로 돌아가세요. |
 | ChatGPT dot 문서 | 실행이 끝난 뒤에도 출력과 보고된 오류를 확인하세요. 실행 완료만으로는 요청한 결과가 달성됐거나 전달됐다고 확인되지 않아요. |
 | ChatGPT dot 문서 | 작업을 멈춰도 이미 끝난 행동은 되돌려지지 않아요. |
+| Claude Duet 고객센터 | Duet은 스레드를 잘못 읽거나 급한 일을 잘못 판단할 수 있으니, 확정하기 전에 초안과 승인 카드를 검토하세요. 숫자나 요약을 줄 때 도움이 된다고 판단하면 어느 메일·파일·스프레드시트에서 왔는지 알려 줘요. |
 | Gemini 문서 | Gemini는 아직 배우는 중이라 실수할 수 있어요. 오프라인일 때 일정이 실행되면 의도하지 않은 행동을 막지 못할 수 있어요. 작업 스레드의 작업 패널에서 Gemini가 읽거나 수정한 파일을 확인할 수 있어요. |
 
 <Aside type="note" title="공식 안내와 이 사이트의 권장을 구분해요">
@@ -101,6 +104,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 | --- | --- | --- |
 | **Claude Cowork** | 작업 화면에 진행 상황과 추론이 보여요. 예약 작업은 왼쪽 사이드바의 "Scheduled" 페이지 | 말하지 않은 파일·사이트, 요청을 넘어 커지는 범위 |
 | **Claude in Chrome** | 실행 중 사이드 패널에서 동작을 지켜봐요. Manual 모드에서는 동작마다 승인해요 | 예상 못 한 사이트, 모르는 권한 요청 |
+| **Claude Duet** | **Tasks** 탭에 진행 중인 작업, 나중에 하려고 저장한 작업, 기록이 나오고, 내 입력이 필요한 작업은 강조돼요. 완성된 파일(브리핑, 모델, 슬라이드)은 **Make** 탭에 있어요 | 루틴이나 상시 규칙으로 보낸 메시지·바꾼 일정, 출처 없는 숫자, 잊고 있던 루틴 |
 | **ChatGPT dot** | 데스크톱 앱에서 dot 프로필을 열고 **Activity**를 선택하면 진행 상황·파일·결과가 보여요. **Scheduled**에는 예약 작업의 지시, 시간, 전달 위치가 있어요 | 결정을 기다리는 작업, 위임된 작업, 잊어버린 예약 |
 | **Gemini** | 작업 스레드를 열고 작업 패널(진행 칩)에서 단계와 진행 상황을 봐요. "Files"에서 Gemini가 읽거나 수정한 파일을 확인할 수 있어요 | 건드릴 줄 몰랐던 파일, 건너뛴 단계 |
 
@@ -202,5 +206,6 @@ Chrome 권한 가이드의 표현도 같은 방향이에요. 돈, 내 이름의 
 - [6편: 브라우저 에이전트 비교](/ko/agents/06-browser-agents/) — 제품별 승인 모드와 한계
 - [C19. Cowork 시작하기](/ko/claude/c19-cowork/) — Claude 데스크톱 에이전트의 승인 모드와 결과 확인
 - [C11. Chrome과 컴퓨터 사용](/ko/claude/c11-chrome-computer-use/) — Claude in Chrome의 권한 모드
+- [C35. Duet 승인과 안전](/ko/claude/c35-duet-approvals-safety/) — Claude Duet의 승인 카드, 규칙, 루틴
 - [기초 4편: AI 답변 사실 확인하기](/ko/basics/04-fact-checking/) — 주장을 검증하는 방법
 - [직장인 가이드](/ko/roles/office/) — 업무에 AI를 가져오는 방법

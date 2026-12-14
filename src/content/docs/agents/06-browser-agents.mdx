@@ -7,13 +7,13 @@ sidebar:
   label: "6. Browser agents compared"
 level: practical
 category: agents
-tools: ["Claude in Chrome", "ChatGPT", "Gemini"]
+tools: ["Claude in Chrome", "ChatGPT", "Gemini", "Claude Duet"]
 duration: "25 min"
 prerequisites:
   - "Know what a personal AI agent is (Part 1)"
   - "Read the agent safety checklist (Part 5)"
 requires: ["agents/01-agents-compared", "agents/05-agent-safety"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
@@ -31,6 +31,10 @@ sources:
     url: "https://support.google.com/gemini/answer/16596215"
   - title: "Where you can use the Gemini web app"
     url: "https://support.google.com/gemini/answer/13575153"
+  - title: "Get started with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+  - title: "Claude Duet safety, privacy, and security (Claude blog, updated 2026-12-10)"
+    url: "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security"
 status: published
 ---
 
@@ -42,7 +46,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 <Summary>
 - A **browser agent** is an AI that reads web pages, clicks, types, and navigates to do work for you. All three companies are building one, but **the names and setups differ.**
 - There are two main approaches: **using your own browser** (it uses your logged-in sites as they are, but the risk grows too) and **using a separate browser in the cloud** (it's separate from your logins, but you have to step in yourself when logging in).
-- Everything is as of 2026-10-15 and read directly from official docs. For plans and regions we used **only what the docs state**, and we don't rank quality. Cells we couldn't confirm are marked as such.
+- Everything is as of 2026-10-15 and read directly from official docs, rechecked on 2026-12-14 (Claude in Chrome, ChatGPT Browser, Gemini tasks). For plans and regions we used **only what the docs state**, and we don't rank quality. Cells we couldn't confirm are marked as such.
 - The common principles are the same: **you approve payments, sending messages, and deletions; you don't type logins and passwords into chat; and you don't trust instructions inside web pages.**
 </Summary>
 
@@ -87,7 +91,7 @@ If you only need to read and summarize a page, regular chat or search is enough.
 | When | Matching approach |
 | --- | --- |
 | I need to work on a work site I'm already logged in to | Your-own-browser approach (Claude in Chrome, the ChatGPT extension, Gemini's Chrome auto browse) |
-| It has to keep running when my computer is off | Cloud browser approach (ChatGPT Work, Gemini remote browser) |
+| It has to keep running when my computer is off | Cloud browser approach (ChatGPT Work, Gemini remote browser, Claude Duet's cloud browser) |
 | I don't want it touching my tabs, cookies, or saved passwords | Cloud browser approach or the ChatGPT built-in browser (separate profile) |
 
 ### 3. Make your first task read-only
@@ -109,13 +113,17 @@ Compare these flight search results against my criteria (dates, budget cap). Sto
 | Item | Claude in Chrome | ChatGPT | Gemini |
 | --- | --- | --- | --- |
 | **Approach** | Chrome extension. Reads, clicks, types, navigates, and fills forms in your own browser. The Cowork-based side panel is rolling out in stages, and the help page doesn't label it beta (as of 2026-11-16) | The desktop app's **built-in browser** (a separate profile from your regular browser), the **browser extension** (uses your browser), and **ChatGPT Work** (a separate browser in the cloud) | **Tasks** use your desktop **Chrome (auto browse)** or a cloud **remote browser** |
-| **Available plans** | All paid plans (Pro, Max, Ultra, Team, Enterprise). The Cowork getting-started guide (as of 2026-10-31) lists the Chrome side panel for all paid plans | Browser is available on web and the desktop app (plan conditions aren't on that page). Site login in Work is for Plus and Pro on web and mobile. Cloud browsing is for paid plans other than Free and Go | A Google AI Pro or Ultra subscription, a personal Google account (not work or school accounts), 18 or older |
+| **Available plans** | All paid plans (Pro, Max, Ultra, Team, Enterprise). The Cowork getting-started guide (as of 2026-10-31) lists the Chrome side panel for all paid plans | Browser is available on web and the desktop app (plan conditions aren't on that page). Site login in Work is for Plus and Pro on web and mobile. Cloud browsing is for paid plans other than Free and Go | The current help page no longer names a required plan: tasks need a personal Google account (not work or school accounts), age 18 or older, and History on, and higher Google AI plans raise usage limits (as of 2026-12-14; earlier versions required Google AI Pro or Ultra) |
 | **Region** | South Korea is on Anthropic's list of supported countries | The docs say cloud browsing is "in all regions on paid plans." Region conditions for the extension and built-in browser aren't in those docs | Where the Gemini app is supported, except the EEA, Nigeria, Switzerland, and the UK. South Korea is on the list of countries supported by the Gemini web app |
-| **Device** | Chrome on desktop. Not on mobile. Also connects from Claude Cowork and Claude Code | Built-in browser: web and desktop app. Extension: the desktop app and Chrome, Edge, Brave, Opera, Vivaldi. Work: web and mobile | Tasks: the Gemini mobile app, Mac app, and web. Chrome auto browse is desktop only |
-| **Approval method** | Manually approve, Automatically approve, Skip all approvals. Per site: Allow this action, Always allow, Decline | Asking for each new site is the default. Extension: Allow once, Allow for this site, Allow for all sites, Decline. Work: Always ask, Auto approve, Always allow | The first time you use it on a device, Chrome asks permission to connect, and after that it asks for confirmation for each browsing task |
+| **Device** | Chrome on desktop. Not on mobile or other Chromium browsers, though side panel sessions can be continued in the Claude mobile apps (as of 2026-12-14). Also connects from Claude Cowork and Claude Code | Built-in browser: web and desktop app. Extension: the desktop app and Chrome, Edge, Brave, Opera, Vivaldi. Work: web and mobile | Tasks: the Gemini mobile app, Mac app, and web. Chrome auto browse is desktop only |
+| **Approval method** | Manually approve, Automatically approve, Skip all approvals. The help page says the side panel's default is Automatically approve (as of 2026-12-14), so switch to Manually approve for your first tasks. Per site: Allow this action, Always allow, Decline | Asking for each new site is the default. Extension: Allow once, Allow for this site, Allow for all sites, Decline. Work: Always ask, Auto approve, Always allow | The first time you use it on a device, Chrome asks permission to connect, and after that it asks for confirmation for each browsing task |
 | **Login** | Uses your browser's logged-in state. 1Password login requests are a macOS beta, and Claude can't see the password | Work stops at the login screen, and you type into a secure login form. The model can't see the username or password | The local browser can use any site you're logged in to, and with your permission can also log in using Password Manager saved info. The remote browser stops at the login step and you take over |
 | **What it doesn't do / checks** | Regardless of permissions, it doesn't make purchases, create accounts, handle cards or ID, or permanently delete | It asks for confirmation before sensitive actions like submitting, purchasing, changing permissions, and deleting. The built-in browser can't automate file uploads | Some tasks need your confirmation before they complete. It warns that you may not be able to stop an offline scheduled run |
 | **How to turn off** | Review and revoke the site approval list in the extension settings | Manage the browser in Computer Use settings, and in Cloud browser settings allow or block per site and delete browser data | Turn off auto browse under Chrome settings > AI Innovations > Gemini in Chrome. Press Stop during a task to interrupt |
+
+<Aside type="note" title="Claude Duet also has a cloud browser">
+[Claude Duet](/claude/c34-claude-duet/), Anthropic's separate personal agent app, uses its own browser in the cloud for sites with no connector, so it keeps going after you close the app. You can take control of it; while you're in control Claude isn't watching, but when you hand back it can read what's on the page, including anything you typed but didn't submit, and use cookies saved during your session. Passwords go into a separate sign-in form in the app. Duet identifies itself to websites as an agent, and the safety post says some large sites chose not to allow it. It's included in Pro, Max, Ultra and Team and is available in Korea (as of 2026-12-14). Details are in [C35](/claude/c35-duet-approvals-safety/).
+</Aside>
 
 <Aside type="caution" title="Limits of this table">
 - The plan conditions and prices for the ChatGPT built-in browser and extension weren't in the user docs we read this time.
@@ -168,4 +176,5 @@ A broader checklist is in [Part 5, Using Personal AI Agents Safely](/agents/05-a
 - [Part 5: Using Personal AI Agents Safely](/agents/05-agent-safety/): a permissions, approval, and payment checklist
 - [C11. Chrome and computer use](/claude/c11-chrome-computer-use/): installing Claude in Chrome and its permission modes
 - [C19. Getting started with Cowork](/claude/c19-cowork/): Claude's desktop agent
+- [C35. Duet approvals and safety](/claude/c35-duet-approvals-safety/): taking over Claude Duet's cloud browser safely
 - [Office workers guide](/roles/office/): how to bring AI into your work
