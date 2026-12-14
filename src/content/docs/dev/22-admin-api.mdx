@@ -14,7 +14,7 @@ prerequisites:
   - "A Claude Console organization (not an individual account) and a member with the admin role"
   - "Python 3.10 or later, pip install anthropic (only for the Python example)"
 requires: ["claude/c16-api"]
-lastVerified: 2026-12-07
+lastVerified: 2026-12-14
 sources:
   - title: "Admin API"
     url: "https://platform.claude.com/docs/en/manage-claude/admin-api"
@@ -24,6 +24,8 @@ sources:
     url: "https://platform.claude.com/docs/en/manage-claude/workspaces"
   - title: "User management (sign a member out everywhere)"
     url: "https://platform.claude.com/docs/en/manage-claude/user-management"
+  - title: "Claude Platform release notes"
+    url: "https://platform.claude.com/docs/en/release-notes/overview"
 status: published
 ---
 
@@ -33,7 +35,7 @@ import Checklist from '../../../components/Checklist.astro';
 import PromptBox from '../../../components/PromptBox.astro';
 
 <Summary>
-- The Admin API manages your **organization**, not your prompts: members and their roles, invites, workspaces and workspace members, and API keys. It is unavailable for individual accounts.
+- The Admin API manages your **organization**, not your prompts: members and their roles, invites, workspaces and workspace members, and API keys. It is unavailable for individual accounts and for claude.ai Team plan organizations.
 - An **Admin API key** (starts with `sk-ant-admin...`, sent in the `x-api-key` header) is different from a regular workspace key. Only Console members with the **admin** role can create one, on the Admin keys page. The docs also list two other credentials: an OAuth bearer token with the `org:admin` scope, and a personal or service account key that is not scoped to a workspace.
 - Console Admin keys have **no selectable scopes**: every key has full access to all endpoints that accept Admin API keys. The secret is shown only once, so store it in a secrets manager.
 - The Admin API **cannot create API keys** (you do that in the Console). It can read, rename and change the status of existing keys. It also cannot remove members with the admin role.
@@ -86,7 +88,7 @@ Facts come from the four official pages in the front matter, read on 2026-11-06.
    | OAuth bearer token with `org:admin` scope | `authorization: Bearer` header | A user needs the admin role to obtain one (as of 2026-12-07). Needed for the service-account, federation-issuer and federation-rule endpoints, which accept only this token. |
    | Personal or service account key not scoped to a workspace | `x-api-key` header | Has the same permissions as the linked account. |
 
-   For Claude Enterprise (claude.ai) organizations the key comes from claude.ai instead (prefix `sk-ant-api01-`) and **does** have selectable scopes such as `read:members` or `write:members`. From the Admin API page only the members, invites and organization info endpoints apply to them (as of 2026-12-07). This lesson focuses on a Console organization.
+   For Claude Enterprise (claude.ai) organizations the key comes from claude.ai instead (prefix `sk-ant-api01-`) and **does** have selectable scopes such as `read:members` or `write:members`. From the Admin API page only the members, invites and organization info endpoints apply to them (as of 2026-12-07). Since 2026-12-08, when Centralized Management left beta, a parent organization that is enrolled in Centralized Management and includes a Claude Enterprise organization can create keys on the API keys page of admin.claude.com that work across all its organizations; existing keys keep their access (as of 2026-12-14). This lesson focuses on a Console organization.
 
 2. **Create an Admin key (Console)**
 
@@ -232,6 +234,7 @@ Facts come from the four official pages in the front matter, read on 2026-11-06.
 - Keep the Admin key out of CI logs and screenshots. This is general security practice, not a statement from the docs beyond their "store it in a secrets manager" advice.
 - For short-lived, automated access the docs point to Workload Identity Federation instead of long-lived keys; I did not cover that page.
 - If a person is leaving, remember removal and key cleanup are separate steps.
+- Since 2026-12-09 a Console Admin key can also read and replace the organization's IP allowlist through endpoints in beta ([IP allowlist API](https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api)). I did not call it.
 - To manage workspaces, service accounts and federation as code, Anthropic launched a **Terraform provider** in beta on 2026-12-03 (source `anthropics/anthropic`, Terraform 1.11 or later, signs in through the `ant` CLI). Resource types can change during the beta; see the [Terraform provider docs](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform). I did not try it.
 
 ## Next tutorials

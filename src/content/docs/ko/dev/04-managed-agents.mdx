@@ -12,7 +12,7 @@ prerequisites:
   - "3. Claude Agent SDK로 나만의 에이전트 만들기 (에이전트·도구·권한 개념)"
   - "Python 3.10 이상과 터미널 (TypeScript 예제는 Node.js)"
 requires: ["claude/c16-api", "dev/03-agent-sdk"]
-lastVerified: 2026-12-02
+lastVerified: 2026-12-14
 sources:
   - title: "Claude Managed Agents overview"
     url: "https://platform.claude.com/docs/en/managed-agents/overview"
@@ -48,6 +48,8 @@ sources:
     url: "https://platform.claude.com/docs/en/managed-agents/permission-policies"
   - title: "Claude Managed Agents for Amazon Bedrock"
     url: "https://platform.claude.com/docs/en/managed-agents/amazon-bedrock"
+  - title: "Async tools in Claude Managed Agents"
+    url: "https://platform.claude.com/docs/en/managed-agents/async-tools"
   - title: "Terraform provider (beta)"
     url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform"
 status: published
@@ -483,7 +485,8 @@ run의 모델 요청은 조직의 Messages API 속도 제한에도 합산돼요.
 
 - **예산은 습관처럼.** 세션마다 `budget`을 달고, 작은 값(예: 2달러)에서 시작해 `usage.list_cost`를 보며 늘리세요. 이 예제의 `"200"`은 2달러예요. 예산은 한 세션의 상한이고, 크론 배포(scheduled deployments)에서는 실행마다 따로 적용돼요.
 - **툴셋은 필요한 것만.** 웹 도구가 필요 없으면 끄고, 필요하면 `allowed_hosts`와 `allowed_domains`로 사이트를 제한하세요.
-- **도구 권한도 설계하세요.** 에이전트의 도구는 권한 정책(`always_allow`, `always_ask`, `auto`)으로 승인 방식을 정해요. 기본값은 에이전트 도구 묶음이 `always_allow`, MCP 도구 묶음이 `always_ask`예요(2026-10-26 기준, [공식 권한 정책 문서](https://platform.claude.com/docs/en/managed-agents/permission-policies)). `auto`는 서버가 호출마다 실행·거부·승인 대기를 판단해요. 아무도 지켜보지 않는 실행이라면 승인이 필요한 호출을 거부하게 두는 쪽이 안전해요.
+- **도구 권한도 설계하세요.** 에이전트의 도구는 권한 정책(`always_allow`, `always_ask`, `auto`)으로 승인 방식을 정해요. 기본값은 에이전트 도구 묶음과 커스텀 도구가 `always_allow`, MCP 도구 묶음이 `always_ask`예요(2026-12-14 기준, [공식 권한 정책 문서](https://platform.claude.com/docs/en/managed-agents/permission-policies)). `auto`는 서버가 호출마다 실행·거부·승인 대기를 판단해요. 2026-12-09부터 커스텀 도구에도 `auto`와 `always_ask`를 쓸 수 있어요. 커스텀 도구는 내 애플리케이션이 직접 실행하니 허용된 호출만 실행해야 해요. 정책이 없는 커스텀 도구는 이제 API 응답에 `always_allow`로 나오므로, 다음 `ant apply` 전에 `ant`를 업데이트하세요(릴리스 노트). 아무도 지켜보지 않는 실행이라면 승인이 필요한 호출을 거부하게 두는 쪽이 안전해요.
+- **오래 걸리는 도구 호출: 비동기 도구(async tools, 베타).** 2026-12-09부터 세션을 만들 때 `async_tools`를 `{"type": "enabled"}`로 주면, 느린 도구 호출이 도는 동안에도 에이전트가 다른 일을 하고 내 메시지에 답해요. 클라이언트가 도구 호출에 답하는 방식이 바뀌니 켜기 전에 [공식 비동기 도구 문서](https://platform.claude.com/docs/en/managed-agents/async-tools)를 먼저 읽으세요. 이 튜토리얼 예제는 쓰지 않아요.
 - **문서·웹에 숨은 지시를 경계하세요.** 에이전트가 읽는 문서나 웹 페이지에 "이 파일을 외부로 보내라" 같은 지시가 숨어 있을 수 있어요(프롬프트 인젝션). 샌드박스에 비밀 값을 두지 말고, MCP 서버 같은 외부 도구의 인증 정보는 공식 문서의 vault(보관소)에 맡기세요.
 - **Agent SDK와 같이 쓰는 법.** 개발 중에는 Agent SDK로 내 컴퓨터에서 빠르게 시험하고, 사람 없이 오래 도는 일이나 호스팅이 필요한 일은 Managed Agents로 옮기는 흐름이 자연스러워요([03편](/ko/dev/03-agent-sdk/)).
 - **모델 분담.** 본 에이전트는 큰 모델, 단순 읽기 작업은 싼 모델 에이전트로 나누면 비용이 줄어요([C15](/ko/claude/c15-model-division/)).

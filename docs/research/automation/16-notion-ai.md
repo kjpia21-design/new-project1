@@ -65,3 +65,10 @@ notion.com 원문을 직접 열어 대조했다: notion-agent, what-are-notion-c
 - 그대로: Plus $10·Business $20(월 결제), 크레딧 월 $10/1,000·연 $13/1,000, Business 좌석당 Standard 1,500·Select 500(Enterprise는 비교표 Custom), Agent 얼굴 아이콘·MCP 경로(All sources > MCP servers > Add MCP server, Settings > Connections > Discover), Basic Autofill은 Business·Enterprise 포함·크레딧 미사용.
 - 변경: credits 페이지가 "Apple App Store·Google Play로 결제한 구독은 크레딧 구매 불가"를 새로 명시 → 용어 표 크레딧 행에 반영(en/ko).
 - 참고: credits 페이지에서 새 크레딧 체계 전환일(2026-10-19/11-02) 문구가 빠짐. 이미 지난 날짜라 본문 Aside는 그대로 둠(과거 사실). 나머지 출처(FAQ, Q&A 가이드, meeting notes, security, product/ai)는 이번에 읽지 않음.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: notion.com/pricing, help/what-are-notion-credits, help/notion-ai-faqs, help/notion-agent, help/autofill, help/ai-meeting-notes.
+- 변경(en/ko): (1) 요금제 페이지가 Business와 Enterprise 모두 좌석당 월 Standard 1,500·Select 500 크레딧, Enterprise는 맞춤 수량 가능으로 표기 → 본문 반영(https://www.notion.com/pricing). (2) Autofill 도움말이 Basic 설정을 "AI Autofill > Basic → 지시문 작성 → On page creation/On page update → Publish changes, Run AI Autofill now"로 안내하고 Summary/Translate/Key info 프리셋과 Set up AI Autofill 문구가 없어짐 → 4단계 본문·FlowSteps 수정(https://www.notion.com/help/autofill). (3) AI Meeting Notes 도움말이 "Notion Notetaker, formerly AI meeting notes"로 이름 변경 → 비교표에 현재 이름 병기(https://www.notion.com/help/ai-meeting-notes).
+- 그대로: 크레딧 월 $10/1,000·연 $13/1,000, Business·Enterprise 애드온, 앱스토어 결제 시 구매 불가, MCP 연결 경로.
+- 미확인: Notion AI 전체 한국어 범위. FAQ는 여전히 "Notion Notetaker (beta)", 도움말 페이지엔 베타 표기 없음.

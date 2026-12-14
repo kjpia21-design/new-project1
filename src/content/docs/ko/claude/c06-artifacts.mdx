@@ -11,7 +11,7 @@ prerequisites:
   - "claude.ai 계정 (무료 플랜도 가능)"
   - "설정(Settings)에서 코드 실행과 파일 생성 기능 켜기"
   - "(조직 공유를 쓴다면) Team 또는 Enterprise 플랜"
-lastVerified: 2026-11-28
+lastVerified: 2026-12-14
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
@@ -23,6 +23,8 @@ sources:
     url: "https://code.claude.com/docs/en/routines"
   - title: "Claude release notes"
     url: "https://support.claude.com/en/articles/12138966-release-notes"
+  - title: "Accept artifact invites with your existing Claude account (Claude changelog, 2026-12-10)"
+    url: "https://claude.com/changelog/accept-artifact-invites-existing-account"
 status: published
 ---
 
@@ -119,7 +121,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 
 5. **공유하기**
 
-   공유(Share) 버튼으로 접근 수준을 정해요. Pro/Max/Ultra/Team/Enterprise는 링크(Anyone with the link)로 공유할 수 있고, 이메일로 특정인을 초대(베타)할 수도 있어요. 공식 플랜 표에는 Free의 링크 공유와 이메일 초대가 표시돼 있지 않아요(2026-11-16 기준). Team/Enterprise는 기본적으로 조직 안에 머물고, 링크 공유는 Owner가 External sharing을 켜야 해요. "Anyone with the link"로 공유한 아티팩트는 대부분 Claude 계정 없이도 열리지만, Claude Docs는 Claude에 로그인한 사람만 열 수 있고(보기만 가능), 일부 아티팩트는 로그인해야 내용이 보여요.
+   공유(Share) 버튼으로 접근 수준을 정해요. Pro/Max/Ultra/Team/Enterprise는 링크(Anyone with the link)로 공유할 수 있고, 이메일로 특정인을 초대(베타)할 수도 있어요. Free는 문서·슬라이드·시트만 링크("Only you" 또는 "Anyone with the link")로 공유할 수 있고, 계정을 만든 지 30일이 지나야 해요. Free에는 이메일 초대가 없어요(Publish and share artifacts 도움말, 2026-12-14 기준). Team/Enterprise는 기본적으로 조직 안에 머물고, 링크 공유는 Owner가 External sharing을 켜야 해요. "Anyone with the link"로 공유한 아티팩트는 대부분 Claude 계정 없이도 열리지만, Claude Docs는 Claude에 로그인한 사람만 열 수 있고(보기만 가능), 일부 아티팩트는 로그인해야 내용이 보여요.
 
    <ScreenshotPlaceholder caption="공유(Share) 메뉴에서 접근 수준(Viewer / Commenter / Editor)을 고르는 화면" officialUrl="https://support.claude.com/en/articles/9547008-publish-and-share-artifacts" />
 
@@ -143,11 +145,11 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 
 ## 빠른 참조표
 
-### 플랜별 공유 방식 (2026-11-16 기준)
+### 플랜별 공유 방식 (2026-12-14 기준)
 
 | 플랜 | 새 아티팩트(Share) | 예전 아티팩트 |
 | --- | --- | --- |
-| Free | 공식 플랜 표에 링크 공유·이메일 초대가 표시돼 있지 않음 | Publish |
+| Free | 문서·슬라이드·시트만 링크 공유(가입 30일 이상 계정). 이메일 초대 없음 | Publish |
 | Pro / Max / Ultra | 링크 공유, 이메일 초대(베타) | Publish |
 | Team | 조직 내 공유, 이메일 초대(베타). 외부 링크는 Owner가 External sharing을 켜야 함 | Share & copy link |
 | Enterprise | Team과 같음 + 그룹 공유 | Share & copy link |
@@ -185,12 +187,12 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 
 ### 링크 공유 옵션이 안 보여요
 
-- **원인**: 외부 사이트에 연결하는 아티팩트, 검사 중이거나 검사를 통과하지 못한 업로드 파일이 있는 아티팩트는 "Anyone with the link"를 쓸 수 없어요. 공식 플랜 표에는 Free의 링크 공유도 표시돼 있지 않아요. Team/Enterprise는 Owner가 External sharing을 켜야 외부 링크가 가능해요.
+- **원인**: 외부 사이트에 연결하는 아티팩트, 검사 중이거나 검사를 통과하지 못한 업로드 파일이 있는 아티팩트는 "Anyone with the link"를 쓸 수 없어요. Free에서는 문서·슬라이드·시트만, 그것도 가입한 지 30일이 지난 계정에서만 링크 공유가 돼요. Team/Enterprise는 Owner가 External sharing을 켜야 외부 링크가 가능해요.
 - **해결**: 이메일 초대나 조직 내 공유를 쓰거나 Owner에게 문의하세요.
 
 ### 공유하려 했는데 상대가 못 열어요
 
-- **원인**: 링크로 공유한 아티팩트는 대부분 로그인 없이 열리지만, Claude Docs와 일부 아티팩트는 Claude 로그인이 필요하고, 이메일로 초대받은 사람은 초대받은 주소의 Claude 계정이 있어야 해요. AI 기능은 상대의 Claude 계정이 있어야 해요.
+- **원인**: 링크로 공유한 아티팩트는 대부분 로그인 없이 열리지만, Claude Docs와 일부 아티팩트는 Claude 로그인이 필요하고, 이메일로 초대받은 사람은 Claude 계정이 있어야 해요. 소유자가 Pro·Max·Ultra라면 초대받은 주소와 다른 이메일의 기존 Claude 계정으로도 수락할 수 있고(2026-12-10부터), 소유자가 Team·Enterprise라면 초대받은 주소로 로그인해야 해요(2026-12-14 기준). AI 기능은 상대의 Claude 계정이 있어야 해요.
 - **해결**: 상대가 로그인했는지 확인하고, 이메일 초대 방식을 고려하세요.
 
 ### 게시를 취소했는데 다시 올릴 수 없어요

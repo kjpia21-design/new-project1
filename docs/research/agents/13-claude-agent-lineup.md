@@ -33,3 +33,8 @@
 
 ## 파일
 - src/content/docs/agents/13-claude-agent-lineup.mdx, src/content/docs/ko/agents/13-claude-agent-lineup.mdx
+
+## 재점검 2026-12-14
+- **추가: Claude Duet.** 변경 기록 "Claude Duet is out of research preview"(2026-12-10, https://claude.com/changelog/claude-duet-out-of-research-preview): 대기 명단 없음, Pro·Max·Ultra·Team, Team은 2026-12-17 켜짐, iOS·Android·Mac·웹, EEA·영국·스위스 미지원. 도움말 "Get started with Claude Duet"(https://support.claude.com/en/articles/17631495-get-started-with-claude-duet): 153개국(결제 국가 기준), 목록에 "South Korea" 있음, Enterprise 비공개 베타 요청, 플랜 사용 한도 공유. → 표 행·요약·고르는 법·빠른 참조·다음 읽을거리에 추가(C34 링크), 양쪽 언어.
+- 다른 행 재확인: Cowork(유료 플랜, "Claude Desktop for macOS, Windows, and Linux (beta)" 문구는 Linux만 베타인지 모호 — 기존 해석 유지), Chrome(유료, Enterprise 오너 켜기), 컴퓨터 사용(Pro·Max·Ultra, Team·Enterprise 베타·기본 꺼짐, macOS 14+), Meetings(베타, Team 기본 켜짐/Enterprise 꺼짐, 오디오 저장 안 함), Tag(Team·Enterprise, 변경 기록상 12-08 GA), Managed Agents(베타, managed-agents-2026-04-01, 모든 API 계정 기본, ZDR·HIPAA 불가), self-hosted(계정 팀 요청) — 변경 없음.
+- 참고: 2026-12-11 "Dispatch in Claude Cowork is now retired"(agents 범주 언급 없음). lastVerified 2026-12-14. Platform 릴리스 노트는 따로 읽지 않음.

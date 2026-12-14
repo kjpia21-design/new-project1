@@ -12,7 +12,7 @@ prerequisites:
   - "개인 계정이 아닌 Claude Console 조직과 admin 역할을 가진 구성원"
   - "Python 3.10 이상, pip install anthropic (Python 예제에만 필요해요)"
 requires: ["claude/c16-api"]
-lastVerified: 2026-12-07
+lastVerified: 2026-12-14
 sources:
   - title: "Admin API"
     url: "https://platform.claude.com/docs/en/manage-claude/admin-api"
@@ -22,6 +22,8 @@ sources:
     url: "https://platform.claude.com/docs/en/manage-claude/workspaces"
   - title: "User management (sign a member out everywhere)"
     url: "https://platform.claude.com/docs/en/manage-claude/user-management"
+  - title: "Claude Platform release notes"
+    url: "https://platform.claude.com/docs/en/release-notes/overview"
 status: published
 ---
 
@@ -31,7 +33,7 @@ import Checklist from '../../../../components/Checklist.astro';
 import PromptBox from '../../../../components/PromptBox.astro';
 
 <Summary>
-- Admin API는 프롬프트가 아니라 **조직**을 관리해요. 구성원과 역할, 초대, 워크스페이스와 워크스페이스 구성원, API 키를 다루고, 개인 계정에서는 쓸 수 없어요.
+- Admin API는 프롬프트가 아니라 **조직**을 관리해요. 구성원과 역할, 초대, 워크스페이스와 워크스페이스 구성원, API 키를 다루고, 개인 계정과 claude.ai Team 플랜 조직에서는 쓸 수 없어요.
 - **Admin API 키**(`sk-ant-admin...`로 시작, `x-api-key` 헤더로 전송)는 일반 워크스페이스 키와 달라요. Console에서 **admin** 역할을 가진 구성원만 Admin keys 페이지에서 만들 수 있어요. 공식 문서는 다른 자격 증명도 둘 소개해요. `org:admin` 범위의 OAuth 베어러 토큰, 그리고 워크스페이스에 묶이지 않은 개인 키·서비스 계정 키예요.
 - Console의 Admin 키는 **범위를 고를 수 없어요.** 모든 키가 Admin API 키를 받는 모든 엔드포인트에 전체 접근 권한을 가져요. 비밀 값은 한 번만 보이니 시크릿 관리자에 보관하세요.
 - Admin API로는 **API 키를 만들 수 없어요**(Console에서 만들어요). 기존 키를 읽고, 이름을 바꾸고, 상태를 바꿀 수는 있어요. admin 역할 구성원은 API로 삭제할 수 없어요.
@@ -84,7 +86,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
    | `org:admin` 범위 OAuth 베어러 토큰 | `authorization: Bearer` 헤더 | admin 역할이 있어야 받을 수 있어요(2026-12-07 기준). 서비스 계정·페더레이션 발급자·페더레이션 규칙 엔드포인트는 이 토큰만 받아요. |
    | 워크스페이스에 묶이지 않은 개인 키·서비스 계정 키 | `x-api-key` 헤더 | 연결된 계정과 같은 권한을 가져요. |
 
-   Claude Enterprise(claude.ai) 조직은 claude.ai에서 키를 만들고(접두사 `sk-ant-api01-`), `read:members`, `write:members` 같은 **범위를 고를 수 있어요.** Admin API 페이지 중 Enterprise에는 구성원·초대·조직 정보 엔드포인트만 해당해요(2026-12-07 기준). 이 편은 Console 조직 기준이에요.
+   Claude Enterprise(claude.ai) 조직은 claude.ai에서 키를 만들고(접두사 `sk-ant-api01-`), `read:members`, `write:members` 같은 **범위를 고를 수 있어요.** Admin API 페이지 중 Enterprise에는 구성원·초대·조직 정보 엔드포인트만 해당해요(2026-12-07 기준). 2026-12-08에 Centralized Management가 베타를 벗어나면서, Centralized Management에 등록되어 있고 Claude Enterprise 조직을 포함한 상위 조직(parent organization)은 admin.claude.com의 API keys 페이지에서 소속 조직 전체에 쓰이는 키를 만들 수 있어요. 기존 키의 접근 범위는 그대로예요(2026-12-14 기준). 이 편은 Console 조직 기준이에요.
 
 2. **Admin 키 만들기(Console)**
 
@@ -230,6 +232,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - Admin 키를 CI 로그나 스크린샷에 남기지 마세요. "시크릿 관리자에 보관" 외에는 공식 문서의 내용이 아니라 일반적인 보안 습관이에요.
 - 짧게 쓰고 버리는 자동화 접근은 장기 키 대신 Workload Identity Federation을 쓰라고 공식 문서가 안내해요. 그 페이지는 이 편에서 다루지 않았어요.
 - 사람이 떠날 때는 구성원 제거와 키 정리가 별개 단계라는 점을 기억하세요.
+- 2026-12-09부터 Console Admin 키로 조직의 IP 허용 목록(IP allowlist)을 읽고 바꿀 수 있어요. 엔드포인트는 베타예요([IP allowlist API](https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api)). 직접 호출해 보지는 않았어요.
 - 워크스페이스·서비스 계정·페더레이션을 코드로 관리하고 싶다면, Anthropic이 2026-12-03에 **Terraform provider**를 베타로 내놓았어요(소스 `anthropics/anthropic`, Terraform 1.11 이상, `ant` CLI로 로그인). 베타 동안 리소스 타입이 바뀔 수 있으니 [Terraform provider 문서](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform)를 확인하세요. 저는 직접 써 보지 않았어요.
 
 ## 다음 튜토리얼

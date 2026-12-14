@@ -19,3 +19,8 @@ Unconfirmed:
 - 9106926 transfer: no merging/moving chat history between accounts; exported file can be uploaded to a new conversation in another personal ChatGPT account as reference; does not recreate chats or move memories.
 - 7730893 data controls: Settings > Data controls; export section points to 7260999.
 - Still NOT confirmed: importing memory from Claude/Gemini into ChatGPT (no official article found in Memory / Data controls collections). Added link to basics/24 in "What to read next".
+
+
+## 재점검 2026-12-14
+- 재열람: 12123587(가져오기 Free~Enterprise, 실험적), 9450526(다른 개인 계정으로 가져오기 불가 문구 그대로), Gemini 16868299(개인 계정·18세 이상, EEA·스위스·영국 제외, 5GB, 하루 5개), 16920332, learn import.md(Claude Code·Cowork·Cursor에서만), OpenAI 7260999·8590148·9106926.
+- 변경 없음. 기준일 2026-11-05/12-07 → 2026-12-14.

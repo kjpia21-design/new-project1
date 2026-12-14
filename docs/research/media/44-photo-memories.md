@@ -14,3 +14,6 @@ Google pages fetched one at a time with plain curl (default options, -L, no UA c
 - Not confirmed: Ask Photos / Gemini features / Recap / Face Groups / Photo to video availability in Korea or Korean; Korean UI menu names on iPhone; Apple memory "Create" with Korean description; iPhone memory export to file (share-or-delete-memories page 429, not read); Google Photos collage mobile steps beyond Create tab listing.
 - Site's own advice: back up before deleting, best-of album first, watch whole video, ask consent (other children), avoid sensitive details in frames, location caution, short videos, monthly cleanup.
 - Links: media/36, media/34, media/43, basics/09, basics/10, basics/12 (both languages). Nothing generated; no screenshots.
+
+## 재점검 2026-12-14
+- Recap 도움말: '향상된 경험'은 Gemini 기능 켜기로 안내(미국 한정 문구 없음), 12월 동안 모음에서 저장·공유, 새해 이후엔 직접 저장 → 표 수정. Remix 국가 목록(한국 없음) 동일. Apple 페이지는 429로 일부만 확인. 상세: recheck-2026-12-14.md

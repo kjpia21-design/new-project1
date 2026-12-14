@@ -15,7 +15,7 @@ prerequisites:
   - "Python 3.11 or later and a terminal. Claude Code must be installed."
   - "(If you also connect to the Claude app) An environment where you can create an HTTPS address reachable from the public internet"
 requires: ["claude/c07-connectors", "claude/c14-claude-code-features"]
-lastVerified: 2026-10-26
+lastVerified: 2026-12-14
 sources:
   - title: "MCP Python SDK (README)"
     url: "https://github.com/modelcontextprotocol/python-sdk"
@@ -283,15 +283,15 @@ The official Python SDK is now in the v2 line (the version we installed while wr
 
    A custom connector in the Claude app reaches your server **from Anthropic's cloud,** not from your device. So there are requirements.
 
-   - The server must be reachable **over HTTPS from the public internet.** A server on `127.0.0.1`, an internal network, or behind a VPN won't work.
+   - The server must be reachable **over HTTPS from the public internet.** A server on `127.0.0.1`, an internal network, or behind a VPN won't work. It must also use the standard HTTPS port (443); Claude can't connect to a URL with a custom port (support center, as of 2026-12-14).
    - To keep a private server behind a firewall, you have to allow Anthropic's IP ranges (the list of ranges is at platform.claude.com/docs/en/api/ip-addresses).
    - Write the server address including the MCP path, like `https://your-domain/mcp`.
 
-   Once the requirements are met, here's what to do on a Pro/Max personal account (per the support center docs of 2026-10-11; the on-screen wording may change).
+   Once the requirements are met, here's what to do on a Pro/Max personal account (per the support center docs as of 2026-12-14; the on-screen wording may change).
 
    1. In Customize > Connectors, click **+ Add** > **Add custom connector**
-   2. Enter a name and the server URL, then click **Continue**
-   3. Check the authentication settings. Choose from **Sign in now**, **Sign in when needed**, and **No sign in**. You can also use OAuth or request headers (fixed credentials).
+   2. Enter the server URL and click **Continue**, then check the connector name
+   3. Choose a sign-in method: **OAuth**, **API key**, or **No sign-in**. With OAuth, the **Sign in when needed** option is in the three-dot menu under **Other options**. With an API key, choose how it's sent under **Send as**, and add headers under **Add extra header** if needed.
    4. Click **Add**, then turn it on from **+** > **Connectors** in the chat window.
 
    On Team/Enterprise, an Owner (or Primary Owner) adds it under Organization settings > Connectors with Add > Custom > Web, and members click **Connect** in Customize > Connectors. To edit one, you remove it and add it again. The Free plan allows up to 1 custom connector.
@@ -300,8 +300,8 @@ The official Python SDK is now in the v2 line (the version we installed while wr
 
    <FlowSteps title="Adding a custom connector in the Claude app (Pro/Max)" officialUrl="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" steps={[
      { where: 'Customize > Connectors', action: 'Click + Add and choose Add custom connector' },
-     { where: 'Add dialog', action: 'Enter a name and the server URL (https://your-domain/mcp), then click Continue' },
-     { where: 'Authentication settings', action: 'Choose from Sign in now / Sign in when needed / No sign in' },
+     { where: 'Add dialog', action: 'Enter the server URL (https://your-domain/mcp), click Continue, and check the name' },
+     { where: 'Sign-in settings', action: 'Choose OAuth / API key / No sign-in' },
      { where: 'Add dialog', action: 'Click Add', result: 'You can turn it on from + > Connectors in the chat window' },
    ]} />
 

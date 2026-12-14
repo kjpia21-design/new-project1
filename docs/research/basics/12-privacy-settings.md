@@ -4,3 +4,8 @@
 - ChatGPT: learn.chatgpt.com/llms-full.txt (curl): Settings > Data controls; chat content may improve models "if allowed by your ChatGPT data controls"; temporary chat shortcut (Ctrl/Cmd+Shift+N); Memory under Settings > Personalization; Business "No training on your business data by default"; Enterprise no training by default.
 - NOT confirmed: ChatGPT personal-account default, exact toggle name, temp chat retention, deletion details. help.openai.com returned 403 (not bypassed).
 - Note: support.claude.com/en/articles/10023580 is 404; privacy.claude.com is the right host.
+
+
+## 재점검 2026-12-14
+- 재열람: privacy.claude.com 12109829(8-03자, 경로 Settings > Privacy > Help Improve our AI models), 10023580, 10023548(삭제 30일, 학습 허용 시 최대 5년, 정책 위반 2년/7년), 12260368(시크릿 30일), Gemini 13594961·13278892, learn.chatgpt.com llms-full(Ctrl/Cmd+Shift+N), help.openai.com 7730893·8809935(이제 열림).
+- 수정: Gemini Keep Activity → History(설정 > Gemini History), 학습은 별도 체크박스 "Chat content including text & uploads"(18세 초과 기본 켜짐), 임시 채팅·History 끈 대화 72시간 → 약 2개월. ChatGPT 토글 이름·기본값·경로(웹: 프로필 메뉴 > Settings > Data controls > Improve the model for everyone), 임시 채팅 최대 30일, 삭제 30일 내 영구 삭제, 대화 삭제 경로(••• > Delete)를 새로 확인해 '확인 못 함' Aside와 표 칸을 바꿈. Business·Enterprise·Edu 학습 미사용. 출처 3개 추가.

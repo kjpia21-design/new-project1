@@ -46,3 +46,11 @@
 ## 2026-12-07 재확인
 - 다시 읽음: Claude 8325617, 12386328(Help > Get help > Send us a message > Accept > Claude Refund Request, EEA·UK 14일, 분쟁 중 환불 불가, iOS는 Apple만), Google One 9056360, 9003633, Google Play 7018481, 2479637, Apple 118428, 118223(Published Date: September 17, 2026). help.openai.com 2개 문서는 자동 접속 차단으로 다시 읽지 못함 → lastVerified는 2026-11-23 그대로 둠.
 - 바뀐 것(영·한): Claude for Android 해지 경로가 "open the side menu, tap the gear (or your initials or photo) at the bottom, and then tap Billing. Tap Manage subscriptions and follow the prompts in Google Play"로 바뀜 → 본문 수정(2026-12-07 기준) (https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription).
+
+
+## 재점검 2026-12-14
+- 다시 읽음: help.openai.com 7232927, 7232895 (curl 기본 옵션으로 200, 이번에는 읽힘), support.claude.com 8325617, 12386328, Google One 9056360, 9003633, Apple 118428, 118223, Google Play 7018481, 2479637.
+- 변경 (출처 https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan): Claude 환불 요청 경로를 공식 순서로 갱신 — 왼쪽 아래 이니셜/이름 > Help > Get help > 메신저 Send us a message > Claude Refund Request > 사유 선택 > 자격 확인.
+- 추가 (출처 https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription): Max·Ultra·Team 월간 API 크레딧은 환불 불가, 해지 후 새 크레딧 중단, 받은 크레딧은 결제 주기 끝 만료 때까지 사용 가능. 한국어판 '사용량 크레딧' → 사이트 용어 '추가 사용량(usage credits)'.
+- 나머지(OpenAI 7일 재량 환불·EU/UK/튀르키예 14일, Google One 해지·15GB, Apple 24~48시간, Play 정책)는 변동 없음 → 본문 기준일 2026-11-23 → 2026-12-14.
+- Google One 해지 페이지는 여전히 Android 절차만(컴퓨터·iPhone 일반 해지 절차 없음, deleteservices 경로는 '다른 회사로 결제 이전' 상황용).

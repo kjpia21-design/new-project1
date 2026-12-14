@@ -13,7 +13,7 @@ prerequisites:
   - "A claude.ai account"
   - "A Google account (use practice data first, not confidential mail or files)"
   - "(Team/Enterprise) Your organization Owner has turned the Google connectors on"
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Use Google Workspace connectors"
     url: "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
@@ -30,11 +30,11 @@ import FlowSteps from '../../../components/FlowSteps.astro';
 import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.astro';
 
 <Summary>
-- The Google Workspace connectors (Gmail, Google Calendar, Google Drive) are described as **available for all users** on Claude and Claude Desktop (as of 2026-11-02). On Team and Enterprise, an Owner must enable them for the organization first.
+- The Google Workspace connectors (Gmail, Google Calendar, Google Drive) are described as **available for all users** on Claude and Claude Desktop (as of 2026-11-02). On Team and Enterprise, many new organizations start with them enabled; otherwise an Owner must enable them for the organization first (as of 2026-12-14).
 - Claude can **read** (search mail, view events, read Drive files) and **act** (draft, send, reply, forward; create, update and delete events; share, move and trash files). By default it **asks for your approval** before sending, replying, forwarding, sharing, moving or trashing.
 - Separate **Docs, Sheets and Slides** connectors let Claude edit those files live in a pane beside the chat, on Claude on the web in Chrome or on Claude Desktop with the built-in browser turned on.
 - Claude mirrors your Google permissions and sees only the connected account. Retrieved data stays with its chat, and Anthropic says it does not train on Gmail, Drive or Calendar connector data.
-- Start with read-only requests and ask for **drafts, not sends**. Gmail attachment contents are not readable (metadata only).
+- Start with read-only requests and ask for **drafts, not sends**. Claude can open Gmail attachments up to about 12 MB each (in chat, code execution and file creation must be on; some organizations block it) (as of 2026-12-14).
 </Summary>
 
 This guide is about *working* with the Google connectors. For the general connector concepts, custom connectors and MCP, see [C7. Connectors](/claude/c07-connectors/). For comparing Gemini in Gmail with Claude, see [Organizing your inbox with AI](/automation/38-email-ai/).
@@ -60,9 +60,9 @@ This guide is about *working* with the Google connectors. For the general connec
 
 | Connector | Reads | Acts |
 | --- | --- | --- |
-| **Gmail** | Search and read mail with natural-language queries; metadata including attachment metadata (not attachment content); list saved drafts | Draft; send, reply, forward (approval by default); manage labels and threads |
+| **Gmail** | Search and read mail with natural-language queries; metadata including attachment metadata; open attachments up to about 12 MB each (needs code execution and file creation in chat; not available in every organization); list saved drafts | Draft; send, reply, forward (approval by default); manage labels and threads |
 | **Google Calendar** | View events and calendars, including shared calendars you can access; find mutual availability | Create, update, delete events; manage attendees; respond to invitations; set up recurring meetings |
-| **Google Drive** | Search Docs; read Sheets, Slides, PDFs, images and MS Office files (text only); file metadata; permissions and recent changes | Share, move, trash (approval by default); upload any file type; create folders; save Claude-generated files to Drive (needs code execution and file creation enabled) |
+| **Google Drive** | Search Docs; read Sheets, Slides, PDFs, images and MS Office files (text only); file metadata; permissions and recent changes | Share, move, trash (approval by default; only files Claude created); upload any file type; create folders; save Claude-generated files to Drive (needs code execution and file creation enabled) |
 | **Docs, Sheets, Slides** | Read comments and suggestions in Docs | Edit live in a pane; create new Google files |
 
 <Aside type="note" title="Plans and availability (as of 2026-11-02)">
@@ -170,8 +170,8 @@ The help article says the Google Workspace connectors are available for all user
 
 ### Claude can't read an email attachment or image
 
-- **Cause**: Gmail gives metadata only for attachments, and Drive reads extract text only.
-- **Fix**: Upload the file directly into the chat.
+- **Cause**: Claude can't open Gmail attachments over about 12 MB, opening attachments isn't available in every organization (or needs approval there), and in chat it needs code execution and file creation turned on. Drive reads extract text only, and images embedded in documents aren't processed (as of 2026-12-14).
+- **Fix**: Turn on code execution and file creation, or upload the file directly into the chat.
 
 ### The live-edit pane doesn't show
 

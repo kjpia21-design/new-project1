@@ -11,3 +11,6 @@ Fetched one page at a time with curl.
 - 다시 연 출처: Claude Design 도움말(14604416), Claude 변경 기록 'Claude Design has moved into Claude'(2026-12-01), Gemini 이미지 도움말(14286560), learn.chatgpt.com image-generation. USPTO는 재열람 안 함.
 - 변경(EN/KO): 출처에 변경 기록 추가, '먼저 확인할 조건' Aside에 'Design은 아티팩트 유형으로 Claude 안에 있고 claude.ai/design 독립 버전은 2026-12-14 종료' 추가·기준일 갱신. Gemini 2K/1K 다운로드·'로컬 편집'·'지원 언어 전반 글자 표현' 문구 수정(도움말에서 사라짐).
 - 그대로 확인: Design 도움말에 'logo' 없음, PNG/SVG 내보내기 없음(.zip, PDF, PPTX, Google Slides, 독립 HTML), 플랜 Free~Enterprise, 같은 사용 한도.
+
+## 재점검 2026-12-14
+- Nano Banana 3 반영(글자 표현 문장, 다운로드 해상도 1K/2K, 18세 조건). Claude Design 도움말·변경 기록 동일. 상세: recheck-2026-12-14.md

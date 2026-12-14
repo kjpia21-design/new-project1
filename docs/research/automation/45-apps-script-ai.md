@@ -31,3 +31,9 @@
 - 다시 읽음: Apps Script quotas, platform.claude.com 모델 개요, API versioning.
 - 그대로: 스크립트 6분·사용자 지정 함수 30초, URL Fetch 일 20,000(개인)·100,000(Workspace), 모델 ID claude-sonnet-5-5 현행, anthropic-version 2026-10-21 최신(temperature·top_p·top_k 제거 → 400).
 - 본문 변경 없음. Apps Script 가이드·gemini 가이드·Messages 문서는 이번에 읽지 않음.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: Apps Script quotas, guides/gemini, platform.claude.com versioning(최신 2026-10-21, temperature·top_p·top_k 제거), models overview(claude-sonnet-5-5 유지).
+- 변경(en/ko): Apps Script 편집기 Gemini 사이드 패널 페이지에 Gemini Beta 프로그램 언급이 없어지고 라이선스(Workspace Business Standard·Plus, Enterprise Standard·Plus, Gemini 애드온, Google AI Pro·Ultra 등)와 관리자 설정만 남음 → Aside 수정(https://developers.google.com/apps-script/guides/gemini).
+- 그대로: 실행 6분, 커스텀 함수 30초, URL Fetch 하루 20,000(개인)/100,000(Workspace), 응답 50MB.

@@ -30,3 +30,6 @@
 - 다시 연 출처: Gemini 이미지 도움말(14286560, curl 원문 대조), 소개 페이지, learn.chatgpt.com image-generation.
 - 변경(EN/KO): 도움말에서 'Local edits'·Nano Banana 2의 캐릭터 일관성 기능 문구·2K/1K 다운로드 해상도가 사라지고 'subject consistency'(Pro는 higher consistency), Nano Banana 2 'reliable text rendering', 모델명 'Nano Banana Lite'(2 Lite 아님)로 바뀜 → 용어표·비교표·4단계·글자 단계 수정.
 - 미확인: docs.midjourney.com(차단), midjourney.com·policies.google.com 생성형 AI 약관(재열람 안 함).
+
+## 재점검 2026-12-14
+- Nano Banana 3 반영: 모델 이름 문단, 부분 수정(Select), 일관성·글자 문장, 비교표 2행, 캐릭터 문제 해결(Redo with Pro 삭제). 출처에 NB3 블로그 추가. ChatGPT 이미지 문서 동일. 상세: recheck-2026-12-14.md

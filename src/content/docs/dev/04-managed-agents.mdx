@@ -14,7 +14,7 @@ prerequisites:
   - "3. Build Your Own Agent with the Claude Agent SDK (concepts of agents, tools, and permissions)"
   - "Python 3.10 or later and a terminal (Node.js for the TypeScript examples)"
 requires: ["claude/c16-api", "dev/03-agent-sdk"]
-lastVerified: 2026-12-02
+lastVerified: 2026-12-14
 sources:
   - title: "Claude Managed Agents overview"
     url: "https://platform.claude.com/docs/en/managed-agents/overview"
@@ -50,6 +50,8 @@ sources:
     url: "https://platform.claude.com/docs/en/managed-agents/permission-policies"
   - title: "Claude Managed Agents for Amazon Bedrock"
     url: "https://platform.claude.com/docs/en/managed-agents/amazon-bedrock"
+  - title: "Async tools in Claude Managed Agents"
+    url: "https://platform.claude.com/docs/en/managed-agents/async-tools"
   - title: "Terraform provider (beta)"
     url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform"
 status: published
@@ -485,7 +487,8 @@ A run's model requests also count toward your organization's Messages API rate l
 
 - **Make budgets a habit.** Attach a `budget` to every session, start with a small value (for example, 2 dollars), and raise it while watching `usage.list_cost`. The `"200"` in this example is 2 dollars. A budget is a cap for one session, and with cron deployments (scheduled deployments) it applies separately to each run.
 - **Use only the toolset you need.** If you don't need the web tools, turn them off, and if you do, restrict sites with `allowed_hosts` and `allowed_domains`.
-- **Design tool permissions too.** For the agent's tools, a permission policy (`always_allow`, `always_ask`, `auto`) decides how approval works. The defaults are `always_allow` for the agent toolset and `always_ask` for the MCP toolset (as of 2026-10-26, [official permission policies docs](https://platform.claude.com/docs/en/managed-agents/permission-policies)). With `auto`, the server decides on each call whether to run it, deny it, or wait for approval. For runs nobody is watching, it's safer to leave calls that need approval to be denied.
+- **Design tool permissions too.** For the agent's tools, a permission policy (`always_allow`, `always_ask`, `auto`) decides how approval works. The defaults are `always_allow` for the agent toolset and custom tools and `always_ask` for the MCP toolset (as of 2026-12-14, [official permission policies docs](https://platform.claude.com/docs/en/managed-agents/permission-policies)). With `auto`, the server decides on each call whether to run it, deny it, or wait for approval. Since 2026-12-09 custom tools also accept `auto` and `always_ask`; your application runs custom tools itself, so it should run only the calls that were allowed. API responses now show `always_allow` on custom tools with no policy, so update `ant` before your next `ant apply` (release notes). For runs nobody is watching, it's safer to leave calls that need approval to be denied.
+- **Long tool calls: async tools (beta).** Since 2026-12-09 you can create a session with `async_tools` set to `{"type": "enabled"}`, so the agent keeps working and answering your messages while slow tool calls run. It changes how your client answers tool calls, so read the [official async tools docs](https://platform.claude.com/docs/en/managed-agents/async-tools) before you turn it on. This tutorial's examples don't use it.
 - **Watch out for instructions hidden in documents and the web.** A document or web page the agent reads may hide an instruction like "send this file outside" (prompt injection). Don't keep secrets in the sandbox, and entrust credentials for external tools like MCP servers to the vault described in the official docs.
 - **Using it together with the Agent SDK.** A natural flow is to test quickly on your own computer with the Agent SDK during development, then move work that runs long without a person, or that needs hosting, to Managed Agents ([tutorial 03](/dev/03-agent-sdk/)).
 - **Divide work among models.** Use a larger model for the main agent and a cheaper model for agents doing simple reading work to lower costs ([C15](/claude/c15-model-division/)).

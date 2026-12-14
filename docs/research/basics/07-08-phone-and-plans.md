@@ -20,3 +20,8 @@
 - 수정: Gemini 무료 설명. 구독 페이지에서 Skills 표기가 사라져 출처를 도움말 16275805 기능 표로 변경(플랜 없이 Canvas, Skills, Deep Research, Nano Banana 2 이미지 / 동영상은 플랜 필요).
 - Gems→skills 일정(18560919) 동일: 개인 11/17 읽기 전용, 12/17 삭제, Workspace 2027년 3월, 교육 2027년 6월.
 - 추가 사용량 만료 규칙(12429409) 동일: 2026-12-07 이후 구매분 12개월 뒤 만료, 이전 구매분 만료 없음.
+
+
+## 재점검 2026-12-14
+- 08: 한국 App Store 인앱 가격 재확인(apps.apple.com/kr): ChatGPT Go ₩13,000·Plus ₩29,000·Pro 100/200/500 ₩159,000/₩299,000/₩790,000, Claude Pro ₩33,000/연 ₩349,000·Max ₩199,000·Ultra ₩449,000, Google AI Plus ₩7,500·Pro ₩29,000·Ultra ₩300,000 → 모두 동일. 추가 사용량 만료(2026-12-07 이후 구매분 12개월) 동일(12429409). 수정: Gemini 무료 이미지 생성 Nano Banana 2 → 3 (https://support.google.com/gemini/answer/16275805). 기준일 → 2026-12-14.
+- 07: Claude iOS 18.0+/Android 8.0+ (9266462, 9612887), ChatGPT iOS 18.0+, Gemini iOS 18.2+ (App Store), Gemini Android 9+·2GB(14579026), Claude 음성 모드 모든 플랜(11101966), Gemini Live 버튼(15274899) 그대로. 수정: 이제 열리는 OpenAI 도움말로 ChatGPT 휴대폰 음성 시작 방법(메시지 입력창 Voice 아이콘, GPT-Live, Free 제한·24시간 단위) 확인해 '확인 못 함' 문장 교체, 출처 추가 https://help.openai.com/en/articles/8400625-voice-mode

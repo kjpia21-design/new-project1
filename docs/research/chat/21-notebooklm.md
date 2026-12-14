@@ -43,3 +43,9 @@
 
 ## 2026-12-07 재확인
 - 다시 읽음(curl): Gemini Notebook 도움말 16164461, 16206563, 16215270(50만 단어/200MB, 무료 소스 50개), 16179559(인용 hover/클릭), 17670842(5시간 갱신·주간 한도, AI Plus 2배, Pro 4배, Ultra는 Pro의 5배 또는 20배, Generate later 웹 전용), 16212820(Deep Dive/Brief/Critique/Debate, Longer 영어 전용, 대화형 모드 영어 전용, 80개 이상 언어, Korean 목록), 16958963(Got it/Missed it, Only cards you missed, CSV). 공유 50명 확인. 변경 없음.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: support.google.com/gemininotebook 16164461, 16206563, 16215270, 17670842, 16958963.
+- 변동 없음: 이름 'Gemini Notebook', 무료 노트북당 소스 50개, 소스당 50만 단어·200MB, 사용량 5시간 갱신·주간 한도, Plus 2배·Pro 4배·Ultra 5x/20x.
+- 다시 열지 않음: 16179559, 16212820.

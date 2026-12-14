@@ -10,3 +10,6 @@ Fetched one page at a time with plain curl (default options, no UA change); all 
 ## 2026-12-07 재확인
 - 다시 연 출처: Gemini 이미지 도움말(14286560), learn.chatgpt.com image-generation, Claude 9002504('이미지 생성 도구처럼 사진·일러스트를 만들지 않음', HTML·SVG 도식은 베타), Claude 업로드 8241126(JPEG/PNG/GIF/WebP, 20개, 8000x8000, 1000x1000 권장).
 - 변경(EN/KO): 2K/1K 다운로드 문구, 'local edits'를 Nano Banana 2 기능으로 소개한 부분(용어·비교표·빠른 참조·문제 해결), 'Nano Banana 2로 편집' → 'Nano Banana로 편집'.
+
+## 재점검 2026-12-14
+- Gemini 도움말에 다운로드 해상도 표 재등장(요금제 없음 1K, Plus·Pro·Ultra 2K) → 표·문제 해결 수정. Claude 업로드 한도 동일. 상세: recheck-2026-12-14.md

@@ -55,3 +55,12 @@
 - headless(--bare, -p 권한 동작, --permission-prompts none v2.1.259+), cli-reference(--max-budget-usd), github-actions(/install-github-app, 워크로드 아이덴티티, id-token: write), claude-code-action raw 예제(claude-code-action@v1, checkout@v6, issue-triage의 allowed_non_write_users "*"), security.md(allowed_bots/allowed_non_write_users 경고, PAT 금지) 재확인.
 - 변경('모순 해소'): headless 페이지: Claude Code v2.1.302 이상에서 `claude -p`는 모드를 정하지 않으면 Manual(`default`)로 시작하고 승인 필요한 호출은 거부됨. 기존 본문의 "시작 모드가 auto가 될 수 있다"를 고침(Aside).
 - 여전히 미확인: `gh` CLI 자동 인증 여부, 액션 `v1` 태그의 세부 버전.
+
+
+## 재점검 2026-12-14
+
+- 다시 읽은 문서: code.claude.com/docs/en/headless, github-actions, claude-code-action 예제(issue-triage.yml, pr-review-comprehensive.yml)와 security.md(raw.githubusercontent로 200 확인; github.com blob 주소는 curl에서 403이라 raw로 확인).
+- 확인하고 그대로 둔 것: `--bare`(자동 탐색 생략, 향후 `-p` 기본값 예정, 구독 로그인 미사용·`ANTHROPIC_API_KEY` 필요), 출력 형식 3종, `total_cost_usd`는 클라이언트 추정치, v2.1.302 이상 `-p`는 Manual(default) 모드, `--permission-prompts none`(v2.1.259 이상), `--bare` 없이 `-p`는 신뢰 확인 없이 프로젝트 훅·.mcp.json 실행, `anthropics/claude-code-action@v1`, `/install-github-app`(gh CLI, github.com 전용), 조직 공유 시 API 키 권장, WIF 입력(`anthropic_federation_rule_id` 등, `id-token: write`), 코드 리뷰 예시의 `--allowedTools`로 인라인 코멘트 MCP 시작, Code Review 기능 언급.
+- GitHub 시크릿 officialUrl 200, `#creating-secrets-for-a-repository` 앵커 존재.
+- 바뀐 것 없음. lastVerified 2026-12-14(영/한).
+- 다시 읽지 않은 출처: cli-reference.

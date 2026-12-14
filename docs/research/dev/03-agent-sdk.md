@@ -81,3 +81,11 @@
 ## 2026-10-26 재검증
 - overview/quickstart(Node 18+/Python 3.10+), python 레퍼런스(ResultMessage subtype, AgentDefinition 필드, camelCase), subagents(깊이 3, 동시 20), hosting(1 GiB/5 GiB, 시간당 약 $0.05, 토큰이 한 자릿수 이상 큼), hooks(SessionStart/End TS 전용, PreCompact 등), sessions 재확인: 본문과 일치. PyPI 최신 0.2.174(본문은 설치 검증 시점 0.2.165 기준이라고 명시, 변경 없음).
 - 변경('모순 해소'): permissions + permission-modes 페이지: Claude Code v2.1.302 이상에서는 모드를 생략하면 `default`(수동, 승인 필요한 호출은 거부)로 시작. 기존 본문의 "내장 기본값(auto 모드일 수 있어요)"를 고침. auto는 Bedrock/Vertex/Foundry 등에서 대화형 세션 기본일 뿐 `-p`/Agent SDK는 Manual.
+
+
+## 재점검 2026-12-14
+
+- 다시 읽은 문서: agent-sdk/permissions, agent-sdk/subagents, PyPI `claude-agent-sdk`(0.2.193, 2026-12-11, Python 3.10 이상), npm `@anthropic-ai/claude-agent-sdk`(0.3.346, Node 18.14 이상).
+- 확인하고 그대로 둔 것: 권한 모드 6가지, `permission_mode` 생략 시 v2.1.302 이상에서 `default`, `allowed_tools`는 `bypassPermissions`를 제한하지 않음, 하위 에이전트는 부모의 bypassPermissions를 상속(정의 쪽 `"bypassPermissions"` 값은 적용 안 함), `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` 기본 3, `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`는 문서상 "at least 20"(본문 "기본 20"과 실질 동일), TS `env`는 환경을 대체, Python은 병합, AgentDefinition 일부 camelCase.
+- 바뀐 것 없음. lastVerified 2026-12-14(영/한).
+- 다시 읽지 않은 출처: overview, quickstart, python, custom-tools, hooks, sessions, claude-code-features, hosting.

@@ -11,3 +11,8 @@ All pages fetched one at a time with plain curl (-sSL, no UA change). Tags = wha
 ## Unconfirmed
 - ChatGPT phone-app voice, read-aloud button, accessibility settings; any Claude/Gemini read-aloud (text-to-speech of written answers) feature; accuracy on handwriting/low-quality photos; behavior with screen readers (VoiceOver/TalkBack); Claude Mobile dictation page not read; help.openai.com not tried (blocked in earlier notes).
 - No code/commands run; no features tested; build only.
+
+
+## 재점검 2026-12-14
+- 재열람: 11101966(음성 모드 모든 플랜, 영어 외 베타), 8241126(이미지 JPEG/PNG/GIF/WebP, 파일당 500MB, 채팅당 20개), Gemini 15274899·18365638(Guided Vision 순차 제공)·15277943, learn voice.md·image-inputs.md, help.openai.com 8400625(이제 열림).
+- 수정: ChatGPT 음성 칸 — 웹·iOS·Android의 대화 속 음성(GPT-Live), 휴대폰은 입력창 Voice 아이콘, 웹은 Start Voice, Free 제한 (https://help.openai.com/en/articles/8400625-voice-mode). '확인 못 함'에서 휴대폰 음성 방식 삭제.

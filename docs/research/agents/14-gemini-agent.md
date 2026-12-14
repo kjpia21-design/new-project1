@@ -81,3 +81,10 @@
 - gemini.google/subscriptions (US): Free $0 / Plus $4.99 / Pro $19.99 동일.
 - 반영: 요약, "한국에서 쓸 수 있나요" Aside, 조건 표, "다른 에이전트와 차이", "Task가 안 보여요" 원인. 같은 사실을 agents/11 Gemini 행에도 반영.
 - 범위 밖 보고: agents/01(건너뜀 목록)에 "구독 없이 쓸 수 있는 국가 목록에 한국" 문구 남아 있음.
+
+## 재점검 2026-12-14
+- 16596215(영문)·17094507(한국어): EEA·나이지리아·스위스·영국 제외 Gemini 앱 지원 지역, 만 18세 이상, 개인 계정, 기록 켜짐, 웹·모바일·Mac, "experimental", 동시 실행 15개 — 동일.
+- 17094710: 활성 일정 Pro·Ultra 50개 / Plus·무구독 10개, 무구독·Plus는 하루 1회 일반 시간대 — 동일.
+- gemini.google/overview/agent: "free of charge for users that are 18 and older in 190 countries and territories" — 동일.
+- gemini.google/subscriptions: Free $0, Plus $4.99, Pro $19.99, Ultra $99.99(5x)·$199.99(20x) — 본문(Plus·Pro만 표기)과 모순 없음. Ultra 가격은 basics/22 담당.
+- 변경 없음. lastVerified 2026-12-14. Mac·원격 컴퓨터 도움말(17208717, 18789153)과 한국어 소개 페이지는 이번에 다시 읽지 않음.

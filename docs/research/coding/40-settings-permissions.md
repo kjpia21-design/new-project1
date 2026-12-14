@@ -46,3 +46,9 @@
 - 다시 읽음: settings, permissions, permission-modes(settings-reference는 다운로드만).
 - 그대로: deny→ask→allow, Read deny가 Edit·Write도 막음, 인식하는 파일 명령(cat, head, tail, sed, tee)과 리다이렉션, `.claudeignore` 무효, `⏸ manual mode on`, v2.1.283 auto 기본, 스키마가 최신 릴리스보다 늦을 수 있음, `--setting-sources user`.
 - 바뀐 것 없음.
+
+## 재점검 2026-12-14
+- 확인: changelog 2.1.340(2026-12-08) accept edits 모드가 모든 `mv` 전에 묻도록 변경. permission-modes 문서(2026-12-14 열람)는 여전히 `mv`를 자동 승인 목록에 둠. 시작 모드(v2.1.283 이상 auto), `"defaultMode": "default"` 예시, Shift+Tab 순서는 문서와 일치.
+- 변경: "권한 모드 요약" 표의 acceptEdits 행에서 `mv`를 빼고 2.1.340 변경을 괄호로 표기. 출처에 changelog 추가.
+- 참고(본문 미반영): 2.1.341에서 최상위 `"defaultMode": "default"`인데 auto로 시작하던 버그 수정(본문 예시는 `permissions.defaultMode`라 해당 없음). 2.1.345 auto 모드가 샌드박스 Bash도 검사(`sandbox.autoAllowBashIfSandboxed`가 더는 승인 안 함), 2.1.341 샌드박스 명령이 저장된 SSH·클라우드 로그인을 기본으로 읽지 않음 — 본문은 샌드박스 세부를 다루지 않아 수정 없음.
+- settings, permissions, settings-reference는 다시 읽지 않아 lastVerified 유지.

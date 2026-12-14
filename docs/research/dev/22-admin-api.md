@@ -20,3 +20,16 @@
 - 변경 3: Console Admin 키는 `x-api-key` 또는 `authorization: Bearer`로 보낼 수 있음. `org:admin` OAuth 토큰은 "admin 역할이 있어야" 받음(기존 "admin, owner, primary owner" 수정).
 - 변경 4: Enterprise 조직에 해당하는 Admin API 페이지 엔드포인트는 구성원·초대·**조직 정보**.
 - 변경 5: 2026-12-03 Terraform provider(베타) 실전 팁 한 줄 추가. sign_out 베타 헤더 `admin-user-sign-out-2026-10-08` 일치. lastVerified 2026-12-07.
+
+
+## 재점검 2026-12-14
+
+- 다시 읽은 문서: admin-api, admin-api-keys, user-management, workspaces, release notes.
+- 바뀐 것(영/한 동일):
+  - 요약: Admin API는 개인 계정뿐 아니라 claude.ai Team 플랜 조직에서도 쓸 수 없음(admin-api 페이지 Tip).
+  - Enterprise 키 단락에 추가: 2026-12-08 Centralized Management 베타 종료, 등록된 상위 조직(Claude Enterprise 조직 포함)은 admin.claude.com API keys 페이지에서 소속 조직 전체용 키 생성, 기존 키 접근 유지(2026-12-14 기준). 출처: https://platform.claude.com/docs/en/manage-claude/admin-api-keys#keys-under-centralized-management
+  - 실전 팁 추가: 2026-12-09부터 Console Admin 키로 IP 허용 목록 조회·교체(베타). 출처: admin-api-keys, 릴리스 노트. 출처 목록에 릴리스 노트 추가.
+- 확인하고 그대로 둔 것: Console Admin 키 접두사 `sk-ant-admin01-`·범위 없음·admin 역할만 생성, `org:admin` 토큰만 서비스 계정·페더레이션, Enterprise 키 `sk-ant-api01-`·범위 선택, 로그아웃 엔드포인트 베타 헤더 `admin-user-sign-out-2026-10-08`·`write:members`, 워크스페이스 `wrkspc_`·기본 워크스페이스 이름 변경·보관·삭제 불가·조직당 1,000개.
+- lastVerified 2026-12-14(영/한).
+- 새 소식(본문 미반영): 2026-12-10 프로젝트 태그 Admin API(베타, Enterprise), 2026-12-09 Console API 키(Admin 키 포함)는 텔레메트리 대상(telemetry destinations) 조회·테스트만 가능(변경은 Console, `ant` admin 로그인, 서비스 계정 `org:admin` 토큰).
+- 확인 못 한 것: IP allowlist API 페이지 본문은 열지 않음(존재와 베타 여부만 admin-api·admin-api-keys에서 확인).

@@ -28,3 +28,9 @@
 ## 2026-10-26 재확인
 - 재확인: Gmail 16561387(AI Overview 전 사용자, 일부 언어, Remind me, 스마트 기능 설정), 13955415(Help me write 절차·Formalize/Friendly/Shorten·Sources, 개인 계정 미국만), 14199860(Ask Gemini), 14925782(언어), Outlook Copilot 도움말(Draft/Summary by Copilot/Schedule with Copilot), MS 지원 언어(Korean, 2026-09 갱신), Claude Google Workspace 커넥터, Microsoft 365 커넥터(전 플랜, Entra 관리자 동의, 쓰기 도구는 별도 활성화·Mail.Send, 첨부 있는 메일 거부). 변경 없음, 본문 수정 없음.
 - 참고(미반영): M365 커넥터는 읽기 전용이 기본이고 메일 전송은 쓰기 도구를 켠 경우에만 가능(본문 "보내기 전 승인" 문구와 모순은 아님).
+
+
+## 재점검 2026-12-14
+- 다시 읽음: Gmail 16845247(AI Inbox), 16561387, 13955415, 14925782, 14199860, Outlook Copilot 도움말, Claude 12542951(M365 커넥터), 15183774(개인 Microsoft 계정), 10166901(Google Workspace 커넥터).
+- 변경(en/ko): AI Inbox 도움말에 "다른 지역·언어는 2027년 지원 예정" 문구 → 미국·영어 한정 안내 문장에 추가(https://support.google.com/mail/answer/16845247).
+- 그대로: AI Overview 전 사용자·일부 언어, Help me write 개인 계정 미국만·Formalize/Friendly/Shorten·Sources, Proofread 한국어 없음, M365 커넥터 전 플랜·읽기 전용 기본·쓰기 도구 Mail.Send·첨부 거부, 개인 계정은 Free·Pro·Max·Ultra만(Outlook·OneDrive), Gmail 보내기 전 승인(Auto mode 제외).

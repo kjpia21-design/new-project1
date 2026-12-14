@@ -81,3 +81,15 @@
 - 변경 2: Bedrock 전용 문서(managed-agents/amazon-bedrock) 링크로 교체, 전용 클라이언트 `AnthropicBedrock` 언급. 리전 목록에 서울(ap-northeast-2) 포함 재확인.
 - 변경 3: self-hosted의 ZDR 예외는 "Legacy ZDR" 아래라는 표현 추가.
 - 변경 4: 2026-12-03 Terraform provider(베타, `anthropics/anthropic`, Terraform 1.11+, `ant` 로그인) 한 줄 추가. sources에 두 페이지 추가.
+
+
+## 재점검 2026-12-14
+
+- 다시 읽은 문서: managed-agents/overview, permission-policies, multiagent-orchestration, async-tools(신규), pricing, release notes.
+- 바뀐 것(영/한 동일):
+  - 팁 '도구 권한도 설계하세요': 기본값에 커스텀 도구(`always_allow`) 추가, 2026-12-09부터 커스텀 도구에도 `auto`·`always_ask` 가능, 애플리케이션은 허용된 호출만 실행, 정책 없는 커스텀 도구가 API 응답에 `always_allow`로 표시되므로 다음 `ant apply` 전 `ant` 업데이트. 기준일 2026-12-14. 출처: https://platform.claude.com/docs/en/managed-agents/permission-policies , 릴리스 노트 2026-12-09.
+  - 팁 추가: 비동기 도구(베타, 2026-12-09) — 세션 생성 시 `async_tools: {"type": "enabled"}`, 클라이언트 응답 방식이 바뀌니 먼저 문서 확인, 예제는 미사용. 출처 추가: https://platform.claude.com/docs/en/managed-agents/async-tools
+- 확인하고 그대로 둔 것: 베타 헤더 `managed-agents-2026-04-01`, 세션 런타임 $0.08/시간, ZDR·HIPAA 불가(셀프 호스팅 Legacy ZDR 예외), 플랫폼(Claude API, Bedrock, Claude Platform on AWS, Google Cloud Anthropic 관리형 베타), `multiagent_20261001`의 subagents·workflows 기본 켜짐, predefined_agents 목록당 20, `ant__` 예약.
+- lastVerified 2026-12-14(영/한).
+- 다시 읽지 않은 출처: quickstart, workflow-runs, budgets, reference, migration-2026-10-21, agent-sdk 쪽 문서, tools-web-restrictions, amazon-bedrock, terraform.
+- 새 소식(본문 미반영): 2026-12-08 워크로드 인가 그랜트(Claude API, 접근 신청 필요), 2026-12-09 셀프 호스팅 에이전트 일시 중지.

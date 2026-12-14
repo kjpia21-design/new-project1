@@ -18,3 +18,8 @@
 
 ## 겹침
 - 가격표·유료 전환 판단은 basics/08, 도구 선택은 basics/11, 개인정보 설정은 basics/12 → 본문에서는 링크로 연결, 가격은 쓰지 않음(Gemini 구독 표기 최소 언급).
+
+
+## 재점검 2026-12-14
+- 재열람: claude.com/pricing, 11647753, 9797557, 12260368, gemini.google/subscriptions/, 16275805, chatgpt.com/pricing, learn.chatgpt.com/docs/pricing, 18560919.
+- 수정: Gemini 무료 칸의 "Google Flow(제한적인 Nano Banana Pro 접근 언급)" → 요금제 페이지에서 Nano Banana Pro 문구가 사라짐. 비교표 Free "Google Flow Credits 100/mo + 50/day"로 교체 (https://gemini.google/subscriptions/). 기준일 2026-11-28 → 2026-12-14.

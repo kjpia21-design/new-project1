@@ -9,3 +9,8 @@ All pages fetched one at a time with plain curl (-sSL, no UA change). Tags = wha
 ## Unconfirmed
 - ChatGPT phone-app voice; in-app large-text/simple modes in any of the three services; iPhone Larger Text slider steps (only Display & Text Size menu seen); Gemini Live on iPhone (page says Android only); prices/plans; behaviour with screen readers, hearing aids, or users with memory difficulties; anything about local Korean scam-reporting channels (not researched, none stated in the tutorial).
 - No code/commands run; no features tested; build only.
+
+
+## 재점검 2026-12-14
+- 재열람: 11101966, Gemini 15274899, learn voice.md, Android 11183305(Font size/Display size 검색, 일부 앱 미적용), Apple 가이드(Settings > Accessibility > Display & Text Size), help.openai.com 8400625.
+- 수정: ChatGPT 칸에 휴대폰 음성 시작 방법(입력창 Voice 아이콘, 마이크 허용, 처음엔 목소리 선택, Free 제한) 반영, '확인 못 함'에서 해당 문구 삭제 (https://help.openai.com/en/articles/8400625-voice-mode).

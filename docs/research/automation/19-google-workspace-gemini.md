@@ -57,3 +57,10 @@
 - 다시 읽음: workspace.google.com/pricing, docs/answer/14925782(지원 언어), mail/answer/14199860(Gemini in Gmail), docs/answer/14356410(Gemini in Sheets).
 - 그대로: Gmail Help me write 8개 언어(한국어 포함), Docs Help me write 7개 언어(한국어 없음), 사이드 패널 29개 언어(한국어 포함), Gmail·Sheets는 오른쪽 위 Ask Gemini, Starter Docs 미포함, Gemini 앱 Starter Basic·나머지 Expanded, 300명 상한, 연 약정 16% 할인, 에디션별 가격은 페이지 텍스트에 없음.
 - 본문 변경 없음. Workspace 관리자 안내·개인정보 허브·Gemini 앱 켜기/끄기·지원 언어 외 일부 출처는 다시 읽지 않음.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: Workspace Gemini 포함 안내(Last updated 2026-12-10), workspace.google.com/pricing, gemini/answer/13594961(Gemini Apps Privacy Hub, 2026-12-02 갱신), docs/answer/14356410, mail/answer/14199860, a/users/answer/14506398·14590328, Workspace Privacy Hub(2026-12-10 갱신), turn-the-gemini-app-on-or-off(2026-12-11 갱신), mail/answer/14925782.
+- 변경(en/ko): 관리 콘솔 경로가 "Generative AI > Gemini App"에서 "AI and agents > Settings > Gemini app > Service status"로 바뀜(https://knowledge.workspace.google.com/admin/gemini/turn-the-gemini-app-on-or-off) → 3단계와 관리자 제어 표 수정.
+- 그대로: Business·Enterprise 에디션 포함, Starter 제한적, Business 300명 상한, 연 약정 16% 할인, Gmail Help me write 8개 언어(한국어 포함)·개인 계정 미국만, Docs Help me write 한국어 없음, 도메인 밖 학습·사람 검토 없음.
+- 미확인: 에디션별 금액(페이지가 화면에서 계산).

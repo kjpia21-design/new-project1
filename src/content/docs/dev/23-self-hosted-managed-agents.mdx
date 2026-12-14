@@ -14,7 +14,7 @@ prerequisites:
   - "Access to the self-hosted release, which you request from your Anthropic account team"
   - "Comfort with Docker and YAML settings files (for the quickstart sketch)"
 requires: ["dev/04-managed-agents"]
-lastVerified: 2026-11-22
+lastVerified: 2026-12-14
 sources:
   - title: "Self-hosted Claude Managed Agents"
     url: "https://platform.claude.com/docs/en/managed-agents/self-hosted"
@@ -26,6 +26,8 @@ sources:
     url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/quickstart"
   - title: "Data and access in self-hosted Claude Managed Agents"
     url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access"
+  - title: "Claude Platform release notes"
+    url: "https://platform.claude.com/docs/en/release-notes/overview"
 status: published
 ---
 
@@ -179,13 +181,14 @@ Two notes from the docs worth remembering:
 
 ## What leaves your network
 
-For each model call the server sends the conversation so far, including prompts, tool inputs and tool results, to your inference provider. The docs list every destination the server connects to: your inference provider, its database, services that issue its model credential, the MCP servers and Git hosts you allow, an OpenTelemetry collector, identity providers, and a secret manager or key management service if you configure them, plus anything else you configure. The server connects to Anthropic **only when the Claude API is the inference provider**, and the docs say Anthropic has no remote access to the server or its log.
+For each model call the server sends the conversation so far, including prompts, tool inputs and tool results, to your inference provider. The docs list every destination the server connects to: your inference provider, its database, services that issue its model credential, the MCP servers and Git hosts you allow, the OAuth authorization servers you list for workload authorization grants (and their token endpoints), an OpenTelemetry collector, identity providers, and a secret manager or key management service if you configure them, plus anything else you configure. The server connects to Anthropic **only when the Claude API is the inference provider**, and the docs say Anthropic has no remote access to the server or its log.
 
 When the Claude API is the provider, each call also carries three ID headers (session, agent and environment), which the docs say cannot be turned off; the IDs hold no names or content but encode creation time. Requests carry a `User-Agent` naming the server software and its version, and some calls carry the label `cma-server` in `metadata.user_id`. If a proxy or gateway of your own sits in the path and rejects `metadata.user_id` in the request body, every model call fails.
 
 Data kept:
 
 - Agents, sessions and session history stay in **your database** until you delete them; the server does not delete a session because of its age. Deleting through the API removes the session and history from your database but not copies elsewhere, such as backups, exported logs and traces, or what an agent wrote to a memory store.
+- The server also keeps a record of each model reply, by default for 45 days, even after you delete the session. It holds IDs (and, with single sign-on, people's identifiers such as email addresses) but no conversation content. Setting `store.model_request_retention_days` to `0` stops and deletes these records; earlier releases fail to start with that setting, so upgrade every server first (as of 2026-12-14).
 - The log goes to standard error. Traces and metrics are recorded only if you turn on OpenTelemetry variables.
 - Model calls fall under your agreement with whichever provider serves the model. The docs list Claude Managed Agents as not covered by zero data retention, because when Anthropic runs the service it stores transcripts until you delete them; when you run it, you store them.
 
@@ -216,6 +219,8 @@ The server has the same API apart from the exceptions on the differences page. *
 Two details that are easy to miss: an agent with web tools listed in its toolset while the tools are off may run with no error and no tools, and under the `anthropic` provider the server asks the Claude API for server-side fallback by default, so a different Claude model can answer a request a safety classifier declined. Set `inference.model_fallback: false` to turn that off. The differences page also says git force pushes are not refused by the server, so protect branches on your Git host.
 
 Fast mode, re-checked on 2026-12-07: by default the server's model catalog lists Claude Opus 5.5, Opus 5 and Opus 4.6 as accepting fast mode (`foundry` lists only Opus 5.5; `vertex` and the `vertex-raw-predict` gateway list none). The Claude API no longer accepts fast mode on Claude Opus 4.8 (removed 2026-11-30), and on server release 0.16.0 or earlier every turn of an agent saved with fast mode on Opus 4.8 ends with an error, so upgrade the server or remove `speed` from that agent. The page also now notes that an oversized custom tool result ends the session with `session.error` even though the request returned `200`, and that the `rescheduling` status is never shown (retries appear in the event stream instead).
+
+Re-checked on 2026-12-14, after the 2026-12-09 releases: **async tools** are not available on your server (it rejects the `async_tools` field as unknown, and reading it throws an error in the Java, C# and PHP SDKs). Anthropic's issuer does not sign **workload authorization grants** for your server (release 0.17.0 or earlier rejects the `wag` credential type); instead your server can get an agent's OAuth access token itself (self-hosted workload authorization grants, beta), which the differences page now also lists as an alternative to `mcp_oauth` credentials. An administrator or the agent's creator can now **pause an agent**: during the pause, each unfinished session's `status` is an object rather than a string, and new sessions, messages and tool confirmations get a `400` error, so handle both forms of the status.
 
 ## A first local session (sketch, not run)
 

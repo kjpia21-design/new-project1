@@ -21,3 +21,8 @@
 ## 다른 편과의 관계 (내 범위 밖, 보고용)
 - basics/08 은 Claude Max를 "$100부터($100 또는 $200)"라고 쓰는데, 2026-10-31 claude.com/pricing 에는 Max $100(5x)과 별도 Ultra $200이 있음. 08 갱신 후보.
 - basics/index.mdx 의 "8편" 문구와 설명이 11편으로 늘어난 현재와 맞지 않음(담당자가 index 갱신 필요).
+
+
+## 재점검 2026-12-14
+- 재열람: claude.com/pricing, learn.chatgpt.com/docs/pricing, gemini.google/subscriptions/, deepl.com/en/pro(무료 월 5만 자·파일 1개 5MB), docs.github.com Copilot plans(Copilot Free), Gemini 18560919(Gems 12-17 삭제). 내용 변화 없음, 기준일 2026-10-31/11-28 → 2026-12-14.
+- 수정(내부 일관성): "한국 가격은 22편" → 22편은 원화 가격을 싣지 않으므로 "요금 비교는 22편, 한국 App Store 가격은 8편"으로.

@@ -35,3 +35,10 @@
 - 다시 읽음: Excel get-started-with-copilot, COPILOT 함수 페이지, claude.com/docs/office-agents/excel, docs/answer/15877199(AI 함수), 14925782, 14356410, support 12111783(파일 생성), claude.com/pricing.
 - 그대로: Excel Copilot 오른쪽 아래 아이콘, Edit/Plan/Chat·Edit 기본, iPad Edit 롤아웃·Android Chat만, COPILOT 함수 2026-09-14 종료, Claude for Excel 지원 빌드·미지원(2016/2019, iPad, Android), Windows 업데이트 후 기록·스킬 누락 경고 유지, Office agents 문서는 Pro·Max·Team·Enterprise 표기(Ultra는 pricing 비교표 Claude for Microsoft 365 행 Yes, C21과 동일 처리), AI 함수 350셀·적격 플랜 필요, 파일 생성 30MB.
 - 본문 변경 없음.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: Excel Copilot 시작 도움말, COPILOT 함수(2026-09-14 종료), Sheets Gemini(14356410), AI 함수(15877199, 350셀), claude.com/docs/office-agents/excel, support.claude.com 12111783(파일 생성 30MB, Free 포함), M365 구독 FAQ.
+- 그대로: 편집/계획/채팅 모드·기본 편집·오른쪽 아래 아이콘·iPad 채팅+계획/iPhone 채팅/Android 채팅, AutoSave 필요, Claude for Excel 빌드·미지원(iPad, Android, 2016/2019). 본문 수정 없음.
+- 보고: Claude for Excel 문서는 여전히 "Pro, Max, Team, Enterprise"로 적고 Ultra를 언급하지 않음(본문은 Ultra 포함). claude.com/pricing에는 Excel 항목이 없고 "Claude Sheets (beta)"가 Pro·Max·Ultra·Team·Enterprise로 표시. 공식 근거가 엇갈려 본문 유지, 리드에게 보고.
+- 참고: Claude for Excel 문서 상단에 "2026년 9·10월 Windows M365 업데이트 후 일부 사용자의 채팅 기록·스킬 누락" 경고.

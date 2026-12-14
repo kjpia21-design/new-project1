@@ -57,3 +57,10 @@ Claude 쪽 사실은 docs/research/claude/C07-connectors.md 를 재사용. 아�
 - 다시 읽음: support 11176164(커넥터), 11175166(사용자 지정 커넥터), learn.chatgpt.com/docs/plugins, geminicli.com MCP 문서, modelcontextprotocol.io 소개 페이지(curl로 200 확인만, WebFetch 안전 검사가 rate-limit).
 - 그대로: Claude 사용자 지정 커넥터 = 원격 MCP, Free는 1개 한도, Customize > Connectors, Team·Enterprise는 Owner가 조직 설정에서 추가; ChatGPT 플러그인(스킬·MCP 서버 포함, 플랜 목록 미기재); Gemini CLI 공지(2026-06-18 무료·Google One 사용자 Antigravity CLI로 대체), mcpServers·url/httpUrl/headers·excludeTools 우선.
 - 본문 변경 없음. 커넥터 도움말의 새 항목(도구 접근 Auto/On demand, 모바일 설치 베타, 파일 전송 베타)은 이 편 범위 밖이라 미반영.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: modelcontextprotocol.io 2026-07-28 intro, support.claude.com 11176164, learn.chatgpt.com/docs/plugins, developers.openai.com/plugins/deploy/connect-chatgpt, geminicli.com MCP 문서, notion.com/help/notion-agent.
+- 그대로: Claude 커스텀 커넥터(Free 1개 포함 전 플랜, Anthropic 미검증, Customize > Connectors), ChatGPT Plugins(+ > Add custom MCP server, /mcp 경로, Secure MCP Tunnel, "I understand and want to continue", 계정·워크스페이스 정책), Gemini CLI(mcpServers, url/httpUrl/headers, excludeTools 우선, 2026-06-18 Antigravity CLI 전환 공지), Notion(All sources > MCP servers > Add MCP server). 본문 수정 없음.
+- 참고: ChatGPT 절차에 마지막 단계 "Create as a plugin"이 있음(본문과 모순 아님).
+- 미확인: MCP 스펙 2025-03-26·2025-06-18 페이지, code.claude.com/docs/en/mcp, learn.chatgpt.com enterprise·migrate 문서, 11175166은 이번에 다시 읽지 않음.

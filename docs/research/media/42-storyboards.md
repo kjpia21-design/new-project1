@@ -13,3 +13,6 @@ Fetched one page at a time with plain curl (default options, -L, no UA change).
 - 다시 연 출처: Gemini 이미지 도움말(14286560), Gemini Canvas(16047321), Claude 아티팩트(9487310, 정상 로드).
 - 변경(EN/KO): 공식 페이지 표의 캐릭터 일관성(Nano Banana 'subject consistency', Pro는 더 높음), 편집(별도 'local edits' 이름 없음), 글자('reliable text rendering'), 결과물(2K/1K 문구 삭제) 수정, 문제 해결의 글자 문구 수정.
 - Claude Design 원페이저 단계는 도움말과 일치(대화에서 요청 또는 Artifacts 탭). 독립 사이트 종료(2026-12-14)는 이 단계에 영향 없음.
+
+## 재점검 2026-12-14
+- Nano Banana 3 반영: Gemini 표 3행·해상도, 문제 해결 제목·해결에서 Redo with Pro 삭제. 출처에 NB3 블로그 추가. 상세: recheck-2026-12-14.md

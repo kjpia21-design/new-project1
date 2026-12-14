@@ -43,3 +43,8 @@
 - Claude 웹 검색 도움말(10684626): "Free 계정은 사용량 한도 안에서 웹 검색 가능, 5시간마다 리셋, 검색·웹 가져오기 모두 한도에 포함." 신규 확인 → 비교표 Claude "무료 이용" 칸을 "확인하세요"에서 이 내용으로 교체. 가격 페이지: Research는 Free 불가(Pro 이상).
 - Claude Research(11088861): Pro·Max·Team·Enterprise, 웹 검색 필수, 선택 모델과 무관하게 Opus 5.5(필요시 Opus 4.8) 사용. 본문과 일치. 모바일 Research는 커넥터를 건너뜀(본문 미언급).
 - Perplexity 4개 도움말: Standard Pro Search 3/일·Research 1/월, Research 2~4분 일치. Pro 월 가격은 여전히 미표시. learn.chatgpt.com web-search: Work > + 메뉴 Deep research 일치.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: help.openai.com 9237897(curl), learn.chatgpt.com/docs/web-search.md, support.claude.com 10684626·11088861, claude.com/pricing. 내용 변동 없음(Claude Research 고정 모델은 Opus 5.5, 대체 Opus 4.8 — 본문은 모델명을 쓰지 않음).
+- 확인 못 함: perplexity.ai 도움말 4건(curl 403). 그래서 lastVerified는 그대로 둠(2026-12-06).

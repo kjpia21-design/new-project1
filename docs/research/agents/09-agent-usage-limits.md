@@ -26,3 +26,8 @@
 
 ## 파일
 - src/content/docs/agents/09-agent-usage-limits.mdx, src/content/docs/ko/agents/09-agent-usage-limits.mdx
+
+## 재점검 2026-12-14
+- **변경:** learn.chatgpt.com/docs/pricing 표 맨 위가 GPT-6.3 Astra(Plus·표준 Business 5시간당 18~150)로 바뀜. GPT-6.2 Astra(6~50)는 둘째 줄로 남음. Luna 350~3,000, Pro 5시간 한도 없음, Plus·Pro 추가 크레딧 — 동일. → agents/09 양쪽 반영, 본문 기준일 2026-12-14.
+- claude.com/pricing(Free/Pro $20·연 $17/Max $100 5x/Ultra $200 5시간 한도 없음·주간 10x), 사용 한도 도움말(모든 표면 공유, 일부 플랜 Fable 주간 한도), 추가 사용량 도움말(Pro·Max·Ultra, 2026-12-07 이후 구매분 12개월 만료) — 동일.
+- Gemini 16275805(무플랜 기준, Plus 2x, Pro 4x, Ultra Pro의 5x·20x, 5시간 갱신·주간 한도, Flash-Lite) — 동일. lastVerified 2026-12-14.

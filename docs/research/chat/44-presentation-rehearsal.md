@@ -25,3 +25,8 @@
 ## 2026-12-07 재확인
 - 다시 읽음: Claude 11101966("Practice for interviews or important conversations"), Gemini 15274899(Practice aloud), learn.chatgpt.com/docs/features/voice.
 - 바뀐 것(영·한): Claude 음성 모드 "베타" 표기를 "영어 외 언어는 베타"로 수정, 요약 날짜 2026-12-07 (https://support.claude.com/en/articles/11101966-using-voice-mode).
+
+
+## 재점검 2026-12-14
+- 이번 재점검에서 출처를 다시 읽고 lastVerified를 2026-12-14로 바꿈. 본문 수정 없음.
+- 공통으로 다시 읽은 출처: support.claude.com 8241126(업로드 20개·500MB·1000쪽), 11101966(음성 모드 전 플랜, 영어 외 베타, 웹·데스크톱·모바일), 10684626, 9517075; support.google.com/gemini 14903178(10개·100MB·영상 2GB), 15274899(Live는 웹 앱 불가, Gem 사용 불가), 14579026(한국·한국어 지원), 13695044(Customize > Connectors, History 꺼지면 연결 앱 제한), 15637730·16598625(지침 경로, 기억은 미국만); learn.chatgpt.com use-chatgpt, projects, features/voice(데스크톱 앱), web-search.md, image-inputs.md, personalize.

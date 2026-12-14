@@ -19,3 +19,9 @@
 - 그대로: 프로젝트 모든 사용자·무료 5개·유료 RAG, 새 버전 베타 단계 배포; 스킬은 Free~Enterprise, 코드 실행 필요, Customize > Skills에서 ZIP 업로드, 공유 스킬 보기 전용, Publish to org.
 - 변경(en/ko): 프로젝트 도움말의 "새 버전 프로젝트는 다른 구성원과 공유할 수 없음"을 공유 표 프로젝트 행에 추가.
 - 참고: 스킬이 Claude Code(v2.1.273+)와 한 방향 동기화, 개인→조직 이전 시 사용자 지정 스킬 미이전 — 본문 미반영.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: support.claude.com 9517075, 9519177, 12512180, 12512198, docs/answer/148819.
+- 그대로: Projects 전 사용자·무료 5개, 새 버전(베타) 공유 불가, Skills 전 플랜·코드 실행 필요·Customize > Skills, SKILL.md name 64자·description 200자, Docs 템플릿 갤러리(일부 기능 직장·학교 계정). 본문 수정 없음.
+- 참고: 프로젝트 만들기 화면에 "Project coordinator"가 보이면 끄면 클래식 프로젝트(도움말).

@@ -31,3 +31,9 @@
 - 그대로: Business Standard with Copilot $23.50(월 $28.20), Business Premium with Copilot $32.00(월 $38.40), Copilot Business 추가 $18(원래 $21, 월 $25.20), 할인 2026-07-01~12-31·첫해만; Personal·Family·Premium·Pro에 Copilot; Word 모델 선택기(OpenAI·Claude); PowerPoint 오른쪽 아래 아이콘·질문(대상·길이·템플릿·이미지), Agent Mode 언급 없음.
 - 참고: PowerPoint 페이지에 Brand Kit 선택(Manage kits, Publish Brand Kit) 단계가 새로 있음 — 조직용이라 본문 미반영. 프로모션 종료일 2026-12-31 이후 가격 재확인 필요.
 - 본문 변경 없음. Outlook·FAQ·지원 언어·Learn 개요는 이번에 읽지 않음.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: microsoft.com Copilot 가격(Business 연 $18·원가 $21·월 $25.20, 할인 2026-07-01~12-31·첫해만), Copilot 구독 FAQ, Personal/Family/Premium 페이지, Learn Copilot 개요(updated 2026-12-10), PowerPoint 새 프레젠테이션(Last updated October 2026), Word 시작 도움말, Outlook 도움말.
+- 그대로: Copilot Chat (Basic)/M365 Copilot (Basic)/(Premium) 구분, Brand Kit, 24MB, Word Edit 모드 기본·Chat only, Outlook Draft/Draft with Copilot/Summary/Schedule with Copilot. 본문 수정 없음.
+- 참고: Learn 개요에 "Microsoft 365 Copilot 앱은 이제 Microsoft Copilot" 명칭 안내와 사용량 기반 Cowork/Code/Autopilot 열이 있음. 프로모션 종료일 2026-12-31 이후 가격 재확인 필요.

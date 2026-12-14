@@ -43,3 +43,10 @@ Anthropic 쪽 사실은 기존 조사 노트를 재사용한다(spec 규정).
 - 다시 읽음: code.claude.com/docs/en/routines(Scheduled tasks), support 10166901(Google Workspace 커넥터), 11176164(커넥터), 11175166(사용자 지정 커넥터), claude.com/pricing.
 - 그대로: 리서치 프리뷰, Pro/Max/Ultra/Team/Enterprise, claude.ai/code/routines·데스크톱·/schedule, 프리셋(매시간·매일·주간·1회), 정각 지연·분 어긋나게, 1시간보다 잦은 cron 거부, 5필드 cron은 UTC, 커넥터 기본 포함, claude mcp add 서버 사용 불가, 클라우드 새 세션은 auto mode.
 - 변경(en/ko): (1) cron 칸이 `CRON_TZ=` 접두어로 시작하면 그 시간대로 쓰거나 지우고 UTC로 쓰라는 안내 추가. (2) Repository 줄이 "Picking a repository makes this a Claude Code task"일 때 저장소 없이 스케줄만 추가하면 claude.ai 채팅용 예약 작업이 된다는 안내 추가. (3) Google Workspace 커넥터 도움말이 "기본 승인은 Auto mode 밖에서만, Auto mode에서는 자동 검사가 막지 않으면 묻지 않고 실행될 수 있음, 검사가 놓칠 수 있음, Manual 또는 Always ask 권장"으로 바뀜 → 승인 Aside에 반영.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: claude.com/pricing, support.claude.com 10166901(Google Workspace 커넥터), code.claude.com/docs/en/routines(예약 작업).
+- 그대로: 예약 작업(구 routines) 리서치 프리뷰, Pro·Max·Ultra·Team·Enterprise, claude.ai/code/routines·데스크톱·/schedule, New task, 매시 정각 지연·1시간보다 잦은 cron 거부·UTC/CRON_TZ, 커넥터 기본 포함, claude mcp add 서버 사용 불가, auto mode, 저장소 미선택 시 claude.ai 채팅용 예약 작업. Gmail 보내기 전 승인(Auto mode 제외). 본문 수정 없음.
+- 참고: 예약 작업 문서에 시간당 한도(계정당 예약 실행 100회/시간 등) 표가 있음. 본문에 수치 미기재라 그대로 둠. claude.com/pricing의 "Hand off and schedule tasks"는 여전히 Pro·Max·Ultra 열에만 보임.
+- 미확인: code.claude.com/docs/en/mcp는 이번에 다시 읽지 않음.

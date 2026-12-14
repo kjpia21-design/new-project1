@@ -32,3 +32,7 @@
 ## 2026-10-26 재확인
 - 변경 없음: 저작권위 안내서 두 건(등록일 2025-06-30, 한/영 PDF), AI 상담 창구(1800-5455 후 0번, 온라인 법률문의, 방문 전 전화), Anthropic 소비자 약관(시행 2025-10-08, Outputs 권리 이전 "if any"), Google 서비스 약관(시행 2026-07-30, 소유권 주장 안 함, 사람이 만든 것처럼 속이는 행위 금지).
 - 여전히 못 읽음: OpenAI 약관(openai.com 403), 문체부(mcst.go.kr), Midjourney.
+
+
+## 재점검 2026-12-14
+- copyright.or.kr 보고서·상담 페이지가 HTTP 400을 돌려줘 재확인 못 함. policies.google.com/terms는 열림(변경 확인 안 함), anthropic.com consumer-terms는 2025-10-08 시행판 그대로(출력물 권리 양도 문구 동일). lastVerified 그대로 둠.

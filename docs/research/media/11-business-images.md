@@ -72,3 +72,6 @@ Aside: "확인 중인 튜토리얼" 제거, 대신 "ChatGPT·Adobe 부분은 원
 - 변경: 도움말에서 요금제별 다운로드 해상도(2K/1K) 문구가 사라짐 → 7단계 문장 수정(EN/KO). 모델은 Nano Banana Lite/2/Pro 그대로.
 - 참고(본문 미반영): learn.chatgpt.com 문서가 'ChatGPT Work and Codex' 공용 문서로 바뀌어 이미지 생성이 gpt-image-2·Codex 사용 한도 기준으로 설명되고, Pricing FAQ에 'Image generation isn't available on the Free plan'이 있음. 적용 범위(일반 ChatGPT 채팅인지)가 불분명해 본문에 넣지 않음.
 - 미확인: openai.com 정책·약관, adobe.com, blog.google 검증글(재열람 안 함).
+
+## 재점검 2026-12-14
+- Nano Banana 3(2026-12-08 출시) 반영: 무료 행·Redo with Pro 삭제·다운로드 해상도(1K/2K)·한도 원인·C2PA 문장 수정, 출처에 NB3 블로그와 16275805 추가. 상세: recheck-2026-12-14.md

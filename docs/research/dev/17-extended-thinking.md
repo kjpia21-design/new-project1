@@ -22,3 +22,12 @@ Each page opened one at a time with plain `curl -sS -o <file> <url>.md` (default
 
 ## Code check
 - `python3 -I -m py_compile` passed. Ran `show()` against a local stub of `anthropic` (response with an empty thinking block, usage with thinking_tokens 312): printed as expected, request kwargs were max_tokens, messages, model, output_config, thinking. Does not test the real API.
+
+
+## 재점검 2026-12-14
+
+- 다시 읽은 문서: thinking, effort, model-deprecations, models/overview(신규 출처).
+- 바뀐 것(영/한 동일): '확인하지 못함'으로 남겨 둔 Models API `capabilities.thinking.types`를 확인해 본문을 교체. `capabilities.thinking.types.disabled.supported`·`between_tools.supported`, Sonnet 5.5는 between_tools 지원·disabled 미지원, 지원이어도 effort 수준 등 다른 이유로 거부될 수 있음(2026-12-14 기준). 출처 추가: https://platform.claude.com/docs/en/models/overview
+- 확인하고 그대로 둔 것: 모델별 thinking 설정 표(Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 4.8/4.7, 4.6, 4.5 행), `display` summarized/omitted, `updates`는 베타(`thinking-display-updates-2026-08-18`), Sonnet 4.5는 2026-11-30 은퇴.
+- lastVerified 2026-12-14(영/한).
+- 다시 읽지 않은 출처: thinking-steering-and-cost, extended-thinking.

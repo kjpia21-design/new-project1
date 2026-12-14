@@ -33,3 +33,13 @@
 - 수정: 도움말에 "AI Pro·Ultra는 AI 크레딧 구매 가능" 문구 → 본문 반영.
 - 수정: 원화 가격 "확인하지 못함" 문구가 기초 8편(한국 App Store 원화 가격 수록)과 어긋나 "웹 원화 가격은 없음, App Store 가격은 8편 참고"로 정리. 구글 플레이는 미확인.
 - 문서 내 기준일 2026-11-28 → 2026-12-07.
+
+
+## 재점검 2026-12-14
+- 기본 curl/WebFetch로 재열람: claude.com/pricing, chatgpt.com/pricing, learn.chatgpt.com/docs/pricing, gemini.google/subscriptions/(United States), support.google.com/gemini/answer/16275805.
+- 가격은 모두 그대로: Claude $0/$17(연 $200)·$20/$100/$200, ChatGPT $0/$8/$20/$100·$200·$500/Business $20·$25(2인 이상), Gemini $0/$4.99/$19.99/$99.99·$199.99. claude/C2 가격·배수(Max 5x, Ultra 주간 10x·인증 계정 5시간 한도 없음, API 크레딧 $100/$200, Team $20·$25/$100·$125)와 일치.
+- 수정: Plus 5시간당 로컬 메시지 추정치 표에 최신 모델 GPT-6.3 Astra(18~150) 추가됨 → 본문 예시를 "GPT-6.2 Astra 6~50"에서 "GPT-6.3 Astra 18~150"으로 (https://learn.chatgpt.com/docs/pricing). chatgpt.com/pricing Plus 카드도 "Advanced reasoning models with GPT-6.3".
+- 수정: Gemini 이미지 생성 모델 이름이 Nano Banana 3로 바뀜(도움말 기능표 "Image generation with Nano Banana 3", 플랜 없이도 체크). Free 칸 Nano Banana 2 → 3, Plus 칸의 "Nano Banana Pro 이미지 생성" 삭제하고 "제한적인 동영상 생성(Gemini Omni Flash)"로 정리(요금제 FAQ: "limited access to Gemini Omni Flash"). https://support.google.com/gemini/answer/16275805 , https://gemini.google/subscriptions/
+- 문서 기준일 2026-12-07 → 2026-12-14.
+- 참고(본문 미반영): Claude Pro 카드 목록이 "Hand off and schedule tasks, Claude Data(+Sheets·Whiteboards 베타), Claude Code, Claude Duet, Claude Science, Projects…"로 늘어남. Research는 카드 목록엔 없지만 비교표에서 Pro Yes. 가격 페이지 공지 "Claude Duet is now available on Pro, Max, Ultra, and Team plans in supported countries, with no waitlist". Gemini 비교표 Plus 저장공간 "400 GB or 2 TB"(카드는 400 GB).
+- 확인 못 함: 원화 웹 가격, 무료 메시지 수(변동 없음).
