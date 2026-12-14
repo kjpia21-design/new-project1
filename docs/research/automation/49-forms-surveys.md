@@ -19,3 +19,9 @@
 - 그대로: Forms Copilot은 Microsoft 365 계정+Copilot 라이선스, 채팅 경험은 상업용 라이선스 사용자, 개인 사용자는 다듬기 바(본문에 이미 반영), Google Forms에 Gemini 폼 생성 기능 안내 없음, AI 함수 350셀.
 - 참고: Forms 페이지가 초안 후 오른쪽 아래 Copilot 동적 작업 버튼으로 채팅을 연다고 설명 — 본문의 "Keep and continue with Copilot" 표기는 원문에서 다시 확인하지 못했지만 모순은 아니라 그대로 둠.
 - 본문 변경 없음.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: Microsoft Forms Copilot 도움말, docs/answer/6281888, 15877199.
+- 그대로: M365 계정+Copilot 라이선스, 채팅 경험은 상용 라이선스 사용자, 소비자용은 상단 개선 막대, Generate. Google Forms 쪽 Gemini 기능 도움말 여전히 찾지 못함. 본문 수정 없음.
+- 미확인: docs/answer/2839588, 139706은 이번에 다시 읽지 않음.

@@ -33,3 +33,9 @@
 - 다시 읽음: n8n.io/pricing, docs start-your-free-trial.
 - 그대로: Starter 20€/2.5K, Pro 50€/10K(연 결제), Business 667€(셀프호스트 전용, 14일 체험·카드 필요), Enterprise 문의, 연 결제 17% 절약, Cloud 체험 14일·Pro 기능·1,000 executions, 미업그레이드 시 인스턴스 삭제·90일 내 워크플로 다운로드.
 - 본문 변경 없음. 노드 문서들은 이번에 읽지 않음.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: n8n.io/pricing, start-your-free-trial, gateway-credits, lmchatanthropic 노드 문서, choose-n8n, build-your-first-workflow(FlowSteps URL).
+- 그대로: Starter €20/2.5K, Pro €50/10K(연 결제), Business €667 셀프호스트, Enterprise 문의, 14일 체험·1,000 executions·종료 시 인스턴스 삭제·90일 다운로드, Gateway 크레딧은 Cloud Starter·Pro만(2.36.0부터). 본문 수정 없음.
+- 참고: 가격 페이지에 Starter 1,600·Pro 9,600 Assistant 크레딧, 체험 800 Assistant·100 AI 크레딧, 연 결제 17% 절약 표기. Anthropic Chat Model 문서의 모델 목록은 "Claude / Claude Instant"로 오래된 표기(본문은 모델 이름을 적지 않음).

@@ -19,3 +19,8 @@
 - 다시 읽음: support.claude.com 8241126(업로드), 12111783(파일 생성).
 - 그대로: 채팅 업로드 500MB·20개, PDF 1,000쪽 상한, 100쪽 이하 텍스트+시각, 101~1,000쪽 텍스트만, 프로젝트 파일 30MB, 파일 생성 30MB(두 페이지 수치 차이 메모 유지).
 - 본문 변경 없음. Gemini·ChatGPT 출처는 이번에 읽지 않음.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: support.claude.com 8241126, 12111783, gemini/answer/14903178, learn.chatgpt.com artifacts-viewer, image-inputs.
+- 그대로. 본문 수정 없음.

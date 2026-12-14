@@ -51,3 +51,11 @@
 - 재확인: Meet 14754931(Take notes for me, 8개 언어 Korean 포함, 15분~8시간, Drive Google Meet 폴더), 9308681(녹화 요건, 동의 설정 기본 꺼짐), 12849897(전사 Korean 포함, 기존 Meet Recordings 폴더는 2026-07부터 Legacy Meet Recordings로 이름 변경 안내), Zoom KB0058013(플랜 목록, Start Zoom AI, 소그룹 회의실 불가), KB0078144(Meeting summary 언어에 Korean), Teams Copilot 회의 도움말(라이선스, 외부 주최 회의 불가), catch-up 도움말(Allow Copilot and Facilitator 3가지 옵션 문구), Recap 도움말(Recap 탭 > Copilot > View prompts), 녹화 도움말(지역별 동의 문구). 본문과 모순 없음.
 - 변경: Zoom 도움말의 "일부 산업·지역 고객은 AI 기능 미제공 가능" 문구를 본문 "확인하지 못한 점"에 한 문장 추가(이전 노트에서는 미반영). 한국 제공 여부는 여전히 미확인.
 - 이번에 다시 읽지 않음: supported-languages-for-microsoft-365-copilot, Teams welcome-to-copilot-in-microsoft-teams의 세부(Meet Now, 10분 전 제안만 확인), 상세 Zoom 한국어 목록 원문 전체.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: Meet 14754931, 9308681, 12849897, Zoom KB0058013, KB0078144, Teams recap·catch-up·welcome·녹화 도움말, MS 지원 언어(2026-09 갱신), support.claude.com 18325154(Claude Meetings).
+- 변경(en/ko): (1) Meet Take notes for me 지원 언어가 8개에서 25개(아랍어·중국어·포르투갈어 변형은 각 1개로 셈, 한국어 포함)로 늘어남 → 비교표 수정(https://support.google.com/meet/answer/14754931). (2) Claude Meetings 도움말에 Google Calendar 연결 필요, Team 기본 켜짐(Owner가 끌 수 있음)·Enterprise는 Owner가 켜야 함, 연결 도구로 하는 작업은 본인 사용량 포함이 추가됨 → Aside 보강.
+- 그대로: 15분~8시간, Drive Google Meet 폴더, 녹화 동의 기본 꺼짐, Zoom 플랜·Start Zoom AI·소회의실 불가·지역 제한 문구·한국어 지원, Teams 라이선스·외부 주최 회의 불가·5분 지각 요약·3가지 옵션.
+- 참고(미반영): Claude Meetings 회의 중 만든 문서·화이트보드는 2027-02-10까지 무료, 외부 게스트 허용 설정(Team 기본 허용, Enterprise는 Owner 허용 필요).
+- 미확인: Claude Meetings 지원 언어·지역, Google Meet 외 서비스.

@@ -30,3 +30,9 @@
 - 다시 읽음: support.claude.com 10263469(iOS 인텐트·단축어·위젯), 10534883(Android 위젯), Apple 동작 버튼 가이드.
 - 그대로: iOS 18 이상, Ask Claude는 Siri·Spotlight·공유 메뉴·단축어, 사용량 한도에 포함, Android 8.0 이상 위젯(새 채팅·카메라·음성 받아쓰기), 동작 버튼 iPhone 15 Pro 이상.
 - 본문 변경 없음. Apple 나머지 페이지·Gemini 페이지·10302511·11869629는 이번에 읽지 않음.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: support.claude.com 10263469(iOS 18 이상, Ask Claude: Siri·Spotlight·Share·단축어, 위젯 3버튼), 10302511(Open Claude: 잠금 화면·제어 센터·동작 버튼), 10534883(Android 8.0 이상 위젯), Apple 동작 버튼 가이드(iPhone 15 Pro 이상, Settings > Action Button > Shortcut), gemini/answer/14554984(어시스턴트 설정, Hey Google 언어 제한, 전원 버튼).
+- 그대로. 본문 수정 없음.
+- 미확인: Apple 가이드 나머지 4건, 11869629, gemini 15274899는 이번에 다시 읽지 않음.

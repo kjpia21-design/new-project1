@@ -17,3 +17,8 @@
 - 그대로: Claude 커넥터 일정 보기·만들기·수정·삭제·공통 가능 시간·반복 회의, 모든 사용자(Team·Enterprise는 Owner 활성화); Gemini 만들기·찾기·수정·취소, 보조·공유 캘린더, 기본 캘린더, @Google Calendar, Keep Activity 필요, 다른 캘린더 앱은 위치·설명 수정 불가.
 - 변경(en/ko): 커넥터 도움말이 승인 기본값을 "Auto mode 밖에서"로 한정하고 Auto mode에서는 묻지 않고 실행될 수 있다고 안내 → Summary와 단계 6에 반영(Manual/Always ask 권장).
 - 15229592, Outlook Copilot 페이지는 이번에 읽지 않음.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: support.claude.com 10166901, gemini/answer/15305236, 15229592, Outlook Copilot 도움말(Schedule with Copilot).
+- 그대로: Claude 캘린더 생성·수정·삭제·참석자 관리, 기본 승인(Auto mode 제외), Gemini 생성·찾기·편집·취소, Workspace 앱 연결 조건(기록 켜기). 본문 수정 없음.

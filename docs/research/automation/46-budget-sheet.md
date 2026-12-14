@@ -23,3 +23,8 @@
 - 그대로: 채팅 업로드 500MB·20개·8000x8000, XLSX는 코드 실행·파일 생성 필요, 파일 생성 30MB, 메뉴 Settings > Capabilities(새 화면 이름 Create and edit files).
 - 변경(en/ko): 파일 생성 도움말에 새로 생긴 "한 채팅에서 Personal Finance 연결 계좌를 사용하면 그 채팅에서는 코드 실행·Word/Excel/PowerPoint/PDF 생성이 안 될 수 있음" 안내를 단계 본문에 추가(Personal Finance는 Pro·Max·Ultra 미국 전용 베타 — 18185620 확인). 시트 파일은 별도 채팅에서 요청하라고 안내.
 - Gemini·ChatGPT 출처는 이번에 읽지 않음.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: support.claude.com 8241126(500MB·20개·PDF 100/1,000쪽, XLSX는 파일 생성 켜야 함), 12111783, gemini/answer/14903178(10개·100MB, 영상 2GB), learn.chatgpt.com image-inputs, artifacts-viewer.
+- 그대로. 본문 수정 없음.

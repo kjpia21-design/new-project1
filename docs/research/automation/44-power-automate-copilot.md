@@ -26,3 +26,11 @@
 - 변경(en/ko): 튜토리얼을 종료 이후 기준으로 다시 씀. 제목 "Automate Microsoft 365 Work with Power Automate"/"Power Automate로 Microsoft 365 업무 자동화", 사이드바 "14. Power Automate", 설명·seo 필드, Summary, 종료 안내 Aside, 단계(My flows > Create from blank → 트리거 → + 작업·번개 아이콘 동적 콘텐츠 → Save·테스트 → 28-day run history → 오류 코드별 해결(Reconnect, Inputs/Outputs, Resubmit), repair tips 메일 → Turn off/Delete), 플러그인 소개 섹션(Node.js 18+, Azure CLI, /setup·/create-flow·/build-flow·/debug-flow, 꺼진 상태로 생성), 라이선스 표(Free·Premium·Trial 90일 그대로), 한도 600개 흐름. sources 교체(종료 안내·흐름 만들기·플러그인 추가, Copilot FAQ·데이터 보안 FAQ 제거). tools에서 "Copilot in Power Automate" 제거. 53편 19행 설명·링크 제목도 맞춤.
 - 미확인: Outlook 새 메일 트리거·Teams 메시지 작업의 정확한 이름(공식 예시는 X 트리거·Outlook Send an email (V2)뿐)이라 본문은 "화면 이름을 따르세요"로 둠. Power Automate 가격 미확인.
 - 소유자 판단 필요: 파일명 슬러그(44-power-automate-copilot)는 그대로 둠. 튜토리얼 범위를 이 정도로 유지할지, 플러그인 실습을 따로 둘지.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: Learn important-changes-coming, get-started-logic-flow(updated 2026-12-02), power-automate-plugin-external-tools, regions-overview(2026-12-02), licensing types(2026-09-22).
+- 변경(en/ko): Microsoft 365 워크플로 아이디어 표의 "모바일 알림(Send me a mobile notification)" 예시를 Teams 채팅 알림으로 교체. 근거: Power Automate 모바일 앱이 2026-08-31에 지원 종료되어 "Send me a mobile notification" 알림이 더 이상 앱에 오지 않고, Microsoft가 Teams 메시지나 이메일 동작으로 바꾸라고 안내(https://learn.microsoft.com/en-us/power-platform/important-changes-coming).
+- 그대로: Copilot in the designer·Describe it to design it 2026-11-30 종료, My flows > Create from blank, 플러그인(Node.js 18+, Azure CLI, /setup·/create-flow·/build-flow·/debug-flow, 중지 상태로 생성), Trial 90일, Korea South 지역.
+- 참고(미반영): 비관리 개발자 환경은 2026-12-15 정지, 2027-01-15부터 삭제.
+- 미확인: fix-flow-failures 페이지는 이번에 다시 읽지 않음.
