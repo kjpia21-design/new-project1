@@ -1,19 +1,19 @@
 ---
 title: "AI에게 쇼핑 맡기기: 비교부터 결제까지 안전하게"
-description: "2026-12-07 기준으로 ChatGPT·Gemini·Google 검색이 실제로 대신 살 수 있는 것, 한국에서 되는 기능, 결제 전 확인과 한도, 반품·환불 주체, 가짜 쇼핑몰 피하는 법을 공식 페이지로 정리했어요"
+description: "2026-12-14 기준으로 ChatGPT·Gemini·Google 검색·Claude Duet이 실제로 대신 살 수 있는 것, 한국에서 되는 기능, 결제 전 확인과 한도, 반품·환불 주체, 가짜 쇼핑몰 피하는 법을 공식 페이지로 정리했어요"
 seoTitle: "AI 쇼핑 에이전트: ChatGPT·Gemini 대신 결제"
-seoDescription: "ChatGPT와 Gemini가 대신 살 수 있는 것, 한국에서 되는 쇼핑 기능, 결제 전 확인 단계, 환불은 누가 하는지 공식 페이지로만 정리했어요."
+seoDescription: "ChatGPT, Gemini, Claude Duet이 대신 살 수 있는 것, 한국에서 되는 쇼핑 기능, 결제 전 확인 단계, 환불은 누가 하는지 공식 페이지로만 정리했어요."
 sidebar:
   label: "15. AI 쇼핑 에이전트"
 level: practical
 category: agents
-tools: ["ChatGPT", "ChatGPT Wallet", "Gemini", "Gemini의 태스크", "Google 검색 AI 모드", "Google Pay"]
+tools: ["ChatGPT", "ChatGPT Wallet", "Gemini", "Gemini의 태스크", "Google 검색 AI 모드", "Google Pay", "Claude Duet"]
 duration: "20분"
 requires: ["agents/05-agent-safety"]
 prerequisites:
   - "먼저 5편 '개인 AI 에이전트 안전하게 쓰는 법'을 읽어 두기"
   - "ChatGPT 또는 Gemini 계정(상품 검색·비교는 무료 요금제에서도 돼요. 결제 기능은 아래 조건이 따로 있어요)"
-lastVerified: 2026-12-07
+lastVerified: 2026-12-14
 sources:
   - title: "Shopping with ChatGPT Search (OpenAI 고객센터)"
     url: "https://help.openai.com/en/articles/11128490-improved-shopping-results-from-chatgpt-search"
@@ -35,6 +35,14 @@ sources:
     url: "https://support.google.com/googlepay/answer/16421147"
   - title: "Let AI do the hard parts of your holiday shopping (Google 블로그, 2025-11-13)"
     url: "https://blog.google/products-and-platforms/products/shopping/agentic-checkout-holiday-ai-shopping/"
+  - title: "How to use Link by Stripe with Claude Duet (Claude 고객센터)"
+    url: "https://support.claude.com/en/articles/17666484-how-to-use-link-by-stripe-with-claude-duet"
+  - title: "How to use Shop Pay with Claude Duet (Claude 고객센터)"
+    url: "https://support.claude.com/en/articles/17666489-how-to-use-shop-pay-with-claude-duet"
+  - title: "Get started with Claude Duet (Claude 고객센터)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+  - title: "Claude Duet safety, privacy, and security (Claude 블로그, 2026-12-10 업데이트)"
+    url: "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security"
 status: published
 ---
 
@@ -45,10 +53,11 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 <Summary>
 - AI 쇼핑은 두 층으로 나뉘어요. 상품을 **찾고 비교하는 기능**(여러 나라에서 돼요)과 **대신 결제하는 기능**(에이전트 결제, 대부분 미국 한정)이에요. 둘을 따로 생각하세요.
-- **한국에서는(2026-12-07 기준)** 우리가 확인한 "AI가 대신 사 주는" 기능이 모두 미국(또는 미국·호주) 한정이에요. Gemini 쇼핑 도움말은 21개 국가·지역을 나열하는데 **대한민국은 목록에 없어요**. 우회 방법은 설명하지 않아요.
+- **한국에서는(2026-12-14 기준)** 우리가 확인한 "AI가 대신 사 주는" 기능이 Claude Duet까지 포함해 모두 미국(또는 미국·호주) 한정이에요. Gemini 쇼핑 도움말은 21개 국가·지역을 나열하는데 **대한민국은 목록에 없어요**. 우회 방법은 설명하지 않아요.
 - **ChatGPT**: 쇼핑 결과와 쇼핑 리서치(shopping research)로 비교하고, 구매는 쇼핑몰 사이트에서 해요. 미국에서 시작한 Instant Checkout은 2026년 3월에 줄어들어 판매자가 자기 결제 화면을 쓰게 됐어요. **ChatGPT Wallet**은 매번 승인을 받은 뒤 dot이 결제하는 기능인데, 미국의 대상 사용자만 쓸 수 있어요.
 - **Gemini·Google**: Gemini 태스크는 정해 둔 예산(최대 1,000달러) 안에서 구매할 수 있고 <strong>Purchase confirmation(구매 확인)</strong>이 기본으로 켜져 있어요. Google 검색의 에이전트 결제는 추적하던 가격이 내려가면 대상 판매자에게서 사 주는데, 먼저 허락을 받아요.
-- **반품·환불은 판매자가 처리해요.** OpenAI나 Google이 아니에요. 카드 문제는 카드사에 물어요.
+- **Claude Duet**: Link 앱이나 Shop Pay에서 내가 승인한 뒤에만 **Link**(Stripe)나 **Shop Pay**로 결제하고, 승인한 금액까지만 쓰이는 일회용 카드를 써요. Duet 자체는 한국에서 쓸 수 있지만, 결제는 미국 결제 수단을 가진 **미국**의 Pro·Max·Ultra에서만 돼요.
+- **반품·환불은 판매자가 처리해요.** OpenAI, Google, Anthropic이 아니에요. 카드 문제는 카드사에 물어요.
 </Summary>
 
 ## 이 튜토리얼을 마치면 할 수 있는 일
@@ -58,7 +67,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - 확인 단계, 결제 수단, 예산을 정해서 내 승인 없이 결제되지 않게 할 수 있어요.
 - 잘못 온 물건, 환불, 모르는 결제가 생기면 어디에 연락할지 알 수 있어요.
 
-이 글은 2026-12-07에 읽은 OpenAI·Google 공식 페이지를 근거로 해요. "공식" 제목 아래는 회사가 말한 내용이고, "우리의 조언" 아래는 이 사이트의 제안이에요.
+이 글은 2026-12-07에 읽고 2026-12-14에 다시 확인한 OpenAI·Google·Anthropic 공식 페이지를 근거로 해요. "공식" 제목 아래는 회사가 말한 내용이고, "우리의 조언" 아래는 이 사이트의 제안이에요.
 
 ## 먼저 알아둘 개념
 
@@ -97,10 +106,19 @@ OpenAI 도움말은 상품 결과가 "광고가 아니다(not ads)"라고 하고
 
 Gemini의 태스크 자체는 한국에서 쓸 수 있지만([14. Gemini 태스크](/ko/agents/14-gemini-agent/) 참고), 위 도움말에 따르면 태스크의 구매 기능은 미국 한정이에요.
 
-## 한국에서 쓸 수 있나요? (공식, 2026-12-07 기준)
+### Claude Duet
+
+| 기능 | 하는 일 | 쓸 수 있는 사람 |
+| --- | --- | --- |
+| Link by Stripe 결제 | 구매마다 먼저 묻고, Link 앱이나 app.link.com에서 내가 최대 금액을 승인하기 전에는 결제를 제출하지 못해요. 구매마다 그 금액까지 한 번만 쓰이는 일회용 카드를 써요. Link로 정기 결제는 안 돼요 | **미국의 Pro·Max·Ultra, 미국 결제 수단 필요.** Claude Duet에서만 되고 Claude, Cowork, Claude Code에서는 안 돼요 |
+| Shop Pay 결제 | 구매마다 먼저 묻고, "Review in Shop Pay"를 눌러 Shop Pay에서 승인해요. 승인한 금액까지만 쓰이는 일회용 카드예요 | Link와 같아요. 미국의 Pro·Max·Ultra, 미국 결제 수단 |
+
+Duet에는 저장한 결제 수단의 끝 네 자리와 청구지 주소만 보여요. 결제·송금, 주문 삭제, 계정 생성은 "다시 묻지 않기"로 바꿀 수 없고, 증권 거래와 계좌 간 이체는 승인해도 하지 않아요. Claude Duet 자체는 지원 국가 목록에 한국이 있지만, 이 페이지들 기준으로 결제 기능은 미국 전용이에요. 자세한 내용은 [C38. Claude Duet 결제](/ko/claude/c38-duet-purchases/)에 있어요.
+
+## 한국에서 쓸 수 있나요? (공식, 2026-12-14 기준)
 
 <Aside type="caution" title="대신 결제하는 기능은 한국에서 안 돼요">
-ChatGPT Instant Checkout과 ChatGPT Wallet은 미국 한정이에요. Gemini 태스크 구매도 미국 한정이에요. Google Pay 에이전트 결제는 미국·호주예요. Gemini 쇼핑은 21개 국가·지역을 나열하는데 대한민국이 없어요. VPN이나 해외 주소로 지역 제한을 피하는 방법은 설명하지 않아요. 이용약관 위반이 될 수 있고, 결제 문제가 생기면 보호받기 어려울 수 있어요.
+ChatGPT Instant Checkout과 ChatGPT Wallet은 미국 한정이에요. Gemini 태스크 구매도 미국 한정이에요. Google Pay 에이전트 결제는 미국·호주예요. Claude Duet의 Link·Shop Pay 결제는 미국 한정이에요. Gemini 쇼핑은 21개 국가·지역을 나열하는데 대한민국이 없어요. VPN이나 해외 주소로 지역 제한을 피하는 방법은 설명하지 않아요. 이용약관 위반이 될 수 있고, 결제 문제가 생기면 보호받기 어려울 수 있어요.
 </Aside>
 
 - **한국에서도 할 수 있는 것**: ChatGPT나 Gemini를 비교 도우미로 쓰고, 구매는 쇼핑몰 사이트에서 직접 하세요. [19. 제품 비교](/ko/chat/48-shopping-compare/)가 이 방법을 다뤄요.
@@ -145,6 +163,8 @@ ChatGPT Instant Checkout과 ChatGPT Wallet은 미국 한정이에요. Gemini 태
 - **Gemini 구매 태스크**: 상품, 판매자, 최대 예산(최대 1,000달러), 만료일, 결제 수단, 배송 주소를 확인하고 **Purchase confirmation**을 정한 뒤 **Set up purchase**를 눌러요. Purchase confirmation은 **기본으로 켜져 있어요**. 끄면 조건이 맞는 순간 Gemini가 자동으로 결제해요. 태스크를 바꾸려면 취소하고 새로 만들어야 해요. Gemini가 가상 카드 번호를 쓸 수도 있어요.
 - **Google 검색 에이전트 결제**: Google 블로그는 "항상 먼저 허락을 구하고, 구매와 배송 정보를 확인한 뒤에만 산다"고 해요. Google Pay 도움말은 에이전트가 사기 전에 가격이 오르면 구매가 진행되지 않는다고 해요.
 
+- **Claude Duet(Link 또는 Shop Pay)**: 승인 카드에 상품과 총액이 나오고, 그다음 Link 앱에서(또는 "Review in Shop Pay"로) 승인해요. Link 승인 시 임시 승인 금액이 잡힐 수 있고, 최종 결제는 판매자가 구매를 끝냈을 때만 이뤄져요.
+
 ### 우리의 조언
 
 - **확인 단계는 켜 두세요.** 작은 물건이라도 Gemini의 Purchase confirmation을 끄지 마세요.
@@ -160,6 +180,9 @@ ChatGPT Instant Checkout과 ChatGPT Wallet은 미국 한정이에요. Gemini 태
 | 거절·보류·이의 제기·모르는 결제(ChatGPT Wallet) | 카드사 |
 | Wallet 오류, 계정 무단 접근 | OpenAI 지원팀 |
 | 잘못 온 물건, 반품, 배송 지연·누락(Google Pay 에이전트 결제) | 판매자 |
+| 주문 상태, 배송, 취소, 반품, 환불(Claude Duet의 Link·Shop Pay) | 판매자 |
+| Link 계정, 승인, 중복·모르는 결제, 승인 대기 금액(Claude Duet) | Link 지원팀(Shop Pay 계정·결제는 Shop 지원팀) |
+| Duet이 상품·판매자·수량·옵션을 잘못 고름 | Anthropic 지원팀, 또는 Duet 채팅에서 알리기 |
 | Gemini 웹에서 산 주문의 취소·반품·상품 문제 | 판매자. "My orders"에서 주문을 지워도 취소·환불되지 않아요 |
 
 OpenAI Wallet 도움말은 결제 결과가 분명하지 않으면 판매자의 주문 확인을 찾아보고, **다시 시도하기 전에** 판매자에게 연락하라고 해요. 두 번 결제되는 것을 막기 위해서예요. Gemini 도움말은 Gemini 영수증이 판매자의 공식 영수증을 대신하지 않는다고 해요.
@@ -194,12 +217,13 @@ OpenAI Wallet 도움말은 결제 결과가 분명하지 않으면 판매자의 
 - 2026년 3월 이후 Instant Checkout의 현재 상태(도움말 문서가 2026-12-07에 404)
 - 한국에 에이전트 결제가 들어올 공식 계획이나 날짜
 - ChatGPT Wallet의 결제 한도(도움말에 언급 없음)
-- Claude의 쇼핑·결제 기능: 대신 구매하는 기능을 다룬 Claude 공식 페이지는 찾지 못했어요
+- Claude Duet 결제 기능의 미국 밖 제공 계획이나 날짜, Duet 구매의 전체 지출 한도(도움말은 구매별 일회용 카드 한도만 설명해요)
 
 ## 다음에 읽을 글
 
 - [5. 개인 AI 에이전트 안전하게 쓰는 법](/ko/agents/05-agent-safety/)
 - [7. AI 에이전트가 한 일을 믿기 전에 검수하는 법](/ko/agents/07-reviewing-agent-work/)
 - [14. Gemini 태스크](/ko/agents/14-gemini-agent/)
+- [C38. Claude Duet 결제](/ko/claude/c38-duet-purchases/)
 - [19. 제품 비교](/ko/chat/48-shopping-compare/)
 - [10. AI 사기·딥페이크](/ko/basics/10-ai-scams-deepfakes/)
