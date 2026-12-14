@@ -7,13 +7,13 @@ sidebar:
   label: "10. Briefing agents"
 level: beginner
 category: agents
-tools: ["Claude Cowork", "ChatGPT dots", "Gemini"]
+tools: ["Claude Cowork", "Claude Duet", "ChatGPT dots", "Gemini"]
 duration: "20 min"
 prerequisites:
   - "Have used an AI chat tool at least once"
   - "It helps to have skimmed the agent safety checklist (Part 5)"
 requires: ["agents/05-agent-safety"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Get started with Claude Cowork"
     url: "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork"
@@ -25,6 +25,10 @@ sources:
     url: "https://learn.chatgpt.com/docs/dots/controls"
   - title: "Manage your tasks & workflows in Gemini Apps"
     url: "https://support.google.com/gemini/answer/16596215"
+  - title: "Get started with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+  - title: "Claude Duet (product page)"
+    url: "https://claude.com/product/claude-duet"
 status: published
 ---
 
@@ -61,8 +65,9 @@ import PromptBox from '../../../components/PromptBox.astro';
 
 | Source | Official statement (paraphrased or quoted briefly) |
 | --- | --- |
-| Claude Cowork getting-started page | To start, select "Cowork" in the message box and describe the task you want Claude to complete. Then review Claude's approach and let it run. While it works you can jump in to course-correct or give more direction. |
-| Claude Cowork getting-started page | You can set global instructions (tone, output format, role background) for every Cowork session, and folder instructions for project-specific context when you select a local folder on desktop. |
+| Claude Cowork getting-started page | To start, select "Cowork" in the message box and describe the task you want Claude to complete. Then review Claude's approach and let it run. While it works you can jump in to course-correct or give more direction. If your message box has no Chat and Cowork options (the newer layout), every conversation can take on a Cowork task, so you skip that step (as of 2026-12-14). |
+| Claude Cowork getting-started page | You can set global instructions (tone, output format, role background) for every Cowork session, and folder instructions for project-specific context when you select a local folder on desktop. Global instructions are under Settings > Cowork; in the newer layout they are part of Instructions for Claude in Settings > Your Claude. |
+| Claude Duet help center | Tell Duet once which steps it can take without asking; that becomes a standing rule you can change in Settings > Rules. Example requests it gives: clear your inbox of messages you don't need to read, check Stripe for unpaid invoices and draft reminders for you to approve, and pull together a brief on a company before a meeting. |
 | Claude Cowork safety guide | Watch for unexpected patterns: is Claude accessing files or websites you didn't mention, and is the task scope creeping beyond what you asked? Consider a dedicated working folder rather than broad access. Switch to "Manually approve" when mistakes would be hard to undo, such as sending messages or making purchases. |
 | ChatGPT dot docs | Describe the result you need and the sources it should use. Built-in safeguards and app permissions apply automatically, and you can add more specific instructions. Tell it which results deserve an update and which decisions need your input. |
 | ChatGPT dot docs | For a recurring task, specify what it should check or update, when it runs (with time zone and any end date), which changes deserve a notification, and where to deliver results. Ask the dot to confirm what it saved. |
@@ -70,6 +75,10 @@ import PromptBox from '../../../components/PromptBox.astro';
 
 <Aside type="note" title="Official guidance vs. this site's recommendations">
 The table above reflects what the pages say. The five-part template, the "ask it to report what it skipped" habit, and the example prompts are **our recommendations**. They are consistent with the official advice but are not an official requirement. We did not find an official page that prescribes a brief template.
+</Aside>
+
+<Aside type="note" title="Two kinds of brief: yours and Claude Duet's morning brief">
+This article is about the brief **you** write for an agent. [Claude Duet](/claude/c34-claude-duet/) also sends **you** a brief: each morning it sends a summary of your day and your top priorities, and it may start first steps such as drafting replies for you to review. The two meet when you hand Duet a task or a routine, which is where the five-part template below helps. The morning brief and check-ins count toward your plan's weekly limit, so turn them off if you don't read them. Recipes for shaping the brief are in [C39](/claude/c39-duet-playbook/).
 </Aside>
 
 ## Step by step
@@ -102,7 +111,7 @@ Examples: don't delete or move originals, don't send anything, don't buy anythin
 
 ### 5. Check-in points: say when to stop and ask
 
-OpenAI says to tell the dot which results deserve an update and which decisions need your input. Gemini notes that some tasks require your confirmation. Write your own: "Ask me before contacting anyone," "Show me the plan before you start," "Stop and ask if you find more than 50 files."
+OpenAI says to tell the dot which results deserve an update and which decisions need your input. Gemini notes that some tasks require your confirmation. In Claude Duet, the approval cards are your check-in points, and a standing rule removes one: write rules narrowly (one channel, one kind of action) and say what still needs approval. Write your own: "Ask me before contacting anyone," "Show me the plan before you start," "Stop and ask if you find more than 50 files."
 
 ### 6. Put it together
 
@@ -155,10 +164,10 @@ Every weekday at 9 AM Seoul time until the end of this month, check the shared p
 ## Practical tips
 
 - **Never put passwords, one-time codes, or card numbers in a brief.** Keep secrets out of any chat (our recommendation).
-- **Avoid sensitive tasks on a schedule.** Claude and Gemini both advise this because you can't watch scheduled runs in real time.
+- **Avoid sensitive tasks on a schedule.** Claude and Gemini both advise this because you can't watch scheduled runs in real time. Claude Duet's routines also won't always ask first, so brief them to gather and draft only.
 - **Keep one template note** and copy it for each new task.
 - **Prefer drafts over actions** when you are new to a tool.
-- **Features change often.** This article is as of 2026-11-04, and menu names may differ on your screen.
+- **Features change often.** This article is as of 2026-11-04, rechecked on 2026-12-14, and menu names may differ on your screen.
 
 ## What to read next
 
@@ -166,4 +175,5 @@ Every weekday at 9 AM Seoul time until the end of this month, check the shared p
 - [Part 6: Browser Agents Compared](/agents/06-browser-agents/): approval modes by product
 - [Part 7: How to Check an AI Agent's Work](/agents/07-reviewing-agent-work/): what to verify afterward
 - [C19. Getting started with Cowork](/claude/c19-cowork/): Claude's desktop agent
+- [C39. Duet playbook](/claude/c39-duet-playbook/): example requests and routines for Claude Duet
 - [Basics 3: Asking well](/basics/03-asking-well/): the chat-side version of clear requests

@@ -12,7 +12,7 @@ duration: "40 min"
 prerequisites:
   - "A Claude Team or Enterprise organization where you hold the Admin, Owner or Primary Owner role (or are preparing to ask the person who does)"
   - "For SSO: access to your company's DNS settings and identity provider (or your IT administrator)"
-lastVerified: 2026-12-10
+lastVerified: 2026-12-14
 sources:
   - title: "Roles and permissions (Claude Help Center)"
     url: "https://support.claude.com/en/articles/9267276-roles-and-permissions"
@@ -58,6 +58,10 @@ sources:
     url: "https://claude.com/changelog/security-center-is-generally-available"
   - title: "Centralized management is now generally available (Claude changelog)"
     url: "https://claude.com/changelog/centralized-management-is-generally-available"
+  - title: "Organization settings has a new menu (Claude changelog, 2026-12-10)"
+    url: "https://claude.com/changelog/new-menu-in-organization-settings"
+  - title: "Get started with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 status: published
 ---
 
@@ -70,6 +74,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 - Admin work in Claude is mostly done in **Organization settings**. What you can see and change depends on your **role** (User, Admin, Owner, Primary Owner), and several controls exist **only on Enterprise** (as of 2026-11-06, per the official pages).
 - A safe first order: confirm who holds the Owner roles, **verify your domain**, set up **SSO** and test it before requiring it, choose how members are **provisioned**, then look at data retention, audit logs and the new security center.
 - Some changes are hard to undo: requiring SSO can lock people out, a shortened retention period permanently deletes data, and domain capture cannot be reversed. Read the warning before each switch.
+- **Team owners: decide on Claude Duet before 2026-12-17.** If no owner makes a choice, Duet turns on for Team organizations in supported countries that day. Choose "Enable now" or "Keep disabled" under Organization settings > Products > Claude Duet (as of 2026-12-14).
 - The Enterprise **security center** (generally available since 2026-12-09) is a read-only page that compares your settings with Anthropic's recommended configuration. It is guidance, not a security certification.
 - This guide is a basics map, not legal or compliance advice. Check the linked official pages and your own security team before you change settings.
 </Summary>
@@ -88,7 +93,7 @@ If you have just been made an admin, the settings menu can look large. This guid
 
 | Term | Meaning |
 | --- | --- |
-| **Organization settings** | The admin area in Claude, opened from your account menu. Members, billing, security and data controls live here. |
+| **Organization settings** | The admin area in Claude, opened from your account menu. Members, billing, security and data controls live here. Since 2026-12-10 the menu has collapsible sections, with search and a notifications bell at the top. |
 | **Primary Owner** | The single top role. A Team or Enterprise organization can have only one; the seat uses one license, and the official page says it can be a service account that is not tied to a person. |
 | **Owner / Admin / User** | Owners and Admins manage members and settings; which settings each can reach differs (see step 1). Users do not have admin access. |
 | **Custom role** | Enterprise only. A member whose role is set to Custom has no default permissions; access comes from the custom roles assigned to their groups. |
@@ -131,13 +136,13 @@ If you have just been made an admin, the settings menu can look large. This guid
 
 5. **Review session and member security controls**
 
-   On Enterprise, Admins and above can turn on **Shortened session length** under Organization settings > Organization and access (choices on the page: 1, 7, 14 or 28 days). Existing sessions older than the chosen time expire immediately. For a lost device, the Members page describes **Sign out everywhere** (beta): it ends the member's sessions on every device without removing them, and because sessions belong to the person's account it also signs them out of other organizations. It does not remove them from your IdP. Enterprise also lists IP allowlisting in public beta; the help page points to the API docs for setup and notes that artifacts shared outside your organization are not limited by it.
+   On Enterprise, Owners, Primary Owners and members whose custom role has the Identity & Access permission set to "Can manage" can turn on **Shortened session length** under Organization settings > Organization and access (choices on the page: 1, 7, 14 or 28 days). Existing sessions older than the chosen time expire immediately. For a lost device, the Members page describes **Sign out everywhere** (beta): it ends the member's sessions on every device without removing them, and because sessions belong to the person's account it also signs them out of other organizations. It does not remove them from your IdP. Enterprise also lists IP allowlisting in public beta; the help page points to the API docs for setup and notes that artifacts shared outside your organization are not limited by it.
 
-   **Mobile app access** (Team and Enterprise, generally available since 2026-12-02): an Owner or Primary Owner can go to Organization settings > Capabilities > Claude mobile apps and pick No restriction, Block unmanaged apps (only Claude for Intune on iOS keeps working, and it must be set up first), or Block all mobile apps. On Enterprise you can also restrict specific people through a custom role (Organization settings > Roles > Restrictions). It does not affect Claude on the web, including a phone's browser, or Claude Desktop. The default is No restriction, except organizations that first enable HIPAA on or after 2026-12-02 start at Block all mobile apps. A change can take up to 15 minutes, and some open sessions keep running a while longer (per the official help page, as of 2026-12-07).
+   **Mobile app access** (Team and Enterprise, generally available since 2026-12-02): an Owner or Primary Owner can go to Organization settings > Capabilities > Claude mobile apps and pick No restriction, Block unmanaged apps (only Claude for Intune on iOS keeps working, and it must be set up first), or Block all mobile apps. On Enterprise you can also restrict specific people through a custom role (Organization settings > Roles > Restrictions). Since 2026-12-09, both block options also cover Claude in mobile browsers (phones and tablets) and Claude Duet's mobile apps; the setting doesn't affect Claude Desktop or Claude in a computer's browser (as of 2026-12-14). The default is No restriction, except organizations that first enable HIPAA on or after 2026-12-02 start at Block all mobile apps. A change can take up to 15 minutes, and some open sessions keep running a while longer (per the official help page, as of 2026-12-07).
 
 6. **Set data retention and know where the audit logs are**
 
-   On Enterprise, an Owner can set custom retention under Organization settings > Data and Privacy (minimum 30 days, counted from last activity; by default data is kept indefinitely). Shortening the period schedules older data for permanent deletion as soon as you save, and it cannot be recovered. The page says it does not apply to standalone Claude Design at claude.ai/design, Claude Tag, Claude Managed Agents or other features that run Claude Code in the cloud; a Claude Design project moved into Claude becomes an artifact, and the artifact retention period can then apply to it (as of 2026-12-07). The standalone claude.ai/design closes on 2026-12-14; see [C20](/claude/c20-claude-design/). Audit logs are Enterprise only: an Owner can use Export logs in Data and Privacy to get the past 180 days by email, with a download link active for 24 hours. Chat titles and contents are not in audit logs, only identifiers.
+   On Enterprise, an Owner can set custom retention under Organization settings > Data and Privacy (minimum 30 days, counted from last activity; by default data is kept indefinitely). Shortening the period schedules older data for permanent deletion as soon as you save, and it cannot be recovered. The page says it does not apply to standalone Claude Design at claude.ai/design, Claude Tag, Claude Managed Agents, Claude Code routines or other features that run Claude Code in the cloud (cloud sessions Claude starts from a chat are deleted with that chat); a Claude Design project moved into Claude becomes an artifact, and the artifact retention period can then apply to it (as of 2026-12-07). The standalone claude.ai/design closes on 2026-12-14; see [C20](/claude/c20-claude-design/). Audit logs are Enterprise only: an Owner can use Export logs in Data and Privacy to get the past 180 days by email, with a download link active for 24 hours. Chat titles and contents are not in audit logs, only identifiers.
 
    If your company labels files with Microsoft Purview, Enterprise Owners can also block chosen sensitivity labels under Organization settings > Data and privacy > Blocked sensitivity labels (generally available since 2026-12-02). Claude then won't read files or email with those labels through the Microsoft 365 connector or Claude for Word, Excel, PowerPoint and Outlook. The official page calls it a best-effort filter that does not cover every file or surface, and it is not available to organizations with HIPAA enabled (as of 2026-12-07).
 
@@ -152,6 +157,8 @@ If you have just been made an admin, the settings menu can look large. This guid
 8. **Set organization-wide guidance last**
 
    Owners on Team and Enterprise can set organization instructions that apply to every conversation, up to 3,000 characters, and changes can take up to an hour. If a user's own instruction contradicts it, Claude favors the organization one. Keep them short and test them. For larger Enterprise setups, the help center also describes inference hooks (every prompt and tool call is checked by a server you host before Claude proceeds; Owners and Primary Owners manage it) and centralized management (generally available since 2026-12-08, a parent-level console at admin.claude.com). Read those pages with your security team before planning anything. If you manage connectors, Team and Enterprise admins can also turn on **auto-connect** (generally available since 2026-12-01) under Organization settings > Connectors > a connector > Configuration, so members with a matching account are connected on first use without a sign-in screen (see [C7](/claude/c07-connectors/) for connectors in general).
+
+   **Claude Duet on Team** (as of 2026-12-14): Duet turns on for Team plans in supported countries on 2026-12-17. Until then, an owner can go to Organization settings > Products > Claude Duet and choose "Enable now" or "Keep disabled". With no choice, it turns on for the organization on 2026-12-17; some organizations, such as those that turned off network egress or turned on trusted devices, are not turned on automatically. Owners can change it at any time and choose whether Duet can work with each user's chats, projects, Claude Code sessions and Cowork tasks. Enterprise can request a private beta. Plan-billing countries in the EEA, the UK and Switzerland are not supported yet. For what Duet does and its safety rules, see [C34. Claude Duet](/claude/c34-claude-duet/).
 
 </Steps>
 
@@ -171,6 +178,7 @@ The official pricing page's security and administration table shows these differ
 | Role-based access, SCIM, audit logs | No | Yes |
 | Compliance API, custom data retention controls | No | Yes |
 | Inference hooks, HIPAA-ready offering | No | Yes |
+| Claude Duet | Yes | Private beta, on request |
 
 The pricing page lists Team at $20 per seat per month billed annually ($25 monthly) for Standard seats, and Enterprise as $20 per seat per month billed annually with usage billed at API rates and a 20-seat minimum (as of 2026-11-06). JIT is listed on the SSO help page for Team and Enterprise, while SCIM is Enterprise only.
 
@@ -182,7 +190,7 @@ The pricing page lists Team at $20 per seat per month billed annually ($25 month
 - **Not a compliance guarantee**: HIPAA, retention and sector rules are separate legal questions. This guide does not cover them.
 
 <Aside type="note" title="What we could not confirm">
-We read the official help pages listed above and the pricing page on 2026-11-06. We did not administer a live organization, so every menu name and behavior is from those pages, not from testing, and your screen may differ. We did not read the full Anthropic blog post announcing the 11-05 Enterprise security features (we could not find its address on the news page), so we rely on the help center pages for each feature. We did not read the per-IdP setup guides, the custom roles, groups and spend limit pages, the Compliance API pages, the Admin API reference, or the IP allowlisting API docs in detail. The roles page's permission table lost its column layout when we extracted it, so we only state role requirements that other pages say in words. Whether a given beta is on for your organization is not confirmed here. On 2026-12-10 we re-read the security center help page and the 12-08/12-09 changelog entries for the general-availability changes only.
+We read the official help pages listed above and the pricing page on 2026-11-06. We did not administer a live organization, so every menu name and behavior is from those pages, not from testing, and your screen may differ. We did not read the full Anthropic blog post announcing the 11-05 Enterprise security features (we could not find its address on the news page), so we rely on the help center pages for each feature. We did not read the per-IdP setup guides, the custom roles, groups and spend limit pages, the Compliance API pages, the Admin API reference, or the IP allowlisting API docs in detail. The roles page's permission table lost its column layout when we extracted it, so we only state role requirements that other pages say in words. Whether a given beta is on for your organization is not confirmed here. On 2026-12-10 we re-read the security center help page and the 12-08/12-09 changelog entries for the general-availability changes only. On 2026-12-14 we re-read the help pages for roles, members, SSO, provisioning, session security, retention, audit logs, the security center, organization instructions, centralized management and inference hooks, plus the pricing page, the 12-10 changelog and the Claude Duet getting-started page.
 </Aside>
 
 ## Quick reference
@@ -200,6 +208,7 @@ We read the official help pages listed above and the pricing page on 2026-11-06.
 | Open the security center (Enterprise) | Organization settings > Security posture |
 | Set organization instructions | Organization and access > Organization instructions |
 | Restrict mobile app access | Organization settings > Capabilities > Claude mobile apps |
+| Turn Claude Duet on early or keep it off (Team) | Organization settings > Products > Claude Duet |
 | Block Purview sensitivity labels (Enterprise) | Data and privacy > Blocked sensitivity labels |
 
 ## Common sticking points
@@ -237,4 +246,5 @@ We read the official help pages listed above and the pricing page on 2026-11-06.
 - [C2. Plans and limits](/claude/c02-plans-limits/) — Compare Team and Enterprise with individual plans
 - [C24. Sharing projects and chats](/claude/c24-sharing-projects/) — What members can share and what admins can turn off
 - [C28. Claude Tag in Slack](/claude/c28-claude-tag/) — Admin-set-up Slack feature for Team and Enterprise
+- [C34. Claude Duet](/claude/c34-claude-duet/) — The proactive agent that turns on for Team on 2026-12-17
 - [Using AI while keeping personal and company information safe](/basics/05-privacy-safety/) — What not to paste into any AI

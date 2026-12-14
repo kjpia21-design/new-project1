@@ -13,7 +13,7 @@ prerequisites:
   - "A Claude Team or Enterprise organization (setting it up needs the Owner or Primary Owner role; using it needs only a member account)"
   - "The new Claude experience, where Chat and Cowork unified is turned on"
   - "The latest Claude Desktop on macOS 14 or later, or on Windows"
-lastVerified: 2026-11-22
+lastVerified: 2026-12-14
 sources:
   - title: "Set up computer use for Team and Enterprise plans"
     url: "https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans"
@@ -21,6 +21,8 @@ sources:
     url: "https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork"
   - title: "Release notes (Claude Help Center)"
     url: "https://support.claude.com/en/articles/12138966-release-notes"
+  - title: "Install and use Claude Duet for Mac (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/18942477-install-and-use-claude-duet-for-mac"
 status: published
 ---
 
@@ -30,7 +32,7 @@ import Checklist from '../../../components/Checklist.astro';
 import PromptBox from '../../../components/PromptBox.astro';
 
 <Summary>
-- Computer use lets Claude see a user's screen and work in the desktop apps that user allows. On Team and Enterprise plans it is **beta and off by default**, and it is rolling out to organizations gradually (as of 2026-11-22, per the official help page).
+- Computer use lets Claude see a user's screen and work in the desktop apps that user allows. On Team and Enterprise plans it is **beta and off by default**, and it is rolling out to organizations gradually (as of 2026-12-14, per the official help page).
 - **Only an Owner or Primary Owner** can turn it on, under Organization settings > Capabilities, and **Chat and Cowork unified** must be on first. On Enterprise you can limit it by custom role; Team has one switch for everyone.
 - Each user then turns on **Enable computer use** in the latest Claude Desktop and approves each app. Admins can add a **block list** or an **allow list** of apps, and IT can keep it off on chosen computers with the policy key `computerUseEnabled`.
 - **There is no sandbox.** Content on the screen can steer Claude, files outside connected folders can be changed or deleted, and screenshots are saved with the chat. The block and allow lists have documented gaps (see below).
@@ -61,7 +63,9 @@ In mid-November 2026 computer use reached Team and Enterprise plans. This page f
 ## Where it works, and where it does not
 
 - **Works in**: Claude Desktop on macOS 14 or later and on Windows, in the new Claude experience. Also from Claude on the web and Claude Mobile if your organization's **Computer access** setting is on and a computer running Claude Desktop is connected.
-- **Does not work in**: tasks started with the separate "Cowork" option, or Claude Code.
+- **Also works in Claude Code** (as of 2026-12-14): in the Code tab of Claude Desktop on Mac and Windows (Claude Desktop 18.33141.0 or later, sessions users start on their own computer) and in the terminal on a Mac (Claude Code 2.1.336 or later). It follows the same organization setting, role access and app lists. The Code tab uses the same Enable computer use setting as chats; in the terminal Claude asks the user to turn it on the first time, and the terminal app (not Claude Desktop) needs the macOS permissions. App approvals end after 2 hours without use, or after 24 hours at most. To keep it on in chats but off in Claude Code, an Owner adds a deny rule for `mcp__computer-use` under Organization settings > Claude Code > Managed settings, as shown on the admin page.
+- **Does not work in**: tasks started with the separate "Cowork" option.
+- **Claude Duet for Mac**: its apps and folders follow your organization's Computer use setting for Claude Desktop, and your App access list also applies to it, except when a member shares their screen on a call (per the Duet for Mac help page). See [C34. Claude Duet](/claude/c34-claude-duet/).
 - **Organizations that cannot turn it on**: those with the HIPAA-ready configuration, Zero Data Retention (ZDR) for Claude Code, customer-managed encryption keys (CMEK), or FERPA or K-12 settings. The user help page lists "Computer use is disabled by your organization's policy" for this case, and says no setting turns it on.
 
 ## Step by step
@@ -127,7 +131,7 @@ In mid-November 2026 computer use reached Team and Enterprise plans. This page f
 
 3. **Start a chat in the new Claude experience**
 
-   On Team and Enterprise, start a chat in the new Claude experience, not a task started with the separate "Cowork" option and not Claude Code. Ask for something that involves an app on your computer. Claude asks for permission for each app before using it, and you can stop Claude at any time.
+   On Team and Enterprise, start a chat in the new Claude experience, not a task started with the separate "Cowork" option. A session in the Code tab of Claude Desktop also works, as described above. Ask for something that involves an app on your computer. Claude asks for permission for each app before using it, and you can stop Claude at any time.
 
 4. **From Claude on the web or Claude Mobile**
 
@@ -145,7 +149,7 @@ The admin page lists what the lists do not cover. Read it before you rely on the
 
 | Not covered | What the page says |
 | --- | --- |
-| Claude's other tools | Claude in Chrome, the built-in browser, Claude Code and desktop extensions. Denying Google Chrome stops only computer use in Chrome. |
+| Claude's other tools | Claude in Chrome, the built-in browser, Claude Code's other tools (such as terminal commands) and desktop extensions. Denying Google Chrome stops only computer use in Chrome. |
 | Other accounts | If a user switches Claude Desktop to a personal account or another organization, your lists do not apply there. |
 | Websites and browser extensions | Not covered in a browser the user approves, such as a password manager's extension. |
 | Remote desktops and virtual machines | Apps inside a remote desktop or virtual machine window the user approves are not covered. |
@@ -184,7 +188,7 @@ The official page itself lists how a denied app can still be affected (indirect 
 </Aside>
 
 <Aside type="note" title="What we could not confirm">
-We read the two official help pages listed above on 2026-11-22. We did not run computer use in a live Team or Enterprise organization, so menu names and messages come from those pages and may differ on your screen during the gradual rollout. We did not read the linked pages on unified Claude setup, Enterprise configuration for Claude Desktop, or "Use Claude Cowork safely", so details such as how to deploy keys are not covered here. Pricing and usage limits for computer use were not on these pages. The release-note entry for the Team and Enterprise launch was not read separately.
+We read the two official help pages listed above on 2026-11-22 and re-read them on 2026-12-14, adding the Claude Code support and the Duet for Mac note. We did not run computer use in a live Team or Enterprise organization, so menu names and messages come from those pages and may differ on your screen during the gradual rollout. We did not read the linked pages on unified Claude setup, Enterprise configuration for Claude Desktop, or "Use Claude Cowork safely", so details such as how to deploy keys are not covered here. Pricing and usage limits for computer use were not on these pages. The release-note entry for the Team and Enterprise launch was not read separately.
 </Aside>
 
 ## Quick reference
@@ -228,4 +232,5 @@ We read the two official help pages listed above on 2026-11-22. We did not run c
 - [C11. Chrome and computer use](/claude/c11-chrome-computer-use/) — Individual-plan setup and Claude in Chrome
 - [C29. Team and Enterprise admin basics](/claude/c29-team-admin-basics/) — Roles, SSO, data controls and the security center
 - [C19. Cowork](/claude/c19-cowork/) — The Cowork space
+- [C34. Claude Duet](/claude/c34-claude-duet/) — The proactive agent whose Mac app follows the same Computer use setting
 - [Using Personal AI Agents Safely](/agents/05-agent-safety/) — General safety habits for agents
