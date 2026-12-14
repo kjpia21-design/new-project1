@@ -13,7 +13,7 @@ prerequisites:
   - "Know what an AI agent is (Agents 1)"
   - "No coding needed to follow the ideas; the Claude Code examples are optional"
 requires: ["agents/01-agents-compared"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Create custom subagents (Claude Code docs)"
     url: "https://code.claude.com/docs/en/sub-agents"
@@ -25,6 +25,8 @@ sources:
     url: "https://www.anthropic.com/engineering/multi-agent-research-system"
   - title: "Building effective agents (Anthropic Engineering)"
     url: "https://www.anthropic.com/engineering/building-effective-agents"
+  - title: "Get started with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 status: published
 ---
 
@@ -38,7 +40,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 - Anthropic's docs describe two shapes. **Subagents** work inside one session and report a result back. **Agent teams** are separate sessions that share a task list and message each other. Agent teams are marked experimental and off by default.
 - It helps most when the work splits into independent parts, such as researching several topics at once. It helps least when steps depend on each other or share the same files.
 - It costs more. Anthropic's engineering post says agents typically used about 4x the tokens of a chat and multi-agent systems about 15x in its own data. Claude Code's docs say agent teams use significantly more tokens than a single session.
-- This page explains the ideas. For hands-on steps, see [Coding 12: Create your own subagents](/coding/39-claude-code-subagents/) and [Dev 3: Agent SDK](/dev/03-agent-sdk/). Facts are from official pages read on **2026-11-06**.
+- This page explains the ideas. For hands-on steps, see [Coding 12: Create your own subagents](/coding/39-claude-code-subagents/) and [Dev 3: Agent SDK](/dev/03-agent-sdk/). Facts are from official pages read on **2026-11-06** and rechecked on **2026-12-14**.
 </Summary>
 
 ## What you'll be able to do after this tutorial
@@ -76,6 +78,10 @@ Think of a small project team. A manager reads the request, splits it, gives eac
 
 Anthropic describes its Research feature this way: a lead agent plans, then creates parallel agents that search at the same time. It calls this an orchestrator-worker pattern.
 
+<Aside type="note" title="A personal-agent version: Claude Duet">
+The same lead-and-helpers idea shows up outside coding. [Claude Duet](/claude/c34-claude-duet/), Anthropic's personal agent, can work with your projects, Claude Code sessions and Cowork tasks, for example starting a Claude Code session or posting an update in a project. It is designed to ask before it messages a session, task or project unless you choose to always allow it, and you choose what it may read and act on under **Change Claude's access**. The usage still comes from your plan's limits. See [C36. Duet connections and coordination](/claude/c36-duet-connections/).
+</Aside>
+
 ## Two shapes: subagents and teams
 
 The Claude Code docs compare them like this.
@@ -84,7 +90,7 @@ The Claude Code docs compare them like this.
 | --- | --- | --- |
 | Where they run | Inside a single session | Separate Claude Code instances, one is the lead |
 | Context | Own window; the result returns to the caller | Own window; fully independent |
-| Communication | Return a result to the caller | Teammates message each other directly |
+| Communication | Return a result to the caller. Subagents that Claude named when it spawned them can also message each other (as of 2026-12-14) | Teammates message each other directly |
 | Coordination | The main agent manages the work | Shared task list plus messages |
 | Best for | Focused tasks where only the result matters | Complex work that needs discussion and collaboration |
 | Token cost | Lower: results are summarized back | Higher: each teammate is a separate instance |

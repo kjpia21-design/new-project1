@@ -11,7 +11,7 @@ prerequisites:
   - "AI 에이전트가 무엇인지 알기 (에이전트 1편)"
   - "개념 이해에는 코딩이 필요 없어요. Claude Code 예시는 선택이에요"
 requires: ["agents/01-agents-compared"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Create custom subagents (Claude Code docs)"
     url: "https://code.claude.com/docs/en/sub-agents"
@@ -23,6 +23,8 @@ sources:
     url: "https://www.anthropic.com/engineering/multi-agent-research-system"
   - title: "Building effective agents (Anthropic Engineering)"
     url: "https://www.anthropic.com/engineering/building-effective-agents"
+  - title: "Get started with Claude Duet (Claude 고객센터)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 status: published
 ---
 
@@ -36,7 +38,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - Anthropic 문서는 두 가지 모양을 설명해요. **서브에이전트**는 한 세션 안에서 일하고 결과를 돌려줘요. **에이전트 팀**은 따로 도는 세션들이 작업 목록을 공유하고 서로 메시지를 주고받아요. 에이전트 팀은 실험 기능이고 기본으로 꺼져 있어요.
 - 서로 독립적인 조각으로 나뉘는 일(예: 여러 주제를 동시에 조사)에 가장 잘 맞아요. 단계가 서로 이어지거나 같은 파일을 함께 고치는 일에는 덜 맞아요.
 - 비용이 더 들어요. Anthropic 엔지니어링 글은 자체 데이터에서 에이전트가 채팅보다 약 4배, 멀티 에이전트 시스템이 약 15배 토큰을 썼다고 해요. Claude Code 문서는 에이전트 팀이 한 세션보다 토큰을 훨씬 많이 쓴다고 해요.
-- 이 글은 개념 설명이에요. 직접 해 보는 방법은 [코딩 12편: 서브에이전트 만들기](/ko/coding/39-claude-code-subagents/)와 [개발 3편: Agent SDK](/ko/dev/03-agent-sdk/)를 보세요. 사실은 **2026-11-06**에 읽은 공식 페이지 기준이에요.
+- 이 글은 개념 설명이에요. 직접 해 보는 방법은 [코딩 12편: 서브에이전트 만들기](/ko/coding/39-claude-code-subagents/)와 [개발 3편: Agent SDK](/ko/dev/03-agent-sdk/)를 보세요. 사실은 **2026-11-06**에 읽고 **2026-12-14**에 다시 확인한 공식 페이지 기준이에요.
 </Summary>
 
 ## 이 글을 마치면 할 수 있는 것
@@ -74,6 +76,10 @@ Anthropic의 "Building effective agents" 글은 **워크플로**(모델과 도�
 
 Anthropic은 Research 기능을 이렇게 설명해요. 리드 에이전트가 계획을 세우고, 병렬 에이전트를 만들어 동시에 검색하게 해요. 이를 오케스트레이터-워커 패턴이라고 불러요.
 
+<Aside type="note" title="개인 에이전트 버전: Claude Duet">
+리드와 도우미라는 같은 생각은 코딩 밖에서도 보여요. Anthropic의 개인 에이전트인 [Claude Duet](/ko/claude/c34-claude-duet/)은 내 프로젝트, Claude Code 세션, Cowork 작업과 함께 일할 수 있어요. 예를 들어 Claude Code 세션을 시작하거나 프로젝트에 진행 상황을 올려요. 내가 항상 허용하지 않는 한 세션·작업·프로젝트에 메시지를 보내기 전에 묻도록 설계돼 있고, 무엇을 읽고 무엇을 할 수 있는지는 **Change Claude's access**에서 정해요. 사용량은 역시 요금제 한도에서 나가요. [C36. Duet 연결과 조율](/ko/claude/c36-duet-connections/)을 보세요.
+</Aside>
+
 ## 두 가지 모양: 서브에이전트와 팀
 
 Claude Code 문서는 둘을 이렇게 비교해요.
@@ -82,7 +88,7 @@ Claude Code 문서는 둘을 이렇게 비교해요.
 | --- | --- | --- |
 | 도는 곳 | 한 세션 안 | 별도의 Claude Code 인스턴스, 하나가 리드 |
 | 컨텍스트 | 자기 창, 결과가 호출자에게 돌아감 | 자기 창, 완전히 독립 |
-| 소통 | 호출자에게 결과를 돌려줌 | 팀원끼리 직접 메시지 |
+| 소통 | 호출자에게 결과를 돌려줌. Claude가 만들 때 이름을 붙인 서브에이전트는 서로 메시지도 보낼 수 있음(2026-12-14 기준) | 팀원끼리 직접 메시지 |
 | 조율 | 메인 에이전트가 관리 | 공유 작업 목록과 메시지 |
 | 잘 맞는 일 | 결과만 필요한 좁은 일 | 토론과 협업이 필요한 복잡한 일 |
 | 토큰 비용 | 낮음: 결과를 요약해서 돌려줌 | 높음: 팀원마다 별도 인스턴스 |
