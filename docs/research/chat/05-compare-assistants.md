@@ -45,3 +45,10 @@
 ## 재점검 (2026-10-26)
 - Claude 가격(Free $0·프로젝트 5개, Pro $20/$17, Max $100부터, Team $25/$20·$125/$100, Enterprise 좌석 $20+API 요율), 업로드·한도·파일 생성 도움말, Gemini 구독(Plus $4.99, Pro $19.99, Ultra $99.99부터; KRW 미표시)·한도(32K/128K/1M, 한국 포함)·업로드·개인정보(18개월/72시간), learn.chatgpt.com 가격(Go $8, Plus $20, Pro $100/$200/$500, Business $20/$25, 이미지 생성 Free 불가, Business 학습 안 함)·use-chatgpt·artifacts-viewer(업로드·컨텍스트 한도 여전히 미표시), App Store 미국($19.99/$8/$100/$200/$500)·한국(₩13,000/29,000/159,000/299,000/790,000, 한국어 포함)을 다시 읽음. 변경 없음.
 - 참고: 가격 페이지 Pro 항목에 Claude Science, Claude Dashboards(beta) 등이 새로 보이나 본문 주제와 무관해 반영 안 함.
+
+
+## 재점검 2026-12-14
+- 다시 읽음: chatgpt.com/pricing, learn.chatgpt.com/docs/pricing·use-chatgpt, help.openai.com 8555545·7730893(curl), App Store KR ChatGPT, claude.com/pricing, support.claude.com 8606394·8241126·11647753·12111783·8325621, gemini.google/subscriptions, support.google.com/gemini 16275805·14903178·13594961.
+- 가격·업로드·컨텍스트 수치 변동 없음 (App Store KR: Go 13,000 / Plus 29,000 / Pro 100 159,000 / Pro 200 299,000 / Pro 500 790,000원). chatgpt.com/pricing 본문에는 이제 Reasoning 컨텍스트(Go·Plus 256K, Pro 400K)도 나오지만 표는 Instant 기준이라 그대로 둠.
+- 변경 (출처 https://support.google.com/gemini/answer/13594961): Gemini 학습 정책 칸의 'Keep Activity' → '기록(History) 설정(예전 문서: Keep Activity)', 채팅 내용 학습 여부는 Gemini History의 별도 설정이라는 점 추가. 기준일 2026-12-14.
+- 확인 못 함: Google AI 요금제 한국 제공 여부는 이번에 다시 열지 않음.

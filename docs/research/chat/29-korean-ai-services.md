@@ -36,3 +36,9 @@
 ## 재점검 (2026-10-26)
 - navercorp.com/service/search(AI 브리핑·AI탭 현재 서비스로 소개, CLOVA X·Cue는 언급 없음), tech/hyperclovax, clova.ai/hyperclova(모델 소개만), mkt.naver.com/aitab(curl로 확인; WebFetch는 차단), Kanana 소개(지원 기기, 베타·요금 언급 없음)·약관(시행 2026-01-12), 뤼튼 종료 공지(2026-03-09, 5개 기능, 채팅 유지)를 다시 읽음. 본문과 일치, 변경 없음.
 - 읽지 못함: wrtn.ai (HTTP 402).
+
+
+## 재점검 2026-12-14
+- 다시 읽음: navercorp.com/service/search, mkt.naver.com/aitab(curl), clova.ai/hyperclova, kanana.kakao.com, help.wrtn.ai/notice_somend, lgresearch.ai/exaone, showroom.exaone.ai, upstage.ai.
+- 변동 없음: AI 브리핑·AI탭 소개 문구, THINK/DASH/SEED, Kanana 지원 기기(iPhone 14 Pro 이상, Galaxy S22 이상), 뤼튼 2026-03-09 종료 목록, EXAONE 4.5·ChatEXAONE Beta 종료, Solar Pro 4. 참고: upstage.ai에 Solar Mini 4.5(New)도 표시됨(본문 수정 안 함).
+- 확인 못 함: Google Play 에이닷 전화(WebFetch로 본문 안 읽힘), sktelecom.com, kanana 약관, 뤼튼 결제·약관, navercorp tech 페이지는 다시 열지 않음.
