@@ -7,7 +7,7 @@ import NewsItem from '../../../components/NewsItem.astro';
 
 Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 모았어요. 모델 출시, 가격, Claude Code와 앱의 새 기능처럼 실제로 쓰는 분에게 의미 있는 것만 골랐고, 사소한 버그 수정은 뺐어요. 공식 채널을 점검해 계속 갱신해요.
 
-**마지막 업데이트: 2026-12-14**
+**마지막 업데이트: 2026-12-15**
 
 함께 보기: [이번 주 AI 변경점](/ko/weekly/), 모든 도구의 변화를 매주 정리하고 할 일을 알려 줘요.
 
@@ -20,6 +20,38 @@ Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 �
 - [Anthropic 뉴스](https://www.anthropic.com/news): 정책, 파트너십, 모델 발표
 
 ## 2026년 12월
+
+<NewsItem date="12월 15일" channel="Claude Code" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" sourceLabel="CHANGELOG.md" tutorial="/ko/coding/40-settings-permissions/" tutorialLabel="40. 설정과 권한">
+Claude Code CHANGELOG.md에 2.1.347 버전이 올라왔어요(12월 15일 KST 확인, 변경 이력 페이지에는 아직 날짜가 없음). 알아 둘 호환성 변경: `CLAUDE_CONFIG_DIR`을 설정하면 `~/.claude`의 지침이 더는 로드되지 않아요(유지하려면 `@~/.claude/CLAUDE.md`를 추가). `Bash(rm *)` 같은 Bash 허용 규칙은 `xargs`가 그 명령을 실행할 때는 적용되지 않아요. Agent SDK 앱과 Claude Code GitHub Actions에서는 `$` 같은 셸 문법이 들어간 읽기 전용 Bash 명령에도 권한이 필요해요. TLS는 인증 기관으로 표시되지 않은 루트·중간 인증서를 거부해요. 그 밖에 홈 폴더·디스크 전체·최상위 시스템 폴더를 `rm`하지 못하게 막는 검사(macOS·Linux·WSL), 자동 모드가 막은 작업을 허용하는 안내(`ctrl+x y` 항상, `ctrl+x o` 한 번), 지난 PR로 `/code-review`를 시험하는 `/eval-builder`(유료 플랜 베타)가 생겼어요. 목표가 불분명하면 계획 모드가 계획 전에 더 자주 물어보고, `/remote-control <메시지>`는 Remote Control을 켜고 메시지를 보내요.
+</NewsItem>
+
+<NewsItem date="12월 14일" channel="Claude 앱" href="https://claude.com/changelog/move-chats-into-projects" tutorial="/ko/claude/c05-projects/" tutorialLabel="C5 프로젝트">
+이제 <strong>내 대화를 새 버전 프로젝트의 비공개 프로젝트로 옮길 수</strong> 있어요(베타, Pro·Max·Ultra에 단계적 롤아웃). 대화의 옵션 메뉴에서 <strong>Move to project</strong>를 고르고 프로젝트를 선택하면 돼요. 옮긴 대화는 되돌릴 수 없어요.
+</NewsItem>
+
+<NewsItem date="12월 14일" channel="Claude 앱" href="https://claude.com/changelog/home-screen-widgets-from-claude" tutorial="/ko/claude/c26-mobile-app/" tutorialLabel="C26 모바일 앱">
+모바일에서 <strong>Claude에게 나만의 홈 화면 위젯을 만들어 달라고</strong> 할 수 있어요(베타, Pro·Max·Ultra). 앱을 업데이트하고 대화에서 위젯을 요청한 뒤, 위젯이 요청하는 접근을 허용하세요. 위젯은 앱이 닫혀 있어도 커넥터나 웹사이트를 쓰고 Claude에게 물어볼 수 있어요. iOS·iPadOS 26.4 이상 또는 Android 12 이상이 필요하고, 위젯 요청마다 사용 한도에서 차감돼요.
+</NewsItem>
+
+<NewsItem date="12월 14일" channel="Claude 앱" href="https://claude.com/changelog/auto-model-router-beta" tutorial="/ko/claude/c29-team-admin-basics/" tutorialLabel="C29 팀 관리 기초">
+대상 Enterprise 조직 관리자용: 베타 모델 라우터 <strong>Auto</strong>가 새 대화의 첫 메시지를 보고 Haiku 5.5·Sonnet 5.5·Opus 5.5 중 모델과 노력 수준을 골라요. <strong>Organization settings > Models</strong>에서 조직 전체나 선택한 사용자 지정 역할에 켜고, 구성원은 모델 선택기에서 Auto를 보고 언제든 다른 모델로 바꿀 수 있어요. 대화마다 Auto가 고른 모델 요금으로 청구되고, 세 모델의 기존 모델·노력 제한보다 Auto가 우선하니 기본값으로 정하기 전에 비용을 확인하세요.
+</NewsItem>
+
+<NewsItem date="12월 14일" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/ko/claude/c29-team-admin-basics/" tutorialLabel="C29 팀 관리 기초">
+Enterprise 관리자용: [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api)가 베타를 벗어났어요. Enterprise Admin API 키(`read:plugins`/`write:plugins` 범위)로 조직의 플러그인 목록 보기, 자체 파이프라인에서 새 버전 게시, 구성원이 받을 버전과 플러그인별 사용 대상 지정을 할 수 있어요. 이제 `ce-plugins-2026-09-01` 베타 헤더가 필요 없지만 `anthropic-version`은 보내야 해요. 헤더 없이 요청하면 `content_scan.reason` 값에 하이픈 대신 밑줄(`credential_exposure`)이 쓰이니 이 값을 비교하는 코드를 확인하세요. 또 Team·Enterprise 관리자에게 다음 할 일을 한곳에 모은 <strong>Home</strong> 페이지가 Organization settings에 생겼어요([변경 이력](https://claude.com/changelog/home-in-organization-settings)).
+</NewsItem>
+
+<NewsItem date="12월 13일" channel="Claude Code" href="https://claude.com/changelog/vs-code-reads-terminal-and-tabs" tutorial="/ko/coding/43-debugging-with-ai/" tutorialLabel="43. AI로 디버깅">
+<strong>VS Code 확장</strong>에서 Claude가 통합 터미널의 최근 명령과 출력, 탭에 열린 파일을 직접 볼 수 있어요. 오류를 붙여 넣지 않고 "빌드가 왜 실패했어?"라고 물으면 돼요. Auto(기본)·Plan·Bypass permissions 모드에서는 묻지 않고 볼 수 있고, Manual·Accept edits 모드에서는 먼저 물어봐요. 권한 규칙으로 매번 승인을 받게 하거나 터미널·탭 접근을 끌 수 있어요. 서드파티 제공자를 쓰거나 텔레메트리를 끄면 쓸 수 없어요.
+</NewsItem>
+
+<NewsItem date="12월 11일" channel="Claude 앱" href="https://claude.com/changelog/request-full-microsoft-365-files" tutorial="/ko/claude/c07-connectors/" tutorialLabel="C7 커넥터">
+<strong>Microsoft 365 커넥터</strong>를 쓸 때, 파일을 저장할 수 있는 Claude 앱에서는 추출한 텍스트만이 아니라 파일 전체를 요청할 수 있어요. Claude는 세션에 저장된 사본으로 작업해요. Pro·Max·Ultra와 대상 Team·Enterprise 조직에 단계적으로 제공돼요.
+</NewsItem>
+
+<NewsItem date="12월 11일" channel="Claude 앱" href="https://claude.com/changelog/tags-on-chats-and-sessions-beta" tutorial="/ko/claude/c29-team-admin-basics/" tutorialLabel="C29 팀 관리 기초">
+대상 Enterprise 조직(베타): 대화, Claude Code 세션, Cowork 작업에 CC-1042 같은 비용 코드 태그를 달 수 있고, 관리자는 <strong>Spend by tag</strong> 페이지에서 지출을 봐요. 기본은 꺼져 있어요. Owner가 <strong>Organization settings > Organization > Tags</strong>에서 태그를 켜고 <strong>Chats and sessions</strong>를 <strong>Optional</strong>로 정하면, 사용자는 메시지 창의 <strong>+ > Tags</strong>나 `/tags`로 태그를 골라요.
+</NewsItem>
 
 <NewsItem date="12월 11일" channel="Claude 앱" href="https://claude.com/changelog/dispatch-is-now-retired" tutorial="/ko/claude/c19-cowork/" tutorialLabel="C19 Cowork">
 **Claude Cowork의 Dispatch가 모든 사용자에게 종료됐어요.** 이제 Dispatch로 메시지를 보낼 수 없고, Dispatch에서 만든 예약 작업도 내 컴퓨터에서 더는 실행되지 않아요. Dispatch의 메모리와 대화는 자동으로 옮겨지지 않아요. 할 일: Dispatch를 쓰던 컴퓨터에서 <strong>설정(Settings) > 데스크톱 앱(Desktop app)</strong>을 열어 Dispatch 메모리·대화·작업 목록을 내려받으세요(조직이 허용하면 모든 플랜). Pro·Max·Ultra는 비공개 프로젝트로 복사할 수도 있어요. 이 옵션은 공지 후 최소 30일 동안 남아 있어요. 휴대폰에서 작업을 맡기고 확인하려면 [클라우드의 Cowork](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile)나, 해당 플랜이라면 프로젝트(베타)를 쓰세요.

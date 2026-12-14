@@ -7,7 +7,7 @@ import NewsItem from '../../components/NewsItem.astro';
 
 This collects Claude updates from Anthropic's official channels, newest first. We picked only what matters to people who actually use Claude, such as model releases, pricing, and new features in Claude Code and the app, and left out minor bug fixes. We keep checking the official channels and updating this page.
 
-**Last updated: 2026-12-14**
+**Last updated: 2026-12-15**
 
 See also: [This week in AI](/weekly/), a weekly summary across all tools with what to do about each change.
 
@@ -20,6 +20,38 @@ See also: [This week in AI](/weekly/), a weekly summary across all tools with wh
 - [Anthropic News](https://www.anthropic.com/news): policy, partnerships, model announcements
 
 ## December 2026
+
+<NewsItem date="Dec 15" channel="Claude Code" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" sourceLabel="CHANGELOG.md" tutorial="/coding/40-settings-permissions/" tutorialLabel="40. Settings and permissions">
+Version 2.1.347 is listed in Claude Code's CHANGELOG.md (checked December 15 KST; the changelog page hadn't dated it yet). Breaking changes to know: when `CLAUDE_CONFIG_DIR` is set, your `~/.claude` instructions no longer load (add `@~/.claude/CLAUDE.md` to keep them); Bash allow rules such as `Bash(rm *)` no longer cover those commands when `xargs` runs them; in Agent SDK apps and Claude Code GitHub Actions, read-only Bash commands with shell syntax such as `$` now need permission; and TLS refuses root or intermediate certificates not marked as a certificate authority. Also new: a built-in check that refuses to `rm` your home folder, the whole disk or a top-level system folder (macOS, Linux, WSL); when auto mode blocks an action, a prompt lets you allow it (`ctrl+x y` always, `ctrl+x o` once); `/eval-builder` (beta on paid plans) tests `/code-review` against your past pull requests; plan mode asks more often before planning when your goal is unclear; and `/remote-control <message>` now turns Remote Control on and sends the message.
+</NewsItem>
+
+<NewsItem date="Dec 14" channel="Claude app" href="https://claude.com/changelog/move-chats-into-projects" tutorial="/claude/c05-projects/" tutorialLabel="C5 Projects">
+You can now **move your own chats into a private project** in the new version of Projects (beta, rolling out on Pro, Max and Ultra). Open the chat's options menu, choose **Move to project**, and pick a project. Moving a chat can't be undone.
+</NewsItem>
+
+<NewsItem date="Dec 14" channel="Claude app" href="https://claude.com/changelog/home-screen-widgets-from-claude" tutorial="/claude/c26-mobile-app/" tutorialLabel="C26 Mobile app">
+On mobile you can **ask Claude to build a personal Home Screen widget** (beta, Pro, Max and Ultra). Update the app, ask for a widget in a chat, then allow the access it requests; the widget can use a connector or websites and ask Claude even when the app is closed. It needs iOS/iPadOS 26.4 or later, or Android 12 or later, and each widget request counts toward your usage limits.
+</NewsItem>
+
+<NewsItem date="Dec 14" channel="Claude app" href="https://claude.com/changelog/auto-model-router-beta" tutorial="/claude/c29-team-admin-basics/" tutorialLabel="C29 Team admin basics">
+For admins at eligible Enterprise organizations: **Auto**, a beta model router, picks Haiku 5.5, Sonnet 5.5 or Opus 5.5 and an effort level for each new chat from its first message. Turn it on in **Organization settings > Models** for the whole organization or selected custom roles; members see Auto in the model picker and can still pick a model. Each chat is billed at the rate of the model Auto chooses, and Auto overrides existing model and effort limits on those three models, so check costs before you make it the default.
+</NewsItem>
+
+<NewsItem date="Dec 14" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/claude/c29-team-admin-basics/" tutorialLabel="C29 Team admin basics">
+For Enterprise admins: the [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api) is out of beta. You can list your organization's plugins, publish new versions from your own pipeline, choose which version members get and who can use each plugin, with an Enterprise Admin API key (`read:plugins`/`write:plugins` scopes). Requests no longer need the `ce-plugins-2026-09-01` beta header but must send `anthropic-version`; without the header, `content_scan.reason` values use underscores (`credential_exposure`), so check code that compares them. Also, Team and Enterprise admins get a new **Home** page in Organization settings that gathers next steps in one place ([changelog](https://claude.com/changelog/home-in-organization-settings)).
+</NewsItem>
+
+<NewsItem date="Dec 13" channel="Claude Code" href="https://claude.com/changelog/vs-code-reads-terminal-and-tabs" tutorial="/coding/43-debugging-with-ai/" tutorialLabel="43. Debugging with AI">
+In the **VS Code extension**, Claude can now read your recent integrated-terminal commands and their output, and see which files are open in tabs, so you can ask "why did my build fail?" without pasting the error. In Auto (default), Plan and Bypass permissions modes it may look without asking; in Manual and Accept edits modes it asks first. Permission rules can require approval or turn off terminal or tab access. It isn't available with third-party providers or when telemetry is off.
+</NewsItem>
+
+<NewsItem date="Dec 11" channel="Claude app" href="https://claude.com/changelog/request-full-microsoft-365-files" tutorial="/claude/c07-connectors/" tutorialLabel="C7 Connectors">
+With the **Microsoft 365 connector**, Claude apps that can save files can now request the complete file instead of only its extracted text, and Claude works from a copy saved in the session. Rolling out on Pro, Max and Ultra and to eligible Team and Enterprise organizations.
+</NewsItem>
+
+<NewsItem date="Dec 11" channel="Claude app" href="https://claude.com/changelog/tags-on-chats-and-sessions-beta" tutorial="/claude/c29-team-admin-basics/" tutorialLabel="C29 Team admin basics">
+For eligible Enterprise organizations (beta): users can tag a chat, a Claude Code session or a Cowork task with a cost code such as CC-1042, and admins see spend on the **Spend by tag** page. It's off by default: an Owner turns on tags in **Organization settings > Organization > Tags** and sets **Chats and sessions** to **Optional**. Users then pick **+ > Tags** in the message box or type `/tags`.
+</NewsItem>
 
 <NewsItem date="Dec 11" channel="Claude app" href="https://claude.com/changelog/dispatch-is-now-retired" tutorial="/claude/c19-cowork/" tutorialLabel="C19 Cowork">
 **Dispatch in Claude Cowork is retired** for everyone: you can no longer send Dispatch messages, and scheduled tasks created in Dispatch no longer run on your computer. Dispatch memory and chats don't move over on their own. What to do: on the computer you used with Dispatch, open **Settings > Desktop app** to download your Dispatch memory, chats and task list (on any plan, where your organization allows it), or on Pro, Max and Ultra copy them to a private project. These options stay for at least 30 days after the notice. To start and check tasks from your phone instead, use [Cowork in the cloud](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile) or Projects (beta) on eligible plans.
