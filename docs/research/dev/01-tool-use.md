@@ -28,3 +28,12 @@
 ## 2026-10-26 재검증
 - overview(도구 사용 시스템 프롬프트 286토큰, Opus 5.5/Sonnet 5.5는 any/tool 열 비어 있음), define-tools(Opus 5.5·Sonnet 5.5·Fable 5.1·Mythos 5.1에서 any/tool은 400), handle-tool-calls(tool_result 먼저, is_error), strict-tool-use(top-level strict, additionalProperties false), structured-outputs(GA, output_config.format), tool-runner(베타, @beta_tool, max_iterations, until_done) 재확인: 본문과 일치. 변경 없음.
 - 참고: 2026-10-21 SDK 메이저 업(Python 2.0.0, API 버전 2026-10-21). 본문 예제에 temperature/top_p/top_k 없음, 영향 없음. tool_runner에 output_config 전달 여부는 여전히 문서에서 직접 확인 못 함.
+
+
+## 재점검 2026-12-14
+
+- 다시 읽은 문서: define-tools, tool-runner, release notes(2026-11-20~12-13), pricing, PyPI `anthropic`(2.20.0, Python 3.10 이상).
+- 확인하고 그대로 둔 것: 강제 `tool_choice`(`any`/`tool`) 400 모델은 Fable 5.2·Mythos 5.2·Opus 5.5·Sonnet 5.5·Fable 5.1·Mythos 5.1(표에 있는 모델과 일치). tool runner는 여전히 베타, `@beta_tool`/`@beta_async_tool`, 예외는 `is_error: true` 결과로 전달.
+- 바뀐 것 없음. lastVerified 2026-12-14(영/한).
+- 새 소식(본문 미반영): 2026-12-09 Messages API 비동기 도구(async tools, `wait_20261101` 도구와 `status: "running"` tool_result). 새 튜토리얼 후보.
+- 이번에 다시 읽지 않은 출처: handle-tool-calls, strict-tool-use, structured-outputs, tool-use overview.

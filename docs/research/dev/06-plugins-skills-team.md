@@ -75,3 +75,11 @@ code.claude.com/docs/en/skills(앞 100,000자), /plugins, /plugin-marketplaces(�
 ## 2026-10-26 재검증
 - skills(결합 텍스트 1,536자 상한, SKILL.md 500줄), plugin-evals(v2.1.269+, Git 2.31+), plugins/publish(`/plugin install ... --marketplace` v2.1.275+, 셸 명령 v2.1.292+, `claude plugin tag` `{name}--v{version}`, claude-plugins-official은 포털 미접수), plugins/org(strictKnownMarketplaces, syncClaudeAiPlugins, SEED_DIR, SYNC_PLUGIN_INSTALL, Organization settings > Plugins & skills), claude.com/docs/plugins/submit(조직당 24시간 10건), claude.com/docs/directory/publish(Pro/Max/Team/Enterprise만, Free 불가, Enterprise는 Directory 권한 역할) 재확인: 본문과 일치. 변경 없음.
 - 여전히 미확인: claude.ai 채팅·Cowork에서 로드되는 플러그인 구성요소 범위, plugin.json 전체 필드 목록.
+
+
+## 재점검 2026-12-14
+
+- 다시 읽은 문서: plugin-evals, plugins/publish, plugins/org, (mcp 문서는 5편에서 함께 확인).
+- 확인하고 그대로 둔 것: `claude plugin eval` Claude Code 2.1.269 이상·git 2.31 이상, 기본 케이스당 3회+기준선, `--ablation none`·`--runs`·`--max-cost-usd`, 종료 코드 0/1/2, `validate --strict`, `version`을 두면 올려야 업데이트됨, 디렉터리 제출은 claude.ai/directory/manage·유료 플랜, 자체 마켓플레이스 자동 업데이트 기본 꺼짐, `claude plugin tag`(`{name}--v{version}`).
+- 바뀐 것 없음. lastVerified 2026-12-14(영/한).
+- 다시 읽지 않은 출처: skills, plugins, plugins/create, plugin-marketplaces, claude.com submit 문서, changelog.

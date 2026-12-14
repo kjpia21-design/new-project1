@@ -61,3 +61,15 @@
 ## 2026-10-26 재검증
 - python-sdk README(raw: `MCPServer`, Python 3.11+; PyPI 최신 mcp 2.3.0, PyPI 메타는 >=3.10이지만 README는 3.11+), typescript-sdk README(main = v2, `@modelcontextprotocol/server`, v1.x 별도 브랜치)와 first-server.md(Node.js 20+, `McpServer`, `registerTool`), code.claude.com/mcp(MAX_MCP_OUTPUT_TOKENS 기본 25,000, 경고 10,000, `Pending approval`, `reset-project-choices`, scope), support 커스텀 커넥터 문서(Customize > Connectors > + Add > Add custom connector, Team/Enterprise는 Organization settings > Connectors > Add > Custom > Web, Free 1개 제한, 연결은 Anthropic 클라우드에서 시작), MCP 보안 모범 사례 페이지 재확인: 본문과 일치. 변경 없음.
 - GitHub 웹 페이지는 프록시에서 403이라 raw.githubusercontent.com 로 README/문서 원문을 읽음.
+
+
+## 재점검 2026-12-14
+
+- 다시 읽은 문서: MCP Python SDK README(Python 3.11 이상, `MCPServer`), PyPI `mcp`(최신 2.3.0, PyPI 메타데이터는 `>=3.10`이지만 README·문서는 3.11 이상이라 본문 유지), npm `@modelcontextprotocol/server`(2.5.0, 2026-12-08, Node 20 이상), TS first-server.md(serveStdio, zod/v4), code.claude.com/docs/en/mcp, 지원센터 커스텀 커넥터 문서, MCP 보안 모범 사례(token passthrough 금지 유지), py.sdk 문서 로드 확인.
+- 바뀐 것(영/한 동일), 출처: https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp
+  - 요구 사항에 '표준 HTTPS 포트(443)만, 포트 지정 URL 불가' 추가(2026-12-14 기준).
+  - Pro/Max 추가 절차: URL 입력 후 Continue → 이름 확인 → 로그인 방식 OAuth / API key / No sign-in 선택(Sign in when needed는 Other options의 점 세 개 메뉴, API 키는 Send as, Add extra header) → Add. 예전 'Sign in now / Sign in when needed / No sign in' 표기 교체. FlowSteps도 같이 수정. 기준일 2026-12-14.
+- 확인하고 그대로 둔 것: MCP 출력 한도(경고 10,000토큰, `MAX_MCP_OUTPUT_TOKENS` 기본 25,000, 텍스트 50,000자 초과 시 파일 저장, HTTP/SSE 응답 16 MiB), 범위 3종과 저장 위치, project 범위 승인·`claude -p`는 묻지 않고 로드, `reset-project-choices`, SSE 지원 중단, `remove` 시 OAuth 토큰 삭제, `${VAR:-default}`와 `CLAUDE_PROJECT_DIR`, Team/Enterprise 절차, 편집은 제거 후 재추가, Free 1개.
+- ScreenshotPlaceholder officialUrl 2개 모두 200.
+- lastVerified 2026-10-26 → 2026-12-14(영/한).
+- 다른 카테고리 문제: claude/c07-connectors에도 'Sign in now' 표기가 남아 있음(리드에게 보고).

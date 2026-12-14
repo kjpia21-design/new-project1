@@ -52,3 +52,11 @@
 ## 2026-10-26 재검증
 - computer-use-tool / browser-use-tool / browser-use-sdk / pricing / release notes 재확인: GA 상태(컴퓨터 툴셋: Claude API·Google Cloud(Google managed) GA, Platform on AWS·Bedrock·Foundry 베타 / 브라우저: Claude API·Google Cloud GA), 지원 모델 목록(10개), 5.5 모델은 `computer_toolset_20260801`만(Bedrock은 `computer_20251124`도 허용), Managed Agents 미지원, 이미지 한도 2,576px/4,784 시각 토큰(이전 1,568px/약 1.15MP), 스크린샷 1,000~1,800토큰, 툴셋 오버헤드(컴퓨터 약 4,500 / 브라우저 약 6,600), 브라우저 31개 멤버, SDK 클래스 이름(BetaAbstractBrowserToolset20260801 등), 파트너(Browser Use, Browserbase, Daytona, E2B) 모두 본문과 일치. 변경 없음.
 - 참고: 2026-10-21 SDK 메이저 업(Python 2.0.0). 본문 SDK 예제는 anthropic 1.13.0에서 임포트 검증한 것이며 v2 재검증은 못 함.
+
+
+## 재점검 2026-12-14
+
+- 다시 읽은 문서: computer-use-tool, browser-use-tool, browser-use-sdk, api-and-data-retention, models/overview.
+- 바뀐 것(영/한 동일): 툴셋 비교 표의 '상태' 행. 예전 '컴퓨터: GA(Claude API, Google Cloud), Bedrock 등은 베타 / 브라우저: GA(Claude API, Google Cloud)'를 'Claude API, Google Cloud(두 방식), Claude Platform on AWS, Microsoft Foundry, Amazon Bedrock에서 제공, 플랫폼마다 지원 모델 다름'으로 교체(2026-12-14 기준). 공식 Availability 표에서 두 툴셋 모두 모든 플랫폼 'Available'(베타는 Haiku 4.5·Opus 4.7/4.6·Sonnet 4.6·Opus 4.5의 구버전 도구뿐). 출처: computer-use-tool, browser-use-tool.
+- 확인하고 그대로 둔 것: Fable 5.2·Mythos 5.2·Opus 5.5·Sonnet 5.5·Haiku 5.5는 Claude API·Google Cloud에서 `computer_20251124` 400, Bedrock에서는 허용, Managed Agents 불가, 브라우저 툴셋 지원 모델 12개 목록, 정의 토큰 약 4,500(zoom 끄면 약 410 감소)/약 6,600(+880), 스크린샷 약 1,000~1,800토큰, ZDR 가능(Covered Models 제외), SDK 툴셋 클래스 베타(Python·TS)와 클래스 이름, 드라이버는 직접 준비.
+- lastVerified 2026-12-14(영/한).

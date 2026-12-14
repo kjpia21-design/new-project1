@@ -76,3 +76,13 @@
 - files(GA, 파일당 500MB, 조직당 1TB, 약 분당 500회, expires_in_seconds 3,600~7,776,000, 만료 시 다운로드 404, 워크스페이스 전체 접근, 플랫폼 Claude API/Platform on AWS/Foundry(Anthropic 호스팅)), pdf-support(600쪽, 1M 미만이면 100쪽, 32MB), citations·search-results(search_result는 user 메시지/도구 결과에만), api-and-data-retention(Files API ZDR 비대상), models/overview 재확인: 본문과 일치.
 - 변경: migration-2026-10-21 가이드: API 버전 2026-10-21부터 user 메시지 text 블록의 비어 있지 않은 citations, assistant 메시지에 직접 넣은 document 블록은 400. assistant 이전 답변의 citations와 document의 citations.enabled 설정은 그대로 허용. "인용의 한계" Aside에 불릿 추가, sources에 마이그레이션 가이드 추가.
 - 참고: Oct 22 출시 "Claude Models on Google Cloud (Anthropic managed)"가 Files API를 지원하는지 files 페이지 featureMetadata에는 없음(Claude API, Platform on AWS, Foundry만 표기). 본문 변경 없음.
+
+
+## 재점검 2026-12-14
+
+- 다시 읽은 문서: files, citations, pdf-support, api-and-data-retention, models/overview.
+- 바뀐 것(영/한 동일): 'Files API 핵심' 표의 플랫폼 행에 Claude Models on Google Cloud(Anthropic 관리형) 추가, 'Vertex'를 'Google 관리형 Vertex AI'로 명확화(2026-12-14 기준). 출처: https://platform.claude.com/docs/en/build-with-claude/files
+- 새로 확인된 것: 지난 재점검에서 확인 못 한 '파일당 500MB'를 files 문서 'Maximum file size: 500 MB for each file'로 확인(본문 그대로). 저장 한도 1TB, 호출 약 500회/분, 만료 3,600~7,776,000초·메타데이터 30일, ZDR·HIPAA 불가.
+- 확인하고 그대로 둔 것: PDF 128MB(1st-party)·600쪽(1M 미만 컨텍스트는 100쪽), 인용 위치 유형과 끝 번호 exclusive, 구조화 출력과 인용 동시 사용 400, Covered Models(Fable 5.2/5.1/5, Mythos 5.2/5.1/5) 30일 보관, 컨텍스트 1M(공식 '약 555k 단어', 본문 '약 550,000 단어'는 근사치라 유지).
+- lastVerified 2026-12-14(영/한).
+- 다시 읽지 않은 출처: search-results, migration-2026-10-21, prompting best practices.

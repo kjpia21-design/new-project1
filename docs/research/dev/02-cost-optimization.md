@@ -85,3 +85,11 @@
 - 다시 읽은 페이지: pricing, rate-limits, usage-cost-api(legacy). 나머지 출처(prompt-caching 외 4곳)는 이번에 다시 읽지 않아 lastVerified는 그대로 둠.
 - 가격(Opus 5.5 $4/$20, 캐시 읽기 0.05x, 배치 50%)과 예시 계산($88.00/$12.10/$44.00/$6.05), 티어 상한(Start $500/Build $1,000/Scale $200,000)은 일치.
 - 변경: 지출 한도 설정 위치가 "Settings > Billing"이 아니라 Console **Spend limits** 페이지(`platform.claude.com/spending/spend-limits`)에서 **Monthly spend limit** 옆 Adjust limit/Set limit으로 바뀜(rate-limits 페이지). 영/한 모두 수정.
+
+
+## 재점검 2026-12-14
+
+- 다시 읽은 문서: pricing, optimizing-for-cost-and-intelligence, effort, batch-processing, rate-limits.
+- 확인하고 그대로 둔 것: 가격표(Fable 5.2 $8/$10/$16/$0.20/$40, Fable 5.1 $10/$12.50/$20/$0.25/$50, Opus 5.5 $4/$5/$8/$0.20/$20, Sonnet 5.5 $2/$2.50/$4/$0.10/$10, Haiku 5.5 구간가), 배치 50%, 만료(expired) 요청 미청구, 결과 29일. effort 기본값(Opus 5.5·Haiku 5.5 `medium`, 나머지 `high`), 메시지별 effort(베타). 비용 가이드 수치(Fable 5.2 DeepResearch Bench II high vs low +3.3점·3.2배, Opus 5.5 DRACO low −13.3점, SWE-bench Pro 87.4/92.8/95.3/96.7%, $0.11/$0.21/$0.29/$0.74). 지출 한도 Start $500·Build $1,000·Scale $200,000, 직접 설정한 한도 초과 시 HTTP 400 `invalid_request_error`.
+- 바뀐 것 없음. lastVerified 2026-12-14(영/한).
+- 다시 읽지 않은 출처: prompt-caching, token-counting, usage-cost-api(19·14·11편이 2026-12-07에 확인).
