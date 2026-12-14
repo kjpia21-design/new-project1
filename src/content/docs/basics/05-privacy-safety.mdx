@@ -10,7 +10,7 @@ status: published
 tools: ["Claude", "ChatGPT", "Gemini"]
 duration: "20 min"
 prerequisites: ["An account with at least one of Claude, ChatGPT, or Gemini"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Claude Help Center: Can I enter sensitive information in my chats?"
     url: "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
@@ -18,10 +18,14 @@ sources:
     url: "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
   - title: "Claude pricing page (model training item)"
     url: "https://claude.com/pricing"
-  - title: "Gemini Apps Privacy Hub (Keep Activity, human review, retention period)"
+  - title: "Gemini Apps Privacy Hub (History, human review, retention period)"
     url: "https://support.google.com/gemini/answer/13594961"
   - title: "ChatGPT docs (Data controls, temporary chat shortcut)"
     url: "https://learn.chatgpt.com/llms-full.txt"
+  - title: "Data controls in ChatGPT (OpenAI Help Center)"
+    url: "https://help.openai.com/en/articles/7730893-data-controls-faq"
+  - title: "Manage & delete your history in Gemini Apps (Google)"
+    url: "https://support.google.com/gemini/answer/13278892"
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -53,16 +57,16 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 | **Temporary / incognito chat** | A throwaway conversation designed not to keep a record or not to be used for training. |
 | **Masking** | Hiding names and numbers, like "Kim OO" or "010-XXXX-XXXX." |
 
-The three services' settings differ as follows. (Checked 2026-10-11; may differ by account type and region.)
+The three services' settings differ as follows. (Checked 2026-12-14; may differ by account type and region.)
 
 | Service | Default behavior (personal account) | Where to turn it off | How to avoid leaving a record |
 | --- | --- | --- | --- |
-| **Claude** | Your conversations are used to improve Claude only if you've allowed it in the "Model Improvement" setting. The pricing page marks Free/Pro/Max as "Opt-out." | Privacy settings under Settings (claude.ai/settings/data-privacy-controls) | Incognito chat. It isn't used for model improvement. |
-| **ChatGPT** | We couldn't find the personal-account default in the official docs. You'll need to check it yourself. | Settings > Data controls | There's a Temporary chat feature. |
-| **Gemini** | When Keep Activity is on, some conversations are reviewed by people and used to improve the service. Default retention is 18 months. | Turn off Keep Activity in Gemini Apps Activity, and change the auto-delete period | Temporary chats aren't used for AI training and are kept for 72 hours. |
+| **Claude** | Your conversations are used to improve Claude only if you've allowed it in the "Model Improvement" setting. The pricing page marks Free/Pro/Max/Ultra as "Opt-out." | Privacy settings under Settings (claude.ai/settings/data-privacy-controls) | Incognito chat. It isn't used for model improvement. |
+| **ChatGPT** | For personal Free, Plus and Pro workspaces, data sharing for model training is on by default. | Settings > Data controls > turn off "Improve the model for everyone" | Temporary chat. It isn't used to improve models or saved to history, and may be kept up to 30 days for safety. |
+| **Gemini** | When History (formerly called Keep Activity) is on, some conversations are reviewed by people and used to improve the service. Default auto-delete is 18 months. | Settings > Gemini History: turn off History or the chat-content training setting, and change the auto-delete period | Temporary chats aren't used for AI training and are kept for around two months. |
 
-<Aside type="caution" title="What we couldn't confirm">
-We couldn't find in official documentation the training default for personal ChatGPT accounts or the details of how temporary chats are handled. Please read the description on ChatGPT's Data controls screen yourself. Also, for Gemini, even with Keep Activity off, conversations are still used to generate responses and protect the service, and conversations reviewed by people may be kept for up to 3 years even if you delete them.
+<Aside type="caution" title="Good to know">
+For ChatGPT, if you send thumbs-up or thumbs-down feedback, that whole conversation may be used for training even with the setting off. For Gemini, even with History off, conversations are still saved for around two months to generate responses and protect the service, and conversations reviewed by people may be kept for up to 3 years even if you delete them (as of 2026-12-14).
 </Aside>
 
 ## Step-by-step guide
@@ -89,11 +93,11 @@ We couldn't find in official documentation the training default for personal Cha
 
 2. **Open the settings screen of the service you use**
 
-   In Claude, you can turn model improvement on or off in the privacy menu under Settings. In ChatGPT, use Data controls in Settings; in Gemini, use Gemini Apps Activity.
+   In Claude, you can turn model improvement on or off in the privacy menu under Settings. In ChatGPT, use Data controls in Settings; in Gemini, use Settings > Gemini History.
 
    <ScreenshotPlaceholder caption="Turning model improvement on or off in Claude's privacy settings" officialUrl="https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations" officialLabel="See it in the Claude Help Center" />
 
-   <ScreenshotPlaceholder caption="Adjusting Keep Activity and the auto-delete period in Gemini Apps Activity" officialUrl="https://support.google.com/gemini/answer/13594961" officialLabel="See it in Google Help" />
+   <ScreenshotPlaceholder caption="Adjusting History and the auto-delete period in Gemini History" officialUrl="https://support.google.com/gemini/answer/13278892" officialLabel="See it in Google Help" />
 
 3. **If you don't want a record, use a temporary chat**
 
@@ -110,7 +114,7 @@ We couldn't find in official documentation the training default for personal Cha
 
 5. **For company work, check the policy first**
 
-   Companies may have rules like "no external AI services" or "only approved tools." If you don't know the policy, ask your security officer or team lead first. Paid team and enterprise plans have separate data policies. For example, Claude's pricing page lists Team/Enterprise as "no training by default," and ChatGPT's pricing docs list Business as "no training on business data (default)" (checked 2026-10-11). Even so, follow your company's guidelines first.
+   Companies may have rules like "no external AI services" or "only approved tools." If you don't know the policy, ask your security officer or team lead first. Paid team and enterprise plans have separate data policies. For example, Claude's pricing page lists Team/Enterprise as "no training by default," and ChatGPT's pricing docs list Business as "no training on business data (default)" (checked 2026-12-14). Even so, follow your company's guidelines first.
 
 6. **Know about features that accumulate conversations**
 

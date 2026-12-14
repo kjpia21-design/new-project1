@@ -14,7 +14,7 @@ prerequisites:
   - "Python 3.10 or later, pip install anthropic"
   - "You've read Dev 2 (cost basics) and Dev 15 (streaming)"
 requires: ["claude/c16-api", "dev/02-cost-optimization", "dev/15-streaming"]
-lastVerified: 2026-12-06
+lastVerified: 2026-12-14
 sources:
   - title: "Model deprecations (Claude API docs)"
     url: "https://platform.claude.com/docs/en/about-claude/model-deprecations"
@@ -26,6 +26,8 @@ sources:
     url: "https://platform.claude.com/docs/en/build-with-claude/effort"
   - title: "Extended thinking (legacy manual mode)"
     url: "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+  - title: "Models overview (Using the Models API)"
+    url: "https://platform.claude.com/docs/en/models/overview"
 status: published
 ---
 
@@ -97,7 +99,7 @@ Older articles, blog posts, and sample code use `budget_tokens`. The current doc
    | Opus 4.6 / Sonnet 4.6 | Thinking off | Adaptive thinking | Extended thinking (deprecated) | Thinking off |
    | Opus 4.5 / Sonnet 4.5 (retired on the API 2026-11-30) / Haiku 4.5 | Thinking off | 400 error | Extended thinking | Thinking off |
 
-   Read it as: on the Claude 5.5 models you do not need to configure anything to get thinking, and the old budget syntax is rejected. Only the 4.5 generation still takes `budget_tokens` without a deprecation note, and on those models `"adaptive"` is the one that errors. Sonnet 5.5's lowest setting is `thinking: {"type": "between_tools"}`, which turns off up-front thinking (accepted at `high` effort or below). The docs also say you can read `capabilities.thinking.types` from the Models API to check support before sending; we did not open that page (unconfirmed details).
+   Read it as: on the Claude 5.5 models you do not need to configure anything to get thinking, and the old budget syntax is rejected. Only the 4.5 generation still takes `budget_tokens` without a deprecation note, and on those models `"adaptive"` is the one that errors. Sonnet 5.5's lowest setting is `thinking: {"type": "between_tools"}`, which turns off up-front thinking (accepted at `high` effort or below). To check support before sending, read `capabilities.thinking.types.disabled.supported` or `capabilities.thinking.types.between_tools.supported` from the Models API. For Sonnet 5.5 it reports `between_tools` as supported and `disabled` as not supported; even when a value is supported, a request can still be rejected for another reason, such as an effort level the model doesn't allow with that setting (models overview, as of 2026-12-14).
 
 2. **Make a request and read the blocks**
 

@@ -7,14 +7,18 @@ sidebar:
   label: "13. Claude agent lineup"
 level: beginner
 category: agents
-tools: ["Claude Cowork", "Claude Desktop", "Claude in Chrome", "Claude Meetings", "Claude Tag", "Claude Managed Agents"]
+tools: ["Claude Cowork", "Claude Desktop", "Claude in Chrome", "Claude Meetings", "Claude Tag", "Claude Duet", "Claude Managed Agents"]
 duration: "15 min"
 prerequisites:
   - "Know what an AI agent is (Agents 1)"
   - "No coding needed; the Managed Agents row is for developers"
 requires: ["agents/01-agents-compared"]
-lastVerified: 2026-12-09
+lastVerified: 2026-12-14
 sources:
+  - title: "Claude Duet is out of research preview (Claude changelog, 2026-12-10)"
+    url: "https://claude.com/changelog/claude-duet-out-of-research-preview"
+  - title: "Get started with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
   - title: "Claude Tag in Slack is now generally available (Claude changelog, 2026-12-08)"
     url: "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
   - title: "Get started with Claude Cowork (Claude Help Center)"
@@ -49,6 +53,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 - Claude has several agent-style features, and they differ mainly in **where they work**: your documents and files (Cowork), your browser (Claude in Chrome), your computer screen (computer use), a video call (Meetings), a Slack channel (Claude Tag), or your own application (Managed Agents).
 - Plans differ a lot. Cowork and Claude in Chrome are on all paid plans. Computer use is on Pro, Max and Ultra, and entered beta on Team and Enterprise on 2026-11-20. **Claude Meetings** (beta) and **Claude Tag** (generally available since 2026-12-08) are on Team and Enterprise only. **Managed Agents** is an API product for developers.
 - A short rule for choosing: use the lightest tool that reaches the place the work lives. The computer use help puts connectors first, then the browser, then screen control, which it calls the slowest and most error-prone.
+- **Claude Duet** is a separate proactive agent app that checks your connected tools such as email and calendar and asks before important actions. It left research preview on 2026-12-10 and is on Pro, Max, Ultra and Team (Team turns on 2026-12-17). It isn't available for plans billed in the EEA, the UK or Switzerland, and South Korea is on the help center's list of supported countries (as of 2026-12-14).
 - Statuses change quickly. Every row below carries a date, and the table is a snapshot from official pages read on **2026-11-22**, not a promise.
 - Each row links to a full tutorial. The new Meetings, Team and Enterprise computer use, and self-hosted pages are linked from the table.
 </Summary>
@@ -82,6 +87,7 @@ It keeps each feature to the facts you need to choose. Setup steps, limits and s
 | **Computer use** | Sees your screen and works in the desktop apps you allow | Claude Desktop (macOS 14 or later, or Windows); web and mobile reach it through a computer with Desktop open where an admin allows it | Pro, Max and Ultra. Beta on Team and Enterprise from 2026-11-20, off until an owner turns it on | Beta on Team and Enterprise, rolling out gradually | Apps with no connector and no web version | [C11](/claude/c11-chrome-computer-use/), [C31](/claude/c31-computer-use-team/) |
 | **Claude Meetings** | Joins a Google Meet call as a visible participant; takes notes, answers questions, builds docs, whiteboards and slides | Google Meet, with a meeting page in Claude and Claude Desktop | Team and Enterprise. On by default on Team, off by default on Enterprise | Beta (announced 2026-11-12) | Meeting notes, action items, live drafts during a call | [C30](/claude/c30-claude-meetings/) |
 | **Claude Tag** | Lets you tag Claude in Slack to take on a task in a thread | Slack | Team and Enterprise | Generally available (2026-12-08) | Team requests that start in a channel | [C28](/claude/c28-claude-tag/) |
+| **Claude Duet** | A proactive agent you message like a person: it checks your connected tools such as email and calendar, starts work before you ask, and checks with you before important actions such as sending an email or making a purchase | A separate app on iPhone, Android and Mac, and the web (claude.ai/duet) | Pro, Max, Ultra and Team, billed in one of 153 supported countries (South Korea is listed; the EEA, UK and Switzerland aren't supported yet). On Team it turns on 2026-12-17 unless an owner chooses otherwise. Enterprise can request a private beta. Uses your plan's usage limits (as of 2026-12-14) | Out of research preview since 2026-12-10, no waitlist | Ongoing follow-up on your inbox, calendar and to-dos | [C34](/claude/c34-claude-duet/) |
 | **Claude Managed Agents** | Anthropic runs the agent loop and a sandbox; your code starts sessions and exchanges events | The Claude API (hosted by Anthropic) | API accounts; the overview says it is enabled by default for all API accounts | Beta, needs a beta header, not eligible for ZDR or HIPAA | Building your own long-running agent into an app | [Dev 4](/dev/04-managed-agents/) |
 | **Self-hosted Managed Agents** | Runs the Managed Agents service and its sandboxes on your own infrastructure | Your cloud account or data center | Request access through your Anthropic account team | Launched 2026-11-12 with access by request | Teams that must store agents and sessions themselves or pick their own model provider | [Dev 23](/dev/23-self-hosted-managed-agents/) |
 
@@ -100,6 +106,7 @@ Start from where the work lives, then check your plan.
 | A desktop app with no connector or web version | Computer use | It is the fallback when connectors and the browser cannot reach the work |
 | A video call | Meetings | It joins the call and keeps notes and artifacts on a meeting page |
 | A Slack thread | Claude Tag | The task and the result stay in the thread |
+| Your inbox, calendar and to-dos, day to day | Claude Duet | It checks your connected tools on its own and asks before important actions |
 | Your own product or backend | Managed Agents | It is an API, so your code controls when sessions start |
 
 The computer use help states the same order of preference: a connector if one exists, then the browser, then screen control, which is slowest and most error-prone.
@@ -139,6 +146,7 @@ Replace the bracketed text with your own task before sending. We did not run thi
 | Does Meetings keep the audio? | The help says it saves a transcript, summary and screen descriptions, not audio. |
 | Can Managed Agents run on my own infrastructure? | The self-hosted option launched 2026-11-12. Access is requested through your Anthropic account team. |
 | Is Claude Tag for personal plans? | No. It's on Team and Enterprise only, generally available since 2026-12-08. |
+| Can I use Claude Duet in Korea? | South Korea is on the help center's list of supported countries, on Pro, Max, Ultra or Team. Plans billed in the EEA, the UK or Switzerland aren't supported yet (as of 2026-12-14). |
 
 ## Common sticking points
 
@@ -173,4 +181,5 @@ Replace the bracketed text with your own task before sending. We did not run thi
 - [C19: Cowork](/claude/c19-cowork/) and [C11: Claude in Chrome and computer use](/claude/c11-chrome-computer-use/)
 - [C30: Claude Meetings](/claude/c30-claude-meetings/) and [C31: Computer use for Team and Enterprise](/claude/c31-computer-use-team/)
 - [C28: Claude Tag](/claude/c28-claude-tag/)
+- [C34: Claude Duet](/claude/c34-claude-duet/)
 - [Dev 4: Managed Agents](/dev/04-managed-agents/) and [Dev 23: Self-hosted Managed Agents](/dev/23-self-hosted-managed-agents/)

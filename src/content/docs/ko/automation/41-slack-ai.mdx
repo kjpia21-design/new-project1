@@ -11,7 +11,7 @@ prerequisites:
   - "Slack 워크스페이스 (AI 기능은 플랜과 관리자 설정에 따라 보여요)"
   - "Claude Tag를 쓰려면 Claude Team 또는 Enterprise 조직과, 설정을 할 수 있는 Owner 권한"
   - "연습용 채널과 가상의 대화 (실제 고객 정보·기밀이 든 채널로 시험하지 마세요)"
-lastVerified: 2026-12-09
+lastVerified: 2026-12-14
 sources:
   - title: "Claude Tag in Slack is now generally available (Claude changelog, 2026-12-08)"
     url: "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
@@ -31,6 +31,8 @@ sources:
     url: "https://support.claude.com/en/articles/15594475-what-is-claude-tag"
   - title: "Work with Claude Tag (Claude 문서)"
     url: "https://claude.com/docs/claude-tag/overview"
+  - title: "Data lifecycle and deletion (Claude Tag 문서)"
+    url: "https://claude.com/docs/claude-tag/concepts/data-lifecycle"
 status: published
 ---
 
@@ -148,7 +150,7 @@ Claude 도움말에 따르면 Claude Tag는 Slack에서 **세 가지 접점**을
 
 | 항목 | 안내된 내용 (2026-11-05 기준) |
 | --- | --- |
-| 플랜 | **Team, Enterprise**. 베타. Free, Pro, Max, Ultra 같은 개인 플랜에서는 쓸 수 없어요. |
+| 플랜 | **Team, Enterprise**. 2026-12-08부터 정식 제공. Free, Pro, Max, Ultra 같은 개인 플랜에서는 쓸 수 없어요. |
 | 채널 작업의 신원·비용 | Claude가 조직의 신원으로, 관리자가 그 채널에 설정한 도구와 접근 범위 안에서 일해요. 비용은 **조직**에 청구돼요. |
 | DM·패널 | 내 Claude 계정에 켜 둔 기능(웹 검색, 연결한 도구 등)으로 일해요. |
 | Claude 좌석 | Slack 사용자마다 Claude 좌석이 필요하지 않아요. 채널 작업은 사용량 기준이고 좌석당 추가 요금이 없다고 안내돼요. |
@@ -164,7 +166,7 @@ Claude 도움말에 따르면 Claude Tag는 Slack에서 **세 가지 접점**을
 - **게스트가 있는 채널**은 기본값이 Restrict라서 Claude가 응답하지 않아요.
 - **메모리**: Claude Tag는 채널·워크스페이스별로 맥락을 기억하고, Owner가 보고 수정·삭제할 수 있어요.
 - **활동 기록**: Owner는 Organization settings > Claude Tag > Activity에서 예약·일회성 작업과 네트워크 호출을 볼 수 있어요.
-- Slack에서 시작한 대화는 Claude 대화 기록과 분리돼요. Slack 안의 메시지는 Slack 보관 설정을 따라요. Claude 쪽은 문서에 베타 기간에는 자동 보관 기간이 없다고 나와 있어요. 대화 기록과 메모리는 삭제하기 전까지 보관되고, 예를 들어 Owner가 워크스페이스 연결을 끊거나 앱을 지우면 삭제돼요. 도움말 글에는 그때부터 30일 안에 삭제된다고 나와 있지만 문서에는 시점이 없어서 30일은 확인하지 못했어요.
+- Slack에서 시작한 대화는 Claude 대화 기록과 분리돼요. Slack 안의 메시지는 Slack 보관 설정을 따라요. Claude 쪽은 문서에 세션 대화 기록과 메모리가 삭제 조치 전까지 보관된다고 나와 있어요. 예를 들어 Owner가 워크스페이스 연결을 끊거나 앱을 지우면 바로 삭제가 시작되고 백그라운드에서 마무리돼요. Enterprise 플랜에서는 조직 설정 > Data and privacy의 **Retention period for Claude Tag sessions**로 활동 없는 세션을 30~36,500일 뒤에 지우도록 정할 수도 있어요. 도움말 글에는 연결을 끊거나 앱을 지우면 30일 안에 삭제된다고 나와 있어요(2026-12-14 기준).
 
 <FlowSteps title="Claude Tag 시작하기 (Owner)" officialUrl="https://claude.com/docs/claude-tag/overview" steps={[
   { where: 'Slack 워크스페이스', action: 'Slack 워크스페이스 관리자가 Claude 앱을 설치하고, Claude를 추가한 채널에서 @Claude connect 입력', result: '페어링 코드(한 번만 쓸 수 있고 15분 뒤 만료)' },
@@ -244,7 +246,7 @@ Slack에는 고객 정보, 인사 이야기, 계약 내용이 섞여 있어요. 
 | 긴 대화 따라잡기 | 요약, 리캡 | @Claude에게 스레드 정리 요청 |
 | 정보 찾기 | 검색 답변, Slackbot | @Claude에게 질문(연결된 도구에 따라) |
 | 문서 초안 | Slackbot, 캔버스 | @Claude에게 정리 요청 |
-| 쓸 수 있는 플랜 | 기능별로 Pro~Enterprise+ | Claude Team, Enterprise (베타) |
+| 쓸 수 있는 플랜 | 기능별로 Pro~Enterprise+ | Claude Team, Enterprise (2026-12-08부터 정식 제공) |
 | 비용 | Slack 플랜에 포함(요금은 Slack에서 확인) | Claude 조직에 사용량 기준 청구 |
 | 설정 | 워크스페이스 소유자·관리자가 접근 조정 | Claude 조직 Owner가 설정 |
 

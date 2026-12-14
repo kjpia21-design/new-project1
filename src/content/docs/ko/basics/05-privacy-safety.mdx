@@ -9,7 +9,7 @@ status: published
 tools: ["Claude", "ChatGPT", "Gemini"]
 duration: "20분"
 prerequisites: ["Claude, ChatGPT, Gemini 중 하나 이상의 계정"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Claude 지원센터: 대화에 민감한 정보를 입력해도 되나요?"
     url: "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
@@ -17,10 +17,14 @@ sources:
     url: "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
   - title: "Claude 요금제 페이지 (모델 학습 항목)"
     url: "https://claude.com/pricing"
-  - title: "Gemini 앱 개인정보 보호 허브 (Keep Activity, 사람 검토, 보관 기간)"
+  - title: "Gemini 앱 개인정보 보호 허브 (History, 사람 검토, 보관 기간)"
     url: "https://support.google.com/gemini/answer/13594961"
   - title: "ChatGPT 문서 (Data controls, 임시 채팅 단축키)"
     url: "https://learn.chatgpt.com/llms-full.txt"
+  - title: "ChatGPT 데이터 제어 (OpenAI 도움말, 영문)"
+    url: "https://help.openai.com/en/articles/7730893-data-controls-faq"
+  - title: "Gemini 앱 기록 관리·삭제 (Google 도움말, 영문)"
+    url: "https://support.google.com/gemini/answer/13278892"
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -52,16 +56,16 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 | **임시·시크릿 채팅** | 기록을 남기지 않거나 학습에 쓰지 않도록 만든 일회용 대화예요. |
 | **마스킹** | 이름·번호를 "김OO", "010-XXXX-XXXX"처럼 가리는 일이에요. |
 
-세 서비스의 설정은 이렇게 달라요. (확인일 2026-10-11, 계정 종류와 지역에 따라 다를 수 있어요.)
+세 서비스의 설정은 이렇게 달라요. (확인일 2026-12-14, 계정 종류와 지역에 따라 다를 수 있어요.)
 
 | 서비스 | 기본 동작 (개인 계정) | 끄는 곳 | 기록 안 남기는 방법 |
 | --- | --- | --- | --- |
-| **Claude** | 대화를 Claude 개선에 쓰는 것은 "모델 개선(Model Improvement)" 설정에서 내가 허용한 경우예요. 요금제 페이지는 Free/Pro/Max를 "Opt-out"으로 표시해요. | 설정(Settings)의 개인정보 설정(claude.ai/settings/data-privacy-controls) | 시크릿(incognito) 채팅. 모델 개선에 쓰이지 않아요. |
-| **ChatGPT** | 개인 계정 기본값은 공식 문서에서 찾지 못했어요. 직접 확인이 필요해요. | 설정(Settings) > 데이터 제어(Data controls) | 임시 채팅(Temporary chat) 기능이 있어요. |
-| **Gemini** | Keep Activity가 켜져 있으면 일부 대화를 사람이 검토해 서비스 개선에 써요. 기본 보관 18개월이에요. | Gemini 앱 활동(Gemini Apps Activity)에서 Keep Activity 끄기, 자동 삭제 기간 변경 | 임시 채팅은 AI 학습에 쓰이지 않고 72시간 보관돼요. |
+| **Claude** | 대화를 Claude 개선에 쓰는 것은 "모델 개선(Model Improvement)" 설정에서 내가 허용한 경우예요. 요금제 페이지는 Free/Pro/Max/Ultra를 "Opt-out"으로 표시해요. | 설정(Settings)의 개인정보 설정(claude.ai/settings/data-privacy-controls) | 시크릿(incognito) 채팅. 모델 개선에 쓰이지 않아요. |
+| **ChatGPT** | 개인 Free·Plus·Pro 워크스페이스는 모델 학습용 데이터 공유가 기본으로 켜져 있어요. | 설정(Settings) > 데이터 제어(Data controls)에서 "Improve the model for everyone" 끄기 | 임시 채팅(Temporary chat). 모델 개선에 쓰이지 않고 기록에 남지 않으며, 안전 목적으로 최대 30일 보관될 수 있어요. |
+| **Gemini** | History(예전 이름 Keep Activity)가 켜져 있으면 일부 대화를 사람이 검토해 서비스 개선에 써요. 기본 자동 삭제 기간은 18개월이에요. | 설정 > Gemini History에서 History나 대화 내용 학습 설정 끄기, 자동 삭제 기간 변경 | 임시 채팅은 AI 학습에 쓰이지 않고 약 2개월 보관돼요. |
 
-<Aside type="caution" title="확인하지 못한 점">
-ChatGPT 개인 계정의 학습 기본값과 임시 채팅의 상세 처리 방식은 공식 문서에서 찾지 못했어요. ChatGPT 설정의 Data controls 화면 설명을 직접 읽어 보세요. 또 Gemini는 Keep Activity를 꺼도 응답을 만들고 서비스를 보호하는 데 대화가 쓰이며, 사람이 검토한 대화는 삭제해도 최대 3년 보관될 수 있다고 안내해요.
+<Aside type="caution" title="알아 두세요">
+ChatGPT는 답변에 좋아요·싫어요 피드백을 보내면 설정을 꺼 두었어도 그 대화 전체가 학습에 쓰일 수 있어요. Gemini는 History를 꺼도 응답을 만들고 서비스를 보호하기 위해 대화를 약 2개월 저장하며, 사람이 검토한 대화는 삭제해도 최대 3년 보관될 수 있다고 안내해요(2026-12-14 기준).
 </Aside>
 
 ## 단계별 따라하기
@@ -88,11 +92,11 @@ ChatGPT 개인 계정의 학습 기본값과 임시 채팅의 상세 처리 방�
 
 2. **쓰는 서비스의 설정 화면을 열어 보세요**
 
-   Claude는 설정의 개인정보 메뉴에서 모델 개선을 켜고 끌 수 있어요. ChatGPT는 설정의 데이터 제어(Data controls), Gemini는 Gemini 앱 활동에서 조절해요.
+   Claude는 설정의 개인정보 메뉴에서 모델 개선을 켜고 끌 수 있어요. ChatGPT는 설정의 데이터 제어(Data controls), Gemini는 설정 > Gemini History에서 조절해요.
 
    <ScreenshotPlaceholder caption="Claude의 개인정보 설정에서 모델 개선을 켜고 끄는 화면" officialUrl="https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations" officialLabel="Claude 도움말에서 보기" />
 
-   <ScreenshotPlaceholder caption="Gemini 앱 활동에서 Keep Activity와 자동 삭제 기간을 조절하는 화면" officialUrl="https://support.google.com/gemini/answer/13594961" officialLabel="Google 도움말에서 보기" />
+   <ScreenshotPlaceholder caption="Gemini History에서 History와 자동 삭제 기간을 조절하는 화면" officialUrl="https://support.google.com/gemini/answer/13278892" officialLabel="Google 도움말에서 보기" />
 
 3. **기록을 남기고 싶지 않으면 임시 채팅을 쓰세요**
 
@@ -109,7 +113,7 @@ ChatGPT 개인 계정의 학습 기본값과 임시 채팅의 상세 처리 방�
 
 5. **회사 업무라면 규정부터 확인하세요**
 
-   회사마다 "외부 AI 서비스 사용 금지", "승인된 도구만 사용" 같은 규정이 있을 수 있어요. 규정을 모르면 보안 담당자나 팀장에게 먼저 물어보세요. 유료 팀·기업용 플랜은 별도 데이터 정책이 적용돼요. 예를 들어 Claude 요금제 페이지는 Team/Enterprise를 "기본적으로 학습 없음"으로, ChatGPT 요금 문서는 Business를 "비즈니스 데이터 학습 없음(기본)"으로 안내해요(2026-10-11 확인). 그래도 우선은 회사 지침을 따르세요.
+   회사마다 "외부 AI 서비스 사용 금지", "승인된 도구만 사용" 같은 규정이 있을 수 있어요. 규정을 모르면 보안 담당자나 팀장에게 먼저 물어보세요. 유료 팀·기업용 플랜은 별도 데이터 정책이 적용돼요. 예를 들어 Claude 요금제 페이지는 Team/Enterprise를 "기본적으로 학습 없음"으로, ChatGPT 요금 문서는 Business를 "비즈니스 데이터 학습 없음(기본)"으로 안내해요(2026-12-14 확인). 그래도 우선은 회사 지침을 따르세요.
 
 6. **대화가 쌓이는 기능도 알아 두세요**
 

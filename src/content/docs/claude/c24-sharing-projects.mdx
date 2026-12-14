@@ -13,7 +13,7 @@ prerequisites:
   - "A Claude Team or Enterprise account (project sharing is described as a Team/Enterprise feature)"
   - "A project with a little practice material (no confidential files at first)"
   - "Project sharing not turned off by your organization's admin"
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Manage project visibility and sharing"
     url: "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
@@ -33,9 +33,10 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 
 <Summary>
 - Project visibility and sharing are available on **Team and Enterprise** (as of 2026-11-02). A new project is either **Public** (everyone in your organization can view and use it) or **Private** (only invited members). You can switch later with the **Share** button.
+- Projects made in the new version of projects (beta) are private to the person who created them and can't be shared (per the visibility help, as of 2026-12-14).
 - Two permissions: **Can view** (see contents, knowledge and instructions, and chat, but not edit) and **Can edit** (change instructions and knowledge, update member settings). Enterprise can also share with a **group** (beta).
 - **Chats are private by default**, even inside a shared project. Sharing a chat creates a **snapshot** link; messages sent afterward stay private unless you update or re-share.
-- Attached files are not included in a shared chat snapshot, and raw MCP tool-call data stays hidden.
+- Attached files are not included in a shared chat snapshot (on Team and Enterprise, organization members may be able to open the chat's files and continue the chat in their own copy), and raw MCP tool-call data stays hidden (as of 2026-12-14).
 - Owners can turn project sharing (and public projects) off in Organization settings. Existing shares stay, but public projects become private.
 </Summary>
 
@@ -100,7 +101,7 @@ Per the official help, a public project's chats stay private unless you share th
 
 5. **Share a chat**
 
-   Click **Share** in the upper right of the chat, then **Share** again in the pop-up to create a link. On Team and Enterprise, chats can be shared only with members of the same organization, not publicly. Messages sent after sharing stay private. The project article says to use **Update** next to "New messages since last shared"; the chat article says unsharing and sharing again refreshes the snapshot. Use whichever your Share menu shows.
+   Click **Share** in the upper right of the chat, then **Share** again in the pop-up to create a link. On Team and Enterprise, chats can't be shared publicly; by default they're shared only within your organization, and an admin can allow inviting specific people outside it (as of 2026-12-14). Messages sent after sharing stay private. To include them, use **Update** next to "New messages since last shared" (the chat article calls it **Update shared chat**). Use whichever your Share menu shows.
 
    <PromptBox label="Before you share a chat, ask Claude to check it">
    Read this conversation as if a colleague were seeing it for the first time. List anything that looks like personal data, customer names, credentials, or confidential figures, so I can decide whether to share it. Don't rewrite anything.
@@ -117,7 +118,7 @@ Per the official help, a public project's chats stay private unless you share th
 | Item | Behavior (per official help) |
 | --- | --- |
 | Your chats inside a shared project | Private unless you share them |
-| Attached files in a shared chat | Not included in the snapshot |
+| Attached files in a shared chat | Not included in the snapshot (on Team/Enterprise, members may be able to open the chat's files in their own copy) |
 | MCP tool-call data in a shared chat | Raw data hidden; only the conversation and final output are visible |
 | Chats with synced connector content | Cannot be shared if your organization turns off "Share chats that use connectors" (as of 2026-11-16; see [C5](/claude/c05-projects/) and [C7](/claude/c07-connectors/)) |
 | Drive files in projects | The Drive option is for private projects only (see [C23](/claude/c23-google-workspace/)) |
@@ -170,7 +171,7 @@ The shared-chat log in Settings > Privacy is described for individual plans (Fre
 
 ### The file I attached is missing in the shared chat
 
-- **Cause**: Attached files are not included in snapshots.
+- **Cause**: Attached files are not included in snapshots. On Team and Enterprise, organization members may be able to open the chat's files and continue the conversation in their own copy.
 - **Fix**: Add the file to the project's knowledge (if appropriate) or send it separately.
 
 ## Practical tips

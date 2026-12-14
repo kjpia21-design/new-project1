@@ -14,7 +14,7 @@ prerequisites:
   - "C11. Chrome and computer use (get a feel for it with the app features first)"
   - "Python 3.10 or later, and an environment where you can use an isolated VM or container"
 requires: ["claude/c16-api", "claude/c11-chrome-computer-use"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Computer use tool (computer_toolset_20260801)"
     url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
@@ -83,7 +83,7 @@ The key point is that Claude doesn't touch the screen directly. Claude only make
 | Target | The whole desktop (multiple apps) | Web pages inside a browser |
 | How it sees | Screenshots and coordinates | Both the accessibility tree (`read_page`, `find`) and screenshots/coordinates |
 | Members | 17 | 31 (27 on by default, 4 optional ones off by default) |
-| Status | GA (Claude API, Google Cloud). Beta on Bedrock and others | GA (Claude API, Google Cloud) |
+| Status | Available on the Claude API, both Google Cloud offerings, Claude Platform on AWS, Microsoft Foundry and Amazon Bedrock; supported models differ by platform (as of 2026-12-14) | Same as the computer toolset (as of 2026-12-14) |
 | Recommended for | Work in non-web apps | Work that stays within the web, and pages drawn with JavaScript |
 
 The official docs recommend the browser toolset for work that stays inside a web page and the computer toolset for work that needs the whole desktop. For light reading or finding sources, they say the web fetch and web search tools are better. You can also use both in one request.

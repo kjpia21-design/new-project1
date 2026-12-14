@@ -13,7 +13,7 @@ prerequisites:
   - "A Slack workspace (AI features show up depending on your plan and admin settings)"
   - "To use Claude Tag, a Claude Team or Enterprise organization, and Owner permission to configure it"
   - "A practice channel and made-up conversations (don't test in channels containing real customer information or confidential content)"
-lastVerified: 2026-12-09
+lastVerified: 2026-12-14
 sources:
   - title: "Claude Tag in Slack is now generally available (Claude changelog, 2026-12-08)"
     url: "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
@@ -33,6 +33,8 @@ sources:
     url: "https://support.claude.com/en/articles/15594475-what-is-claude-tag"
   - title: "Work with Claude Tag (Claude docs)"
     url: "https://claude.com/docs/claude-tag/overview"
+  - title: "Data lifecycle and deletion (Claude Tag docs)"
+    url: "https://claude.com/docs/claude-tag/concepts/data-lifecycle"
 status: published
 ---
 
@@ -150,7 +152,7 @@ According to Claude's help, Claude Tag has **three touchpoints** in Slack.
 
 | Item | What's described (as of 2026-11-05) |
 | --- | --- |
-| Plans | **Team, Enterprise**. Beta. Not available on personal plans such as Free, Pro, Max, or Ultra. |
+| Plans | **Team, Enterprise**. Generally available since 2026-12-08. Not available on personal plans such as Free, Pro, Max, or Ultra. |
 | Identity and cost of channel work | Claude works under the organization's identity, within the tools and access scope an admin set for that channel. Costs are billed to the **organization**. |
 | DMs and panel | Works with features you've turned on in your own Claude account (web search, connected tools, etc.). |
 | Claude seats | Each Slack user doesn't need a Claude seat. Channel work is usage-based, with no extra per-seat fee. |
@@ -166,7 +168,7 @@ According to Claude's help, Claude Tag has **three touchpoints** in Slack.
 - **Channels with guests** default to Restrict, so Claude doesn't respond.
 - **Memory**: Claude Tag remembers context per channel and workspace, and Owners can view, edit, and delete it.
 - **Activity log**: Owners can see scheduled and one-time tasks and network calls under Organization settings > Claude Tag > Activity.
-- Conversations started in Slack are kept separate from your Claude conversation history. Messages in Slack follow your Slack retention settings. On Claude's side, the docs say there is no automatic retention period during the beta: transcripts and memory are kept until deleted, for example when an Owner disconnects the workspace or the app is uninstalled. The Help Center article says Claude-side conversations are deleted within 30 days of that, but the docs state no timing, so the 30-day figure is unconfirmed.
+- Conversations started in Slack are kept separate from your Claude conversation history. Messages in Slack follow your Slack retention settings. On Claude's side, the docs say session transcripts and memory are kept until an action deletes them, for example when an Owner disconnects the workspace or the app is uninstalled; deletion then starts right away and finishes in the background. On the Enterprise plan, an organization can also set a **Retention period for Claude Tag sessions** (30 to 36,500 days without activity) under Organization settings > Data and privacy. The Help Center article says Claude-side conversations are deleted within 30 days after you disconnect or uninstall (as of 2026-12-14).
 
 <FlowSteps title="Getting started with Claude Tag (Owner)" officialUrl="https://claude.com/docs/claude-tag/overview" steps={[
   { where: 'Slack workspace', action: 'A Slack workspace admin installs the Claude app, then types @Claude connect in a channel where Claude has been added', result: 'A pairing code (works once, expires in 15 minutes)' },
@@ -246,7 +248,7 @@ Slack mixes in customer information, HR talk, and contract details. More detaile
 | Catch up on a long conversation | Summaries, Recap | Ask @Claude to organize a thread |
 | Find information | Search answers, Slackbot | Ask @Claude (depending on connected tools) |
 | Document drafts | Slackbot, canvases | Ask @Claude to organize |
-| Plans you can use | Pro to Enterprise+, by feature | Claude Team, Enterprise (beta) |
+| Plans you can use | Pro to Enterprise+, by feature | Claude Team, Enterprise (generally available since 2026-12-08) |
 | Cost | Included in your Slack plan (check pricing with Slack) | Billed to the Claude organization on usage |
 | Setup | Workspace owners and admins adjust access | Claude organization Owner configures |
 

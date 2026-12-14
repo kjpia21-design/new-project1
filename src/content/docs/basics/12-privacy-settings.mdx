@@ -10,7 +10,7 @@ status: published
 tools: ["Claude", "ChatGPT", "Gemini"]
 duration: "15 min"
 prerequisites: ["An account with at least one of Claude, ChatGPT, or Gemini"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Anthropic Privacy Center: How do I change my model improvement privacy settings?"
     url: "https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings"
@@ -24,6 +24,12 @@ sources:
     url: "https://support.google.com/gemini/answer/13594961"
   - title: "ChatGPT docs (Data controls, temporary chat shortcut, Business and Enterprise data)"
     url: "https://learn.chatgpt.com/llms-full.txt"
+  - title: "Data controls in ChatGPT (OpenAI Help Center)"
+    url: "https://help.openai.com/en/articles/7730893-data-controls-faq"
+  - title: "Deleting and archiving chats in ChatGPT (OpenAI Help Center)"
+    url: "https://help.openai.com/en/articles/8809935-deleting-and-archiving-chats-in-chatgpt"
+  - title: "Manage & delete your history in Gemini Apps (Google)"
+    url: "https://support.google.com/gemini/answer/13278892"
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -34,7 +40,7 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 
 <Summary>
 - Each service has a switch that decides whether your chats may be used to **improve its AI**. Check it once, right after you sign up.
-- **Claude**: Settings > Privacy > "Help Improve our AI models" (toggle). **Gemini**: turn off "Keep Activity" in Gemini Apps Activity. **ChatGPT**: Settings > Data controls.
+- **Claude**: Settings > Privacy > "Help Improve our AI models" (toggle). **Gemini**: Settings > Gemini History (turn off History, formerly called Keep Activity, or the chat-content training setting). **ChatGPT**: Settings > Data controls > "Improve the model for everyone."
 - **Incognito (Claude) and temporary chats (Gemini, ChatGPT)** are for one-off conversations you don't want kept or used for training.
 - Turning training off is **not the same as deleting**. Delete old chats separately.
 - Work and team plans follow different rules. Your company's policy comes first.
@@ -56,16 +62,16 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 | **Incognito / temporary chat** | A one-off chat that isn't saved to your history and isn't used for training. |
 | **Auto-delete period** | How long a service keeps your activity before removing it automatically (Gemini). |
 
-What the official pages say (as of 2026-10-31, for personal accounts; your plan and region may differ):
+What the official pages say (as of 2026-12-14, for personal accounts; your plan and region may differ):
 
 | Service | Setting | Where | One-off chat |
 | --- | --- | --- | --- |
 | **Claude** (Free, Pro, Max) | Chats and coding sessions are used to improve Claude if you allow it. | Settings > Privacy > "Help Improve our AI models" toggle (web, desktop, and mobile) | Incognito chat (ghost icon, upper right). Not used for training even if the setting is on. |
-| **Gemini** | With Keep Activity on, chats are saved and may be used to improve Google AI, including with human reviewers. | Gemini Apps Activity: turn off Keep Activity, change the auto-delete period, delete activity | Temporary chat. Not used to train Google's AI models. Kept for 72 hours. |
-| **ChatGPT** | A data controls area exists, and the docs say chat content may be used to improve models "if allowed by your data controls." | Settings > Data controls | A temporary chat exists (the docs list a keyboard shortcut). |
+| **Gemini** | With History (formerly called Keep Activity) on, chats are saved and used to improve Google services, including with human reviewers. A separate "Chat content including text & uploads" setting controls training of generative AI models; it is on by default if you are over 18. | Settings > Gemini History: turn off History, uncheck chat-content training, change the auto-delete period, delete history | Temporary chat. Not used to train Google's AI models. Kept with your account for around two months. |
+| **ChatGPT** (Free, Plus, Pro) | Data sharing is on by default for personal workspaces. You can turn off "Improve the model for everyone" and keep your chat history. | Settings > Data controls > "Improve the model for everyone" | Temporary chat. Not used to improve OpenAI models, not in your history, and may be kept up to 30 days for safety. |
 
-<Aside type="caution" title="What I could not confirm">
-I could not find ChatGPT's default for personal accounts, or the exact name of its training toggle, in the official pages I can open. OpenAI's own help pages (help.openai.com) were not accessible here. Open Settings > Data controls in the app and read the wording on screen.
+<Aside type="caution" title="What changed (as of 2026-12-14)">
+Google's pages now call the Gemini setting **History** (Settings > Gemini History) instead of Keep Activity, and say temporary chats and chats with History off are kept for around two months (earlier pages said 72 hours). OpenAI's help page (now readable) confirms ChatGPT's default and toggle name. Menu names can still differ on your screen, so read the wording before you switch anything.
 </Aside>
 
 ## Step-by-step guide
@@ -88,21 +94,21 @@ I could not find ChatGPT's default for personal accounts, or the exact name of i
 
    <ScreenshotPlaceholder caption="Claude: Settings > Privacy > Help Improve our AI models" officialUrl="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings" officialLabel="See it in the Anthropic Privacy Center" />
 
-2. **Gemini: turn off Keep Activity if you prefer**
+2. **Gemini: turn off History or training if you prefer**
 
-   In Gemini Apps Activity you can review and delete activity, change the auto-delete period, and control whether your data is used to improve Google AI. Google says that with Keep Activity off, your future chats are not used to improve its AI models unless you submit feedback. It also says Google still uses your chats to respond to you and to protect Google and its users, including with human reviewers.
+   On gemini.google.com, click Settings at the bottom, then Gemini History. There you can review and delete history, change the auto-delete period, turn History off, and check or uncheck "Chat content including text & uploads" to control whether your chats train generative AI models. Google says that with History off, your future chats are not used to train generative AI models unless you submit feedback, but they are still saved for around two months to respond to you and protect Google and its users, including with human reviewers.
 
-   <ScreenshotPlaceholder caption="Gemini Apps Activity: Keep Activity and auto-delete" officialUrl="https://support.google.com/gemini/answer/13594961" officialLabel="See it in Google's help" />
+   <ScreenshotPlaceholder caption="Gemini: Settings > Gemini History (History, training and auto-delete)" officialUrl="https://support.google.com/gemini/answer/13278892" officialLabel="See it in Google's help" />
 
 3. **ChatGPT: read the Data controls screen**
 
-   Open Settings > Data controls in the web or mobile app. The official docs point there for data settings. Because I could not confirm the toggle's exact wording, read each option on screen before you change it.
+   On the web, open your profile menu, then Settings > Data controls, and turn off **Improve the model for everyone**. In the iOS or Android app, open the sidebar, select your profile icon for Settings, then Data controls. OpenAI says data sharing is on by default for personal Free, Plus and Pro workspaces, and turning it off does not delete your saved chats. If you send thumbs-up or thumbs-down feedback, that whole conversation may still be used for training.
 
 4. **Use a one-off chat for things you don't want kept**
 
    - **Claude**: the ghost icon (upper right) on a new chat outside a project starts an incognito chat. It isn't used for training. Claude says it won't use your memory in it and won't add it to memory. Incognito chats aren't saved to your history but are retained for 30 days by default.
-   - **Gemini**: temporary chats are kept with your account for 72 hours to respond to you and protect against abuse, and are not used to train Google's AI models.
-   - **ChatGPT**: the docs list a "New temporary chat" shortcut (Ctrl+Shift+N on Windows, Command+Shift+N on Mac). I could not confirm in official pages how long these are kept.
+   - **Gemini**: temporary chats are kept with your account for around two months to respond to you and protect against abuse, and are not used to train Google's AI models.
+   - **ChatGPT**: the docs list a "New temporary chat" shortcut (Ctrl+Shift+N on Windows, Command+Shift+N on Mac). OpenAI says temporary chats do not appear in your history, do not create memories, are not used to improve its models, and may be kept for up to 30 days for safety.
 
    <PromptBox>
    I'm about to ask you about a personal situation. Before I paste details, list which kinds of information (names, numbers, addresses) I should replace with placeholders.
@@ -112,12 +118,12 @@ I could not find ChatGPT's default for personal accounts, or the exact name of i
 
 5. **Delete old chats, and know the limits**
 
-   Anthropic says that when you delete a Claude conversation it disappears from your history immediately and is removed from its back-end systems within 30 days. A deleted chat is also not used for future training. Gemini lets you delete activity manually and set auto-delete (default 18 months; 3 months, 36 months, or indefinite are options). Google says chats that human reviewers already reviewed are not deleted when you delete your activity and are kept for up to three years.
+   Anthropic says that when you delete a Claude conversation it disappears from your history immediately and is removed from its back-end systems within 30 days. A deleted chat is also not used for future training. Gemini lets you delete history manually and set auto-delete (default 18 months; 3 months, 36 months, or indefinite are options). Google says chats that human reviewers already reviewed are not deleted when you delete your history and are kept for up to three years. ChatGPT removes a deleted chat from your view immediately and schedules it for permanent deletion within 30 days, with some exceptions for security or legal reasons.
 
 6. **Check your plan type**
 
    - Anthropic's training article is about consumer plans (Free, Pro, Max). Commercial products such as Claude for Work and the API are covered separately.
-   - ChatGPT's docs say Business and Enterprise data is not used to train models by default (as of 2026-10-31).
+   - ChatGPT's docs say Business, Enterprise and Edu data is not used to train models by default (as of 2026-12-14).
    - On a work or school account, an administrator may set the policy. Ask your IT or security contact.
 
 </Steps>
@@ -130,9 +136,9 @@ Memory is a separate feature from training. Claude's memory settings are in [C9]
 
 | I want to... | Claude | Gemini | ChatGPT |
 | --- | --- | --- | --- |
-| Stop my chats from improving AI | Settings > Privacy toggle | Turn off Keep Activity | Settings > Data controls (check wording) |
+| Stop my chats from improving AI | Settings > Privacy toggle | Settings > Gemini History (History or chat-content training) | Settings > Data controls > Improve the model for everyone |
 | Chat without keeping it | Incognito chat | Temporary chat | Temporary chat |
-| Delete old chats | Delete the conversation | Gemini Apps Activity | Not confirmed in official pages |
+| Delete old chats | Delete the conversation | Settings > Gemini History | Chat menu (•••) > Delete |
 | Auto-delete | Not confirmed | Auto-delete period | Not confirmed |
 
 ## Common sticking points
@@ -147,9 +153,9 @@ Memory is a separate feature from training. Claude's memory settings are in [C9]
 - **Cause**: Turning it off applies to future training. Data already in training that started, or in models already trained, stays.
 - **Fix**: Delete chats you don't want kept and avoid pasting sensitive details in the first place.
 
-### Gemini still keeps something with Keep Activity off
+### Gemini still keeps something with History off
 
-- **Cause**: Google says it still uses chats to respond to you and to protect its users. Chats kept for that purpose are retained for 72 hours.
+- **Cause**: Google says it still uses chats to respond to you and to protect its users. Chats kept for that purpose are retained for around two months (as of 2026-12-14).
 - **Fix**: That is expected. Treat it as short-term retention, not as zero retention.
 
 ### A flagged conversation
@@ -161,7 +167,7 @@ Memory is a separate feature from training. Claude's memory settings are in [C9]
 
 - Do this check **once per service, right after signing up**, and again after big app updates.
 - For one-off sensitive questions, use incognito or temporary chat and also mask names and numbers.
-- Re-read the policies once or twice a year. They change, and this page is only accurate as of 2026-10-31.
+- Re-read the policies once or twice a year. They change, and this page is only accurate as of 2026-12-14.
 
 ## What to read next
 

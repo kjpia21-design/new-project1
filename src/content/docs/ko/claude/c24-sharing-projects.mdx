@@ -11,7 +11,7 @@ prerequisites:
   - "Claude Team 또는 Enterprise 계정 (프로젝트 공유는 Team·Enterprise 기능으로 안내돼요)"
   - "연습용 자료를 조금 넣은 프로젝트 (처음에는 기밀 파일 없이)"
   - "조직 관리자가 프로젝트 공유를 끄지 않은 상태"
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Manage project visibility and sharing"
     url: "https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing"
@@ -31,9 +31,10 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 
 <Summary>
 - 프로젝트 공개 범위와 공유는 **Team·Enterprise**에서 쓸 수 있어요(2026-11-02 기준). 새 프로젝트는 **공개(Public)**(조직 모두가 보고 쓸 수 있음) 또는 **비공개(Private)**(초대한 멤버만)로 시작하고, 나중에 **Share** 버튼으로 바꿀 수 있어요.
+- 새 버전 프로젝트(베타)로 만든 프로젝트는 만든 사람만 볼 수 있고 공유할 수 없어요(공개 범위 도움말, 2026-12-14 기준).
 - 권한은 두 가지예요. **Can view**(내용·지식·지침을 보고 대화는 가능, 편집은 불가)와 **Can edit**(지침·지식 수정, 멤버 설정 변경). Enterprise에서는 **그룹**에 공유할 수도 있어요(베타).
 - **대화는 기본적으로 비공개**예요. 공유된 프로젝트 안에서도 마찬가지예요. 대화를 공유하면 **스냅샷** 링크가 만들어지고, 그 뒤에 보낸 메시지는 업데이트하거나 다시 공유하기 전까지 비공개예요.
-- 공유된 대화 스냅샷에는 첨부 파일이 들어가지 않고, MCP 도구 호출의 원본 데이터도 숨겨져요.
+- 공유된 대화 스냅샷에는 첨부 파일이 들어가지 않고(Team·Enterprise에서는 조직 멤버가 대화의 파일을 열어 자기 사본으로 대화를 이어 갈 수 있는 경우가 있어요), MCP 도구 호출의 원본 데이터도 숨겨져요(2026-12-14 기준).
 - Owner는 조직 설정에서 프로젝트 공유(와 공개 프로젝트)를 끌 수 있어요. 이미 공유된 것은 유지되지만 공개 프로젝트는 비공개가 돼요.
 </Summary>
 
@@ -98,7 +99,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 
 5. **대화 공유하기**
 
-   대화 오른쪽 위의 **Share**를 누르고, 팝업에서 한 번 더 **Share**를 눌러 링크를 만들어요. Team·Enterprise에서는 대화를 같은 조직 멤버에게만 공유할 수 있고 공개 링크는 안 돼요. 공유한 뒤 보낸 메시지는 비공개로 남아요. 프로젝트 도움말은 "New messages since last shared" 옆 **Update**를 누르라고 하고, 대화 도움말은 공유를 끊었다가 다시 공유하면 스냅샷이 갱신된다고 해요. 내 Share 메뉴에 보이는 쪽을 따르세요.
+   대화 오른쪽 위의 **Share**를 누르고, 팝업에서 한 번 더 **Share**를 눌러 링크를 만들어요. Team·Enterprise에서는 공개 링크로 공유할 수 없고, 기본적으로 같은 조직 안에서만 공유돼요. 관리자가 허용하면 조직 밖의 특정인을 초대할 수도 있어요(2026-12-14 기준). 공유한 뒤 보낸 메시지는 비공개로 남아요. 이것까지 넣으려면 "New messages since last shared" 옆 **Update**를 누르세요(대화 도움말에서는 **Update shared chat**이라고 불러요). 내 Share 메뉴에 보이는 쪽을 따르세요.
 
    <PromptBox label="대화를 공유하기 전에 Claude에게 점검시키기">
    이 대화를 동료가 처음 읽는다고 생각하고 훑어 줘. 개인정보, 고객 이름, 비밀번호·키, 기밀 수치처럼 보이는 것을 목록으로 알려 줘. 공유할지는 내가 정할 테니 내용을 고쳐 쓰지는 마.
@@ -115,7 +116,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 | 항목 | 동작 (공식 도움말 기준) |
 | --- | --- |
 | 공유된 프로젝트 안의 내 대화 | 내가 공유하기 전까지 비공개 |
-| 공유한 대화에 첨부한 파일 | 스냅샷에 포함되지 않음 |
+| 공유한 대화에 첨부한 파일 | 스냅샷에 포함되지 않음(Team·Enterprise에서는 멤버가 자기 사본에서 대화의 파일을 열 수 있는 경우가 있음) |
 | 공유한 대화의 MCP 도구 호출 데이터 | 원본 데이터는 숨겨지고, 대화와 최종 출력만 보임 |
 | 동기화된 커넥터 콘텐츠가 있는 대화 | 조직이 "Share chats that use connectors"를 끄면 공유할 수 없음 (2026-11-16 기준, [C5](/ko/claude/c05-projects/), [C7](/ko/claude/c07-connectors/) 참고) |
 | 프로젝트의 드라이브 파일 | 드라이브 옵션은 비공개 프로젝트에서만 ([C23](/ko/claude/c23-google-workspace/) 참고) |
@@ -168,7 +169,7 @@ Settings > Privacy의 공유 대화 목록은 개인 플랜(Free, Pro, Max, Ultr
 
 ### 공유한 대화에서 첨부 파일이 안 보여요
 
-- **원인**: 첨부 파일은 스냅샷에 포함되지 않아요.
+- **원인**: 첨부 파일은 스냅샷에 포함되지 않아요. Team·Enterprise에서는 조직 멤버가 대화의 파일을 열어 자기 사본으로 대화를 이어 갈 수 있는 경우도 있어요.
 - **해결**: 적절하다면 프로젝트 지식에 파일을 넣거나 따로 전달하세요.
 
 ## 실전 팁

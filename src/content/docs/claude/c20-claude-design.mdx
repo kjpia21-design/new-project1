@@ -14,7 +14,7 @@ prerequisites:
   - "It helps if you've read C6 (Artifacts)"
   - "(Optional) Design system materials: a file with your brand colors and fonts, or a GitHub repository"
 requires: ["claude/c06-artifacts"]
-lastVerified: 2026-12-04
+lastVerified: 2026-12-14
 sources:
   - title: "Get started with Claude Design"
     url: "https://support.claude.com/en/articles/14604416-get-started-with-claude-design"
@@ -35,7 +35,7 @@ import FlowSteps from '../../../components/FlowSteps.astro';
 <Summary>
 - **Claude Design** is a feature for making visual deliverables like designs, clickable prototypes, and one-pagers by talking with Claude. It's one of the artifact templates, so you can use it **in any conversation**, from the Artifacts tab, and in Claude Code (as of 2026-11-02).
 - It's available on the Free, Pro, Max, Ultra, Team, and Enterprise plans and is on by default. On Enterprise, it has been on by default since 2026-10-15.
-- The earlier **standalone version (claude.ai/design) shuts down on 2026-12-14**. Projects and design systems made there need to be moved to Claude before that date.
+- The earlier **standalone version (claude.ai/design) closed on 2026-12-14**. Chats, comments, and projects that weren't moved or downloaded are deleted some time after it closes. Projects that were moved stay there as read-only copies whose files can still be downloaded (as of 2026-12-14).
 - The first result is a starting point. You refine it in three ways: **chat (big changes), inline comments (specific parts), and direct canvas editing (simple visual tweaks)**.
 - There's no separate usage; it uses **the same limits as the rest of your Claude usage**. If you hit the limit you can't use it until it resets, though you can keep going if you've turned on usage credits.
 </Summary>
@@ -45,7 +45,7 @@ import FlowSteps from '../../../components/FlowSteps.astro';
 - Make a screen mockup or one-pager in one or two exchanges and check it on the canvas.
 - Choose the right editing method for the situation: chat, inline comments, or direct editing.
 - Export the result to PDF, PPTX, HTML, and more, or share it with your team, and hand it off to Claude Code for the development stage.
-- Know the standalone version's shutdown schedule and limits, and prepare to move safely.
+- Know what happened to the standalone version when it closed, and what did and didn't carry over to Claude.
 
 ## Concepts to know first
 
@@ -59,10 +59,10 @@ import FlowSteps from '../../../components/FlowSteps.astro';
 
 This feature runs on the same framework as [C6. Artifacts](/claude/c06-artifacts/). Sharing methods and general export are already covered in C6, so this article covers only what's needed for design. For making documents and slides as a follow-up, also see the built-in skills in [C8. Skills](/claude/c08-skills/) or [C21](/claude/c21-office-agents/).
 
-<Aside type="caution" title="The standalone version (claude.ai/design) closes on 2026-12-14">
-According to the help, the standalone version keeps working until the day it closes, and existing projects stay there until then. The feature for moving to Claude is rolling out in stages starting with paid plans. It's advised that you **move your design systems to Claude before it closes**. This article is based on Design inside Claude (the integrated version) (as of 2026-11-02).
+<Aside type="caution" title="The standalone version (claude.ai/design) closed on 2026-12-14">
+According to the help (as of 2026-12-14), the standalone version closed on December 14, 2026. Chats and comments there, and projects that weren't moved or downloaded, are **deleted some time after it closes**. Projects that were already moved stay read-only in the standalone version, and their files can still be downloaded. The standalone MCP server, `/design-login`, and `/design-sync` no longer work for its projects; `/design-sync` can instead publish a design system to Claude (Claude Code 2.1.329 or later), and `/design` still creates new artifacts. This article is based on Design inside Claude (the integrated version).
 
-Update (as of 2026-12-04): Claude Design has moved into Claude as an artifact type on every plan. To keep a project, its owner chooses **Move to Claude** in that project, or downloads it as a ZIP with the project's files. **Chats and comments don't move either way.** A move can't be undone, and the original becomes read-only. Design systems are moved from the Artifacts page in Claude ("Move team design systems" in the "Claude Design lives here now" banner); one move brings over every design system in your organization. On Enterprise, design systems are off by default, so an owner should check that artifacts and design systems are turned on. Download anything you can't move as a ZIP before December 14. See [Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude).
+Update (as of 2026-12-04): Claude Design has moved into Claude as an artifact type on every plan. To keep a project, its owner chooses **Move to Claude** in that project, or downloads it as a ZIP with the project's files. **Chats and comments don't move either way.** A move can't be undone, and the original becomes read-only. Design systems are moved from the Artifacts page in Claude ("Move team design systems" in the "Claude Design lives here now" banner); one move brings over every design system in your organization. On Enterprise, design systems are off by default, so an owner should check that artifacts and design systems are turned on. (Before the closure, the help advised downloading anything you couldn't move as a ZIP.) See [Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude).
 </Aside>
 
 <Aside type="note" title="Things we couldn't confirm">
@@ -147,7 +147,7 @@ We couldn't confirm in the official help we read this time which models Design c
 | Enterprise | On by default since 2026-10-15. Before that, an owner could turn it on under Organization settings > Artifacts |
 | Where to start | A conversation, the Design template in the Artifacts tab, Claude Code (`/design`), the mobile app |
 | Usage | Shares the same limits as all of Claude. The Design-only weekly limit that used to exist is gone |
-| Standalone version | claude.ai/design ends on 2026-12-14 |
+| Standalone version | claude.ai/design closed on 2026-12-14 |
 | Export | .zip, PDF, PPTX, Google Slides, HTML, sending to external tools, handoff to Claude Code |
 | Keyboard | F6 moves among the top bar, canvas, and properties panel. On an artboard title, Space selects and Return enters |
 

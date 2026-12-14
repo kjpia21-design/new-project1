@@ -11,7 +11,7 @@ prerequisites:
   - "claude.ai 계정"
   - "Google 계정 (처음에는 기밀 메일·파일 대신 연습용 데이터로 해 보세요)"
   - "(Team/Enterprise라면) 조직 Owner가 Google 커넥터를 켜 두었는지 확인"
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Use Google Workspace connectors"
     url: "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
@@ -28,11 +28,11 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.astro';
 
 <Summary>
-- Google Workspace 커넥터(Gmail, Google 캘린더, Google 드라이브)는 Claude와 Claude Desktop의 **모든 사용자에게 제공**된다고 안내돼 있어요(2026-11-02 기준). Team·Enterprise에서는 Owner가 먼저 조직에서 켜야 해요.
+- Google Workspace 커넥터(Gmail, Google 캘린더, Google 드라이브)는 Claude와 Claude Desktop의 **모든 사용자에게 제공**된다고 안내돼 있어요(2026-11-02 기준). Team·Enterprise에서는 처음부터 켜져 있는 새 조직이 많고, 그렇지 않으면 Owner가 먼저 조직에서 켜야 해요(2026-12-14 기준).
 - Claude는 **읽기**(메일 검색, 일정 보기, 드라이브 파일 읽기)와 **실행**(초안 작성·전송·답장·전달, 일정 만들기·수정·삭제, 파일 공유·이동·휴지통)을 할 수 있어요. 전송·답장·전달·공유·이동·휴지통 전에는 기본적으로 **내 승인**을 물어요.
 - 별도의 **Docs·Sheets·Slides** 커넥터는 채팅 옆 창에서 해당 파일을 실시간으로 편집해요. 웹의 Chrome이나 내장 브라우저를 켠 Claude Desktop에서 동작해요.
 - Claude는 내 Google 권한을 그대로 따르고, 연결한 계정의 데이터만 봐요. 가져온 데이터는 해당 채팅에 저장되고, Anthropic은 Gmail·드라이브·캘린더 커넥터 데이터로 모델을 학습하지 않는다고 밝혀요.
-- 처음에는 읽기 요청부터, 그리고 **전송 말고 초안**으로 시키세요. Gmail 첨부 파일의 내용은 읽을 수 없어요(메타데이터만).
+- 처음에는 읽기 요청부터, 그리고 **전송 말고 초안**으로 시키세요. Gmail 첨부 파일은 하나당 약 12MB까지 열어서 읽을 수 있어요(채팅에서는 코드 실행·파일 생성이 켜져 있어야 하고, 막아 둔 조직도 있어요)(2026-12-14 기준).
 </Summary>
 
 이 글은 Google 커넥터로 *일하는 법*을 다뤄요. 커넥터의 일반 개념, 커스텀 커넥터, MCP는 [C7. 커넥터](/ko/claude/c07-connectors/)를, Gmail의 Gemini와 Claude 비교는 [메일함 정리 AI](/ko/automation/38-email-ai/)를 보세요.
@@ -58,9 +58,9 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 
 | 커넥터 | 읽기 | 실행 |
 | --- | --- | --- |
-| **Gmail** | 자연어로 메일 검색·읽기, 첨부 메타데이터(첨부 내용은 제외), 저장된 초안 목록 | 초안 작성, 전송·답장·전달(기본 승인), 라벨·스레드 관리 |
+| **Gmail** | 자연어로 메일 검색·읽기, 첨부 메타데이터, 첨부 파일 열기(하나당 약 12MB까지, 채팅에서는 코드 실행·파일 생성 필요, 조직에 따라 불가), 저장된 초안 목록 | 초안 작성, 전송·답장·전달(기본 승인), 라벨·스레드 관리 |
 | **Google 캘린더** | 일정·캘린더 보기(접근 가능한 공유 캘린더 포함), 참석자 공통 가능 시간 찾기 | 일정 만들기·수정·삭제, 참석자 관리, 초대 응답, 반복 회의 설정 |
-| **Google 드라이브** | Docs 검색, Sheets·Slides·PDF·이미지·MS Office 파일 읽기(텍스트만), 파일 메타데이터, 권한·최근 변경 | 공유·이동·휴지통(기본 승인), 모든 형식 업로드, 폴더 만들기, Claude가 만든 파일을 드라이브에 저장(코드 실행·파일 생성이 켜져 있어야 함) |
+| **Google 드라이브** | Docs 검색, Sheets·Slides·PDF·이미지·MS Office 파일 읽기(텍스트만), 파일 메타데이터, 권한·최근 변경 | 공유·이동·휴지통(기본 승인, Claude가 만든 파일만), 모든 형식 업로드, 폴더 만들기, Claude가 만든 파일을 드라이브에 저장(코드 실행·파일 생성이 켜져 있어야 함) |
 | **Docs, Sheets, Slides** | Docs의 댓글·제안 읽기 | 옆 창에서 실시간 편집, 새 Google 파일 만들기 |
 
 <Aside type="note" title="플랜과 제공 범위 (2026-11-02 기준)">
@@ -168,8 +168,8 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 
 ### 첨부 파일이나 이미지를 못 읽어요
 
-- **원인**: Gmail은 첨부 파일의 메타데이터만 보여 주고, 드라이브 읽기는 텍스트만 추출해요.
-- **해결**: 파일을 채팅에 직접 업로드하세요.
+- **원인**: Gmail 첨부 파일은 약 12MB를 넘으면 열 수 없고, 조직에 따라 첨부 열기가 막혀 있거나 승인이 필요해요. 채팅에서는 코드 실행·파일 생성이 켜져 있어야 해요. 드라이브 읽기는 텍스트만 추출하고 문서 속 이미지는 처리하지 않아요(2026-12-14 기준).
+- **해결**: 코드 실행·파일 생성을 켜거나, 파일을 채팅에 직접 업로드하세요.
 
 ### 옆 창이 안 보여요
 
