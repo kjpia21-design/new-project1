@@ -80,7 +80,7 @@ Claude Code를 설치해도 이 파일들은 만들어지지 않아요. `/config
 | 모드 | 묻지 않고 하는 일 |
 | --- | --- |
 | `default` (Manual로 표시) | 읽기만 |
-| `acceptEdits` | 읽기, 파일 편집, `mkdir`·`cp` 같은 흔한 파일 명령(v2.1.340 변경 기록(2026-12-08)에 따르면 `mv`는 이제 매번 물어요) |
+| `acceptEdits` | 읽기, 파일 편집, `mkdir`·`cp` 같은 흔한 파일 명령(v2.1.340 변경 기록(2026-12-08)에 따르면 `mv`는 이제 매번 묻고, 이 모드의 헤드리스·백그라운드·예약 실행에는 `Bash(mv *)` 같은 allow 규칙이 필요해요. 다만 권한 모드 문서에는 2026-12-14 기준으로도 `mv`가 자동 승인 목록에 남아 있어요) |
 | `plan` | 읽기. 계획을 제안하고 소스 파일은 편집하지 않아요 |
 | `auto` | 대부분의 동작. 백그라운드 분류기가 검사해요 |
 | `dontAsk` | 미리 승인한 도구만. 프롬프트가 필요한 것은 거부돼요 (CI용) |
@@ -164,7 +164,7 @@ Claude Code를 설치해도 이 파일들은 만들어지지 않아요. `/config
 
    `deny`에 `Read(./.env)`가 있으면 Claude Code가 거부해야 해요. 문서에 따르면 `Read` deny 규칙은 같은 경로에 대한 Edit·Write 도구도 막아요. `@file` 멘션에는 최선을 다해 적용돼요.
 
-   한계도 알아 두세요. 문서는 Read·Edit deny 규칙이 Claude의 내장 파일 도구, Claude Code가 Bash에서 알아보는 파일 명령(`cat`, `head`, `tail`, `sed`, `tee`), 그리고 리다이렉션에 적용된다고 경고해요. `grep -r pattern .`처럼 파일 이름을 쓰지 않고 읽는 명령이나, 파일을 직접 여는 Python·Node 스크립트에는 적용되지 **않아요**. 모든 프로세스를 OS 수준에서 막으려면 [샌드박스](https://code.claude.com/docs/en/sandboxing)를 켜세요.
+   한계도 알아 두세요. 문서는 Read·Edit deny 규칙이 Claude의 내장 파일 도구, Claude Code가 Bash에서 알아보는 파일 명령(`cat`, `head`, `tail`, `sed`, `tee`), 그리고 리다이렉션에 적용된다고 경고해요. `grep -r pattern .`처럼 파일 이름을 쓰지 않고 읽는 명령이나, 파일을 직접 여는 Python·Node 스크립트에는 적용되지 **않아요**. 모든 프로세스를 OS 수준에서 막으려면 [샌드박스](https://code.claude.com/docs/en/sandboxing)를 켜세요. v2.1.341부터 샌드박스는 저장된 SSH·클라우드 로그인 같은 흔한 자격 증명 위치를 기본으로 가려요. 그 밖의 자격 증명 파일과 내보낸 환경 변수는 따로 막지 않으면 여전히 읽힐 수 있어요(2026-12-14 확인).
 
    <Aside type="danger" title="Bash 규칙은 과속방지턱이지 벽이 아니에요">
    문서는 `deny` 규칙이 놓치는 경우를 표로 보여 줘요. `Bash(rm *)`은 `rm -rf build/`는 막아도 `/bin/rm -rf build/`나 `bash -c 'rm -rf build/'`는 막지 못해요. `Bash(git push *)`는 `git push origin main`은 막아도 `git -C . push origin main`은 막지 못해요. 이런 규칙은 흔한 형태를 잡는 용도로 쓰고, 제한이 꼭 지켜져야 하면 샌드박스나 PreToolUse 훅([코딩 10](/ko/coding/37-claude-code-hooks/))을 더하세요.

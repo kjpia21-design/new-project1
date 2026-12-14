@@ -14,7 +14,7 @@ prerequisites:
   - "One project folder to work in"
   - "(If you follow the hook example) jq and Node.js (npx)"
 requires: ["claude/c12-claude-code-overview"]
-lastVerified: 2026-11-20
+lastVerified: 2026-12-14
 sources:
   - title: "How Claude remembers your project (CLAUDE.md, auto memory)"
     url: "https://code.claude.com/docs/en/memory"
@@ -36,6 +36,8 @@ sources:
     url: "https://code.claude.com/docs/en/cli-reference"
   - title: "Plugin commands reference"
     url: "https://code.claude.com/docs/en/plugins/cli-reference"
+  - title: "Claude Code changelog (2.1.340)"
+    url: "https://code.claude.com/docs/en/changelog"
   - title: "Claude Code CHANGELOG (v2.1.246, 2.1.288, 2.1.292, 2.1.295, 2.1.296)"
     url: "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
 status: published
@@ -269,7 +271,7 @@ For the full list, see the official Commands doc.
 | Mode | Behavior |
 | --- | --- |
 | `default` (Manual) | Auto-approves reads only |
-| `acceptEdits` | Auto-approves file edits and basic file commands |
+| `acceptEdits` | Auto-approves file edits and basic file commands. From v2.1.340 it asks before every `mv`, and headless, background, and scheduled runs in this mode need an allow rule such as `Bash(mv *)` (changelog). The permission-modes doc table still lists `mv` among the auto-approved commands, so the two sources differ (as of 2026-12-14) |
 | `plan` | Read-only. Explores, proposes a plan, and blocks edits until approval |
 | `auto` | A separate model (a classifier) runs a safety check in place of approval. With a direct Anthropic API connection and the like, a server-side classifier is the default (explained below) |
 | `dontAsk` | Uses only pre-approved tools (for CI) |

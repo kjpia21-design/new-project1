@@ -12,7 +12,7 @@ prerequisites:
   - "A paid Claude plan (Pro, Max, Ultra, Team, Enterprise) or an Anthropic Console account"
   - "One code project folder to work in"
   - "A terminal (macOS, Linux, WSL, Windows PowerShell or CMD)"
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Use Claude Code with your Pro, Max, or Ultra plan"
     url: "https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan"
@@ -26,6 +26,10 @@ sources:
     url: "https://claude.com/pricing"
   - title: "CLI reference"
     url: "https://code.claude.com/docs/en/cli-reference"
+  - title: "Set up Claude Code"
+    url: "https://code.claude.com/docs/en/setup"
+  - title: "Claude Code Desktop"
+    url: "https://code.claude.com/docs/en/desktop"
   - title: "Agent view"
     url: "https://code.claude.com/docs/en/agent-view"
   - title: "Model configuration"
@@ -184,8 +188,8 @@ Here we'll follow along with the most basic way, the terminal. If you're using t
 | --- | --- | --- |
 | Native (recommended) macOS/Linux/WSL | `curl -fsSL https://claude.ai/install.sh \| bash` | Yes |
 | Native Windows PowerShell | `irm https://claude.ai/install.ps1 \| iex` | Yes |
-| Homebrew | `brew install --cask claude-code` (`claude-code@latest` follows the latest channel) | No |
-| WinGet | `winget install Anthropic.ClaudeCode` | No |
+| Homebrew | `brew install --cask claude-code` (`claude-code@latest` follows the latest channel) | No by default (opt in with `CLAUDE_CODE_PACKAGE_MANAGER_AUTO_UPDATE=1`, as of 2026-12-14) |
+| WinGet | `winget install Anthropic.ClaudeCode` | No by default (same opt-in setting) |
 | Linux packages | apt, dnf, and apk also work (see the official docs) | See the official docs |
 
 ### Commonly used commands
@@ -212,7 +216,7 @@ Here we'll follow along with the most basic way, the terminal. If you're using t
 | --- | --- |
 | Remote Control | Control a local session on your computer from your phone or browser. |
 | `claude --teleport` | Bring a web or mobile session into the terminal. |
-| `/desktop` | Move a terminal session to the desktop app. Requires macOS or x64 Windows, and a subscription. |
+| `/desktop` | Move a terminal session to the desktop app. Requires a subscription. Works on macOS, Windows (ARM64 needs v2.1.334 or later), and Linux with a graphical desktop (v2.1.335 or later; not in WSL, Docker, SSH, or background sessions; as of 2026-12-14). |
 | `claude --cloud` | Start a cloud session from the terminal. |
 | Fork from the Claude app | A session started with `claude --remote-control` or `/remote-control` can be forked from the Claude app. The fork runs as a background session on your computer (v2.1.273 and later). |
 

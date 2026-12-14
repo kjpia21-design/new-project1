@@ -220,7 +220,7 @@ The official reference warns that command hooks execute shell commands with your
    Register it with `"matcher": "Bash"` under `PreToolUse`, the same way as step 3. We tested this script's logic locally by piping sample JSON into it: `rm -rf build` exited 2 with the message, and `ls` exited 0. A plain pattern match like this is a **simple guard, not a security boundary**; it won't catch every way to write a dangerous command.
 
    <Aside type="note" title="Exit 0 is not approval">
-   An exit 0 from a `PreToolUse` hook only means "no objection." The call still goes through the normal permission flow. A hook can also print JSON with `permissionDecision` set to `deny`, `ask`, or `allow`; use either exit 2 or JSON in one hook, not both. A hook's `deny` holds even in `bypassPermissions` mode.
+   An exit 0 from a `PreToolUse` hook only means "no objection." The call still goes through the normal permission flow. A hook can also print JSON with `permissionDecision` set to `deny`, `ask`, or `allow`; use either exit 2 or JSON in one hook, not both. A hook's `deny` holds even in `bypassPermissions` mode. In auto mode, the v2.1.345 changelog (2026-12-10) says approvals from hooks inside skills, commands, and agents are ignored (hooks in your settings and plugins can still approve), and v2.1.346 (2026-12-11) says auto mode now checks Claude's edits to the scripts your `PreToolUse` and `PermissionRequest` hooks run.
    </Aside>
 
 5. **Check what happened**
@@ -242,7 +242,7 @@ The official reference warns that command hooks execute shell commands with your
 | 2 | Block (on events that can be blocked). stderr goes to Claude or the user, depending on the event |
 | Other | Non-blocking error on most events; the action proceeds |
 
-Default timeouts (guide): 10 minutes for command, http and mcp_tool hooks (30 seconds for `UserPromptSubmit`, `PreModelSwitch`, and `PostModelSwitch`; 10 seconds for `MessageDisplay`), 30 seconds for prompt hooks, 60 seconds for agent hooks (30 on `UserPromptSubmit`). `SessionEnd` hooks of any type share a 1.5-second budget, which a longer per-hook `timeout` raises up to 60 seconds (as of 2026-12-07). Override with `timeout` (seconds). Command hooks can't call `/` commands or tools. `PostToolUse` can't undo what the tool already did.
+Default timeouts (guide): 10 minutes for command, http and mcp_tool hooks (30 seconds for `UserPromptSubmit`, `Interrupt`, `PreModelSwitch`, and `PostModelSwitch`; 10 seconds for `MessageDisplay`), 30 seconds for prompt hooks, 60 seconds for agent hooks (30 on `UserPromptSubmit`). `SessionEnd` hooks of any type share a 1.5-second budget, which a longer per-hook `timeout` raises up to 60 seconds (as of 2026-12-14). Override with `timeout` (seconds). Command hooks can't call `/` commands or tools. `PostToolUse` can't undo what the tool already did.
 
 ## Common sticking points
 

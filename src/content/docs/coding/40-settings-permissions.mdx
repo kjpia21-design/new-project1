@@ -82,7 +82,7 @@ The docs say `permissions.defaultMode` values `auto` and `bypassPermissions` do 
 | Mode | What runs without asking |
 | --- | --- |
 | `default` (shown as Manual) | Reads only |
-| `acceptEdits` | Reads, file edits and common file commands such as `mkdir`, `cp` (the v2.1.340 changelog, 2026-12-08, says it now asks before every `mv`) |
+| `acceptEdits` | Reads, file edits and common file commands such as `mkdir`, `cp` (the v2.1.340 changelog, 2026-12-08, says it now asks before every `mv`, and headless, background and scheduled runs in this mode need an allow rule such as `Bash(mv *)`; the permission-modes page still lists `mv` as auto-approved, as of 2026-12-14) |
 | `plan` | Reads; Claude proposes a plan and does not edit your source files |
 | `auto` | Most actions, with a background classifier checking them |
 | `dontAsk` | Only pre-approved tools; anything that would prompt is denied (for CI) |
@@ -166,7 +166,7 @@ Switch with `Shift+Tab` or start with `claude --permission-mode <mode>`. Deny ru
 
    With `Read(./.env)` in `deny`, Claude Code should refuse. Per the docs, a `Read` deny rule also blocks the Edit and Write tools on the same path. It applies to `@file` mentions on a best-effort basis.
 
-   Know the limits. The docs warn that Read and Edit deny rules cover Claude's built-in file tools and the file commands Claude Code recognizes in Bash (`cat`, `head`, `tail`, `sed`, `tee`) plus redirections. They do **not** cover a command that reads files without naming them, such as `grep -r pattern .`, or a Python or Node script that opens files itself. For OS-level blocking of all processes, enable the [sandbox](https://code.claude.com/docs/en/sandboxing).
+   Know the limits. The docs warn that Read and Edit deny rules cover Claude's built-in file tools and the file commands Claude Code recognizes in Bash (`cat`, `head`, `tail`, `sed`, `tee`) plus redirections. They do **not** cover a command that reads files without naming them, such as `grep -r pattern .`, or a Python or Node script that opens files itself. For OS-level blocking of all processes, enable the [sandbox](https://code.claude.com/docs/en/sandboxing). Since v2.1.341 the sandbox hides common credential locations, such as saved SSH and cloud logins, by default; other credential files and exported environment variables can still be read unless you deny them (checked 2026-12-14).
 
    <Aside type="danger" title="A Bash rule is a speed bump, not a wall">
    The docs list what `deny` rules miss. `Bash(rm *)` stops `rm -rf build/` but not `/bin/rm -rf build/` or `bash -c 'rm -rf build/'`. `Bash(git push *)` stops `git push origin main` but not `git -C . push origin main`. Use these rules to catch the usual form, then add the sandbox or a PreToolUse hook (see [Coding 10](/coding/37-claude-code-hooks/)) when the limit must hold.

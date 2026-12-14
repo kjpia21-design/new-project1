@@ -218,7 +218,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
    3단계와 같은 방식으로 `PreToolUse`에 `"matcher": "Bash"`로 등록하세요. 이 스크립트의 논리는 샘플 JSON을 파이프로 넣어 로컬에서 시험했어요. `rm -rf build`는 메시지와 함께 종료 코드 2로 끝났고, `ls`는 0으로 끝났어요. 이런 단순 패턴 매칭은 **간단한 방어일 뿐 보안 경계가 아니에요.** 위험한 명령을 쓰는 모든 방법을 잡지는 못해요.
 
    <Aside type="note" title="종료 코드 0은 승인이 아니에요">
-   `PreToolUse` 훅이 0으로 끝나는 것은 "이의 없음"일 뿐이고, 호출은 여전히 일반 권한 흐름을 거쳐요. 훅은 `permissionDecision`을 `deny`, `ask`, `allow`로 담은 JSON을 출력할 수도 있어요. 한 훅에서는 종료 코드 2와 JSON 중 하나만 쓰세요. 훅의 `deny`는 `bypassPermissions` 모드에서도 유지돼요.
+   `PreToolUse` 훅이 0으로 끝나는 것은 "이의 없음"일 뿐이고, 호출은 여전히 일반 권한 흐름을 거쳐요. 훅은 `permissionDecision`을 `deny`, `ask`, `allow`로 담은 JSON을 출력할 수도 있어요. 한 훅에서는 종료 코드 2와 JSON 중 하나만 쓰세요. 훅의 `deny`는 `bypassPermissions` 모드에서도 유지돼요. 자동 모드에서는 v2.1.345 변경 기록(2026-12-10)에 따르면 스킬·명령·에이전트 안에 든 훅의 승인은 무시되고(설정 파일과 플러그인의 훅은 여전히 승인할 수 있어요), v2.1.346(2026-12-11)부터는 `PreToolUse`·`PermissionRequest` 훅이 실행하는 스크립트를 Claude가 고치면 자동 모드가 그 편집을 검사해요.
    </Aside>
 
 5. **무슨 일이 있었는지 확인하기**
@@ -240,7 +240,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 | 2 | 차단(막을 수 있는 이벤트에서). stderr는 이벤트에 따라 Claude나 사용자에게 가요 |
 | 그 밖 | 대부분의 이벤트에서 차단하지 않는 오류이고 동작은 계속돼요 |
 
-기본 시간 제한(가이드): command·http·mcp_tool 훅은 10분(`UserPromptSubmit`·`PreModelSwitch`·`PostModelSwitch`는 30초, `MessageDisplay`는 10초), prompt 훅은 30초, agent 훅은 60초(`UserPromptSubmit`에서는 30초)예요. `SessionEnd` 훅은 종류와 상관없이 1.5초를 나눠 쓰고, 훅마다 더 긴 `timeout`을 주면 최대 60초까지 늘어나요(2026-12-07 기준). `timeout`(초)으로 바꿀 수 있어요. 명령 훅은 `/` 명령이나 도구를 호출할 수 없어요. `PostToolUse`는 이미 실행된 도구의 결과를 되돌릴 수 없어요.
+기본 시간 제한(가이드): command·http·mcp_tool 훅은 10분(`UserPromptSubmit`·`Interrupt`·`PreModelSwitch`·`PostModelSwitch`는 30초, `MessageDisplay`는 10초), prompt 훅은 30초, agent 훅은 60초(`UserPromptSubmit`에서는 30초)예요. `SessionEnd` 훅은 종류와 상관없이 1.5초를 나눠 쓰고, 훅마다 더 긴 `timeout`을 주면 최대 60초까지 늘어나요(2026-12-14 기준). `timeout`(초)으로 바꿀 수 있어요. 명령 훅은 `/` 명령이나 도구를 호출할 수 없어요. `PostToolUse`는 이미 실행된 도구의 결과를 되돌릴 수 없어요.
 
 ## 자주 막히는 지점
 

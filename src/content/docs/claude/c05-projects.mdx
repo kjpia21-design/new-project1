@@ -13,7 +13,7 @@ prerequisites:
   - "A claude.ai account (the free plan works; free allows up to 5 Projects)"
   - "One or two reference materials to put in the Project (documents, text, code)"
   - "(To share) A Team or Enterprise plan"
-lastVerified: 2026-12-07
+lastVerified: 2026-12-14
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
@@ -43,7 +43,7 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 - Documents, text, and code you add to **knowledge** are used as background in every conversation in that Project. **Instructions** apply rules like tone and role to every conversation.
 - Context that isn't in the knowledge base isn't shared between conversations. The point is that you no longer have to paste the same material every time.
 - On Team/Enterprise you can share Projects, with two permissions: Can view (view and chat) and Can edit (edit instructions and knowledge, manage members).
-- Each Project has its own memory space, so it doesn't mix with other Projects or regular chats.
+- Each Project has its own memory space. It doesn't mix with other Projects, but inside a Project Claude also uses your memory from chats outside Projects; to keep a Project fully separate, turn off "Use account memory" on the Project page (as of 2026-12-14).
 </Summary>
 
 ## What you'll be able to do
@@ -62,7 +62,7 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 | **Project instructions** | Rules such as tone and role. They apply to every conversation in the Project. |
 | **RAG mode** | Turns on in paid plans (Pro/Max/Ultra/Team/Enterprise) when knowledge nears the context limit. It expands capacity up to 10x. |
 | **Can view / Can edit** | Sharing permissions. View lets people look and chat only; edit also lets them edit instructions and knowledge and manage members. |
-| **Project memory** | A memory space and Project summary that each Project has separately. It's kept apart from other Projects and regular chats. |
+| **Project memory** | A memory space and Project summary that each Project has separately. It's kept apart from other Projects. Inside a Project, Claude also uses your memory from chats outside Projects unless you turn off "Use account memory" on the Project page (as of 2026-12-14). |
 
 ### Knowledge vs. instructions: what goes where?
 
@@ -156,11 +156,12 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 | | Existing Projects | New "Projects" beta |
 | --- | --- | --- |
 | Structure | Knowledge + instructions + multiple conversations | The Project is a single conversation. Claude splits the work into parallel cloud threads |
-| Availability | Available now | Staged rollout starting with Claude Code (select Pro/Max/Ultra users, as of 2026-11-02), with a waitlist. Public beta on Team and Enterprise since 2026-11-30: an Owner turns on **Project coordinator** in **Organization settings > Projects**. Eligible Team organizations get it on by default from 2026-12-17 unless an Owner keeps it off before then (official help, checked 2026-12-07); Enterprise stays off until turned on (as of 2026-12-01) |
+| Availability | Available now | Beta rolling out in stages on Pro/Max/Ultra in chat, Cowork, and Claude Code, with a waitlist. Existing Projects of some Pro/Max/Ultra users are being moved to the new version; nothing is lost, and if you used a Project in the last 30 days you get an email first (as of 2026-12-14). Public beta on Team and Enterprise since 2026-11-30: an Owner turns on **Project coordinator** in **Organization settings > Projects**. Eligible Team organizations get it on by default from 2026-12-17 unless an Owner keeps it off before then (official help, checked 2026-12-07); Enterprise stays off until turned on (as of 2026-12-01) |
+| Sharing | Team/Enterprise | Can't be shared with other members |
 | Usage | Regular usage | Counted against your plan limit |
 | What you need | Nothing | Install the Claude GitHub App on each repository, and use the environment in the Project settings |
 
-Existing chat and Cowork Projects stay as they are. On Team/Enterprise, upgrading a classic Project is optional and done one Project at a time; the original is archived and can be restored. To create a classic Project, turn off "Project coordinator" in the New project dialog. See [Turn on the new version of projects](https://support.claude.com/en/articles/18672918).
+On Team/Enterprise, existing Projects stay on the classic version unless their creator upgrades them. On Team/Enterprise, upgrading a classic Project is optional and done one Project at a time; the original is archived and can be restored. To create a classic Project, turn off "Project coordinator" in the New project dialog. See [Turn on the new version of projects](https://support.claude.com/en/articles/18672918).
 
 ## Common sticking points
 
@@ -171,7 +172,7 @@ Existing chat and Cowork Projects stay as they are. On Team/Enterprise, upgradin
 
 ### The Project says it doesn't know what we discussed in another conversation
 
-- **Cause**: Context that isn't in the knowledge base isn't shared between conversations. Project memory is also kept apart from other Projects and regular chats.
+- **Cause**: Context that isn't in the knowledge base isn't shared between conversations. Project memory is also kept apart from other Projects.
 - **Fix**: Put anything you keep needing directly into knowledge or instructions.
 
 ### I don't see the Share menu

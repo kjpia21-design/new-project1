@@ -10,7 +10,7 @@ duration: "30분"
 prerequisites:
   - "Claude, Gemini, ChatGPT 중 하나 이상의 계정"
   - "캘린더 반영은 Google 계정과 Google Calendar가 있으면 따라 하기 쉬워요 (없어도 1~3단계, 5~6단계는 가능해요)"
-lastVerified: 2026-12-07
+lastVerified: 2026-12-14
 status: published
 sources:
   - title: "Gemini Apps Privacy Hub (History setting)"
@@ -31,6 +31,8 @@ sources:
     url: "https://learn.chatgpt.com/docs/personalize.md"
   - title: "ChatGPT 문서: Plugins"
     url: "https://learn.chatgpt.com/docs/plugins.md"
+  - title: "Claude 지원센터: Claude Duet 시작하기 (Get started with Claude Duet)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 ---
 
 import { Steps, Aside } from '@astrojs/starlight/components';
@@ -44,7 +46,8 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 - AI 비서의 핵심은 **내 상황(고정 일정, 하루에 쓸 수 있는 시간, 피하고 싶은 것)을 한 번 알려 주는 것**이에요. 그러면 계획이 훨씬 내 현실에 맞아요.
 - 채팅만으로도 충분히 쓸 수 있어요. **캘린더 연결은 선택**이에요. 연결하면 일정 확인과 추가를 대화로 할 수 있어요(2026-10-15 기준 공식 도움말 확인).
 - Gemini는 캘린더에 일정을 **만들고 찾고 수정**할 수 있지만, Google Calendar가 아닌 캘린더 앱에서는 **위치·설명 같은 일부 세부 정보를 고치지 못한다**고 도움말에 적혀 있어요(2026-11-16 기준).
-- Claude의 Gmail·Google Calendar·Drive 커넥터는 모든 사용자에게 열려 있다고 안내돼요. Claude가 대신 하는 작업은 기본적으로 매번 내 승인을 받아요.
+- Claude의 Gmail·Google Calendar·Drive 커넥터는 모든 사용자에게 열려 있다고 안내돼요. Claude가 대신 하는 작업은 자동 모드(Auto mode)가 아니면 기본적으로 매번 내 승인을 받아요.
+- 내가 묻기 전에 먼저 챙겨 주는 비서를 원하면 **Claude Duet**이 있어요. Pro, Max, Ultra, Team 플랜에서 쓰는 별도 앱이고, 한국도 지원 국가 목록에 있어요. 아침 요약을 보내고 몇 시간마다 연결한 앱을 살펴보며, 메일 보내기나 결제 같은 중요한 행동 전에는 묻도록 설계돼 있어요(2026-12-14 기준). [C34. Claude Duet](/ko/claude/c34-claude-duet/)을 보세요.
 - 여행 일정의 영업시간·요금·예약 가능 여부는 AI가 틀릴 수 있어요. **공식 사이트에서 직접 확인**하세요.
 - 연결한 앱의 내용은 AI가 읽어요. 주민등록번호·여권번호·카드번호는 대화에 넣지 마세요.
 </Summary>
@@ -146,7 +149,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 
    | 서비스 | 확인한 내용 (2026-10-15 기준) |
    | --- | --- |
-   | **Claude** | Gmail, Google Calendar, Google Drive 커넥터가 모든 사용자에게 제공된다고 안내돼요. 캘린더에서 일정 보기, 만들기·수정·삭제, 공통 가능 시간 찾기, 반복 일정 설정이 가능하다고 해요. Claude가 대신 하는 작업은 기본적으로 내 승인을 받는다고 안내돼요. 연결 방법은 [커넥터 편](/ko/claude/c07-connectors/)에 있어요. |
+   | **Claude** | Gmail, Google Calendar, Google Drive 커넥터가 모든 사용자에게 제공된다고 안내돼요. 캘린더에서 일정 보기, 만들기·수정·삭제, 공통 가능 시간 찾기, 반복 일정 설정이 가능하다고 해요. Claude가 대신 하는 작업은 자동 모드가 아니면 기본적으로 내 승인을 받는다고 안내돼요. 연결 방법은 [커넥터 편](/ko/claude/c07-connectors/)에 있어요. |
    | **Gemini** | Google Calendar 등에서 일정을 만들고 찾고 수정해 달라고 요청할 수 있어요. 기록(History, 예전 이름 Keep Activity)을 켜고 Google Workspace를 연결해야 해요. 프롬프트에 `@Google Calendar`를 넣어 캘린더를 지정할 수 있어요. Google Calendar가 아닌 캘린더 앱에서는 위치·설명 같은 일부 세부 정보를 수정하지 못해요(2026-11-16 기준). |
    | **ChatGPT** | 웹과 데스크톱의 플러그인(Plugins) 탭에서 플러그인을 설치해 쓸 수 있다고 안내돼요. 공식 문서의 예시는 Gmail과 Google Drive 플러그인이에요. Google Calendar는 **확인하지 못했어요.** |
 
@@ -200,6 +203,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
    - **Gemini**: 일일·주간·월간 반복 작업을 예약할 수 있다고 안내돼요. 도움말의 예시에 "캘린더, 할 일 목록, 이메일의 일일 요약"이 있어요. 개인 Google 계정이나 해당 Google Workspace 버전을 쓰는 업무·학교 계정에서 쓸 수 있지만, 개인 계정에는 아직 점진적으로 제공되고 있어서(2026-12-07 기준) **아직 쓸 수 없는 계정도 있어요.** 기록(History) 설정이 켜져 있어야 하고(이 도움말은 이제 기록(History) 대신 이 이름을 써요), 활성 예약은 최대 10개예요. 결과는 미리 준비돼서 빠르게 바뀌는 정보는 받을 때 최신이 아닐 수 있다고 해요. 관리는 gemini.google.com 사이드바의 Scheduled(예약)를 눌러서 해요(2026-11-16 기준).
    - **ChatGPT**: 반복 작업을 예약하고 **Scheduled**에서 상태와 실행 기록을 본다고 안내돼요. 요금제 조건은 위에서 밝혔듯 확인하지 못했어요. 공식 문서는 예약하기 전에 일반 채팅에서 프롬프트를 시험하고, 처음 몇 번의 실행 결과를 검토하라고 권해요.
    - **Claude**: 반복 실행은 [반복 업무 자동 실행하기](/ko/claude/c18-automate-recurring/)와 [Gmail·캘린더 아침 브리핑](/ko/automation/17-morning-briefing/)에서 다뤄요.
+   - **Claude Duet**: 별도 앱으로, 매일 아침 하루 요약과 우선순위를 담은 **아침 요약**을 보내고 몇 시간마다 연결한 앱을 살펴봐요. 지원 국가에서 결제한 Pro, Max, Ultra, Team 플랜에 포함돼요(한국은 목록에 있고, EEA·영국·스위스에서 결제한 플랜은 아직 지원하지 않아요). 아침 요약 같은 백그라운드 작업은 주간 사용 한도에 포함되고, 내가 만든 루틴은 알아서 실행되기 때문에 항상 먼저 묻지는 않아요(2026-12-14 기준). 설정은 [C34. Claude Duet](/ko/claude/c34-claude-duet/)에, 아침 요약·루틴 예시는 [C39. Duet 실전 활용법](/ko/claude/c39-duet-playbook/)에 있어요.
 
    <PromptBox label="아침 브리핑 요청 (Gemini 예약 작업 예)">
    매일 아침 [7시 30분]까지 오늘의 브리핑을 준비해줘. 오늘 내 캘린더 일정, 마감이 가까운 할 일 3개, 챙겨야 할 준비물을 5줄 이내로 정리해줘. 정확하지 않은 정보는 "확인 필요"라고 표시해줘.
@@ -212,7 +216,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
    비서를 쓰다 보면 AI가 내 정보를 많이 알게 돼요. 한 번씩 점검하세요.
 
    - **연결 해제**: Gemini는 연결된 앱 설정에서 언제든 연결하거나 해제할 수 있다고 안내해요(웹: 사이드바 > 맞춤설정(Customize) > 커넥터(Connectors)에서 앱의 더보기 > 연결 해제, 모바일: 메뉴 > 맞춤설정 > 커넥터. 메뉴 이름은 기기와 계정에 따라 달라요). Claude는 [커넥터 편](/ko/claude/c07-connectors/)에서 해제 방법을 다뤘어요.
-   - **메모리**: Claude는 Free, Pro, Max, Ultra에서 메모리가 기본으로 켜져 있고, 설정(Settings) > Your Claude의 "Generate memory from chats"에서 끌 수 있어요(예전 화면은 설정 > 메모리(Memory), 2026-11-09 기준). 기록을 남기고 싶지 않은 대화는 새 채팅 오른쪽 위의 유령 아이콘으로 시크릿 채팅을 쓸 수 있고, 무료 플랜을 포함한 모든 사용자가 쓸 수 있다고 안내돼요. 자세한 내용은 [메모리와 개인 설정](/ko/claude/c09-memory-settings/)에 있어요.
+   - **메모리**: Claude는 Free, Pro, Max, Ultra에서 메모리가 기본으로 켜져 있고, 설정(Settings) > Your Claude의 "Generate memory from chats"에서 끌 수 있어요(예전 화면은 설정 > 메모리(Memory), 2026-11-09 기준). 기록을 남기고 싶지 않은 대화는 새 채팅 오른쪽 위의 유령 아이콘으로 시크릿 채팅을 쓸 수 있고, 무료 플랜을 포함한 모든 사용자가 쓸 수 있다고 안내돼요. Claude Duet도 같은 메모리를 쓰고 거기에 내용을 더해요. 자세한 내용은 [메모리와 개인 설정](/ko/claude/c09-memory-settings/)에 있어요.
    - **ChatGPT**: 설정(Settings)에서 개인화 기능과 메모리를 켜고 끌 수 있다고 공식 문서가 안내해요.
    - 서비스별 학습·기록 설정은 [5편: 개인정보·안전](/ko/basics/05-privacy-safety/)에서 다뤘어요.
 
@@ -278,6 +282,8 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 - [실무 프롬프트 작성법](/ko/chat/01-prompt-basics/) — 비서 설정을 더 잘 쓰는 법
 - [커넥터로 Gmail·캘린더·Drive·Notion 연결하기](/ko/claude/c07-connectors/) — Claude에서 캘린더 연결
 - [Gmail·캘린더를 AI와 연결해 아침 브리핑 받기](/ko/automation/17-morning-briefing/) — 반복 브리핑 심화
+- [C34. Claude Duet](/ko/claude/c34-claude-duet/) — 앱을 살펴보고 아침 요약을 보내는 개인 에이전트
+- [C39. Duet 실전 활용법](/ko/claude/c39-duet-playbook/) — 아침 요약·후속 조치·루틴 예시
 - [개인정보·회사 정보 안전하게 지키며 쓰기](/ko/basics/05-privacy-safety/) — 넣으면 안 되는 정보
 - [사무직을 위한 가이드](/ko/roles/office/) — 업무 일정에 AI를 쓸 때
 - [1인 사업자·소상공인을 위한 AI 활용 가이드](/ko/roles/solo-business/) — 혼자 일하는 분의 일정 관리
