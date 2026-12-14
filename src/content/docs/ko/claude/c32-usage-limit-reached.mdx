@@ -1,6 +1,6 @@
 ---
 title: "Claude 사용량 한도에 걸렸을 때"
-description: "Claude가 한도에 도달했다고 알려 줄 때 따라 할 안내예요. 세션·주간·길이 한도를 구분하고 리셋 시점을 확인한 뒤 기다리기, 사용량 크레딧, 플랜 변경, 덜 쓰기 중에서 고르는 방법을 2026-11-23 공식 도움말 기준으로 정리했어요"
+description: "Claude가 한도에 도달했다고 알려 줄 때 따라 할 안내예요. 세션·주간·길이 한도를 구분하고 리셋 시점을 확인한 뒤 기다리기, 사용량 크레딧, 플랜 변경, 덜 쓰기 중에서 고르는 방법을 2026-12-14 공식 도움말 기준으로 정리했어요"
 seoTitle: "Claude 사용량 한도 초과 시 해결법"
 seoDescription: "Claude 사용량 한도에 걸렸나요? 세션·주간·길이 한도를 구분하고 리셋 시점을 확인한 뒤 기다리기, 사용량 크레딧, 플랜 변경, 덜 쓰는 습관 중에서 고르세요."
 sidebar:
@@ -11,7 +11,7 @@ tools: ["Claude", "Claude Code"]
 duration: "10분"
 prerequisites: ["Claude 계정 (무료든 유료든 괜찮아요)"]
 requires: ["claude/c02-plans-limits"]
-lastVerified: 2026-11-23
+lastVerified: 2026-12-14
 sources:
   - title: "How do usage and length limits work? (Claude Help Center)"
     url: "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"
@@ -23,6 +23,10 @@ sources:
     url: "https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans"
   - title: "Models, usage, and limits in Claude Code (Claude Help Center)"
     url: "https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code"
+  - title: "Plans & pricing (claude.com)"
+    url: "https://claude.com/pricing"
+  - title: "Get started with Claude Duet (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 status: published
 ---
 
@@ -38,7 +42,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - 덜 쓰려면 **새 주제는 새 대화로 시작**하고, 필요 없는 도구·커넥터를 끄고, 노력(effort) 수준을 낮추고, 가벼운 모델을 고르고, 프로젝트 파일을 정리하세요(2026-11-23 기준 공식 도움말).
 </Summary>
 
-작업 중에 "한도에 도달했어요"라는 안내가 뜨면 당황스럽지만, 오류인 경우는 드물어요. 이 글은 짧은 문제 해결 순서예요. 플랜 전체 비교는 [C2. 플랜과 사용량 한도](/ko/claude/c02-plans-limits/), 무료 서비스 활용은 [무료로 AI 최대한 활용하기](/ko/basics/16-free-ai-tips/)를 보세요. 출처에 적은 공식 도움말을 2026-11-23에 읽었고, 페이지가 말하지 않는 부분은 그렇다고 밝혀요.
+작업 중에 "한도에 도달했어요"라는 안내가 뜨면 당황스럽지만, 오류인 경우는 드물어요. 이 글은 짧은 문제 해결 순서예요. 플랜 전체 비교는 [C2. 플랜과 사용량 한도](/ko/claude/c02-plans-limits/), 무료 서비스 활용은 [무료로 AI 최대한 활용하기](/ko/basics/16-free-ai-tips/)를 보세요. 출처에 적은 공식 도움말을 2026-11-23에 읽고 2026-12-14에 다시 확인했으며, 페이지가 말하지 않는 부분은 그렇다고 밝혀요.
 
 ## 이 글을 마치면 할 수 있는 것
 
@@ -58,7 +62,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 | **사용량 크레딧** | 포함된 한도를 다 쓴 뒤 표준 API 요금으로 쓴 만큼 결제하는 방식이에요. 일부 화면에서는 "extra usage"라고도 해요. |
 
 <Aside type="note" title="한도는 하나로 공유돼요">
-도움말은 claude.ai, Claude Code, Claude Desktop 등 모든 Claude 화면에서의 사용이 같은 사용량 한도에 합산된다고 해요. 그래서 긴 Claude Code 작업 때문에 채팅에서 한도가 찼다고 나올 수 있어요.
+도움말은 claude.ai, Claude Code, Claude Desktop 등 모든 Claude 화면에서의 사용이 같은 사용량 한도에 합산된다고 해요. 그래서 긴 Claude Code 작업 때문에 채팅에서 한도가 찼다고 나올 수 있어요. 가격 페이지는 **Claude Duet**도 같은 한도를 함께 쓴다고 적고 있고(2026-12-14 기준), Duet 도움말은 아침 요약 같은 백그라운드 확인도 한도에 포함되고 큰 작업일수록 더 많이 쓴다고 해요. Duet을 쓴다면 예상보다 빨리 한도가 찼을 때 Duet도 확인하세요([C34](/ko/claude/c34-claude-duet/)).
 </Aside>
 
 ## 단계별 따라 하기
@@ -96,6 +100,8 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
    사용량 크레딧을 켜기 전에 공식 페이지를 읽어 보세요. 사용량 크레딧은 (예외를 빼고) **환불되지 않고**, 유효한 유료 플랜이 있어야 쓸 수 있다고 해요. 2026년 12월 7일 이후 구매분은 보통 구매 후 12개월 뒤 만료되고, 그 전에 산 크레딧은 만료되지 않는다고 적혀 있어요. 만료 규정은 나라마다 다를 수 있어요. 또 한도 임박 알림이 잠시 남아 있다가 "Now using credits"로 바뀌는데, 그건 중단된 것이 아니라고 해요.
 
+   **Duet 연구 프리뷰 때 받은 한도 초기화(limit resets)**: Claude Duet 연구 프리뷰 기간에 계정에 한도 초기화가 추가됐다면, 웹이나 Claude Desktop의 Settings > Usage에서 쓸 수 있어요. 한 번 쓰면 5시간 세션 한도와 주간 한도가 모두 다시 채워지고, 쓰지 않은 것은 2026-12-15에 만료돼요(Duet 도움말 기준, 2026-12-14 확인).
+
 4. **다음에는 덜 쓰기**
 
    공식 페이지가 꼽는 습관이에요. 모든 플랜에 해당해요.
@@ -115,7 +121,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 </Steps>
 
 <Aside type="caution" title="한도는 바뀔 수 있어요">
-도움말은 Anthropic이 수용 능력을 관리하려고 재량으로 사용량 한도를 조정할 수 있고, 끊김 없는 서비스를 보장하지 않는다고 해요. 오늘의 수치와 동작은 2026-11-23 시점의 스냅숏으로 보고, 내게 적용되는 내용은 Settings > Usage에서 확인하세요.
+도움말은 Anthropic이 수용 능력을 관리하려고 재량으로 사용량 한도를 조정할 수 있고, 끊김 없는 서비스를 보장하지 않는다고 해요. 오늘의 수치와 동작은 2026-12-14 시점의 스냅숏으로 보고, 내게 적용되는 내용은 Settings > Usage에서 확인하세요.
 </Aside>
 
 ## 확인하지 못한 것

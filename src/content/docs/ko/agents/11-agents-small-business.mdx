@@ -5,13 +5,13 @@ sidebar:
   label: "11. 소상공인 업무에 에이전트 쓰기"
 level: practical
 category: agents
-tools: ["Claude Cowork", "ChatGPT dots", "Gemini"]
+tools: ["Claude Cowork", "Claude Duet", "ChatGPT dots", "Gemini"]
 duration: "25분"
 prerequisites:
   - "AI 채팅 도구를 한 번이라도 써 본 적이 있기"
   - "에이전트 안전 점검표(5편)와 지시서 템플릿(10편)을 읽어 두면 좋아요"
 requires: ["agents/05-agent-safety", "agents/10-briefing-agents"]
-lastVerified: 2026-11-16
+lastVerified: 2026-12-14
 sources:
   - title: "Get started with Claude Cowork"
     url: "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork"
@@ -23,6 +23,8 @@ sources:
     url: "https://learn.chatgpt.com/docs/dots/controls"
   - title: "Manage your tasks & workflows in Gemini Apps"
     url: "https://support.google.com/gemini/answer/16596215"
+  - title: "Get started with Claude Duet (Claude 고객센터)"
+    url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 status: published
 ---
 
@@ -64,6 +66,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 | ChatGPT dot 문서 | 필요한 결과와 쓸 출처를 설명하라고 해요. 어떤 결과를 알려 줄지, 어떤 결정에 내 입력이 필요한지 말해 주라고 해요. 반복 작업은 저장된 일정이 필요하고, 무엇을 확인·갱신할지, 언제(시간대와 종료일 포함), 어떤 변경에 알림을 줄지, 결과를 어디로 보낼지 정해요. 실행이 끝났다는 사실만으로 원하는 결과가 이뤄졌다는 보장은 아니므로 출력과 오류를 검토하라고 해요. |
 | ChatGPT dot 문서(제어) | 계정에 영향을 주거나 정보를 공유할 수 있는 행동은 자동 검토를 거쳐요. 답장 초안을 쓰게 하는 것이 보낼 권한을 주는 것은 아니에요. 선택 사항인 사용자 지정 규칙에 "Ask before taking action"(고객에게 메시지 보내기가 예로 나와요)과 "Hand off to you"가 있어요. 작업을 멈춰도 이미 한 행동은 되돌려지지 않고, 일시 정지는 앞으로의 예약 실행을 취소하지 않아요. |
 | Gemini 작업 도움말 | 개인 Google 계정, 만 18세 이상, 기록(History) 켜짐이 필요하고, EEA·나이지리아·스위스·영국을 뺀 Gemini 앱 지원 지역에서 Google AI 구독 없이 쓸 수 있어요(2026-12-07 기준). 로그인 정보·결제 정보·민감한 정보를 작업 스레드에 직접 입력하지 말라고 해요. 민감한 작업의 예약은 피하라고 하고, 오프라인일 때 예약이 실행되면 의도치 않은 행동을 멈추지 못할 수 있다고 해요. PDF·DOCX·XLSX·PPTX 같은 파일을 만들 수 있어요. |
+| Claude Duet 고객센터 | Duet은 내가 연결한 앱으로 일해요. 예시로 Gmail, Google Calendar, Google Drive, Slack과 함께 QuickBooks, HubSpot, Docusign, Calendly를 들어요. 예시 요청 하나는 Stripe에서 미결제 청구서를 찾아 내가 승인할 독촉 메일 초안을 쓰는 거예요. 중요한 행동 전에 묻도록 설계됐지만, 내가 예약한 루틴은 매번 묻지 않을 수 있어요. Pro·Max·Ultra·Team에 포함되고, Team은 소유자가 끄지 않으면 2026-12-17에 기본으로 켜져요(2026-12-14 기준). |
 
 <Aside type="note" title="공식 안내와 이 사이트의 권장을 구분해요">
 위 표는 페이지가 말하는 내용이에요. 업무를 나누는 방식, 예시 작업, "초안 먼저" 습관은 **이 사이트의 권장**이에요. 세 페이지 모두 소상공인 활용 사례를 따로 다루지 않았고, 각 제품의 플랜·지역·한국어 지원이 여러분 상황에 맞는지는 확인하지 못했어요. 결제하기 전에 최신 플랜·제공 지역 페이지를 확인하세요.
@@ -120,6 +123,10 @@ Cowork 안전 가이드가 권하듯 전용 폴더를 만들고 작업에 필요
 
 초안은 직접 읽고 사실을 채운 뒤 내 계정에서 보내요. OpenAI 제어 페이지는 초안을 쓰는 것이 보낼 권한을 주지 않는다고 하고, Claude 안전 가이드는 메시지 전송에 수동 승인을 권해요.
 
+<Aside type="tip" title="Claude Duet을 쓴다면">
+[Claude Duet](/ko/claude/c34-claude-duet/)은 몇 시간마다 연결한 앱을 스스로 확인해서, 하루 종일 메일함을 볼 수 없는 가게 주인에게 잘 맞아요. 위와 같은 구분을 그대로 지키세요. 모으기와 초안(미결제 청구서, 예약 요청, 재주문 목록)은 맡기고, 보내기는 "Allow once"로 하나씩 직접 승인하세요. 고객에게 묻지 않고 메시지를 보내게 하는 상시 규칙은 만들지 마세요. 결제 기능은 미국 전용이고, 백그라운드 작업은 요금제 주간 한도에 포함돼요. 활용 예시는 [C39](/ko/claude/c39-duet-playbook/)에 있어요.
+</Aside>
+
 ### 6. 견적과 재고: 계산은 에이전트, 확인은 내가
 
 견적이나 재고 목록은 가격표와 수량의 복사본을 주고 계산 과정을 보여 달라고 해요. 합계·세금·할인은 직접 확인해요. 가격, 세금 처리, 조건은 내 사업의 결정이에요([1인·소상공인 가이드](/ko/roles/solo-business/) 참고).
@@ -156,7 +163,7 @@ Cowork 안전 가이드가 권하듯 전용 폴더를 만들고 작업에 필요
 
 ### 사용량이 금방 떨어져요
 
-- **원인**: 여러 단계 작업은 짧은 질문보다 사용량을 더 써요(Claude 페이지).
+- **원인**: 여러 단계 작업은 짧은 질문보다 사용량을 더 써요(Claude 페이지). Claude Duet의 아침 요약과 확인도 주간 한도에 포함돼요.
 - **해결**: 관련 작업을 한 작업으로 묶어요. [9편](/ko/agents/09-agent-usage-limits/)을 참고하세요.
 
 ### 에이전트가 파일에 접근하지 못하거나 결과가 엉뚱한 곳에 있어요
@@ -170,7 +177,7 @@ Cowork 안전 가이드가 권하듯 전용 폴더를 만들고 작업에 필요
 - **내 이름으로 나가는 것은 내 책임이에요.** Claude 안전 가이드가 메시지·구매·예약 작업에 대해 분명히 말해요.
 - **작은 표본으로 먼저** 해 봐요. 15건 대신 3건처럼요.
 - **에이전트가 절대 하면 안 되는 일의 짧은 목록**을 만들어 모든 작업에 붙여 넣어요.
-- **최신 플랜과 지역을 확인하세요.** Gemini 작업은 계정과 지역에 제한이 있고, dot의 플랜·지역 제공 여부는 이번에 확인하지 못했어요. 이 글은 2026-11-06 기준이고 메뉴 이름은 화면과 다를 수 있어요.
+- **최신 플랜과 지역을 확인하세요.** Gemini 작업은 계정과 지역에 제한이 있고, dot의 플랜·지역 제공 여부는 이번에 확인하지 못했어요. 이 글은 2026-11-06 기준이고(2026-12-14에 다시 확인) 메뉴 이름은 화면과 다를 수 있어요.
 - **법률·세무·회계 조언이 아니에요.** 그런 문제는 전문가에게 확인하세요.
 
 ## 다음에 읽을 글
@@ -181,3 +188,4 @@ Cowork 안전 가이드가 권하듯 전용 폴더를 만들고 작업에 필요
 - [9편: 에이전트 비용과 사용 한도](/ko/agents/09-agent-usage-limits/): 에이전트가 더 쓰는 이유
 - [10편: AI 에이전트에게 일 잘 맡기는 지시서 쓰기](/ko/agents/10-briefing-agents/): 다섯 부분 지시서
 - [C19. Cowork 시작하기](/ko/claude/c19-cowork/): Claude의 데스크톱 에이전트
+- [C34. Claude Duet](/ko/claude/c34-claude-duet/): 내 앱을 살펴보고 승인받을 초안을 만드는 에이전트
