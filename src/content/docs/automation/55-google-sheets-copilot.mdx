@@ -1,0 +1,238 @@
+---
+title: "Connecting Google Sheets to Copilot"
+description: "Which Copilot can reach a Google Sheets file and how: the Google Drive connector in the Microsoft Copilot app, Microsoft 365 Copilot connectors your admin turns on, why Copilot in Excel and GitHub Copilot do not open Google Sheets directly, and step-by-step workarounds with an Excel or CSV download"
+seoTitle: "How to Connect Google Sheets to Copilot: Drive and Excel"
+seoDescription: "Connect Google Sheets to Microsoft Copilot with the Google Drive connector, ask your admin about Microsoft 365 Copilot connectors, or download to Excel."
+sidebar:
+  label: "25. Google Sheets and Copilot"
+level: beginner
+category: automation
+tools: ["Microsoft Copilot", "Microsoft 365 Copilot", "Google Sheets", "Excel"]
+duration: "20 min"
+prerequisites:
+  - "A Google account with the spreadsheet in Google Drive"
+  - "A Microsoft account signed in to Copilot (personal), or a work account with Microsoft 365 Copilot"
+  - "A practice spreadsheet with made-up data (no real customer or payroll information)"
+lastVerified: 2026-12-14
+sources:
+  - title: "Connect Microsoft Copilot to other services with connectors (Microsoft Support)"
+    url: "https://support.microsoft.com/en-us/microsoft-copilot/connecting-microsoft-copilot-to-other-services"
+  - title: "Copilot on Windows: Connectors, and Document Creation begin rolling out to Windows Insiders (Windows Insider Blog)"
+    url: "https://blogs.windows.com/windows-insider/2025/10/09/copilot-on-windows-connectors-and-document-creation/"
+  - title: "Google Drive connector overview (Microsoft Learn)"
+    url: "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/google-drive-overview"
+  - title: "Deploy the Google Drive connector (Microsoft Learn)"
+    url: "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/google-drive-deployment"
+  - title: "Microsoft-built connectors gallery (Microsoft Learn)"
+    url: "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/connectors-gallery-microsoft"
+  - title: "Federated connectors overview (Microsoft Learn)"
+    url: "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/federated-connectors-overview"
+  - title: "File formats supported by Microsoft Copilot (Microsoft Support)"
+    url: "https://support.microsoft.com/en-us/microsoft-365-copilot/file-formats-supported-by-microsoft-365-copilot"
+  - title: "Frequently asked questions about Copilot in Excel (Microsoft Support)"
+    url: "https://support.microsoft.com/en-us/excel/copilot/frequently-asked-questions-about-copilot-in-excel"
+  - title: "Use both Excel & Sheets: Best practices (Google Docs Editors Help)"
+    url: "https://support.google.com/docs/answer/9331167?hl=en"
+  - title: "Analyze data: Functions in Sheets and Excel (Google Docs Editors Help)"
+    url: "https://support.google.com/docs/answer/9330962?hl=en"
+  - title: "Create, view, or download a file (Google Docs Editors Help)"
+    url: "https://support.google.com/docs/answer/49114?hl=en"
+  - title: "About GitHub Copilot (GitHub Docs)"
+    url: "https://docs.github.com/en/copilot/get-started/about-github-copilot"
+  - title: "Creating and editing Office files in the GitHub Copilot app (GitHub Docs)"
+    url: "https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-office-files"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../components/Summary.astro';
+import Checklist from '../../../components/Checklist.astro';
+import PromptBox from '../../../components/PromptBox.astro';
+
+<Summary>
+- "Copilot" is several products. **Which one you use decides whether Google Sheets can be connected at all.**
+- **Microsoft Copilot (personal: Copilot.com, the mobile app, the Windows app)** has a **Google Drive connector**. You connect your Google account under **Profile → Connectors**, and Copilot can then find files in your Drive.
+- **Microsoft 365 Copilot (work or school)** reaches Google Drive only through connectors that **your Microsoft 365 admin** sets up. Microsoft's gallery also lists a **Google Sheets MCP** connector. You cannot turn these on yourself.
+- **Copilot in Excel** works on Excel workbooks, and **GitHub Copilot** is a coding assistant. Microsoft and GitHub do not describe a direct Google Sheets connection for either.
+- When there is no connection, the reliable route is **download the sheet as Excel (.xlsx) or CSV → upload it to Copilot, or open it in Excel and use Copilot there**. Facts are as of 2026-12-14.
+</Summary>
+
+## What you will be able to do
+
+- Tell which Copilot you have and whether it can reach Google Sheets.
+- Connect Google Drive to the personal Microsoft Copilot app and ask it to find a spreadsheet.
+- Know what to ask your IT admin if you use Microsoft 365 Copilot at work.
+- Move a Google Sheets file into Copilot with a download when no connector is available.
+
+## Key concepts
+
+| Term | Meaning |
+| --- | --- |
+| **Microsoft Copilot** | Microsoft's assistant for personal Microsoft accounts, at Copilot.com, in the Copilot mobile app and in the Copilot app on Windows. |
+| **Microsoft 365 Copilot** | The work or school version, licensed and managed by your organization's Microsoft 365 admin. |
+| **Copilot in Excel** | Copilot inside the Excel app. It works on Excel workbooks. See [Adding AI to Excel and Google Sheets: Copilot, Gemini, and Claude](/automation/23-spreadsheet-ai/). |
+| **GitHub Copilot** | GitHub's AI assistant for writing, understanding and shipping software. |
+| **Connector** | A link that lets Copilot read data from another service (such as Google Drive) with your permission. |
+| **Federated connector** | A Microsoft 365 Copilot connector that fetches data in real time through Model Context Protocol (MCP) instead of copying it into Microsoft 365. Admins manage it. |
+
+## Which Copilot connects to Google Sheets?
+
+| Copilot | Google Sheets connection (official docs) | Who turns it on |
+| --- | --- | --- |
+| Microsoft Copilot (Copilot.com, mobile app) | Google Drive connector: find files, emails, contacts and calendar events from your Google account | You, under Profile → Connectors |
+| Copilot app on Windows | Google Drive connector, announced for Windows Insiders in October 2025 (Settings → Connectors) | You |
+| Microsoft 365 Copilot (work or school) | Google Drive connector (indexes Drive files) and a Google Sheets MCP federated connector listed in Microsoft's gallery | Your Microsoft 365 admin (the Google Drive connector also needs a Google Workspace admin) |
+| Copilot in Excel | No Google Sheets connection described. Works on Excel workbooks | — |
+| GitHub Copilot | No Google Sheets connection found in GitHub Docs. The GitHub Copilot app's Office canvases open files in OneDrive or SharePoint only | — |
+
+<Aside type="note" title="Notes (as of 2026-12-14)">
+- Microsoft's connector article applies to **personal Microsoft accounts** (Microsoft 365 Personal, Family, Premium, Pro) and says connectors are available on **Copilot.com and Copilot Mobile (iOS and Android)**, and that you must sign in.
+- The article's example prompts are about **finding** files ("Find my budget spreadsheet"). It does not say whether Copilot can read every cell of a native Google Sheets file. Check the answer against the sheet.
+- The Microsoft 365 Google Drive connector page lists the file formats whose text is indexed (XLSX, XLS, ODS and others). Google Sheets' own format is not named in that list, and the page says only metadata is indexed for other file types. We could not confirm how native Google Sheets files are handled.
+- Microsoft's gallery lists **Google Sheets MCP** ("Read and maintain spreadsheet-based data") as a Microsoft-published federated connector. We found no separate setup page for it.
+- The Windows app information comes from a Windows Insider blog post (October 9, 2025, app version 1.25095.161.0 and higher, gradual rollout). We did not check when it reached all Windows users.
+- Menu names may differ by app version and language.
+</Aside>
+
+<Aside type="caution" title="Company and personal data">
+Connecting a Google account lets Copilot search your Drive and, if you also connect them, your Gmail, Calendar and Contacts. Microsoft says Copilot does not store a separate copy of your data, but answers that include your data stay in your conversation history until you delete the conversation. Do not connect a work Google account to a personal Copilot unless your company allows it. See [Using AI at Work Responsibly](/basics/18-ai-at-work/).
+</Aside>
+
+## Step by step
+
+<Checklist items={[
+  'I know which Copilot I use (personal Copilot, Microsoft 365 Copilot at work, Copilot in Excel, or GitHub Copilot)',
+  'The spreadsheet is in my Google Drive and I can open it',
+  'I practice with made-up data first',
+  'If it is work data, my company allows it in this Copilot',
+]} />
+
+### A. Personal Microsoft Copilot: connect Google Drive
+
+<Steps>
+
+1. **Sign in to Copilot**
+
+   Open Copilot.com or the Copilot mobile app and sign in with your Microsoft account. Connectors need you to be signed in.
+
+2. **Open Connectors**
+
+   Select your **Profile** and then **Connectors**. You see the list of supported connectors and their status.
+
+3. **Connect Google Drive**
+
+   Select **Connect** next to Google Drive, then **Continue to …** to go to Google. Choose your Google account and allow the access Copilot asks for. You return to Copilot with the connector turned on.
+
+   In the Copilot app on Windows, the blog post describes the same switch under **Settings → Connectors**.
+
+4. **Turn the connector on for the chat**
+
+   On Copilot.com, select the **+** icon and **Use connectors**, then switch on Google Drive. In the mobile app, use **Profile → Connectors**. You can also just mention the service in your prompt, and Copilot asks for permission to use it.
+
+5. **Ask Copilot to find the sheet**
+
+   <PromptBox>
+   Find my spreadsheet named "Practice budget 2026" in Google Drive. Tell me when it was last changed and give me the link.
+   </PromptBox>
+
+   Then ask your question about it. Compare every number in the answer with the sheet itself. If Copilot only finds the file but cannot answer from its contents, use route C.
+
+</Steps>
+
+### B. Microsoft 365 Copilot at work: ask your admin
+
+<Steps>
+
+1. **Check what is already connected**
+
+   In Microsoft 365 Copilot Chat, open the **...** menu → **Settings** → **Sources**. If Google Sheets MCP or another Google source appears, select **Connect** and sign in with your own account. Copilot can only see data you already have permission to see.
+
+2. **If nothing is there, ask IT**
+
+   Microsoft's documentation says the Google Drive connector is deployed by a Microsoft 365 admin, after a Google Workspace admin sets up a service account. Federated connectors are also turned on by admins, and you need a Microsoft 365 Copilot license to see them. Send a short request:
+
+   <PromptBox>
+   Hello, our team keeps working data in Google Sheets and uses Microsoft 365 Copilot. Is the Google Drive connector or the Google Sheets MCP connector from the Microsoft 365 Copilot connectors gallery available or planned for us? If not, which way of using Google Sheets data with Copilot do you recommend?
+   </PromptBox>
+
+3. **Meanwhile, use route C** with data your company allows.
+
+</Steps>
+
+### C. No connector: download the sheet and bring it to Copilot
+
+<Steps>
+
+1. **Download a copy from Google Sheets**
+
+   Open the file in Google Sheets, then **File → Download**, and choose the Excel (.xlsx) or CSV format. Google's help says you can download a Sheets file in Excel, PDF, CSV, ODS and other formats. Remove columns with names, phone numbers or other private data before you share it.
+
+2. **Option 1: upload the file to Copilot Chat**
+
+   For Microsoft Copilot (work or school) with a Copilot license, Microsoft lists .xlsx, .xls, .xlsm, .csv and .tsv for data analysis. Attach the file in the chat and ask:
+
+   <PromptBox>
+   This file is a download of a Google Sheets spreadsheet. Summarize what each column contains, list totals by month, and point out empty cells or values that look wrong. Do not change any numbers. If you are unsure about a column, say so.
+   </PromptBox>
+
+   We could not open Microsoft's page on file upload for the free Copilot at copilot.microsoft.com (it redirected to the work and school page). If your app shows an attach button, try a small practice file first.
+
+3. **Option 2: open it in Excel and use Copilot in Excel**
+
+   For Copilot in Microsoft 365 Personal, Family, Premium and Pro, Microsoft says Copilot can analyze .xlsx, .xlsm and .xlsb workbooks stored in OneDrive. Upload the .xlsx to OneDrive, open it in Excel, and select Copilot. Copilot in Excel needs an eligible license (see the FAQ in the sources). How to use it is covered in [Adding AI to Excel and Google Sheets: Copilot, Gemini, and Claude](/automation/23-spreadsheet-ai/).
+
+4. **Bring results back to Google Sheets if you need to**
+
+   Google's help explains that you can import an Excel file into Sheets with **File → Import**, or open it from Drive and keep editing it in Sheets. Check formulas after any move between Excel and Sheets. Google says most Excel functions are the same in Sheets, but it lists functions unique to Sheets, such as QUERY, GOOGLEFINANCE and IMPORTRANGE.
+
+</Steps>
+
+### D. Stay in Google: use Gemini in Sheets instead
+
+If your goal is "AI help on a Google Sheets file" rather than "Copilot in particular", Gemini in Google Sheets works on the file directly. See [Using Google Workspace's AI Features (Gemini) at Work](/automation/19-google-workspace-gemini/) and [Adding AI to Excel and Google Sheets: Copilot, Gemini, and Claude](/automation/23-spreadsheet-ai/). To automate a sheet with scripts, see [Automate Google Sheets with Apps Script and AI](/automation/45-apps-script-ai/).
+
+## Summary at a glance
+
+| Your situation | What to do |
+| --- | --- |
+| Personal Copilot, file in your own Google Drive | Route A: connect Google Drive under Profile → Connectors |
+| Microsoft 365 Copilot at work | Route B: check Settings → Sources, otherwise ask IT |
+| You need Copilot to analyze the numbers | Route C: download .xlsx or .csv, upload or open in Excel |
+| You use GitHub Copilot | It is for code. Use route C with Microsoft Copilot, or Apps Script for sheet automation |
+| You mostly work in Google Sheets | Route D: Gemini in Sheets |
+
+## Common sticking points
+
+### Copilot finds the file but cannot answer about its contents
+
+- **Cause**: Microsoft's article describes finding files. It does not promise full reading of Google Sheets content.
+- **Fix**: Download the sheet as .xlsx or .csv and use route C.
+
+### I do not see Connectors
+
+- **Cause**: You are not signed in, your app version does not have it yet, or you use a work account. Microsoft's connector article applies to personal Microsoft accounts.
+- **Fix**: Sign in on Copilot.com and look again. With a work account, use route B.
+
+### Copilot in Excel has no Copilot button
+
+- **Cause**: Copilot in Excel needs a qualifying subscription or license, and Microsoft lists app version, network and privacy settings as requirements.
+- **Fix**: Check your license in your Microsoft 365 account settings, and see the Copilot in Excel FAQ in the sources.
+
+### Formulas changed after download
+
+- **Cause**: Some functions exist only in Google Sheets (Google's list includes QUERY, GOOGLEFINANCE and IMPORTRANGE).
+- **Fix**: Ask Copilot about the values, not the formulas, or rebuild the formula in Excel. Keep the original in Google Sheets.
+
+## Practical tips
+
+- **Practice with fake data.** Make a small copy with made-up numbers before using real files.
+- **Name files clearly.** A connector search by name works better with names like "Sales 2026 Q4" than "Untitled spreadsheet".
+- **Use connectors only when needed.** You can switch each connector on or off for a conversation (Copilot.com: **+** → **Use connectors**).
+- **Automate repeat transfers in the Microsoft world.** For flows across Microsoft 365, see [Automate Microsoft 365 Work with Power Automate](/automation/44-power-automate-copilot/).
+
+## What to read next
+
+- [Adding AI to Excel and Google Sheets: Copilot, Gemini, and Claude](/automation/23-spreadsheet-ai/) — Copilot in Excel and Gemini in Sheets in detail
+- [Working in Word, PowerPoint, and Outlook with Microsoft 365 Copilot](/automation/24-m365-copilot/) — the rest of Microsoft 365 Copilot
+- [Using Google Workspace's AI Features (Gemini) at Work](/automation/19-google-workspace-gemini/) — AI inside Google Sheets
+- [Automate Microsoft 365 Work with Power Automate](/automation/44-power-automate-copilot/) — automated flows in Microsoft 365

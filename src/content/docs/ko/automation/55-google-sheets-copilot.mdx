@@ -1,0 +1,238 @@
+---
+title: "구글 시트(Google Sheets)를 Copilot에 연결하기"
+description: "어떤 Copilot이 구글 시트 파일에 닿을 수 있고 어떻게 연결하는지 정리했어요. Microsoft Copilot 앱의 Google Drive 커넥터, 관리자가 켜는 Microsoft 365 Copilot 커넥터, Excel의 Copilot과 GitHub Copilot이 구글 시트를 직접 열지 못하는 이유, Excel·CSV로 내려받아 쓰는 대안 단계까지"
+seoTitle: "Google Sheets를 Copilot에 연결하는 방법: 구글 시트·코파일럿"
+seoDescription: "구글 시트를 Microsoft Copilot에 연결하는 방법: Google Drive 커넥터 켜기, 회사 Microsoft 365 Copilot 커넥터 요청, Excel·CSV 내려받기 대안까지."
+sidebar:
+  label: "25. 구글 시트와 Copilot 연결"
+level: beginner
+category: automation
+tools: ["Microsoft Copilot", "Microsoft 365 Copilot", "Google Sheets", "Excel"]
+duration: "20분"
+prerequisites:
+  - "스프레드시트가 Google Drive에 있는 Google 계정"
+  - "Copilot에 로그인한 Microsoft 계정(개인용) 또는 Microsoft 365 Copilot이 있는 회사 계정"
+  - "가상 데이터로 만든 연습용 스프레드시트 (실제 고객·급여 정보는 쓰지 마세요)"
+lastVerified: 2026-12-14
+sources:
+  - title: "Connect Microsoft Copilot to other services with connectors (Microsoft Support)"
+    url: "https://support.microsoft.com/en-us/microsoft-copilot/connecting-microsoft-copilot-to-other-services"
+  - title: "Copilot on Windows: Connectors, and Document Creation begin rolling out to Windows Insiders (Windows Insider Blog)"
+    url: "https://blogs.windows.com/windows-insider/2025/10/09/copilot-on-windows-connectors-and-document-creation/"
+  - title: "Google Drive connector overview (Microsoft Learn)"
+    url: "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/google-drive-overview"
+  - title: "Deploy the Google Drive connector (Microsoft Learn)"
+    url: "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/google-drive-deployment"
+  - title: "Microsoft-built connectors gallery (Microsoft Learn)"
+    url: "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/connectors-gallery-microsoft"
+  - title: "Federated connectors overview (Microsoft Learn)"
+    url: "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/federated-connectors-overview"
+  - title: "File formats supported by Microsoft Copilot (Microsoft Support)"
+    url: "https://support.microsoft.com/en-us/microsoft-365-copilot/file-formats-supported-by-microsoft-365-copilot"
+  - title: "Frequently asked questions about Copilot in Excel (Microsoft Support)"
+    url: "https://support.microsoft.com/en-us/excel/copilot/frequently-asked-questions-about-copilot-in-excel"
+  - title: "Use both Excel & Sheets: Best practices (Google Docs Editors Help)"
+    url: "https://support.google.com/docs/answer/9331167?hl=en"
+  - title: "Analyze data: Functions in Sheets and Excel (Google Docs Editors Help)"
+    url: "https://support.google.com/docs/answer/9330962?hl=en"
+  - title: "Create, view, or download a file (Google Docs Editors Help)"
+    url: "https://support.google.com/docs/answer/49114?hl=en"
+  - title: "About GitHub Copilot (GitHub Docs)"
+    url: "https://docs.github.com/en/copilot/get-started/about-github-copilot"
+  - title: "Creating and editing Office files in the GitHub Copilot app (GitHub Docs)"
+    url: "https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-office-files"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../../components/Summary.astro';
+import Checklist from '../../../../components/Checklist.astro';
+import PromptBox from '../../../../components/PromptBox.astro';
+
+<Summary>
+- "Copilot"이라는 이름의 제품은 여러 개예요. **어떤 Copilot을 쓰느냐에 따라 구글 시트를 연결할 수 있는지가 달라져요.**
+- <strong>Microsoft Copilot(개인용: Copilot.com, 모바일 앱, Windows 앱)</strong>에는 **Google Drive 커넥터**가 있어요. **Profile → Connectors**에서 Google 계정을 연결하면 Copilot이 내 Drive의 파일을 찾아 줘요.
+- <strong>Microsoft 365 Copilot(회사·학교용)</strong>은 **Microsoft 365 관리자**가 설정한 커넥터로만 Google Drive에 닿아요. Microsoft 커넥터 목록에는 **Google Sheets MCP** 커넥터도 있어요. 사용자가 직접 켤 수는 없어요.
+- **Excel의 Copilot**은 Excel 통합 문서를 다루고, **GitHub Copilot**은 코딩 도우미예요. 두 제품 모두 구글 시트와 바로 연결된다는 공식 설명은 없어요.
+- 연결이 안 될 때 확실한 방법은 **시트를 Excel(.xlsx)이나 CSV로 내려받기 → Copilot에 올리거나 Excel에서 열어 Copilot 쓰기**예요. 내용은 2026-12-14 기준이에요.
+</Summary>
+
+## 이 튜토리얼로 할 수 있게 되는 것
+
+- 내가 쓰는 Copilot이 어떤 것이고 구글 시트에 닿을 수 있는지 구분할 수 있어요.
+- 개인용 Microsoft Copilot 앱에 Google Drive를 연결하고 스프레드시트를 찾아 달라고 할 수 있어요.
+- 회사에서 Microsoft 365 Copilot을 쓴다면 IT 관리자에게 무엇을 물어야 하는지 알 수 있어요.
+- 커넥터가 없을 때 구글 시트 파일을 내려받아 Copilot으로 가져갈 수 있어요.
+
+## 먼저 알아둘 개념
+
+| 용어 | 뜻 |
+| --- | --- |
+| **Microsoft Copilot** | 개인 Microsoft 계정용 Microsoft AI 도우미. Copilot.com, Copilot 모바일 앱, Windows의 Copilot 앱에서 써요. |
+| **Microsoft 365 Copilot** | 회사·학교용 Copilot. 조직의 Microsoft 365 관리자가 라이선스를 주고 관리해요. |
+| **Excel의 Copilot** | Excel 앱 안의 Copilot. Excel 통합 문서를 다뤄요. [엑셀·구글 시트에 AI 붙이기: Copilot·Gemini·Claude](/ko/automation/23-spreadsheet-ai/)를 보세요. |
+| **GitHub Copilot** | 소프트웨어를 쓰고, 이해하고, 내보내는 일을 돕는 GitHub의 AI 도우미. |
+| **커넥터** | 내 허락을 받아 Copilot이 다른 서비스(예: Google Drive)의 데이터를 읽게 해 주는 연결. |
+| **페더레이션 커넥터(federated connector)** | 데이터를 Microsoft 365로 복사하지 않고 MCP(Model Context Protocol)로 그때그때 가져오는 Microsoft 365 Copilot 커넥터. 관리자가 관리해요. |
+
+## 어떤 Copilot이 구글 시트와 연결되나요?
+
+| Copilot | 구글 시트 연결 (공식 문서 기준) | 켜는 사람 |
+| --- | --- | --- |
+| Microsoft Copilot (Copilot.com, 모바일 앱) | Google Drive 커넥터: Google 계정의 파일, 메일, 연락처, 일정을 찾아 줘요 | 나 (Profile → Connectors) |
+| Windows의 Copilot 앱 | Google Drive 커넥터. 2025년 10월 Windows 참가자(Insider)에게 먼저 공개한다고 발표했어요 (Settings → Connectors) | 나 |
+| Microsoft 365 Copilot (회사·학교) | Google Drive 커넥터(Drive 파일 색인)와, Microsoft 목록에 있는 Google Sheets MCP 페더레이션 커넥터 | Microsoft 365 관리자 (Google Drive 커넥터는 Google Workspace 관리자 작업도 필요) |
+| Excel의 Copilot | 구글 시트 연결에 대한 설명 없음. Excel 통합 문서를 다룸 | — |
+| GitHub Copilot | GitHub Docs에서 구글 시트 연결을 찾지 못했어요. GitHub Copilot 앱의 Office 캔버스는 OneDrive·SharePoint 파일만 열어요 | — |
+
+<Aside type="note" title="참고할 점 (2026-12-14 기준)">
+- Microsoft의 커넥터 안내는 **개인 Microsoft 계정**(Microsoft 365 Personal, Family, Premium, Pro)에 해당하고, 커넥터는 <strong>Copilot.com과 Copilot 모바일 앱(iOS·Android)</strong>에서 쓸 수 있으며 로그인이 필요하다고 해요.
+- 안내의 예시 프롬프트는 파일을 **찾는** 것("Find my budget spreadsheet")이에요. 구글 시트 파일의 모든 셀 내용을 읽을 수 있는지는 적혀 있지 않아요. 답을 시트와 꼭 대조하세요.
+- Microsoft 365용 Google Drive 커넥터 문서는 본문 텍스트를 색인하는 파일 형식(XLSX, XLS, ODS 등)을 나열해요. 구글 시트 고유 형식은 그 목록에 이름이 없고, 그 밖의 형식은 메타데이터만 색인한다고 해요. 구글 시트 파일이 어떻게 처리되는지는 확인하지 못했어요.
+- Microsoft 커넥터 목록에는 **Google Sheets MCP**("Read and maintain spreadsheet-based data")가 Microsoft가 만든 페더레이션 커넥터로 올라 있어요. 따로 된 설정 안내 페이지는 찾지 못했어요.
+- Windows 앱 정보는 Windows Insider 블로그 글(2025년 10월 9일, 앱 버전 1.25095.161.0 이상, 순차 배포)에서 왔어요. 모든 Windows 사용자에게 언제 열렸는지는 확인하지 않았어요.
+- 메뉴 이름은 앱 버전과 언어에 따라 다를 수 있어요. 이 글은 영어 메뉴 이름을 적었어요.
+</Aside>
+
+<Aside type="caution" title="회사·개인 정보">
+Google 계정을 연결하면 Copilot이 내 Drive를, 함께 연결했다면 Gmail·캘린더·연락처도 찾아볼 수 있어요. Microsoft는 Copilot이 데이터 사본을 따로 저장하지 않는다고 하지만, 내 데이터가 담긴 답은 대화를 지우기 전까지 대화 기록에 남아요. 회사가 허용하지 않았다면 회사 Google 계정을 개인용 Copilot에 연결하지 마세요. [회사에서 AI 책임 있게 쓰기](/ko/basics/18-ai-at-work/)를 보세요.
+</Aside>
+
+## 따라 하기
+
+<Checklist items={[
+  '내가 쓰는 Copilot이 무엇인지 알아요 (개인용 Copilot, 회사 Microsoft 365 Copilot, Excel의 Copilot, GitHub Copilot)',
+  '스프레드시트가 내 Google Drive에 있고 열 수 있어요',
+  '먼저 가상 데이터로 연습해요',
+  '업무 데이터라면 회사가 이 Copilot에 써도 된다고 허용했어요',
+]} />
+
+### A. 개인용 Microsoft Copilot: Google Drive 연결하기
+
+<Steps>
+
+1. **Copilot에 로그인하기**
+
+   Copilot.com이나 Copilot 모바일 앱을 열고 Microsoft 계정으로 로그인하세요. 커넥터는 로그인해야 쓸 수 있어요.
+
+2. **Connectors 열기**
+
+   **Profile**을 누르고 **Connectors**를 고르세요. 지원하는 커넥터 목록과 연결 상태가 보여요.
+
+3. **Google Drive 연결하기**
+
+   Google Drive 옆의 **Connect**를 누르고, <strong>Continue to …</strong>를 눌러 Google로 넘어가요. Google 계정을 고르고 Copilot이 요청하는 접근을 허용하세요. 끝나면 Copilot으로 돌아오고 커넥터가 켜져 있어요.
+
+   Windows의 Copilot 앱은 블로그 글에 따르면 **Settings → Connectors**에서 같은 스위치를 켜요.
+
+4. **대화에서 커넥터 켜기**
+
+   Copilot.com에서는 **+** 아이콘 → **Use connectors**를 누르고 Google Drive를 켜세요. 모바일 앱에서는 **Profile → Connectors**에서 켜요. 프롬프트에 서비스 이름을 적으면 Copilot이 그 서비스를 써도 되는지 물어보기도 해요.
+
+5. **시트를 찾아 달라고 하기**
+
+   <PromptBox>
+   Google Drive에서 "연습용 예산 2026"이라는 스프레드시트를 찾아 줘. 마지막으로 수정된 날짜와 링크도 알려 줘.
+   </PromptBox>
+
+   그다음 그 파일에 대해 질문하세요. 답에 나온 숫자는 모두 시트와 대조하세요. 파일은 찾았는데 내용으로 답하지 못하면 C 방법을 쓰세요.
+
+</Steps>
+
+### B. 회사의 Microsoft 365 Copilot: 관리자에게 요청하기
+
+<Steps>
+
+1. **이미 연결된 것이 있는지 보기**
+
+   Microsoft 365 Copilot Chat에서 **...** 메뉴 → **Settings** → **Sources**를 여세요. Google Sheets MCP 같은 Google 데이터 원본이 보이면 **Connect**를 누르고 내 계정으로 로그인하세요. Copilot은 내가 원래 볼 권한이 있는 데이터만 봐요.
+
+2. **없으면 IT에 물어보기**
+
+   Microsoft 문서에 따르면 Google Drive 커넥터는 Google Workspace 관리자가 서비스 계정을 준비한 뒤 Microsoft 365 관리자가 배포해요. 페더레이션 커넥터도 관리자가 켜고, 사용자에게 보이려면 Microsoft 365 Copilot 라이선스가 있어야 해요. 짧게 요청해 보세요.
+
+   <PromptBox>
+   안녕하세요. 저희 팀은 업무 데이터를 구글 시트에 두고 Microsoft 365 Copilot을 쓰고 있어요. Microsoft 365 Copilot 커넥터 목록의 Google Drive 커넥터나 Google Sheets MCP 커넥터를 쓸 수 있거나 도입할 계획이 있나요? 없다면 구글 시트 데이터를 Copilot과 함께 쓰는 방법으로 무엇을 권하시나요?
+   </PromptBox>
+
+3. **그동안은 C 방법을 쓰세요.** 회사가 허용한 데이터로만 하세요.
+
+</Steps>
+
+### C. 커넥터가 없을 때: 시트를 내려받아 Copilot으로 가져가기
+
+<Steps>
+
+1. **구글 시트에서 사본 내려받기**
+
+   구글 시트에서 파일을 열고 <strong>파일(File) → 다운로드(Download)</strong>를 눌러 Excel(.xlsx)이나 CSV 형식을 고르세요. Google 도움말은 시트 파일을 Excel, PDF, CSV, ODS 등의 형식으로 내려받을 수 있다고 해요. 공유하기 전에 이름, 전화번호 같은 개인정보 열은 지우세요.
+
+2. **방법 1: Copilot Chat에 파일 올리기**
+
+   Copilot 라이선스가 있는 Microsoft Copilot(회사·학교)에서는 데이터 분석용으로 .xlsx, .xls, .xlsm, .csv, .tsv를 지원한다고 Microsoft가 밝혀요. 대화창에 파일을 첨부하고 물어보세요.
+
+   <PromptBox>
+   이 파일은 구글 시트에서 내려받은 스프레드시트야. 각 열에 무엇이 들어 있는지 요약하고, 월별 합계를 정리하고, 빈 칸이나 이상해 보이는 값을 짚어 줘. 숫자는 바꾸지 마. 어떤 열인지 확실하지 않으면 그렇다고 말해 줘.
+   </PromptBox>
+
+   무료 Copilot(copilot.microsoft.com)의 파일 올리기 안내 페이지는 열어 보지 못했어요(회사·학교용 페이지로 넘어갔어요). 앱에 첨부 버튼이 보이면 작은 연습 파일로 먼저 해 보세요.
+
+3. **방법 2: Excel에서 열고 Excel의 Copilot 쓰기**
+
+   Microsoft 365 Personal, Family, Premium, Pro의 Copilot은 OneDrive에 저장된 .xlsx, .xlsm, .xlsb 통합 문서를 분석할 수 있다고 Microsoft가 밝혀요. .xlsx 파일을 OneDrive에 올리고 Excel에서 연 다음 Copilot을 누르세요. Excel의 Copilot은 자격이 되는 라이선스가 필요해요(출처의 FAQ 참고). 쓰는 법은 [엑셀·구글 시트에 AI 붙이기: Copilot·Gemini·Claude](/ko/automation/23-spreadsheet-ai/)에 있어요.
+
+4. **필요하면 결과를 구글 시트로 다시 가져오기**
+
+   Google 도움말에 따르면 시트에서 <strong>파일 → 가져오기(Import)</strong>로 Excel 파일을 가져오거나, Drive에서 Excel 파일을 열어 시트에서 계속 편집할 수 있어요. Excel과 시트를 오간 뒤에는 수식을 확인하세요. Google은 대부분의 Excel 함수가 시트에서도 같다고 하면서도, QUERY, GOOGLEFINANCE, IMPORTRANGE처럼 시트에만 있는 함수를 따로 소개해요.
+
+</Steps>
+
+### D. Google 안에서 해결하기: 시트의 Gemini 쓰기
+
+목표가 "꼭 Copilot"이 아니라 "구글 시트 파일에 AI 도움 받기"라면, 구글 시트의 Gemini가 파일을 바로 다뤄요. [Google Workspace의 AI 기능(Gemini) 실무 활용](/ko/automation/19-google-workspace-gemini/)과 [엑셀·구글 시트에 AI 붙이기: Copilot·Gemini·Claude](/ko/automation/23-spreadsheet-ai/)를 보세요. 스크립트로 시트를 자동화하려면 [Apps Script와 AI로 구글 시트 자동화](/ko/automation/45-apps-script-ai/)를 보세요.
+
+## 한눈에 보는 요약
+
+| 내 상황 | 할 일 |
+| --- | --- |
+| 개인용 Copilot, 파일은 내 Google Drive에 있음 | A: Profile → Connectors에서 Google Drive 연결 |
+| 회사의 Microsoft 365 Copilot | B: Settings → Sources 확인, 없으면 IT에 요청 |
+| Copilot이 숫자를 분석해 줘야 함 | C: .xlsx나 .csv로 내려받아 올리거나 Excel에서 열기 |
+| GitHub Copilot을 씀 | 코드용 도구예요. Microsoft Copilot으로 C를 하거나, 시트 자동화는 Apps Script |
+| 주로 구글 시트에서 일함 | D: 시트의 Gemini |
+
+## 자주 막히는 부분
+
+### Copilot이 파일은 찾는데 내용은 답하지 못해요
+
+- **원인**: Microsoft 안내는 파일 찾기를 설명할 뿐, 구글 시트 내용을 모두 읽는다고 약속하지 않아요.
+- **해결**: 시트를 .xlsx나 .csv로 내려받아 C 방법을 쓰세요.
+
+### Connectors 메뉴가 안 보여요
+
+- **원인**: 로그인하지 않았거나, 앱 버전에 아직 없거나, 회사 계정을 쓰고 있을 수 있어요. Microsoft의 커넥터 안내는 개인 Microsoft 계정에 해당해요.
+- **해결**: Copilot.com에 로그인해서 다시 보세요. 회사 계정이라면 B 방법을 쓰세요.
+
+### Excel에 Copilot 버튼이 없어요
+
+- **원인**: Excel의 Copilot은 자격이 되는 구독이나 라이선스가 필요하고, Microsoft는 앱 버전, 네트워크, 개인정보 설정도 조건으로 들어요.
+- **해결**: Microsoft 365 계정 설정에서 라이선스를 확인하고, 출처의 Excel Copilot FAQ를 보세요.
+
+### 내려받은 뒤 수식이 바뀌었어요
+
+- **원인**: 구글 시트에만 있는 함수가 있어요(Google 목록에 QUERY, GOOGLEFINANCE, IMPORTRANGE 등).
+- **해결**: 수식 대신 값에 대해 Copilot에 묻거나, Excel에서 수식을 다시 만드세요. 원본은 구글 시트에 그대로 두세요.
+
+## 실전 팁
+
+- **가짜 데이터로 연습하세요.** 실제 파일 전에 가상 숫자로 작은 사본을 만들어 보세요.
+- **파일 이름을 분명하게.** 커넥터로 이름을 검색할 때 "제목 없는 스프레드시트"보다 "2026 4분기 매출" 같은 이름이 잘 찾아져요.
+- **커넥터는 필요할 때만.** 대화마다 커넥터를 켜고 끌 수 있어요(Copilot.com: **+** → **Use connectors**).
+- **Microsoft 쪽에서 반복 작업을 자동화하려면** [Power Automate로 Microsoft 365 업무 자동화](/ko/automation/44-power-automate-copilot/)를 보세요.
+
+## 다음에 읽을 글
+
+- [엑셀·구글 시트에 AI 붙이기: Copilot·Gemini·Claude](/ko/automation/23-spreadsheet-ai/) — Excel의 Copilot과 시트의 Gemini 자세히
+- [Microsoft 365 Copilot으로 Word·PowerPoint·Outlook 업무하기](/ko/automation/24-m365-copilot/) — Microsoft 365 Copilot의 다른 기능
+- [Google Workspace의 AI 기능(Gemini) 실무 활용](/ko/automation/19-google-workspace-gemini/) — 구글 시트 안의 AI
+- [Power Automate로 Microsoft 365 업무 자동화](/ko/automation/44-power-automate-copilot/) — Microsoft 365 자동화 흐름
