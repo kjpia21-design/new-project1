@@ -1,0 +1,251 @@
+---
+title: "Make and Edit Images with Nano Banana 3 in Gemini"
+description: "How to use Nano Banana 3, the image model Google added to the Gemini app on December 8, 2026: where to find it, plan limits, creating and editing step by step, custom styles, prompts that work, what changed from Nano Banana 2 and Pro, SynthID and Content Credentials, and copyright and likeness checks"
+seoTitle: "Nano Banana 3 in Gemini: How to Create and Edit Images"
+seoDescription: "Use Nano Banana 3 in the Gemini app: plan limits, creating and editing images step by step, custom styles, prompt tips, SynthID and copyright checks."
+sidebar:
+  label: "22. Nano Banana 3"
+level: beginner
+category: media
+tools: ["Gemini 앱"]
+duration: "30 min"
+prerequisites:
+  - "A personal Google Account for someone aged 18 or older (Nano Banana 3 requires 18+)"
+  - "The Gemini app (iOS 1.2026.4770304 or later, Android 17.80 or later) or a browser on gemini.google.com"
+lastVerified: 2026-12-14
+sources:
+  - title: "Introducing Nano Banana 3 and a fresh new image experience in Gemini (Google blog, 2026-12-08)"
+    url: "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"
+  - title: "Nano Banana 3 model announcement (Google blog, last updated 2026-12-09)"
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+  - title: "Generate & edit images with Gemini Apps (Gemini Apps Help)"
+    url: "https://support.google.com/gemini/answer/14286560?hl=en"
+  - title: "Create & manage styles with Gemini Apps (Gemini Apps Help)"
+    url: "https://support.google.com/gemini/answer/19038835?hl=en"
+  - title: "Gemini Apps limits & feature availability (Gemini Apps Help)"
+    url: "https://support.google.com/gemini/answer/16275805?hl=en"
+  - title: "Verify AI-generated images, videos, and audio (Gemini Apps Help)"
+    url: "https://support.google.com/gemini/answer/16722517?hl=en"
+  - title: "Create and use an avatar in Gemini Apps (Gemini Apps Help)"
+    url: "https://support.google.com/gemini/answer/16984474?hl=en"
+  - title: "Gemini mobile app availability (Gemini Apps Help)"
+    url: "https://support.google.com/gemini/answer/14579026?hl=en"
+  - title: "Nano Banana 3 image generation overview and FAQ (Gemini)"
+    url: "https://gemini.google/overview/image-generation/"
+  - title: "Introducing Nano Banana Pro (Google blog, 2025-11-20)"
+    url: "https://blog.google/innovation-and-ai/products/nano-banana-pro/"
+  - title: "Generative AI Prohibited Use Policy (Google)"
+    url: "https://policies.google.com/terms/generative-ai/use-policy"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../components/Summary.astro';
+import Checklist from '../../../components/Checklist.astro';
+import PromptBox from '../../../components/PromptBox.astro';
+import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.astro';
+
+<Summary>
+- **Nano Banana 3 is Gemini's newest image model.** Google announced it on December 8, 2026, together with a redesigned image experience: a gallery of templates, custom styles and a new editor.
+- **Anyone 18 or older can use it, with or without a paid plan.** Google's limits page shows it for no plan, AI Plus, AI Pro and AI Ultra. Limits vary by plan, and Google does not publish a fixed number of images.
+- **Find it under Images in the sidebar.** On gemini.google.com, open the sidebar and click Images, then pick a template or type a prompt.
+- **Edit just one part.** The editor can Describe, Restyle, Select an object, Resize and Erase, and you can ask for transparent backgrounds.
+- **Every image is labeled for AI.** Google says Nano Banana 3 images carry an invisible SynthID watermark and C2PA Content Credentials. You still need to respect copyright and other people's likeness.
+</Summary>
+
+<Aside type="caution" title="Check what your own screen shows (as of 2026-12-14)">
+Google says the new image experience is "rolling out", and that availability and specific features vary by product. The Gemini app is offered in South Korea and in Korean, and Google's image generation FAQ says image generation works in all countries and languages where the Gemini app is available. However, the Korean version of the help page we read still described Nano Banana 2 in its steps, so the Korean translation may lag behind. If you don't see Nano Banana 3 yet, update the app and check again later.
+</Aside>
+
+## What you'll be able to do after this tutorial
+
+- Know where Nano Banana 3 appears and what your plan allows.
+- Create an image from a template or from your own prompt, and compare several versions at once.
+- Edit only the part you want with the new editor, and make a transparent-background sticker or icon.
+- Save a custom style and reuse it with an @mention.
+- Explain what changed from Nano Banana 2 and Nano Banana Pro.
+- Check SynthID and copyright and likeness issues before you share an image.
+
+For the basics of business images such as thumbnails, see [Business Image Generation: Make Thumbnails and Promo Images](/media/11-business-images/). For prompt structure and consistent characters in more depth, see [Advanced Image Generation: Get the Images You Want from Gemini and ChatGPT](/media/30-image-generation-advanced/).
+
+## Concepts to know first
+
+| Term | Meaning |
+| --- | --- |
+| **Nano Banana** | The family name of Google's image models in Gemini |
+| **Nano Banana 3** | The newest model, announced December 8, 2026. Google calls it "our best and most precise image model yet" |
+| **Template / gallery** | Ready-made starting points in the new image gallery, so you don't start from a blank prompt |
+| **Style** | A saved set of colors, fonts, logos, reference images and guidelines that you call with @ and a name |
+| **Transparent background** | An image with no background, downloaded as a transparent PNG. Good for stickers and icons |
+| **SynthID** | Google's invisible watermark that marks content made or edited by Google AI |
+| **C2PA Content Credentials** | A "digital passport" that records where content came from and how it was edited |
+
+### What the official pages say, and what we could not confirm (as of 2026-12-14)
+
+| Topic | Confirmed on the pages we read |
+| --- | --- |
+| Launch | Announced on Google's blog on December 8, 2026, together with a redesigned image experience "rolling out in Gemini today" |
+| Who can use it | "All Gemini users 18 and older", with limits that vary by subscription. Users under 18 can generate images with older Nano Banana models. Editing images also requires 18+ |
+| Plans | The limits page marks "Image generation with Nano Banana 3" as available without a plan and with AI Plus, AI Pro and AI Ultra |
+| Limits | Usage is compute-based, refreshes every 5 hours until you reach a weekly limit, and multimedia requests (including images) use a lot. No fixed image count is published |
+| Images per prompt | Up to 4 at once, or up to 10 with Google AI Pro or Ultra |
+| Download size | No plan: 1K preview, 1K download. AI Plus: 1K preview, 2K download. AI Pro or Ultra: 2K preview, 2K download. Transparent images download as PNG |
+| Editor | Describe, Restyle, Select (click and hold a spot to target an area), Resize (aspect ratio), Erase, plus Undo and Redo |
+| Styles | Store colors, logos, reference images, assets, guidelines and fonts. Requires 18+ and History turned on. You can share a style by link with a personal account |
+| Mobile app | iOS 1.2026.4770304 or later, Android 17.80 or later for the latest image features |
+| Watermark | An imperceptible SynthID watermark and C2PA Content Credentials on images made or edited in Gemini |
+| Other places | The model announcement also lists Google Search, Gemini Notebook, Google Flow, Google AI Studio and the Gemini API, and, for AI Pro and Ultra, the Google Pics app and Docs, Slides and Drive. It says availability and features vary by product |
+
+We did **not** confirm: the exact number of Nano Banana 3 images each plan allows per day or week, whether the "split into layers" and 4K or 8K upscaling features from the model announcement are available in the Gemini app (the announcement mentions SVG and layers for the API and Google Flow), whether the Korean-language Gemini screens already use the new names, whether a visible watermark is added (the Nano Banana 3 pages mention only SynthID and C2PA), and whether "Redo with Pro" still exists (the English help page no longer mentions it).
+
+## Step by step
+
+The example is "Minji", a made-up person, who runs a small flower shop and wants a set of social posts and a transparent logo sticker in one consistent look.
+
+<Checklist items={[
+  'I opened Images in Gemini and saw Nano Banana 3 or the new gallery',
+  'I made several versions from one prompt and picked the best',
+  'I edited one object without changing the rest of the image',
+  'I saved a style and used it with @ and the style name',
+  'I downloaded the image and checked the file size and background',
+  'I checked copyright, faces and logos before sharing',
+]} />
+
+<Steps>
+
+1. **Open Images in Gemini**
+
+   - **Computer**: go to gemini.google.com. At the top left, click Open Sidebar, then Images.
+   - **Android web**: on gemini.google.com, tap Menu at the top left, then Images.
+   - **Gemini mobile app**: update to the version listed above. Google's help gives the step-by-step menu path for the web, so in the app look for the same Images entry in the menu.
+
+   You must be signed in. Google says availability is also limited to the languages and countries the Gemini app supports.
+
+   <ScreenshotPlaceholder caption="Gemini on the web: Open Sidebar > Images, with the new template gallery" officialUrl="https://support.google.com/gemini/answer/14286560?hl=en" />
+
+2. **Start from a template or a prompt**
+
+   Pick a template or style from the gallery, or type your own prompt. Google's help suggests starting with words like "create" or "generate", naming a style (photorealistic, watercolor, cartoon illustration), and describing the subject, what it is doing and the setting. Google's FAQ gives a simple formula: create an image of + subject + action + scene, then add composition, style, quality and aspect ratio.
+
+   <PromptBox>
+   Create four different Instagram post ideas for a small neighborhood flower shop's spring sale. Photorealistic, soft morning light, a wooden table with tulips and ranunculus, plenty of empty space at the top for a headline, 4:5 aspect ratio.
+   </PromptBox>
+
+   You can ask for up to 4 images at once (up to 10 with Google AI Pro or Ultra) and compare layouts side by side. You can also upload images as references.
+
+3. **Edit only what you want to change**
+
+   Click an image to open the editor. Then use:
+
+   - **Describe**: type the change, such as "make the tulips yellow".
+   - **Restyle**: apply a different visual style to the whole image.
+   - **Select**: pick one object or person. Click and hold a spot to target an area.
+   - **Resize**: change the aspect ratio, for example from 4:5 to 9:16 for a story.
+   - **Erase**: brush over parts you want removed.
+
+   Use Undo and Redo freely. To edit an older image, open the sidebar, click Library, click the image, click Chat under it, type your request and click Submit. You can also upload a photo of your own and ask Gemini to edit it.
+
+   <PromptBox>
+   Keep everything else the same. Change only the price card on the left to read "Spring Sale 20% off" in a clean sans-serif font, dark green text.
+   </PromptBox>
+
+4. **Make a transparent-background sticker or icon**
+
+   Google says Nano Banana 3 can generate images on a transparent background, or extract an object onto one. Transparent images download as a transparent PNG.
+
+   <PromptBox>
+   Create a simple, flat logo sticker of a single pink tulip with the words "Minji Flowers" under it, on a transparent background.
+   </PromptBox>
+
+5. **Save a custom style so every image matches**
+
+   On gemini.google.com, open the sidebar, click Library, and under Styles click the empty box. Add a name, reference images, assets (logo, product photos), guidelines, colors and fonts. You can also click "Set up in chat" and build it by talking to Gemini, or give it your website URL. Then use the style by typing @ and its name:
+
+   <PromptBox>
+   Create a square post announcing our new weekend bouquet subscription using @Minji Flowers style.
+   </PromptBox>
+
+   Styles need 18+ and Gemini History turned on. If you share a style link, anyone with the link can use it, and stopping sharing later does not remove what they already made with it.
+
+6. **Download, share or export**
+
+   - **Computer**: hover over the image and click Download full size. Under the image, More > Export to Docs sends it to a Google Doc.
+   - **Mobile app**: touch and hold the image, then tap Save, or tap Share. Google says Share creates a public link to the image.
+
+   Remember the download size depends on your plan (1K without a plan, 2K with AI Plus, Pro or Ultra).
+
+7. **Check before you publish**
+
+   - **Copyright and privacy**: Google's help reminds you that you agreed to its Terms of Service and Prohibited Use Policy, and says not to violate others' copyright or privacy rights. Don't recreate another brand's logo or a famous character for your shop.
+   - **Faces**: don't put a real person's face in an image without their permission. Gemini also has an avatar feature that uses your own recorded face and voice (18+, personal account, English only for now). If you share your avatar and later remove access, images people already made stay with them.
+   - **AI labeling**: images carry SynthID and Content Credentials. Don't try to remove them, and say it is AI-made when it matters to your customers. See [Can You Use AI Output? Copyright and Ethics Basics](/basics/09-ai-copyright-ethics/).
+   - **Removed images**: Gemini may remove images when its systems detect a possible policy violation.
+
+</Steps>
+
+## What changed from Nano Banana 2 and Nano Banana Pro
+
+| | Earlier Nano Banana models | Nano Banana 3 (per Google's announcements) |
+| --- | --- | --- |
+| Model lineup | The Korean help page, not yet updated as of 2026-12-14, still describes making images with Nano Banana 2 or Nano Banana 2 Lite, and a "Redo with Pro" option for paid subscribers using Nano Banana Pro. Google's Nano Banana Pro post (2025-11-20) calls Pro "Gemini 3 Pro Image" | One new model named in the English help, overview and limits pages. Under-18 users keep the older models |
+| Editing | The Korean help describes partial edits by chatting with the image | Object-level Select, Restyle, Resize and Erase in a new editor. Google says it can isolate objects from a tap, doodle or prompt and keep the rest of the scene untouched |
+| Text and color | Nano Banana Pro was promoted for legible text in multiple languages | Recolor with an exact hex code, restyle text by naming a font, translate text inside an image |
+| Consistency | Nano Banana Pro: up to 14 input images and up to 5 people kept consistent | Better multi-turn and subject consistency, plus saved styles with reference images |
+| Backgrounds | We could not confirm which earlier models supported it | Transparent backgrounds built in |
+| Getting started | Prompt box | New gallery of templates and styles, including styles made with artists |
+
+We did not read a separate official announcement for Nano Banana 2, so this table describes Nano Banana 2 only from the Korean help page. If you are used to the older models, the main habit change is: edit by selecting the object instead of re-prompting the whole image.
+
+## Quick reference
+
+| Goal | Where |
+| --- | --- |
+| Create an image | Sidebar > Images > template or prompt |
+| Edit a past image | Sidebar > Library > image > Chat |
+| Edit one object | Click the image > Select (click and hold a spot) |
+| Change aspect ratio | Editor > Resize |
+| Save a style | Sidebar > Library > Styles > empty box |
+| Use a style | Type @ and the style name in your prompt |
+| Download | Hover > Download full size (mobile: touch and hold > Save) |
+| Check if an image is AI-made | Upload it to Gemini and ask "Was this image created or edited by Google AI?" |
+
+## Common sticking points
+
+### I don't see Nano Banana 3 or the new gallery
+
+- **Cause**: the experience is rolling out, your app may be older than iOS 1.2026.4770304 or Android 17.80, or your account is under 18 or a school account with different rules.
+- **Fix**: update the app, sign in with a personal account, and check again later. Do not use VPNs or region tricks.
+
+### I hit the limit
+
+- **Cause**: Gemini's limits are compute-based. Images use a lot, and long chats re-read history.
+- **Fix**: start a new chat for a new topic, ask for fewer images per prompt, or wait for the limit to refresh (every 5 hours, up to a weekly limit). Paid plans have higher limits.
+
+### My edit changed the whole picture
+
+- **Cause**: a whole-image prompt can redraw more than you wanted.
+- **Fix**: use Select on the one object, and write "keep everything else the same" in your request.
+
+### The text in the image is wrong
+
+- **Cause**: text rendering has improved but can still make mistakes.
+- **Fix**: put the exact words in quotation marks, name the font, and check spelling yourself before printing.
+
+### My style isn't applied
+
+- **Cause**: the style name after @ doesn't match, or History is off.
+- **Fix**: type @ and pick the style from the menu, or open the style in Library and click "Use style".
+
+## Practical tips
+
+- **Make 4, keep 1.** Compare versions first, then edit the best one instead of re-rolling.
+- **Build the style once.** Ten minutes on colors, fonts and a logo saves re-typing the look every time.
+- **Keep the originals.** Download the full-size file before you make big edits.
+- **Check SynthID yourself.** Upload a downloaded image to Gemini and ask whether it was made by Google AI, so you know what customers will see.
+
+## What to read next
+
+- [Advanced Image Generation: Get the Images You Want from Gemini and ChatGPT](/media/30-image-generation-advanced/) — prompt structure and consistent characters
+- [Business Image Generation: Make Thumbnails and Promo Images](/media/11-business-images/) — thumbnails and promo images for work
+- [Edit Your Photos with AI](/media/36-photo-editing/) — retouch your own photos
+- [Avoiding AI Scams and Deepfakes: From Voice-Clone Phishing to Fake Videos](/basics/10-ai-scams-deepfakes/) — why faces and likeness matter
