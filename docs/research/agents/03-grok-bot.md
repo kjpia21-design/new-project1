@@ -150,3 +150,11 @@
 - **루틴 한도**: docs.grok.com/grok-bot/routine-triggers (2026-12-01 갱신) 표에 Bot당 50개, 기록 20개, 최소 5분 확인(skills 페이지에서 이동). 승인 카드 30분 만료, Vault 카드 자동 입력, 컴퓨터 미국 실행, Anysphere ISO 27001/42001 범위 포함 동일.
 - 본문 "확인 못 한 것"에서 Pro+·Ultra 금액(이미 본문에 있음) 항목 삭제.
 - 미확인: Google Play 페이지 내용(동적 로딩), 앱 로그인 버튼 문구가 "Sign In with Cursor"에서 바뀌었는지(공식 문서에 화면 문구 없음).
+
+## 재점검 2026-12-14
+- grok.com/help/grok-bot/plans: Grok Build Pro·Pro+·Ultra·Teams 포함, SuperGrok·SuperGrok Plus·Heavy·X Premium+ 연결(영구, 합산 안 됨), SuperGrok Lite 제외. 이 페이지에는 The X Subscription 언급이 없음(FAQ에는 있음) — 본문 설명 유지.
+- docs.grok.com/grok-bot/faq: "Grok Bot is included on Premium, Super, and Ultra... Plus and Free don't include it", Grok Build·Grok 앱과 같은 주간 풀. 데스크톱·폰 앱 각각 38개 언어라고만 적음(목록 없음).
+- tag-on-x 제외 지역 동일(호주·영국·EU·아이슬란드·리히텐슈타인·노르웨이, 국가 미상 계정). overview: 지역 언급 없음.
+- 한국 App Store(curl): 19+, KO 외 36개 언어, Pro ₩44,000 / Pro+ ₩129,000 / Ultra ₩449,000, 크레딧 $5 ₩9,900 · $20 ₩44,000 · $50 ₩99,000 · $100 ₩229,000 — 동일.
+- grok.com/news: 12/2 "Grok Bot connectors for small businesses" 외 Grok Bot 관련 새 글 없음, 한국 언급 없음.
+- 변경 없음. lastVerified 2026-12-14. Google Play·Legacy plans·Security 페이지는 이번에 다시 읽지 않음.

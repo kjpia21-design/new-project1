@@ -131,3 +131,10 @@
 - 수정: Custom rules 경로가 Settings > Personalization > Custom rules(데스크톱/웹), Customize > Custom rules(iOS/Android)로 확인됨. 기존 "개인 설정 > 권한(Permissions) > Custom rules" 정정. 플러그인 권한은 Open Plugins.
 - pricing 페이지: Pro 월 $100/$200/$500, Plus $20, Go $8, Business 사용자당 $20(연 결제)/$25(월 결제). Dots 포함 플랜은 이 페이지에 없음. 한국 App Store: Pro 100 ₩159,000 / Pro 200 ₩299,000 / Pro 500 ₩790,000 동일, 앱 버전 1.2026.286.
 - 새로 확인: iOS 위젯·단축어는 ChatGPT iOS 1.2026.279부터 롤아웃(dot 접근 필요), SMS 미제공("곧"), dot이 먼저 거는 전화는 출시 후 예정 — 본문과 일치.
+
+## 재점검 2026-12-14
+- learn.chatgpt.com/docs/dots: Pro 100/200/500 18세 이상 지원 지역(EEA·영국·스위스 포함), Plus "Rolling out gradually to users aged 18 and older", Business Standard 개인 dot 1개, Business Premium 지원 지역, Enterprise·Edu·Healthcare 11-18부터 기본 켜짐 — 동일. 문자(texting)는 미국·캐나다·멕시코 Pro 베타 — 동일.
+- **변경: 모델.** 같은 페이지에 "We're expanding the family of frontier models that power dots to include GPT-6.1 Terra." → agents/04 양쪽 언어 반영(날짜·플랜 미기재). 
+- docs/dots/channels: @dotmail.com 주소 안내 있음(플랜·날짜는 이 페이지에 없음). Microsoft Teams 언급 없음(본문 표 유지, 출처는 이전 확인).
+- chatgpt.com/pricing: Dots Free No / Go No / Plus Yes / Pro Yes, "extended usage for a limited time" — 동일.
+- help.openai.com(지원 국가·릴리스 노트)은 자동 접근 거부로 재확인 못 함. lastVerified 2026-12-14.

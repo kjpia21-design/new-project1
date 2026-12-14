@@ -146,3 +146,10 @@
 
 ## 2026-10-26 재확인
 - 변경 없음. Newsroom 발표문(2026-09-08, 9/30 업데이트 표기): "rolling out in the US on iOS, Android, and muse.ai, coming soon to AI glasses", 한국·언어 언급 없음, 요금 언급 없음(대부분 무료, 헤비 사용은 구독). Small Business 글(9/29, 10/8 업데이트): "available in the US and Canada", 커넥터 Asana·Canva·Shopify·Stripe·QuickBooks. 도움말센터: Power $20 주당 5억 토큰 / Maximum $100 주당 30억 토큰, limited testing 동일. muse.ai와 ai.meta.com/muse는 로그인 리디렉션/본문 없음으로 읽지 못함.
+
+## 재점검 2026-12-14
+- **변경: 한국 출시.** Meta 한국 뉴스룸 "Meta의 개인 AI 에이전트 'Muse' 한국 출시"(2026-12-10, https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/): "Meta가 12월 10일(한국 시간)부터 개인 AI 에이전트 Muse(뮤즈)를 한국에서 선보입니다." iOS·Android 앱과 muse.ai. "기본적인 기능은 모두 무료로 제공하며, 보다 많이 활용하기 위한 유료 구독 플랜도 마련돼 있습니다." 국내 파트너 11번가·마이리얼트립·무신사/29CM·쏘카·요기요·지니뮤직·CJ온스타일·CJ올리브영·G마켓, 글로벌 Agoda·AliExpress·Spotify. 인스타그램 DM 대화는 "예정"(날짜 없음).
+- 같은 날 "Muse의 이용자 주도권 및 개인정보 보호 설계"(https://about.fb.com/ko/news/2026/12/muse-does-the-work-you-stay-in-control/): "한국의 만 18세 이상 이용자들이 이용할 수 있습니다." 비밀번호·결제 수단 정보 못 봄, 구매는 매번 승인.
+- 반영: agents/02(요약·전제·안내 상자·연표·연결 서비스·플랫폼·한국 섹션 재작성·점검표·빠른 참조·막히는 지점), agents/01(요약·한국 제공/한국어 행·VPN 상자·추천표·막히는 지점), agents/05(안내 상자) 양쪽 언어. 02 lastVerified 2026-12-14.
+- EU 글(2026-12-07) 재열람: 한국 언급 없음, 변경 없음.
+- 확인 못 함: 한국어 지원 범위(한국 글에 명시 없음), 원화 가격, 한국 결제 수단, 한국 AI 학습 설정 차이. Meta 도움말센터·muse.ai 본문은 이번에 다시 읽지 않음(요금 $20/$100은 2026-10-10 기준 유지). 언론(연합·코리아타임스 등)은 KTX 결제 실패 등 체험기를 보도했지만 공식이 아니라 쓰지 않음.
