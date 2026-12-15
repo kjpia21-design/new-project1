@@ -7,7 +7,7 @@ import NewsItem from '../../../components/NewsItem.astro';
 
 Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 모았어요. 모델 출시, 가격, Claude Code와 앱의 새 기능처럼 실제로 쓰는 분에게 의미 있는 것만 골랐고, 사소한 버그 수정은 뺐어요. 공식 채널을 점검해 계속 갱신해요.
 
-**마지막 업데이트: 2026-12-15**
+**마지막 업데이트: 2026-12-16**
 
 함께 보기: [이번 주 AI 변경점](/ko/weekly/), 모든 도구의 변화를 매주 정리하고 할 일을 알려 줘요.
 
@@ -21,8 +21,40 @@ Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 �
 
 ## 2026년 12월
 
+<NewsItem date="12월 16일" channel="Claude Code" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" sourceLabel="CHANGELOG.md" tutorial="/ko/coding/40-settings-permissions/" tutorialLabel="40. 설정과 권한">
+Claude Code CHANGELOG.md에 2.1.348 버전이 올라왔어요(12월 16일 KST 확인, 변경 이력 페이지에는 아직 날짜가 없음). 2.1.347에서 생긴 문제 여러 개를 고쳤어요. 새 베타 헤더를 거부하는 게이트웨이·클라우드 프록시 뒤에서 모든 메시지가 실패하던 문제, 짧은 네트워크 끊김 뒤 HTTP MCP 서버의 도구가 사라지던 문제 등이에요. 자동 모드가 방금 승인한 계획의 단계를 막지 않게 됐고, 파이프나 `&&`가 들어간 명령을 막았을 때 세션 전체에 허용할 수 있어요. 바뀐 동작 두 가지: 자동 메모리의 `MEMORY.md`를 Claude가 반드시 따라야 할 지침으로 다루지 않으니 꼭 지킬 규칙은 `CLAUDE.md`에 두세요. 또 Opus 5.5·Fable에서 최대(max)보다 낮은 노력 수준의 `/code-review`는 사소한 지적을 숨기고, `--include-nits`나 `--include-pre-existing`을 붙이면 보여 줘요.
+</NewsItem>
+
+<NewsItem date="12월 15일" channel="Claude Code" href="https://claude.com/changelog/voice-conversations-in-claude-code" tutorial="/ko/claude/c12-claude-code-overview/" tutorialLabel="C12 Claude Code 개요">
+**웹·데스크톱의 Claude Code에서 음성으로 대화**할 수 있어요(Pro·Max·Ultra·Team 베타). 세션에서 **Talk to Claude**를 고르면 Claude가 말한 일을 하면서 진행 상황을 알려 줘요. 클라우드 세션과 로컬 세션 모두 돼요.
+</NewsItem>
+
+<NewsItem date="12월 15일" channel="Claude Code" href="https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available" tutorial="/ko/claude/c22-desktop-app/" tutorialLabel="C22 데스크톱 앱">
+**Claude Desktop Code 탭의 SSH 세션이 정식 출시**됐어요(Pro·Max·Ultra·Team·Enterprise). 입력창 아래 환경 선택기를 열고 **Add SSH connection**(**Other machines** 아래에 있을 수 있어요)을 고른 뒤 원격 컴퓨터(Linux·macOS·Windows)의 폴더를 고르면 돼요. Claude Code가 그 컴퓨터에 내 계정으로 로그인해 명령을 실행하니 믿을 수 있는 컴퓨터에만 쓰세요([문서](https://code.claude.com/docs/en/desktop-ssh)).
+</NewsItem>
+
+<NewsItem date="12월 15일" channel="Claude Code" href="https://claude.com/changelog/mcp-event-subscriptions-in-claude-code" tutorial="/ko/coding/41-claude-code-mcp/" tutorialLabel="41. Claude Code와 MCP">
+**MCP 이벤트(직접 켜는 베타, Pro·Max·Ultra):** Claude Code가 이벤트를 제공하는 MCP 서버를 구독해, 빌드 완료 같은 이벤트가 오면 바로 처리할 수 있어요. 써 보려면 로컬 터미널에서 `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`을 설정하고 Claude Code 2.1.345 이상을 실행하세요([문서](https://code.claude.com/docs/en/mcp#mcp-events)). 베타라 바뀔 수 있어요.
+</NewsItem>
+
+<NewsItem date="12월 15일" channel="Claude 앱" href="https://claude.com/changelog/salesforce-in-claude-is-generally-available" tutorial="/ko/claude/c07-connectors/" tutorialLabel="C7 커넥터">
+**Salesforce in Claude가 Team·Enterprise에 정식 출시**됐고 마케팅, Revenue Cloud, B2B Commerce용 스킬이 추가됐어요. 관리자가 조직에 Salesforce를 연결하면, 사용자가 **Customize > Plugins**에서 플러그인을 추가하고 자기 Salesforce 계정으로 로그인해요. 기존 Salesforce 권한 안에서만 동작해요([도움말](https://support.claude.com/en/articles/16952186-use-salesforce-in-claude)).
+</NewsItem>
+
+<NewsItem date="12월 15일" channel="Claude 앱" href="https://claude.com/changelog/claude-profiles-on-max-plans" tutorial="/ko/claude/c06-artifacts/" tutorialLabel="C6 아티팩트">
+**Claude 프로필과 사용자 이름**(베타)을 이제 Ultra뿐 아니라 Max에서도 쓸 수 있어요. 고유한 @이름을 정하고 claude.ai/u/내-이름 같은 주소의 프로필에서 아티팩트를 공유해요. claude.ai 왼쪽 아래 내 이름(또는 이니셜)을 누르고 **Create Claude profile**을 고르면 돼요.
+</NewsItem>
+
+<NewsItem date="12월 15일" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/ko/claude/c16-api/" tutorialLabel="C16 API">
+**Claude Managed Agents**를 쓰는 개발자라면: 네트워크 접근이 제한된 클라우드 샌드박스에서 보내는 호출 중 다른 조직의 API 키·토큰을 쓰는 호출 같은 것을 Claude API가 더 많이 거부하기 시작했고, 오류는 샌드박스마다 단계적으로 나타나요. 호출을 옮기는 방법은 [Claude API restrictions in limited sandboxes](https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls)를 보세요. 이번 주에는 API 추적(OpenTelemetry)이 Claude Models on Google Cloud(Anthropic 관리형)에서도 쓸 수 있게 됐고, OpenAI 호환 엔드포인트, MCP 서버 요청, advisor 도구, Managed Agents 압축(compaction)까지 다뤄요.
+</NewsItem>
+
+<NewsItem date="12월 14일" channel="Claude 앱" href="https://claude.com/changelog/claude-design-built-into-claude" tutorial="/ko/claude/c20-claude-design/" tutorialLabel="C20 Claude Design">
+**독립 사이트 claude.ai/design이 12월 14일에 닫혔어요.** 지금 그 주소로 가면 Claude가 열리고, 모든 플랜에서 대화, Claude Code, Artifacts 페이지 어디서나 디자인을 시작할 수 있어요. 예전 사이트의 채팅과 댓글은 옮겨지지 않고 더는 읽을 수 없어요. 할 일: 그곳에 프로젝트가 남아 있다면 삭제되기 전에 Claude의 **Artifacts** 페이지(Free·Pro·Max·Ultra에서는 "Your library")에서 프로젝트 줄의 "…" 메뉴를 열고 **Move to Claude** 또는 **Download project**를 고르세요([도움말](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude)).
+</NewsItem>
+
 <NewsItem date="12월 15일" channel="Claude Code" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" sourceLabel="CHANGELOG.md" tutorial="/ko/coding/40-settings-permissions/" tutorialLabel="40. 설정과 권한">
-Claude Code CHANGELOG.md에 2.1.347 버전이 올라왔어요(12월 15일 KST 확인, 변경 이력 페이지에는 아직 날짜가 없음). 알아 둘 호환성 변경: `CLAUDE_CONFIG_DIR`을 설정하면 `~/.claude`의 지침이 더는 로드되지 않아요(유지하려면 `@~/.claude/CLAUDE.md`를 추가). `Bash(rm *)` 같은 Bash 허용 규칙은 `xargs`가 그 명령을 실행할 때는 적용되지 않아요. Agent SDK 앱과 Claude Code GitHub Actions에서는 `$` 같은 셸 문법이 들어간 읽기 전용 Bash 명령에도 권한이 필요해요. TLS는 인증 기관으로 표시되지 않은 루트·중간 인증서를 거부해요. 그 밖에 홈 폴더·디스크 전체·최상위 시스템 폴더를 `rm`하지 못하게 막는 검사(macOS·Linux·WSL), 자동 모드가 막은 작업을 허용하는 안내(`ctrl+x y` 항상, `ctrl+x o` 한 번), 지난 PR로 `/code-review`를 시험하는 `/eval-builder`(유료 플랜 베타)가 생겼어요. 목표가 불분명하면 계획 모드가 계획 전에 더 자주 물어보고, `/remote-control <메시지>`는 Remote Control을 켜고 메시지를 보내요.
+Claude Code CHANGELOG.md에 2.1.347 버전이 올라왔어요(12월 14일). 알아 둘 호환성 변경: `CLAUDE_CONFIG_DIR`을 설정하면 `~/.claude`의 지침이 더는 로드되지 않아요(유지하려면 `@~/.claude/CLAUDE.md`를 추가). `Bash(rm *)` 같은 Bash 허용 규칙은 `xargs`가 그 명령을 실행할 때는 적용되지 않아요. Agent SDK 앱과 Claude Code GitHub Actions에서는 `$` 같은 셸 문법이 들어간 읽기 전용 Bash 명령에도 권한이 필요해요. TLS는 인증 기관으로 표시되지 않은 루트·중간 인증서를 거부해요. 그 밖에 홈 폴더·디스크 전체·최상위 시스템 폴더를 `rm`하지 못하게 막는 검사(macOS·Linux·WSL), 자동 모드가 막은 작업을 허용하는 안내(`ctrl+x y` 항상, `ctrl+x o` 한 번), 지난 PR로 `/code-review`를 시험하는 `/eval-builder`(유료 플랜 베타)가 생겼어요. 목표가 불분명하면 계획 모드가 계획 전에 더 자주 물어보고, `/remote-control <메시지>`는 Remote Control을 켜고 메시지를 보내요.
 </NewsItem>
 
 <NewsItem date="12월 14일" channel="Claude 앱" href="https://claude.com/changelog/move-chats-into-projects" tutorial="/ko/claude/c05-projects/" tutorialLabel="C5 프로젝트">

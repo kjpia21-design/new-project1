@@ -12,7 +12,7 @@ prerequisites:
   - "C6(아티팩트)을 읽어 봤다면 더 수월해요"
   - "(선택) 디자인 시스템 자료: 브랜드 색·글꼴이 담긴 파일이나 GitHub 저장소"
 requires: ["claude/c06-artifacts"]
-lastVerified: 2026-12-14
+lastVerified: 2026-12-16
 sources:
   - title: "Get started with Claude Design"
     url: "https://support.claude.com/en/articles/14604416-get-started-with-claude-design"
@@ -20,6 +20,8 @@ sources:
     url: "https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude"
   - title: "Claude Design has moved into Claude (changelog)"
     url: "https://claude.com/changelog/claude-design-has-moved-into-claude"
+  - title: "Claude Design is now built into Claude (변경 기록)"
+    url: "https://claude.com/changelog/claude-design-built-into-claude"
 status: published
 ---
 
@@ -33,7 +35,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 <Summary>
 - **Claude Design**은 Claude와 대화하면서 디자인, 클릭되는 프로토타입, 원페이저 같은 시각 결과물을 만드는 기능이에요. 아티팩트의 템플릿 중 하나라서 **어느 대화에서나**, Artifacts 탭에서, Claude Code에서 쓸 수 있어요(2026-11-02 기준).
 - Free, Pro, Max, Ultra, Team, Enterprise 플랜에서 쓸 수 있고 기본으로 켜져 있어요. Enterprise는 2026-10-15부터 기본 켜짐이에요.
-- 예전의 **독립 버전(claude.ai/design)은 2026-12-14에 종료**됐어요. 옮기거나 내려받지 않은 프로젝트와 채팅·댓글은 종료 후 언젠가 삭제돼요. 이미 옮긴 프로젝트는 그곳에 읽기 전용으로 남고 파일은 계속 내려받을 수 있어요(2026-12-14 기준).
+- 예전의 **독립 버전(claude.ai/design)은 2026-12-14에 종료**됐어요. 지금 그 주소로 가면 Claude가 열리고, 예전 사이트에서 프로젝트를 열거나 채팅·댓글을 읽을 수 없어요. 아직 옮기지 않은 프로젝트와 디자인 시스템은 삭제되기 전에 Claude의 **Artifacts** 페이지(Free·Pro·Max·Ultra에서는 "Your library")에서 프로젝트 줄의 "…" 메뉴를 열고 **Move to Claude** 또는 **Download project**를 골라 옮기거나 내려받을 수 있어요(2026-12-16 기준).
 - 첫 결과는 시작점이에요. **채팅(큰 변경), 인라인 코멘트(특정 부분), 캔버스 직접 편집(간단한 시각 수정)** 세 가지로 다듬어요.
 - 별도 사용량은 없고 **다른 Claude 사용량과 같은 한도**를 써요. 한도에 닿으면 리셋될 때까지 못 쓰고, usage credits를 켜 두었다면 계속할 수 있어요.
 </Summary>
@@ -58,7 +60,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 이 기능은 [C6. 아티팩트](/ko/claude/c06-artifacts/)와 같은 틀 위에서 움직여요. 공유 방식과 일반 내보내기는 C6에 이미 정리돼 있어서 이 글에서는 디자인에 필요한 부분만 다뤄요. 문서·슬라이드까지 이어 만드는 방법은 [C8. 스킬](/ko/claude/c08-skills/)의 내장 스킬이나 [C21](/ko/claude/c21-office-agents/)을 함께 보세요.
 
 <Aside type="caution" title="독립 버전(claude.ai/design)은 2026-12-14에 닫혔어요">
-도움말에 따르면(2026-12-14 기준) 독립 버전은 2026년 12월 14일에 닫혔어요. 그곳의 채팅과 댓글, 옮기거나 내려받지 않은 프로젝트는 **종료 후 언젠가 삭제**돼요. 이미 옮긴 프로젝트는 독립 버전에 읽기 전용으로 남고, 파일은 계속 내려받을 수 있어요. 독립 버전의 MCP 서버, `/design-login`, `/design-sync`는 그곳 프로젝트에 더는 쓸 수 없어요. 대신 `/design-sync`로 디자인 시스템을 Claude에 게시할 수 있고(Claude Code 2.1.329 이상), `/design`으로 새 아티팩트를 만드는 것은 그대로 돼요. 이 글은 Claude 안의 Design(통합 버전) 기준이에요.
+도움말에 따르면(2026-12-16 기준) 독립 버전은 2026년 12월 14일에 닫혔고, 이제 claude.ai/design으로 가면 Claude가 열려요. 그곳에서 프로젝트를 열거나 파일을 고치거나 채팅·댓글을 읽을 수 없어요. **채팅과 댓글은 옮겨지지 않고 더는 읽을 수 없어요.** 아직 옮기지 않은 프로젝트는 Claude의 **Artifacts** 페이지(Free·Pro·Max·Ultra에서는 "Your library")에서 프로젝트 줄의 "…" 메뉴를 열고 **Move to Claude** 또는 **Download project**를 고르면 옮기거나 내려받을 수 있어요. 도움말은 프로젝트가 삭제되기 전에 하라고 안내해요. 옮긴 프로젝트는 캔버스 없이 한 페이지씩 열리는 아티팩트가 되고, 페이지를 직접 고치려면 **Convert to Artboards**를 골라요(사용 한도에 포함돼요). 독립 버전의 MCP 서버, `/design-login`, `/design-sync`는 그곳 프로젝트에 더는 쓸 수 없어요. 대신 `/design-sync`로 디자인 시스템을 Claude에 게시할 수 있고(Claude Code 2.1.329 이상), `/design`으로 새 아티팩트를 만드는 것은 그대로 돼요. 이 글은 Claude 안의 Design(통합 버전) 기준이에요.
 
 추가 안내(2026-12-04 기준): Claude Design은 모든 플랜에서 Claude 안의 아티팩트 유형으로 옮겨졌어요. 프로젝트를 남기려면 프로젝트 소유자가 그 프로젝트에서 **Move to Claude**를 고르거나, 프로젝트 파일을 ZIP으로 내려받으면 돼요. **어느 쪽이든 채팅과 댓글은 옮겨지지 않아요.** 옮기기는 되돌릴 수 없고, 원본은 읽기 전용이 돼요. 디자인 시스템은 Claude의 Artifacts 페이지에서 옮겨요("Claude Design lives here now" 배너의 "Move team design systems"). 한 번 옮기면 조직의 디자인 시스템이 모두 넘어가요. Enterprise에서는 디자인 시스템이 기본으로 꺼져 있으니, 소유자가 아티팩트와 디자인 시스템이 켜져 있는지 확인하세요. (종료 전에는 옮길 수 없는 것을 ZIP으로 내려받으라고 안내됐어요.) 자세한 내용은 [Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude)를 보세요.
 </Aside>

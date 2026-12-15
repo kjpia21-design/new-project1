@@ -7,7 +7,7 @@ import NewsItem from '../../components/NewsItem.astro';
 
 This collects Claude updates from Anthropic's official channels, newest first. We picked only what matters to people who actually use Claude, such as model releases, pricing, and new features in Claude Code and the app, and left out minor bug fixes. We keep checking the official channels and updating this page.
 
-**Last updated: 2026-12-15**
+**Last updated: 2026-12-16**
 
 See also: [This week in AI](/weekly/), a weekly summary across all tools with what to do about each change.
 
@@ -21,8 +21,40 @@ See also: [This week in AI](/weekly/), a weekly summary across all tools with wh
 
 ## December 2026
 
+<NewsItem date="Dec 16" channel="Claude Code" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" sourceLabel="CHANGELOG.md" tutorial="/coding/40-settings-permissions/" tutorialLabel="40. Settings and permissions">
+Version 2.1.348 is listed in Claude Code's CHANGELOG.md (checked December 16 KST; the changelog page hadn't dated it yet). It fixes several 2.1.347 regressions, including every message failing behind a gateway or cloud proxy that refuses a new beta header, and HTTP MCP servers losing their tools after a short network loss. Auto mode no longer blocks steps of a plan you just approved, and after it blocks a command with pipes or `&&` you can allow it for the whole session. Two behavior changes: auto memory's `MEMORY.md` is no longer treated as instructions Claude must follow exactly, so put strict rules in `CLAUDE.md`; and `/code-review` on Opus 5.5 and Fable below max effort now hides minor findings unless you add `--include-nits` or `--include-pre-existing`.
+</NewsItem>
+
+<NewsItem date="Dec 15" channel="Claude Code" href="https://claude.com/changelog/voice-conversations-in-claude-code" tutorial="/claude/c12-claude-code-overview/" tutorialLabel="C12 Claude Code overview">
+You can now **talk with Claude by voice in Claude Code on web and desktop** (beta on Pro, Max, Ultra and Team). Select **Talk to Claude** in a session; Claude keeps working on what you ask and reports back. It works in both cloud and local sessions.
+</NewsItem>
+
+<NewsItem date="Dec 15" channel="Claude Code" href="https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available" tutorial="/claude/c22-desktop-app/" tutorialLabel="C22 Desktop app">
+**SSH sessions in Claude Desktop's Code tab are generally available** on Pro, Max, Ultra, Team and Enterprise. Open the environment selector under the prompt box, choose **Add SSH connection** (it may be under **Other machines**), then pick a folder on the remote machine (Linux, macOS or Windows). Claude Code signs in and runs commands there as you, so use it only with machines you trust ([docs](https://code.claude.com/docs/en/desktop-ssh)).
+</NewsItem>
+
+<NewsItem date="Dec 15" channel="Claude Code" href="https://claude.com/changelog/mcp-event-subscriptions-in-claude-code" tutorial="/coding/41-claude-code-mcp/" tutorialLabel="41. Claude Code and MCP">
+**MCP events (opt-in beta, Pro, Max and Ultra):** Claude Code can subscribe to events from MCP servers that offer them, such as a build finishing, and act when one arrives. To try it, start Claude Code 2.1.345 or later in a local terminal with `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1` ([docs](https://code.claude.com/docs/en/mcp#mcp-events)). The beta may change.
+</NewsItem>
+
+<NewsItem date="Dec 15" channel="Claude app" href="https://claude.com/changelog/salesforce-in-claude-is-generally-available" tutorial="/claude/c07-connectors/" tutorialLabel="C7 Connectors">
+**Salesforce in Claude is generally available** on Team and Enterprise, with new skills for Marketing, Revenue Cloud and B2B Commerce. Your admin connects Salesforce for the organization; then you add the plugin from **Customize > Plugins** and sign in with your own Salesforce account. It works within your existing Salesforce permissions ([help](https://support.claude.com/en/articles/16952186-use-salesforce-in-claude)).
+</NewsItem>
+
+<NewsItem date="Dec 15" channel="Claude app" href="https://claude.com/changelog/claude-profiles-on-max-plans" tutorial="/claude/c06-artifacts/" tutorialLabel="C6 Artifacts">
+**Claude profiles and usernames** (beta) now come with Max as well as Ultra. Pick a unique @name and share your artifacts on a profile at a link like claude.ai/u/your-username: select your name or initials at the bottom left of claude.ai, then **Create Claude profile**.
+</NewsItem>
+
+<NewsItem date="Dec 15" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/claude/c16-api/" tutorialLabel="C16 API">
+For developers using **Claude Managed Agents**: the Claude API has started to reject more calls from cloud sandboxes with limited network access, such as calls made with another organization's API key or token, and the errors reach sandboxes in stages. See [Claude API restrictions in limited sandboxes](https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls) for how to move those calls. Also this week, API tracing (OpenTelemetry) became available on Claude Models on Google Cloud (Anthropic managed) and now covers the OpenAI-compatible endpoint, MCP server requests, the advisor tool and Managed Agents compactions.
+</NewsItem>
+
+<NewsItem date="Dec 14" channel="Claude app" href="https://claude.com/changelog/claude-design-built-into-claude" tutorial="/claude/c20-claude-design/" tutorialLabel="C20 Claude Design">
+**The standalone claude.ai/design site closed on December 14**; going there now opens Claude, where you can start a design in any chat, in Claude Code or from the Artifacts page on every plan. Chats and comments from the old site don't move and can no longer be read. What to do: if you still have projects there, open the **Artifacts** page in Claude (called "Your library" on Free, Pro, Max and Ultra), open the "…" menu on the project's row and choose **Move to Claude** or **Download project** before they're deleted ([help](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude)).
+</NewsItem>
+
 <NewsItem date="Dec 15" channel="Claude Code" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" sourceLabel="CHANGELOG.md" tutorial="/coding/40-settings-permissions/" tutorialLabel="40. Settings and permissions">
-Version 2.1.347 is listed in Claude Code's CHANGELOG.md (checked December 15 KST; the changelog page hadn't dated it yet). Breaking changes to know: when `CLAUDE_CONFIG_DIR` is set, your `~/.claude` instructions no longer load (add `@~/.claude/CLAUDE.md` to keep them); Bash allow rules such as `Bash(rm *)` no longer cover those commands when `xargs` runs them; in Agent SDK apps and Claude Code GitHub Actions, read-only Bash commands with shell syntax such as `$` now need permission; and TLS refuses root or intermediate certificates not marked as a certificate authority. Also new: a built-in check that refuses to `rm` your home folder, the whole disk or a top-level system folder (macOS, Linux, WSL); when auto mode blocks an action, a prompt lets you allow it (`ctrl+x y` always, `ctrl+x o` once); `/eval-builder` (beta on paid plans) tests `/code-review` against your past pull requests; plan mode asks more often before planning when your goal is unclear; and `/remote-control <message>` now turns Remote Control on and sends the message.
+Version 2.1.347 is listed in Claude Code's CHANGELOG.md (December 14). Breaking changes to know: when `CLAUDE_CONFIG_DIR` is set, your `~/.claude` instructions no longer load (add `@~/.claude/CLAUDE.md` to keep them); Bash allow rules such as `Bash(rm *)` no longer cover those commands when `xargs` runs them; in Agent SDK apps and Claude Code GitHub Actions, read-only Bash commands with shell syntax such as `$` now need permission; and TLS refuses root or intermediate certificates not marked as a certificate authority. Also new: a built-in check that refuses to `rm` your home folder, the whole disk or a top-level system folder (macOS, Linux, WSL); when auto mode blocks an action, a prompt lets you allow it (`ctrl+x y` always, `ctrl+x o` once); `/eval-builder` (beta on paid plans) tests `/code-review` against your past pull requests; plan mode asks more often before planning when your goal is unclear; and `/remote-control <message>` now turns Remote Control on and sends the message.
 </NewsItem>
 
 <NewsItem date="Dec 14" channel="Claude app" href="https://claude.com/changelog/move-chats-into-projects" tutorial="/claude/c05-projects/" tutorialLabel="C5 Projects">
