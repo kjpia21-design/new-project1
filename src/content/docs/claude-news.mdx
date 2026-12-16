@@ -7,7 +7,7 @@ import NewsItem from '../../components/NewsItem.astro';
 
 This collects Claude updates from Anthropic's official channels, newest first. We picked only what matters to people who actually use Claude, such as model releases, pricing, and new features in Claude Code and the app, and left out minor bug fixes. We keep checking the official channels and updating this page.
 
-**Last updated: 2026-12-16**
+**Last updated: 2026-12-17**
 
 See also: [This week in AI](/weekly/), a weekly summary across all tools with what to do about each change.
 
@@ -21,8 +21,28 @@ See also: [This week in AI](/weekly/), a weekly summary across all tools with wh
 
 ## December 2026
 
-<NewsItem date="Dec 16" channel="Claude Code" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" sourceLabel="CHANGELOG.md" tutorial="/coding/40-settings-permissions/" tutorialLabel="40. Settings and permissions">
-Version 2.1.348 is listed in Claude Code's CHANGELOG.md (checked December 16 KST; the changelog page hadn't dated it yet). It fixes several 2.1.347 regressions, including every message failing behind a gateway or cloud proxy that refuses a new beta header, and HTTP MCP servers losing their tools after a short network loss. Auto mode no longer blocks steps of a plan you just approved, and after it blocks a command with pipes or `&&` you can allow it for the whole session. Two behavior changes: auto memory's `MEMORY.md` is no longer treated as instructions Claude must follow exactly, so put strict rules in `CLAUDE.md`; and `/code-review` on Opus 5.5 and Fable below max effort now hides minor findings unless you add `--include-nits` or `--include-pre-existing`.
+<NewsItem date="Dec 16" channel="Claude Code" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" sourceLabel="CHANGELOG.md" tutorial="/agents/12-multi-agent-basics/" tutorialLabel="Multi-agent basics">
+Versions 2.1.349 to 2.1.351 are listed in Claude Code's CHANGELOG.md (checked December 17 KST, not yet dated on the changelog page; 2.1.350 and 2.1.351 are bug fixes only). In 2.1.349: a built-in **Claude Platform** plugin searches the Claude API docs as you build (Pro, Max and Ultra, interactive terminal sessions; turn it off in `/plugin`); the default limit on subagents running at once in a session rose from 20 to **64** (32 with 4 GB of memory or less; set `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` to choose another); in the sandbox, a command to a site you haven't allowed now fails at once and a card asks after the turn (`Ctrl+X O` allows it this session, `Ctrl+X Y` always); and `/design-login`, `/design consent` and `/design revoke` were removed now that standalone Claude Design has closed. It also fixes a closed-lid MacBook resending the same long request at each short wake, which used up usage overnight.
+</NewsItem>
+
+<NewsItem date="Dec 16" channel="Claude app" href="https://claude.com/changelog/sign-in-with-claude-is-now-available" tutorial="/claude/c07-connectors/" tutorialLabel="C7 Connectors">
+**Sign in with Claude** (beta on Free, Pro, Max, Ultra and Team): you can sign up for or sign in to supported plugins with your Claude account instead of creating a separate login. It is for account creation and login only. Developers can add Claude as a sign-in option to their plugin, app or website by creating an app in the Claude Console, without requesting access, and test it with up to 10 test users before publishing it for review.
+</NewsItem>
+
+<NewsItem date="Dec 16" channel="Claude app" href="https://claude.com/changelog/claude-for-word-redlining" tutorial="/claude/c21-office-agents/" tutorialLabel="C21 Claude for M365">
+**Claude for Word** can now work through a counterparty's markup: in tracked changes mode, each edit Claude makes comes back as a tracked change, listed in one place so you accept or reject each one yourself (Pro, Max, Team and Enterprise). **Claude for PowerPoint** now builds several slides at once for faster decks and follows the look of the deck or template you add to ([changelog](https://claude.com/changelog/claude-for-powerpoint-parallel-slides)).
+</NewsItem>
+
+<NewsItem date="Dec 16" channel="Claude app" href="https://claude.com/changelog/mcp-tunnels-is-generally-available" tutorial="/claude/c07-connectors/" tutorialLabel="C7 Connectors">
+For Enterprise admins: **MCP tunnels are generally available on Claude Enterprise**. Your infrastructure team runs the tunnel software inside your network, so Claude can reach private MCP servers without opening inbound firewall ports, and members use those servers as custom connectors. Contact your Anthropic account team for access. Tunnels aren't available for HIPAA-ready organizations, and research-preview tunnels keep working but don't move over automatically.
+</NewsItem>
+
+<NewsItem date="Dec 16" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/claude/c16-api/" tutorialLabel="C16 API">
+For developers: **OpenTelemetry export is out of beta**, and the telemetry destinations API no longer needs the `telemetry-destinations-2026-08-11` beta header. A **Rust SDK** is in public beta (`cargo add anthropic`; minor releases before 1.0 can include breaking changes). The Usage and Cost Analytics API can break down usage and cost by tag, such as a cost code (beta for eligible Claude Enterprise organizations).
+</NewsItem>
+
+<NewsItem date="Dec 15" channel="Claude Code" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" sourceLabel="CHANGELOG.md" tutorial="/coding/40-settings-permissions/" tutorialLabel="40. Settings and permissions">
+Version 2.1.348 is listed in Claude Code's CHANGELOG.md (December 15 on the changelog page). It fixes several 2.1.347 regressions, including every message failing behind a gateway or cloud proxy that refuses a new beta header, and HTTP MCP servers losing their tools after a short network loss. Auto mode no longer blocks steps of a plan you just approved, and after it blocks a command with pipes or `&&` you can allow it for the whole session. Two behavior changes: auto memory's `MEMORY.md` is no longer treated as instructions Claude must follow exactly, so put strict rules in `CLAUDE.md`; and `/code-review` on Opus 5.5 and Fable below max effort now hides minor findings unless you add `--include-nits` or `--include-pre-existing`.
 </NewsItem>
 
 <NewsItem date="Dec 15" channel="Claude Code" href="https://claude.com/changelog/voice-conversations-in-claude-code" tutorial="/claude/c12-claude-code-overview/" tutorialLabel="C12 Claude Code overview">
