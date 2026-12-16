@@ -13,7 +13,7 @@ prerequisites:
   - "Know what an AI agent is (Agents 1)"
   - "No coding needed to follow the ideas; the Claude Code examples are optional"
 requires: ["agents/01-agents-compared"]
-lastVerified: 2026-12-14
+lastVerified: 2026-12-17
 sources:
   - title: "Create custom subagents (Claude Code docs)"
     url: "https://code.claude.com/docs/en/sub-agents"
@@ -27,6 +27,8 @@ sources:
     url: "https://www.anthropic.com/engineering/building-effective-agents"
   - title: "Get started with Claude Duet (Claude Help Center)"
     url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+  - title: "Claude Code CHANGELOG.md (2.1.349)"
+    url: "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
 status: published
 ---
 
@@ -180,7 +182,7 @@ Claude then researches each area in its own subagent and combines the findings. 
 | --- | --- |
 | Do subagents see my whole chat? | The Claude Code docs say a subagent starts with a fresh, isolated context window and does not see your conversation history. Claude passes it a delegation message. |
 | Can subagents start subagents? | By default yes, up to three layers below the main conversation, per the Claude Code docs. |
-| Is there a cap on running subagents? | By default, spawning fails when 20 subagents are already running in a session (Claude Code docs, setting can be changed). |
+| Is there a cap on running subagents? | Yes. In Claude Code 2.1.349 and later, spawning fails by default when 64 subagents are already running in a session (32 on machines with 4 GB of memory or less; earlier versions: 20). You can change it with `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (Claude Code docs and CHANGELOG.md, as of 2026-12-17). |
 | Can teammates start their own teams? | No. The agent teams page lists no nested teams; only the lead manages the team. |
 | Are agent teams stable? | They are labeled experimental and disabled by default. |
 

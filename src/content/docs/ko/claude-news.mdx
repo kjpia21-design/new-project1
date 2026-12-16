@@ -7,7 +7,7 @@ import NewsItem from '../../../components/NewsItem.astro';
 
 Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 모았어요. 모델 출시, 가격, Claude Code와 앱의 새 기능처럼 실제로 쓰는 분에게 의미 있는 것만 골랐고, 사소한 버그 수정은 뺐어요. 공식 채널을 점검해 계속 갱신해요.
 
-**마지막 업데이트: 2026-12-16**
+**마지막 업데이트: 2026-12-17**
 
 함께 보기: [이번 주 AI 변경점](/ko/weekly/), 모든 도구의 변화를 매주 정리하고 할 일을 알려 줘요.
 
@@ -21,8 +21,28 @@ Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 �
 
 ## 2026년 12월
 
-<NewsItem date="12월 16일" channel="Claude Code" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" sourceLabel="CHANGELOG.md" tutorial="/ko/coding/40-settings-permissions/" tutorialLabel="40. 설정과 권한">
-Claude Code CHANGELOG.md에 2.1.348 버전이 올라왔어요(12월 16일 KST 확인, 변경 이력 페이지에는 아직 날짜가 없음). 2.1.347에서 생긴 문제 여러 개를 고쳤어요. 새 베타 헤더를 거부하는 게이트웨이·클라우드 프록시 뒤에서 모든 메시지가 실패하던 문제, 짧은 네트워크 끊김 뒤 HTTP MCP 서버의 도구가 사라지던 문제 등이에요. 자동 모드가 방금 승인한 계획의 단계를 막지 않게 됐고, 파이프나 `&&`가 들어간 명령을 막았을 때 세션 전체에 허용할 수 있어요. 바뀐 동작 두 가지: 자동 메모리의 `MEMORY.md`를 Claude가 반드시 따라야 할 지침으로 다루지 않으니 꼭 지킬 규칙은 `CLAUDE.md`에 두세요. 또 Opus 5.5·Fable에서 최대(max)보다 낮은 노력 수준의 `/code-review`는 사소한 지적을 숨기고, `--include-nits`나 `--include-pre-existing`을 붙이면 보여 줘요.
+<NewsItem date="12월 16일" channel="Claude Code" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" sourceLabel="CHANGELOG.md" tutorial="/ko/agents/12-multi-agent-basics/" tutorialLabel="멀티 에이전트 기초">
+Claude Code CHANGELOG.md에 2.1.349~2.1.351 버전이 올라왔어요(12월 17일 KST 확인, 변경 이력 페이지에는 아직 날짜가 없음. 2.1.350·2.1.351은 버그 수정뿐). 2.1.349에서는 개발하는 동안 Claude API 문서를 찾아 주는 기본 제공 플러그인 **Claude Platform**이 생겼어요(Pro·Max·Ultra, 대화형 터미널 세션, `/plugin`에서 끌 수 있음). 한 세션에서 동시에 도는 서브에이전트 수의 기본 한도가 20개에서 **64개**로 늘었어요(메모리 4GB 이하는 32개, `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`로 바꿀 수 있음). 샌드박스에서는 허용하지 않은 사이트로 가는 명령이 바로 실패하고, 턴이 끝난 뒤 카드로 허용할지 물어봐요(`Ctrl+X O`는 이번 세션만, `Ctrl+X Y`는 항상 허용). 독립 Claude Design이 닫혀서 `/design-login`, `/design consent`, `/design revoke`는 없어졌어요. 덮개를 닫은 MacBook이 잠깐 깨어날 때마다 같은 긴 요청을 다시 보내 밤새 사용량을 써 버리던 문제도 고쳤어요.
+</NewsItem>
+
+<NewsItem date="12월 16일" channel="Claude 앱" href="https://claude.com/changelog/sign-in-with-claude-is-now-available" tutorial="/ko/claude/c07-connectors/" tutorialLabel="C7 커넥터">
+**Claude로 로그인**(베타, Free·Pro·Max·Ultra·Team): 지원하는 플러그인에 따로 계정을 만들지 않고 Claude 계정으로 가입하거나 로그인할 수 있어요. 계정 만들기와 로그인에만 쓰여요. 개발자는 Claude Console에서 앱을 만들어(따로 신청할 필요 없음) 자기 플러그인·앱·웹사이트에 Claude 로그인을 넣을 수 있고, 테스트 사용자 10명까지 시험한 뒤 검토를 받아 공개해요.
+</NewsItem>
+
+<NewsItem date="12월 16일" channel="Claude 앱" href="https://claude.com/changelog/claude-for-word-redlining" tutorial="/ko/claude/c21-office-agents/" tutorialLabel="C21 Claude for M365">
+**Claude for Word**가 이제 상대방이 표시한 수정 사항을 하나씩 처리해 줘요. 변경 내용 추적 모드에서는 Claude가 고친 곳이 모두 변경 내용으로 남고 한곳에 모여 보여서, 하나씩 직접 수락하거나 거부하면 돼요(Pro·Max·Team·Enterprise). **Claude for PowerPoint**는 이제 슬라이드 여러 장을 한꺼번에 만들어 덱이 더 빨리 나오고, 추가하는 덱이나 템플릿의 디자인을 따라가요([변경 이력](https://claude.com/changelog/claude-for-powerpoint-parallel-slides)).
+</NewsItem>
+
+<NewsItem date="12월 16일" channel="Claude 앱" href="https://claude.com/changelog/mcp-tunnels-is-generally-available" tutorial="/ko/claude/c07-connectors/" tutorialLabel="C7 커넥터">
+Enterprise 관리자용: **MCP 터널이 Claude Enterprise에서 정식 출시**됐어요. 인프라 팀이 사내 네트워크 안에서 터널 소프트웨어를 돌리면, 방화벽 인바운드 포트를 열지 않고도 Claude가 사내 MCP 서버에 연결되고 구성원은 그 서버를 사용자 지정 커넥터로 써요. 쓰려면 Anthropic 담당 팀에 문의하세요. HIPAA 대응 조직에서는 쓸 수 없고, 리서치 프리뷰 터널은 계속 작동하지만 자동으로 옮겨지지는 않아요.
+</NewsItem>
+
+<NewsItem date="12월 16일" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/ko/claude/c16-api/" tutorialLabel="C16 API">
+개발자용: **OpenTelemetry 내보내기가 베타를 벗어났고**, 텔레메트리 대상 API에 `telemetry-destinations-2026-08-11` 베타 헤더가 더는 필요 없어요. **Rust SDK**가 공개 베타로 나왔어요(`cargo add anthropic`, 1.0 전에는 마이너 버전에도 호환되지 않는 변경이 있을 수 있음). Usage and Cost Analytics API로 비용 코드 같은 태그별 사용량·비용도 나눠 볼 수 있어요(조건을 갖춘 Claude Enterprise 조직, 베타).
+</NewsItem>
+
+<NewsItem date="12월 15일" channel="Claude Code" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" sourceLabel="CHANGELOG.md" tutorial="/ko/coding/40-settings-permissions/" tutorialLabel="40. 설정과 권한">
+Claude Code CHANGELOG.md에 2.1.348 버전이 올라왔어요(변경 이력 페이지 기준 12월 15일). 2.1.347에서 생긴 문제 여러 개를 고쳤어요. 새 베타 헤더를 거부하는 게이트웨이·클라우드 프록시 뒤에서 모든 메시지가 실패하던 문제, 짧은 네트워크 끊김 뒤 HTTP MCP 서버의 도구가 사라지던 문제 등이에요. 자동 모드가 방금 승인한 계획의 단계를 막지 않게 됐고, 파이프나 `&&`가 들어간 명령을 막았을 때 세션 전체에 허용할 수 있어요. 바뀐 동작 두 가지: 자동 메모리의 `MEMORY.md`를 Claude가 반드시 따라야 할 지침으로 다루지 않으니 꼭 지킬 규칙은 `CLAUDE.md`에 두세요. 또 Opus 5.5·Fable에서 최대(max)보다 낮은 노력 수준의 `/code-review`는 사소한 지적을 숨기고, `--include-nits`나 `--include-pre-existing`을 붙이면 보여 줘요.
 </NewsItem>
 
 <NewsItem date="12월 15일" channel="Claude Code" href="https://claude.com/changelog/voice-conversations-in-claude-code" tutorial="/ko/claude/c12-claude-code-overview/" tutorialLabel="C12 Claude Code 개요">
