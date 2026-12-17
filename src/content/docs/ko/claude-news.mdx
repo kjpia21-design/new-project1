@@ -7,7 +7,7 @@ import NewsItem from '../../../components/NewsItem.astro';
 
 Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 모았어요. 모델 출시, 가격, Claude Code와 앱의 새 기능처럼 실제로 쓰는 분에게 의미 있는 것만 골랐고, 사소한 버그 수정은 뺐어요. 공식 채널을 점검해 계속 갱신해요.
 
-**마지막 업데이트: 2026-12-17**
+**마지막 업데이트: 2026-12-18**
 
 함께 보기: [이번 주 AI 변경점](/ko/weekly/), 모든 도구의 변화를 매주 정리하고 할 일을 알려 줘요.
 
@@ -21,8 +21,24 @@ Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 �
 
 ## 2026년 12월
 
+<NewsItem date="12월 17일" channel="Claude Code" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" sourceLabel="CHANGELOG.md" tutorial="/ko/coding/40-settings-permissions/" tutorialLabel="40. 설정과 권한">
+Claude Code CHANGELOG.md에 2.1.352 버전이 올라왔어요(12월 18일 KST 확인, 변경 이력 페이지에는 아직 날짜가 없음). 새 기능: `/code-review --stack`은 한 브랜치와 그 아래 쌓인 브랜치들을 한 번에 검토하고 결과를 브랜치별로 묶어 보여 줘요(`--comment`를 붙이면 각 결과가 해당 브랜치의 풀 리퀘스트에 달려요). 설정 파일에서 MCP 도구의 매개변수 하나에 대한 거부(deny)·확인(ask) 규칙을 쓸 수 있어요(예: `mcp__github__create_pull_request(repo:acme*)`). macOS에서는 `sandbox.network.allowLocalPorts`로 샌드박스 안 명령이 특정 localhost 포트에 접속하게 할 수 있어요. Claude Models on Google Cloud(Anthropic 관리형)에서도 Opus 5.5와 최신 Fable로 빠른 모드(`/fast`)를 쓸 수 있어요(Claude Desktop 제외). `claude -p` 결과에 Claude 답의 마지막 부분만 담기던 문제, 사용량 한도가 초기화된 뒤 워크플로 에이전트가 처음부터 다시 시작하던 문제(이제 멈춘 곳부터 이어 감), Claude Desktop이 `~/.claude.json`의 로그인 계정을 덮어써 터미널·VS Code 세션이 다른 계정으로 바뀔 수 있던 문제도 고쳤어요.
+</NewsItem>
+
+<NewsItem date="12월 17일" channel="Claude 앱" href="https://claude.com/changelog/claude-whiteboards-is-now-generally-available" tutorial="/ko/claude/c06-artifacts/" tutorialLabel="C6 아티팩트">
+**Claude Whiteboards가 정식 출시**됐어요(Free·Pro·Max·Ultra·Team·Enterprise, 순차 적용 중). 팀이 Claude와 함께 아이디어를 내는 공유 보드로, Claude가 계획을 그려 주거나 메모를 주제별로 묶고 보드를 문서나 슬라이드로 바꿔 줘요. Free에서는 링크·초대로 보드를 공유할 수 없어요. 내 차트·글자·도형·이미지를 수정 가능한 코드로 된 애니메이션으로 바꿔 주는 **Claude Motion**도 Team·Enterprise에서 정식이 됐어요([변경 이력](https://claude.com/changelog/claude-motion-is-now-generally-available)). **Claude Data**(Team·Enterprise)의 인증 쿼리와 실시간 공유도 베타를 벗어났어요. 데이터 팀이 승인한 쿼리로 만든 차트에는 배지가 붙고, 데이터 소스 권한이 없는 사람도 공유된 대시보드 결과를 볼 수 있어요([변경 이력](https://claude.com/changelog/claude-data-certified-queries-live-sharing-ga)). Enterprise에서는 설정을 고르지 않은 대상 조직이라면 Whiteboards·Motion·인증 쿼리가 1월 6일에 기본으로 켜져요.
+</NewsItem>
+
+<NewsItem date="12월 17일" channel="Claude 앱" href="https://claude.com/changelog/dictate-with-quick-write" tutorial="/ko/claude/c22-desktop-app/" tutorialLabel="C22 데스크톱 앱">
+**빠른 쓰기(Quick write)**(베타, Free·Pro·Max·Ultra에 순차 적용 중)로 macOS·Windows·Linux(X11만)의 Claude Desktop에서 다른 앱에 받아쓰기를 할 수 있어요. 말하면 커서가 있는 곳에 글자가 입력돼요. 설정 > 데스크톱 앱의 Quick write에서 **Dictate anywhere**를 켜고, 오른쪽 Command(Mac)나 오른쪽 Ctrl(Windows·Linux)을 누른 채 말하면 돼요. "Clean up dictation"은 기본으로 켜져 있어 말을 고쳐 한 부분까지 깔끔하게 정리해 주고, 끄면 말한 그대로 입력돼요. Claude 기기 정책이 적용된 회사 컴퓨터에서는 관리자가 켜야 해요. 지원 언어는 변경 이력에 나와 있지 않아요.
+</NewsItem>
+
+<NewsItem date="12월 16일" channel="Claude 앱" href="https://claude.com/changelog/connect-multiple-google-accounts" tutorial="/ko/claude/c23-google-workspace/" tutorialLabel="C23 Google Workspace">
+이제 **Gmail·Google Calendar·Google Drive 계정을 여러 개 연결**할 수 있어요(베타, Free·Pro·Max 개인 계정, claude.ai·데스크톱·iOS·Android). 사용자 지정(claude.ai/customize/connectors)에서 해당 커넥터를 열고 **Add another account**를 고르면, 한 대화에서 여러 받은편지함을 함께 검색하거나 여러 캘린더에 걸쳐 회의 시간을 찾을 수 있어요. Team·Enterprise 포함 여부는 변경 이력에 나와 있지 않아요.
+</NewsItem>
+
 <NewsItem date="12월 16일" channel="Claude Code" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" sourceLabel="CHANGELOG.md" tutorial="/ko/agents/12-multi-agent-basics/" tutorialLabel="멀티 에이전트 기초">
-Claude Code CHANGELOG.md에 2.1.349~2.1.351 버전이 올라왔어요(12월 17일 KST 확인, 변경 이력 페이지에는 아직 날짜가 없음. 2.1.350·2.1.351은 버그 수정뿐). 2.1.349에서는 개발하는 동안 Claude API 문서를 찾아 주는 기본 제공 플러그인 **Claude Platform**이 생겼어요(Pro·Max·Ultra, 대화형 터미널 세션, `/plugin`에서 끌 수 있음). 한 세션에서 동시에 도는 서브에이전트 수의 기본 한도가 20개에서 **64개**로 늘었어요(메모리 4GB 이하는 32개, `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`로 바꿀 수 있음). 샌드박스에서는 허용하지 않은 사이트로 가는 명령이 바로 실패하고, 턴이 끝난 뒤 카드로 허용할지 물어봐요(`Ctrl+X O`는 이번 세션만, `Ctrl+X Y`는 항상 허용). 독립 Claude Design이 닫혀서 `/design-login`, `/design consent`, `/design revoke`는 없어졌어요. 덮개를 닫은 MacBook이 잠깐 깨어날 때마다 같은 긴 요청을 다시 보내 밤새 사용량을 써 버리던 문제도 고쳤어요.
+Claude Code CHANGELOG.md에 2.1.349~2.1.351 버전이 올라왔어요(변경 이력 페이지 기준 12월 16일, 2.1.350·2.1.351은 버그 수정뿐). 2.1.349에서는 개발하는 동안 Claude API 문서를 찾아 주는 기본 제공 플러그인 **Claude Platform**이 생겼어요(Pro·Max·Ultra, 대화형 터미널 세션, `/plugin`에서 끌 수 있음). 한 세션에서 동시에 도는 서브에이전트 수의 기본 한도가 20개에서 **64개**로 늘었어요(메모리 4GB 이하는 32개, `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`로 바꿀 수 있음). 샌드박스에서는 허용하지 않은 사이트로 가는 명령이 바로 실패하고, 턴이 끝난 뒤 카드로 허용할지 물어봐요(`Ctrl+X O`는 이번 세션만, `Ctrl+X Y`는 항상 허용). 독립 Claude Design이 닫혀서 `/design-login`, `/design consent`, `/design revoke`는 없어졌어요. 덮개를 닫은 MacBook이 잠깐 깨어날 때마다 같은 긴 요청을 다시 보내 밤새 사용량을 써 버리던 문제도 고쳤어요.
 </NewsItem>
 
 <NewsItem date="12월 16일" channel="Claude 앱" href="https://claude.com/changelog/sign-in-with-claude-is-now-available" tutorial="/ko/claude/c07-connectors/" tutorialLabel="C7 커넥터">
