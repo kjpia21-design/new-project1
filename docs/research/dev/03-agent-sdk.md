@@ -89,3 +89,10 @@
 - 확인하고 그대로 둔 것: 권한 모드 6가지, `permission_mode` 생략 시 v2.1.302 이상에서 `default`, `allowed_tools`는 `bypassPermissions`를 제한하지 않음, 하위 에이전트는 부모의 bypassPermissions를 상속(정의 쪽 `"bypassPermissions"` 값은 적용 안 함), `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` 기본 3, `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`는 문서상 "at least 20"(본문 "기본 20"과 실질 동일), TS `env`는 환경을 대체, Python은 병합, AgentDefinition 일부 camelCase.
 - 바뀐 것 없음. lastVerified 2026-12-14(영/한).
 - 다시 읽지 않은 출처: overview, quickstart, python, custom-tools, hooks, sessions, claude-code-features, hosting.
+
+## 2026-12-21 점검
+- 다시 읽은 URL: code.claude.com/docs/en/agent-sdk/{overview,quickstart,python,custom-tools,permissions,hooks,subagents,sessions,claude-code-features,hosting}, https://platform.claude.com/docs/en/about-claude/models/overview, https://pypi.org/pypi/claude-agent-sdk/json (pypi.org/project/claude-agent-sdk 데이터), https://registry.npmjs.org/@anthropic-ai/claude-agent-sdk/latest
+- 바뀐 것: quickstart 요구 사항이 "Node.js 18.14+ / Python 3.10+"라서 "Node.js 18 이상" → "Node.js 18.14 이상"(3곳, 영/한).
+- 확인하고 그대로 둔 것: v2.1.302 이상 기본 `default` 모드, 권한 모드 표, 호스팅 시작점 1 GiB RAM·5 GiB 디스크·1 CPU, 모델 가격(Opus 5.5 $4/$20, Sonnet 5.5 $2/$10).
+- 참고: 2026-12-21 기준 최신 패키지는 Python `claude-agent-sdk` 0.2.200(requires_python >=3.10), npm `@anthropic-ai/claude-agent-sdk` 0.3.353(engines node >=18.14.0). 본문의 0.2.165/0.3.296은 작성 당시 검증 버전이라 그대로 둠.
+- 확인 못 한 것: 실제 SDK 실행은 하지 않음.

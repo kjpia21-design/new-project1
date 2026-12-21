@@ -52,3 +52,9 @@
 - 가격·업로드·컨텍스트 수치 변동 없음 (App Store KR: Go 13,000 / Plus 29,000 / Pro 100 159,000 / Pro 200 299,000 / Pro 500 790,000원). chatgpt.com/pricing 본문에는 이제 Reasoning 컨텍스트(Go·Plus 256K, Pro 400K)도 나오지만 표는 Instant 기준이라 그대로 둠.
 - 변경 (출처 https://support.google.com/gemini/answer/13594961): Gemini 학습 정책 칸의 'Keep Activity' → '기록(History) 설정(예전 문서: Keep Activity)', 채팅 내용 학습 여부는 Gemini History의 별도 설정이라는 점 추가. 기준일 2026-12-14.
 - 확인 못 함: Google AI 요금제 한국 제공 여부는 이번에 다시 열지 않음.
+
+## 2026-12-21 점검
+
+- 읽은 곳: claude.com/pricing, learn.chatgpt.com/docs/pricing, chatgpt.com/pricing, 앱스토어 ChatGPT(미국·한국), gemini.google/subscriptions, help.openai.com 8555545·7730893, Claude 8241126·11647753·12111783·8606394·8325621, Gemini 16275805·14903178·13594961, learn.chatgpt.com whats-new/chat-and-work·artifacts-viewer
+- 바뀐 것(영어·한국어 동일): 파일 생성 행의 'Work 모드에서' 표현을 'Work 탭 도구가 2026-12-14부터 모든 대화로 순차 제공'으로 고침(영어·한국어). 출처에 chat-and-work 추가, use-chatgpt → get-started-with-chatgpt. 가격은 그대로: Claude Free/Pro $17·$20/Max $100/Ultra $200/Team 20·25, 100·125/Enterprise $20; ChatGPT Free/Go $8/Plus $20/Pro $100부터/Business $20·$25; 앱스토어 한국 Go 13,000원·Plus 29,000원·Pro 100 159,000원·Pro 200 299,000원·Pro 500 790,000원(새로 크레딧 상품 100·125·500·2500과 'ChatGPT Plus ₩299,000(연간으로 보임, 페이지에 설명 없음)'이 목록에 보임, 본문 반영 안 함); Gemini AI Plus $4.99/Pro $19.99/Ultra $99.99부터($199.99 상위 등급). Instant 컨텍스트 27K/54K/54K/128K 그대로.
+- 확인 못 한 것: Claude 요금 페이지의 EEA·영국 14일 철회 문구는 WebFetch 결과가 잘려 다시 확인 못 함. gemini.google/subscriptions에 모델명(Gemini Helium·Neon·Carbon)이 보이지만 본문에 모델명이 없어 반영하지 않음.

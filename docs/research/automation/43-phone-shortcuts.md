@@ -36,3 +36,9 @@
 - 다시 읽음: support.claude.com 10263469(iOS 18 이상, Ask Claude: Siri·Spotlight·Share·단축어, 위젯 3버튼), 10302511(Open Claude: 잠금 화면·제어 센터·동작 버튼), 10534883(Android 8.0 이상 위젯), Apple 동작 버튼 가이드(iPhone 15 Pro 이상, Settings > Action Button > Shortcut), gemini/answer/14554984(어시스턴트 설정, Hey Google 언어 제한, 전원 버튼).
 - 그대로. 본문 수정 없음.
 - 미확인: Apple 가이드 나머지 4건, 11869629, gemini 15274899는 이번에 다시 읽지 않음.
+
+## 2026-12-21 점검
+- 다시 읽음: support.claude.com 10263469, 10302511, 10534883, 11869629, Apple 동작 버튼·Use Model 가이드(iOS 27), gemini/answer/14554984, 15274899.
+- 변경(en/ko): 10263469에 "Claude에게 나만의 홈 화면 위젯(물 마시기 기록, 여행 D-day 등)을 만들어 달라고 할 수 있음, Pro·Max·Ultra 베타, iOS 26.4 이상" 추가 → 3단계에 한 문장 추가(https://support.claude.com/en/articles/10263469-use-claude-app-intents-shortcuts-and-widgets-on-ios).
+- 그대로: iOS 18 이상 Ask Claude(Siri·Spotlight·Share·단축어), 위젯 3버튼, Open Claude 컨트롤, Android 8.0 위젯, 동작 버튼 iPhone 15 Pro 이상, Use Model(On-Device/Cloud/Cloud Pro/Extension Model).
+- 미확인: Apple 가이드 Siri·제어 센터·Back Tap·welcome 4건은 다시 읽지 않음.

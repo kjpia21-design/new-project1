@@ -28,3 +28,12 @@
 - 읽지 않은 페이지: group-dms, models, proactivity(루틴), prompt-library, use-cases 상세, admins/*, 세션·메모리 보관 기간(data-lifecycle).
 - 한국어 대화 품질·한국어 Slack 메뉴명 공식 확인 못 함.
 - 기존 automation/41은 2026-10-31 기준이며 그 글의 Claude Tag 항목(DM 청구 등)은 이번에 갱신 확인 안 함. 이번 글은 링크로 중복 회피.
+
+
+## 2026-12-21 점검
+
+읽은 URL: changelog claude-tag-in-slack-is-generally-available, support 15594475, claude.com/docs/claude-tag overview, users/getting-started, good-habits, commands, when-claude-responds, memory, concepts/security-and-data, users/troubleshooting.
+
+바뀐 것(두 언어): 일대일 DM 조건 추가 — Claude Code 포함 좌석 또는 Enterprise의 Standard 좌석 Cowork 접근·사용량 기반 Chat 좌석 필요, Claude 계정을 연결하지 않은 구성원의 DM은 한동안 조직에 청구될 수 있음.
+
+그대로 확인: Team·Enterprise 정식(2026-12-08), 개인 플랜 제외, 명령어 목록(!help·!status·!mute·!unmute·!restart·!configure·!fast·!feedback·!fork·!scheduled).

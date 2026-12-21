@@ -20,3 +20,9 @@
 
 ## 재점검 2026-12-14
 - Flow 크레딧 페이지에서 Veo 3.1 Fast·Quality·Omni Flash 1.1·Veo Extend 문구 사라짐 → 문장 수정, 업스케일 크레딧(720p·1080p / 4K) 추가. 나머지 수치 동일, 기준일 2026-12-14. 상세: recheck-2026-12-14.md
+
+## 2026-12-21 점검
+- 읽은 URL: support.google.com/flow/answer/16526234, 16353333; support.google.com/gemini/answer/16126339, 16275805, 16722517; gemini.google/overview/video-generation/.
+- 바뀐 것(EN/KO): 크레딧 페이지에 Veo 3.1 Lite '낮은 우선순위(Lower Priority) 모드'(720p 4·6·8초, Ultra 20x 구독자와 가족 요금제 관리자만 0크레딧)와 'Plus·Pro·Ultra 구독자는 지원 지역(일본 제외)에서 AI 크레딧 구매 가능' 안내가 있어 5·6단계에 한 문장씩 추가, 기준일 2026-12-21로.
+- 그대로: Omni Flash 1.2 360p 초당 1·720p 초당 3, 15초·연장 유료, 업스케일(720p·1080p 0/초당 1, 4K Ultra 50/초당 5), Veo 3.1 Lite 10/5, 50/200/1,000/10,000/25,000, 피크 UTC 14~17시, 한국 보이는 워터마크(Ultra 20x 제외), Flow 18세 이상.
+- 확인 못 함: Lower Priority 모드의 실제 대기 시간.

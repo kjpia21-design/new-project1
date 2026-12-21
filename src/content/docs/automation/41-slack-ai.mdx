@@ -13,7 +13,7 @@ prerequisites:
   - "A Slack workspace (AI features show up depending on your plan and admin settings)"
   - "To use Claude Tag, a Claude Team or Enterprise organization, and Owner permission to configure it"
   - "A practice channel and made-up conversations (don't test in channels containing real customer information or confidential content)"
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Claude Tag in Slack is now generally available (Claude changelog, 2026-12-08)"
     url: "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
@@ -35,6 +35,8 @@ sources:
     url: "https://claude.com/docs/claude-tag/overview"
   - title: "Data lifecycle and deletion (Claude Tag docs)"
     url: "https://claude.com/docs/claude-tag/concepts/data-lifecycle"
+  - title: "Set a spend limit (Claude Tag docs)"
+    url: "https://claude.com/docs/claude-tag/admins/set-spend-limit"
 status: published
 ---
 
@@ -162,7 +164,7 @@ According to Claude's help, Claude Tag has **three touchpoints** in Slack.
 
 ### Cost and access control (for admins to check)
 
-- Cost is **usage-based**. You can set organization-wide limits and per-channel limits. Warnings before a limit is reached: the Help Center article says admins are notified at 75% and 95%, while the spend-limit docs say Claude posts a heads-up in Slack at 75% and 90%. We couldn't reconcile the two, so the exact thresholds are unconfirmed; check your own settings. Work that would exceed the limit is declined rather than silently cut off.
+- Cost is **usage-based**. You can set organization-wide limits and per-channel limits. Warnings before a limit is reached: both the Help Center article and the [spend-limit docs](https://claude.com/docs/claude-tag/admins/set-spend-limit) now say Claude posts a heads-up in Slack at 75% and 90% of the organization-wide limit and of any per-channel limit, and people who manage billing also get an email at 75%, 90%, and when the organization-wide limit is reached (as of 2026-12-21). Work that would exceed the limit is declined rather than silently cut off.
 - **Who can use it** is set under Member Access: the entire Slack workspace, only Claude organization members, or by role (Enterprise).
 - Access scope is configured at three levels, organization, workspace, and private channel, and sensitive connections can be kept separately in private channels.
 - **Channels with guests** default to Restrict, so Claude doesn't respond.

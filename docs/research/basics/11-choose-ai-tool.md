@@ -26,3 +26,9 @@
 ## 재점검 2026-12-14
 - 재열람: claude.com/pricing, learn.chatgpt.com/docs/pricing, gemini.google/subscriptions/, deepl.com/en/pro(무료 월 5만 자·파일 1개 5MB), docs.github.com Copilot plans(Copilot Free), Gemini 18560919(Gems 12-17 삭제). 내용 변화 없음, 기준일 2026-10-31/11-28 → 2026-12-14.
 - 수정(내부 일관성): "한국 가격은 22편" → 22편은 원화 가격을 싣지 않으므로 "요금 비교는 22편, 한국 App Store 가격은 8편"으로.
+
+## 2026-12-21 점검
+- 재열람: claude.com/pricing, learn.chatgpt.com/docs/pricing, chatgpt.com/pricing, gemini.google/subscriptions, 18560919, deepl.com/en/pro, docs.github.com Copilot plans.
+- 수정(코디네이터 지적 확인): learn.chatgpt.com/docs/pricing가 더 이상 "Work와 Codex가 Free·Go·Plus 등에 포함"이라고 하지 않음. Free·Go는 "GPT-6 Luna at Standard speed in the desktop app, subject to rollout", Plus·Pro·Business는 ChatGPT와 Codex가 사용량을 공유할 수 있다고 안내 → 두 곳 문장 교체.
+- 수정: Gems 12-17 삭제 문장을 과거 예정형으로(Google 페이지는 아직 일정표 형태).
+- 변동 없음: DeepL Free(50,000자, 파일 1개 5MB, 용어집 1개 5항목), Copilot Free.

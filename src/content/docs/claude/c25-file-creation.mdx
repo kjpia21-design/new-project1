@@ -13,7 +13,7 @@ prerequisites:
   - "A Claude account (the official page says the feature is available on Free, Pro, Max, Ultra, Team and Enterprise)"
   - "Code execution and file creation switched on in your settings (or by your organization's owner)"
   - "A small practice file with no confidential data, such as a CSV or a plain document"
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Create and edit files with Claude"
     url: "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
@@ -103,7 +103,7 @@ The official page warns that someone could hide instructions in an external file
 
 5. **Save or share the file**
 
-   You can download the file, or save it directly to Google Drive. On a phone, tapping Download opens the file in the system preview or a separate app (for example the Word app for .docx). Public sharing of conversations that include these file outputs is disabled for Free, Pro, Max and Ultra users, per the official page.
+   You can download the file, or save it directly to Google Drive. On a phone, tapping Download opens the file in the system preview or a separate app (for example the Word app for .docx).
 
 </Steps>
 
@@ -115,11 +115,11 @@ The official page warns that someone could hide instructions in an external file
 | Team | Enabled by default; owners can disable | On by default, limited to package managers only; owners can change or turn it off (the page no longer gives conflicting defaults, as of 2026-12-14) |
 | Enterprise | Enabled by default for new organizations; owners can disable | Off by default; owners can turn it on and set domain controls |
 
-Owners can choose among four network settings in Organization settings > Capabilities: off (pre-installed packages only), package managers only, package managers plus specific domains you list, or all domains except Anthropic's legal blocklist. The official page calls "All domains" the riskiest option and suggests starting with network access off and widening step by step. It also notes that if MCP integrations are enabled, network communication remains possible through them regardless of this setting.
+Owners can choose among four network settings in Organization settings > Capabilities: off (pre-installed packages only), package managers only, package managers plus specific domains you list, or all domains except Anthropic's legal blocklist. The official page calls "All domains" the riskiest option and suggests starting with network access off and widening step by step. It also notes that if MCP integrations are enabled, network communication remains possible through them regardless of this setting, including file transfers with connectors. It adds that if artifacts are on, Claude can read artifacts a user can open and save to many of them, including shared and public ones, whatever the network setting, so review your artifact sharing settings too (as of 2026-12-21).
 
 ## Limits and good to know
 
-- **File size**: 30MB per file for uploads and downloads. For PDFs over 30MB, Claude can process them in its computing environment without loading them into the context window.
+- **File size**: 30MB per file for uploads and downloads (files you send to or save from connected apps have different limits, as of 2026-12-21). For PDFs over 30MB, Claude can process them in its computing environment without loading them into the context window.
 - **Usage**: counts toward your plan limits, more than normal chats.
 - **Artifacts**: still work with file creation on, though Claude now uses the computing environment to create them, so the experience may look slightly different.
 - **Languages**: the page says Claude supports multiple languages in the interface and generated files with proper formatting and regional standards. It gives no per-language list, so test with a small file first.

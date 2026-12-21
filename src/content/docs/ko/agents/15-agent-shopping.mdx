@@ -56,7 +56,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - **한국에서는(2026-12-14 기준)** 우리가 확인한 "AI가 대신 사 주는" 기능이 Claude Duet까지 포함해 모두 미국(또는 미국·호주) 한정이에요. Gemini 쇼핑 도움말은 21개 국가·지역을 나열하는데 **대한민국은 목록에 없어요**. 우회 방법은 설명하지 않아요.
 - **ChatGPT**: 쇼핑 결과와 쇼핑 리서치(shopping research)로 비교하고, 구매는 쇼핑몰 사이트에서 해요. 미국에서 시작한 Instant Checkout은 2026년 3월에 줄어들어 판매자가 자기 결제 화면을 쓰게 됐어요. **ChatGPT Wallet**은 매번 승인을 받은 뒤 dot이 결제하는 기능인데, 미국의 대상 사용자만 쓸 수 있어요.
 - **Gemini·Google**: Gemini 태스크는 정해 둔 예산(최대 1,000달러) 안에서 구매할 수 있고 <strong>Purchase confirmation(구매 확인)</strong>이 기본으로 켜져 있어요. Google 검색의 에이전트 결제는 추적하던 가격이 내려가면 대상 판매자에게서 사 주는데, 먼저 허락을 받아요.
-- **Claude Duet**: Link 앱이나 Shop Pay에서 내가 승인한 뒤에만 **Link**(Stripe)나 **Shop Pay**로 결제하고, 승인한 금액까지만 쓰이는 일회용 카드를 써요. Duet 자체는 한국에서 쓸 수 있지만, 결제는 미국 결제 수단을 가진 **미국**의 Pro·Max·Ultra에서만 돼요.
+- **Claude Duet**: Link 앱이나 Shop Pay에서 내가 승인한 뒤에만 **Link**(Stripe)나 **Shop Pay**로 결제하고, 승인한 금액까지만 쓰이는 일회용 카드를 써요. Duet 자체는 한국에서 쓸 수 있지만, 결제는 Pro·Max·Ultra에서 Link는 **미국·브라질·캐나다·일본·멕시코·싱가포르**, Shop Pay는 **미국**에서만 되고 한국은 빠져 있어요(2026-12-21 기준).
 - **반품·환불은 판매자가 처리해요.** OpenAI, Google, Anthropic이 아니에요. 카드 문제는 카드사에 물어요.
 </Summary>
 
@@ -110,15 +110,15 @@ Gemini의 태스크 자체는 한국에서 쓸 수 있지만([14. Gemini 태스�
 
 | 기능 | 하는 일 | 쓸 수 있는 사람 |
 | --- | --- | --- |
-| Link by Stripe 결제 | 구매마다 먼저 묻고, Link 앱이나 app.link.com에서 내가 최대 금액을 승인하기 전에는 결제를 제출하지 못해요. 구매마다 그 금액까지 한 번만 쓰이는 일회용 카드를 써요. Link로 정기 결제는 안 돼요 | **미국의 Pro·Max·Ultra, 미국 결제 수단 필요.** Claude Duet에서만 되고 Claude, Cowork, Claude Code에서는 안 돼요 |
-| Shop Pay 결제 | 구매마다 먼저 묻고, "Review in Shop Pay"를 눌러 Shop Pay에서 승인해요. 승인한 금액까지만 쓰이는 일회용 카드예요 | Link와 같아요. 미국의 Pro·Max·Ultra, 미국 결제 수단 |
+| Link by Stripe 결제 | 구매마다 먼저 묻고, Link 앱이나 app.link.com에서 내가 최대 금액을 승인하기 전에는 결제를 제출하지 못해요. 구매마다 그 금액까지 한 번만 쓰이는 일회용 카드를 써요. Link로 정기 결제는 안 돼요 | **미국·브라질·캐나다·일본·멕시코·싱가포르의 Pro·Max·Ultra**(2026-12-21 기준). Claude Duet에서만 되고 Claude, Cowork, Claude Code에서는 안 돼요 |
+| Shop Pay 결제 | 구매마다 먼저 묻고, "Review in Shop Pay"를 눌러 Shop Pay에서 승인해요. 승인한 금액까지만 쓰이는 일회용 카드예요 | 미국의 Pro·Max·Ultra만(2026-12-21 기준) |
 
-Duet에는 저장한 결제 수단의 끝 네 자리와 청구지 주소만 보여요. 결제·송금, 주문 삭제, 계정 생성은 "다시 묻지 않기"로 바꿀 수 없고, 증권 거래와 계좌 간 이체는 승인해도 하지 않아요. Claude Duet 자체는 지원 국가 목록에 한국이 있지만, 이 페이지들 기준으로 결제 기능은 미국 전용이에요. 자세한 내용은 [C38. Claude Duet 결제](/ko/claude/c38-duet-purchases/)에 있어요.
+Duet에는 저장한 결제 수단의 끝 네 자리와 청구지 주소만 보여요. 결제·송금, 주문 삭제, 계정 생성은 "다시 묻지 않기"로 바꿀 수 없고, 증권 거래와 계좌 간 이체는 승인해도 하지 않아요. Claude Duet 자체는 지원 국가 목록에 한국이 있지만, 이 페이지들 기준으로 결제 기능에는 한국이 빠져 있어요. 자세한 내용은 [C38. Claude Duet 결제](/ko/claude/c38-duet-purchases/)에 있어요.
 
 ## 한국에서 쓸 수 있나요? (공식, 2026-12-14 기준)
 
 <Aside type="caution" title="대신 결제하는 기능은 한국에서 안 돼요">
-ChatGPT Instant Checkout과 ChatGPT Wallet은 미국 한정이에요. Gemini 태스크 구매도 미국 한정이에요. Google Pay 에이전트 결제는 미국·호주예요. Claude Duet의 Link·Shop Pay 결제는 미국 한정이에요. Gemini 쇼핑은 21개 국가·지역을 나열하는데 대한민국이 없어요. VPN이나 해외 주소로 지역 제한을 피하는 방법은 설명하지 않아요. 이용약관 위반이 될 수 있고, 결제 문제가 생기면 보호받기 어려울 수 있어요.
+ChatGPT Instant Checkout과 ChatGPT Wallet은 미국 한정이에요. Gemini 태스크 구매도 미국 한정이에요. Google Pay 에이전트 결제는 미국·호주예요. Claude Duet의 Link 결제는 미국·브라질·캐나다·일본·멕시코·싱가포르, Shop Pay 결제는 미국 한정이에요(2026-12-21 기준). Gemini 쇼핑은 21개 국가·지역을 나열하는데 대한민국이 없어요. VPN이나 해외 주소로 지역 제한을 피하는 방법은 설명하지 않아요. 이용약관 위반이 될 수 있고, 결제 문제가 생기면 보호받기 어려울 수 있어요.
 </Aside>
 
 - **한국에서도 할 수 있는 것**: ChatGPT나 Gemini를 비교 도우미로 쓰고, 구매는 쇼핑몰 사이트에서 직접 하세요. [19. 제품 비교](/ko/chat/48-shopping-compare/)가 이 방법을 다뤄요.

@@ -43,3 +43,12 @@
 - 문서 기준일 2026-12-07 → 2026-12-14.
 - 참고(본문 미반영): Claude Pro 카드 목록이 "Hand off and schedule tasks, Claude Data(+Sheets·Whiteboards 베타), Claude Code, Claude Duet, Claude Science, Projects…"로 늘어남. Research는 카드 목록엔 없지만 비교표에서 Pro Yes. 가격 페이지 공지 "Claude Duet is now available on Pro, Max, Ultra, and Team plans in supported countries, with no waitlist". Gemini 비교표 Plus 저장공간 "400 GB or 2 TB"(카드는 400 GB).
 - 확인 못 함: 원화 웹 가격, 무료 메시지 수(변동 없음).
+
+## 2026-12-21 점검
+- 기본 curl로 재열람: claude.com/pricing, chatgpt.com/pricing, learn.chatgpt.com/docs/pricing, gemini.google/subscriptions/(United States), support.google.com/gemini/answer/16275805.
+- 가격 변동 없음: Claude $0/$17(연 $200)·$20/$100/$200, ChatGPT $0/$8/$20/$100·$200·$500/Business $20·$25(2인 이상), Gemini $0/$4.99/$19.99/$99.99·$199.99. claude/C2의 가격·배수·API 크레딧과 일치.
+- 수정: Claude Free 카드가 "Claude Design, Slides, Docs, Sheets and Whiteboards"로 늘어남 → Free 칸 반영.
+- 수정: ChatGPT Plus 카드에서 custom GPTs가 빠지고 "Advanced reasoning models with GPT-6.3, Dots, Expanded projects and scheduled tasks, Expanded access to Codex on desktop, web, and mobile"으로 바뀜(비교표에도 custom GPTs 없음, Plugins 항목). Pro 카드는 "unlimited" 없이 "Faster image creation", "More weekly usage than Plus" → 반영.
+- 수정: Gemini Plus 카드·비교표 모델명이 "Gemini Helium"(혜택 목록은 아직 "Gemini 4 Hydrogen")으로 표기 → 두 표기를 함께 적음. Pro·Ultra 카드도 "Gemini Neon/Carbon"(4 없이) 표기지만 혜택 목록은 "Gemini 4 Neon/Carbon"이라 본문 유지.
+- 수정(코디네이터 요청): 무료 플랜 코딩 도구 칸을 "Limited Codex access on desktop"으로 구체화, "Work and Codex 가격 페이지" 표현을 "ChatGPT and Codex pricing page"로(페이지 제목 "Compare ChatGPT and Codex plans…").
+- 확인 못 함: 원화 웹 가격, 무료 메시지 수(변동 없음).

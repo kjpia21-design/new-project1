@@ -65,3 +65,9 @@
 - 다시 읽음: claude-code-on-the-web, web-quickstart(#connect-github 제목 그대로), cloud-environments, permission-modes(#analyze-before-you-edit-with-plan-mode 그대로), GitHub Pages 게시 원본(렌더링 본문 API·raw, #publishing-from-a-branch 그대로), manage-environments, changing-the-default-branch, re-run-workflows(30일), Astro 배포 raw(withastro/action@v6).
 - 그대로: 클라우드 모드 Accept edits·Plan·Auto, Create PR / Create draft PR, Show session rail, Pro·Max·Ultra Default 환경 자동 생성(Limited), Pages는 항상 Actions 워크플로 실행으로 배포.
 - 바뀐 것 없음. changelog 2.1.334의 새 클라우드 세션 브랜치 이름(설명형 이름이 준비 안 되면 무작위 단어)은 본문이 브랜치 이름을 단정하지 않아 손대지 않음.
+
+## 2026-12-21 점검
+- 읽은 URL: code.claude.com/docs/en/web-quickstart, claude-code-on-the-web, routines, cloud-environments(.md 원문), claude.com/pricing, docs.github.com Pages 게시 소스(렌더링 페이지), manage-environments, changing-the-default-branch, re-run-workflows-and-jobs, raw.githubusercontent.com withastro/docs deploy/github.mdx
+- 바뀐 것: "GitHub Free는 공개 저장소만, 비공개는 Pro·Team·Enterprise" 문구를 렌더링 페이지에서 처음으로 직접 확인함("GitHub Pages is available in public repositories with GitHub Free and GitHub Free for organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server"). 날짜를 2026-10-19 → 2026-12-21 기준으로 갱신.
+- 그대로: 클라우드 모드 Accept edits·Plan·Auto, Default 환경(Pro·Max·Ultra 자동, Limited), 인라인 코멘트는 다음 메시지와 함께 전송, Create draft PR, `/web-setup`(Team·Enterprise는 Quick setup 필요, workflow 범위 경고와 `gh auth refresh -s workflow`), Pages는 항상 Actions 실행으로 배포, 암묵적 Pages 빌드 환경의 소스 브랜치 보호 규칙, Re-run all jobs.
+- 참고(본문 미반영): changelog 2.1.349 "Fixed `/web-setup` uploading an expiring GitHub CLI token that cloud sessions can't renew. It now opens the web page for connecting GitHub instead" — 만료되는 토큰일 때의 수정으로 보이며, web-quickstart 문서는 여전히 토큰 전송 방식으로 설명해 본문은 그대로 둠.

@@ -14,7 +14,7 @@ prerequisites:
   - "A practice project folder (a copy is best, ideally a git repository)"
   - "A first look at permission modes and hooks in C14 and Coding 10"
 requires: ["coding/06-claude-code-start", "claude/c14-claude-code-features", "coding/37-claude-code-hooks"]
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Settings files and precedence"
     url: "https://code.claude.com/docs/en/settings"
@@ -28,6 +28,8 @@ sources:
     url: "https://code.claude.com/docs/en/changelog"
   - title: "Sandbox setup"
     url: "https://code.claude.com/docs/en/sandbox-setup"
+  - title: "Auto mode changes on February 16, 2027 (Claude changelog)"
+    url: "https://claude.com/changelog/auto-mode-changes-february-16"
 status: published
 ---
 
@@ -84,7 +86,7 @@ The docs say `permissions.defaultMode` values `auto` and `bypassPermissions` do 
 | Mode | What runs without asking |
 | --- | --- |
 | `default` (shown as Manual) | Reads only |
-| `acceptEdits` | Reads, file edits and common file commands such as `mkdir`, `cp` (the v2.1.340 changelog, 2026-12-08, says it now asks before every `mv`, and headless, background and scheduled runs in this mode need an allow rule such as `Bash(mv *)`; the permission-modes page still lists `mv` as auto-approved, as of 2026-12-14) |
+| `acceptEdits` | Reads, file edits and common file commands such as `mkdir`, `cp` (the v2.1.340 changelog, 2026-12-08, says it now asks before every `mv`, and headless, background and scheduled runs in this mode need an allow rule such as `Bash(mv *)`; the permission-modes page still lists `mv` as auto-approved, as of 2026-12-21) |
 | `plan` | Reads; Claude proposes a plan and does not edit your source files |
 | `auto` | Most actions, with a background classifier checking them |
 | `dontAsk` | Only pre-approved tools; anything that would prompt is denied (for CI) |
@@ -187,6 +189,10 @@ Switch with `Shift+Tab` or start with `claude --permission-mode <mode>`. Deny ru
    ```
 
    The next session shows `manual mode on` in the status bar, according to the docs. With Claude Code v2.1.283 or later, a terminal or VS Code session with no mode set starts in **auto** mode, so choose deliberately if you prefer to approve things yourself. To remove auto or bypass mode entirely, set `permissions.disableAutoMode` or `permissions.disableBypassPermissionsMode` to `"disable"`. They work in any settings file but are most useful in managed settings.
+
+   <Aside type="caution" title="Auto mode needs Claude Code 2.1.345 or later from February 16, 2027">
+   Anthropic's changelog says that starting February 16, 2027, auto mode will require server-side safety checks, and client-side checks will stop working. To keep using auto mode, update to Claude Code 2.1.345 or later (Claude Desktop 19.9903.1 or later), and update Claude Code anywhere you run `claude -p`. If you go through an LLM gateway or proxy, it must pass requests and responses through unchanged. Settings that turn off server-side checks, such as `CLAUDE_CODE_AUTO_MODE_SERVER=0`, will no longer apply. Otherwise you may lose auto mode, and scripts or CI jobs may fail, sometimes without a clear error (as of 2026-12-21).
+   </Aside>
 
 6. **Try a one-session override**
 

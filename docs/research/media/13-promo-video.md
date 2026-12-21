@@ -52,3 +52,9 @@ Aside: "확인 중인 튜토리얼" 제거 대신 "Canva 공식 도움말 원문
 - 다시 연 출처(Google만): 영상 도움말(16126339: Omni 1.2 Flash, 3~10초, Ultra 15초, 연장 최대 10초, 18세 미만 불가, 사진 최대 5장), 소개 페이지(아직 Omni 1.1 Flash·10초), 사용 한도(16275805: 5시간·주간, 2x/4x/5x·20x), 구독 페이지($4.99/$19.99/$99.99/$199.99), AI 콘텐츠 확인(16722517).
 - 변경: SynthID 확인 한도를 '하루 약 10회'에서 '24시간 롤링 기준 영상 약 10회·총 5분'으로 정확히 수정(EN/KO).
 - 미확인: Canva 도움말·약관(canva.com 차단), openai.com Sora 페이지, help.openai.com, developers.openai.com deprecations(이번에 재열람 안 함), adobe.com.
+
+## 2026-12-21 점검
+- 읽은 URL: support.google.com/gemini/answer/16126339, 16275805, 16722517; gemini.google/overview/video-generation/, gemini.google/subscriptions/; developers.openai.com/api/docs/deprecations; help.openai.com/en/articles/20001152(이번엔 200); www.adobe.com/products/firefly.html(200); apps.apple.com Canva(미국, 4.240.0, Cora 소개 그대로).
+- 바뀐 것(EN/KO): Firefly 출처 제목에서 '원문 미확인, 검색 결과 기준'을 '2026-12-21 원문 확인(Firefly 모델 commercially safe, 베타 기능 안내는 이 페이지에 없음)'으로 바꿈.
+- 그대로: Omni 1.2 Flash, 3~10초·Ultra 15초, 연장 최대 10초, 이미지 5장+영상 1개, 개인 계정 Google AI 플랜 필요·18세 미만 불가, 검증 도구(파일 1개·100MB·영상 90초 미만, 24시간 영상 약 10회·총 5분), 구독 $4.99/$19.99/$99.99/$199.99, Sora 종료(웹·앱 2026-04-26, API 2026-09-24).
+- 확인 못 함: canva.com 도움말·AI 약관(curl 403), openai.com/index/sora-2·creating-with-sora-safely(이번에 열지 않음).

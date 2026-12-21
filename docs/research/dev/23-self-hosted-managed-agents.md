@@ -29,3 +29,11 @@
   - 출처 목록에 릴리스 노트 추가.
 - 확인하고 그대로 둔 것: 세 가지 호스팅 방식, 접근은 계정팀 요청, 구성 요소(PostgreSQL 16 이상), 세 자격 증명, `inference.provider` 5종과 `bedrock-invoke`·`anthropic-messages`·`vertex-raw-predict`, `oauth_exchange`·`azure`, 비 anthropic 제공자에서 API 키 변수 무시, ID 헤더 3개 끌 수 없음, `cma-server` 라벨, Compose는 개발용·127.0.0.1:8400·Helm 권장, `down -v`로 DB 삭제, 서버 측 폴백 기본·`inference.model_fallback: false`, 빠른 모드 카탈로그.
 - lastVerified 2026-11-22 → 2026-12-14(영/한).
+
+## 2026-12-21 점검
+- 다시 읽은 URL: https://platform.claude.com/docs/en/managed-agents/self-hosted, .../self-hosted/differences, .../self-hosted/inference-provider, .../self-hosted/quickstart, .../self-hosted-data-and-access, https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade (새로 추가), https://platform.claude.com/docs/en/managed-agents/async-tools, https://platform.claude.com/docs/en/release-notes/overview
+- 바뀐 것 1: 차이 페이지가 개편됨. "쓸 수 없음" 행을 현재 표로 교체 — 클라우드 환경, Messages 등 Managed Agents 밖 API(404), 웹훅, 세션 결과(outcomes, 400), 미리 만든 docx/pdf/pptx/xlsx 스킬, Anthropic 서명 워크로드 인가 그랜트, dreams(404). Files API·`mcp_oauth`·예약 배포는 더 이상 "쓸 수 없음"에 없음(Files API는 "서버 설정 필요", 예약 배포는 추가 제한과 함께 사용 가능).
+- 바뀐 것 2: "다르게 동작" 행 교체 — 워커 없는 세션은 첫 호출에서 오류 없이 멈춤, 도구 확인은 요청당 하나(비동기 도구 제외), `rescheduling` 없음, 일시 중지 시 `status` 객체, 목록 요청 60초 뒤 529, URL 이미지·문서는 모델 게이트웨이 없이 Claude API를 쓸 때만 읽힘, 긴 커스텀 도구 텍스트 잘림, MCP 결과 8 MiB 초과 거부, 워커가 메모리 저장소 동기화, 동적 워크플로(베타) 기본 켜짐, 예약 배포 추가 제한. (예전의 `mcp.max_result_bytes` 100 KiB, coordinator 1~20개, 스킬 zip 미해제 문구는 현재 페이지에 없어 뺌.)
+- 바뀐 것 3: 비동기 도구 — 2026-12-14엔 서버가 `async_tools`를 거부했으나 이제 내 서버에서도 동작(에이전트가 각 호출을 직접 수행). 모델 게이트웨이나 AWS GovCloud의 Bedrock에서는 비동기 도구 없이 세션 생성.
+- 바뀐 것 4: 0.20.0 업그레이드 주의 상자 추가(0.20.0 이전이면 업그레이드, 중간 릴리스 불필요, 동적 워크플로 기본 켜짐·첫 실행 뒤 백업 복원으로만 롤백, `workflows.enabled: false` 권장, 워크플로 실행당 최대 1,000 에이전트, 턴의 500 응답 제한 없어짐 → 세션 예산, 이벤트 50개 초과 요청 실패). 요약의 "없는 기능" 목록과 "앱이 실패해요" 원인 문장도 같이 수정. 출처에 upgrade 페이지 추가(영/한).
+- 확인 못 한 것: "제공자에 따라 다름" 행(web_search/web_fetch/inference_geo/빠른 모드)은 이제 inference-provider/feature-support 하위 페이지에 있어 이번에 읽지 않았음. 서버를 실제로 실행하지 않음.

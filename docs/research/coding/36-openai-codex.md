@@ -58,3 +58,10 @@
 - 변경: 클라우드 빠른 시작이 "Work in > Cloud 선택(모바일은 Codex 열기) → 환경 선택(기본 환경이면 저장소 없이 시작, 또는 게시된 환경) → 첫 작업"으로 바뀜. 환경 만들기·게시는 재사용용 다음 단계. GitHub 또는 GitLab 연결 언급. 형태 표·1단계 표·8단계 도입 문장 수정 (https://learn.chatgpt.com/docs/cloud).
 - 변경 없음: Free $0, Go $8, Plus $20, Pro $100/$200/$500, Business $20(연)/$25(월), Enterprise & Edu 문의, API Key 클라우드 기능 없음, 모든 플랜에서 Codex 제공 문구, 인증(ChatGPT/API 키, 클라우드는 ChatGPT 필수, Device Code 베타·`codex login --device-auth`·보안 설정에서 켜기), 네트워크 기본 꺼짐, Auto 프리셋, `/permissions`, `untrusted` 중단, AGENTS.md 32 KiB, IDE(VS Code·Cursor·Windsurf, Xcode·JetBrains 별도), 데스크톱 앱 macOS·Windows·Linux, CLI의 macOS/Linux 설치 명령, Git 체크포인트 권장, `codex resume`·`--image`·`--search`·`codex exec`.
 - 확인 못 함: CLI 페이지의 Windows·npm·Homebrew 탭 명령 문자열(정적 HTML에 없음, 2026-10-15 확인 유지). 한국 제공·원화 가격, Free/Go의 클라우드 제공 여부는 여전히 문서에 없음.
+
+## 2026-12-21 점검
+- 읽은 URL(curl): learn.chatgpt.com/docs/pricing, docs/codex/cli, docs/codex/ide, docs/app, docs/cloud, docs/auth, docs/agent-approvals-security, docs/agent-configuration/agents-md, claude.com/pricing
+- 바뀐 것: 인용 "ChatGPT Work and Codex share pricing, credits, and usage limits."가 가격 페이지에서 사라짐 → 현재 문구("If your Plus, Pro, or Business plan shares an allowance between ChatGPT and Codex, text replies on Instant don't count toward it", "Local messages and cloud chats share your plan's usage allowance")로 교체.
+- 바뀐 것: "Codex를 Free·Go·Plus·Pro·Business·Edu·Enterprise 모든 플랜에서 쓸 수 있다"는 문장도 페이지에 없음 → "Free, Go, Plus, Pro, Business, Enterprise & Edu 플랜 카드가 있다(모든 플랜 문장은 이제 없음)"로 고침.
+- 그대로: Free $0, Go $8, Plus $20, Pro $100/$200/$500·Ultrafast (on eligible tiers)·Pro 5시간 제한 없음, Business $20(연)/$25(월), API Key 클라우드 기능 없음, 5시간 추정치 GPT-6.1 Sol 15-160, GPT-5.5 종료 공지는 여전히 없음, 인증(클라우드는 ChatGPT 필수, Device Code 베타 `codex login --device-auth`), 네트워크 기본 꺼짐, `untrusted` 중단, AGENTS.md 32 KiB, IDE(VS Code·Cursor·Windsurf, Xcode·JetBrains 별도), 앱 macOS·Windows·Linux, 클라우드 시작 3단계(Work in > Cloud, 환경, 첫 작업), GitHub·GitLab.
+- 확인 못 함: CLI 페이지 Windows·npm·Homebrew 탭 명령 문자열(정적 HTML에 macOS/Linux만), 한국 제공·원화 가격, Free/Go의 클라우드 제공 여부.

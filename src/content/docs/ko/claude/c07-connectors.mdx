@@ -18,7 +18,7 @@ sources:
   - title: "Use connectors to extend Claude's capabilities"
     url: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
   - title: "Claude connectors directory"
-    url: "https://claude.com/connectors"
+    url: "https://claude.com/marketplace/plugins"
   - title: "Use Google Workspace connectors"
     url: "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
   - title: "Get started with custom connectors using remote MCP"
@@ -28,7 +28,7 @@ sources:
   - title: "Automate work with routines"
     url: "https://code.claude.com/docs/en/routines"
   - title: "Notion connector"
-    url: "https://claude.com/connectors/notion"
+    url: "https://claude.com/marketplace/plugins/notion-connector"
   - title: "Claude release notes"
     url: "https://support.claude.com/en/articles/12138966-release-notes"
 status: published
@@ -83,8 +83,8 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 2026-09-15 릴리스 노트에 Salesforce in Claude가 베타로 올라왔어요. 모든 유료 플랜에서 쓸 수 있지만, Salesforce가 베타 신청으로 승인한 조직에 한해요. 승인 여부와 구체적인 사용법은 공식 안내에서 확인하세요.
 
 <Aside type="note" title="Notion과 디렉터리 참고">
-- **Notion**: 클릭 단계별 전용 도움말(support.claude.com)은 없고, 일반 커넥터 도움말만 있어요. 공식 커넥터 페이지(claude.com/connectors/notion)에서는 Notion이 만든 커넥터이고 Anthropic이 검증했으며(2025년 11월 추가), 로그인이 필요하고 서버 주소가 `https://mcp.notion.com/mcp`라는 점을 확인했어요(2026-10-12 기준). 같은 페이지에는 검색·가져오기·페이지 생성·수정·이동·데이터베이스 생성·댓글 작성 같은 읽기·쓰기 기능이 적혀 있지만, 쓸 수 있는 플랜은 적혀 있지 않아요. 아래 Notion 연결 절차는 일반 원칙이고, 실제 화면 안내를 따르세요.
-- 커넥터 전체 개수는 계속 바뀌어요. 공식 커넥터 페이지(claude.com/connectors)는 2026-12-14 기준 "1302 connectors"로 표시해요. 최신 목록은 그 페이지나 앱의 디렉터리에서 보세요.
+- **Notion**: 클릭 단계별 전용 도움말(support.claude.com)은 없고, 일반 커넥터 도움말만 있어요. 공식 페이지(claude.com/connectors/notion. 2026-12-21 기준 Claude Marketplace 목록 claude.com/marketplace/plugins/notion-connector로 연결돼요)에서는 Notion이 만든 커넥터이고 Anthropic이 검증했으며(2025년 11월 추가), 로그인이 필요하고 서버 주소가 `https://mcp.notion.com/mcp`라는 점을 확인했어요(2026-10-12 기준). 같은 페이지에는 검색·가져오기·페이지 생성·수정·이동·데이터베이스 생성·댓글 작성 같은 읽기·쓰기 기능이 적혀 있지만, 쓸 수 있는 플랜은 적혀 있지 않아요. 아래 Notion 연결 절차는 일반 원칙이고, 실제 화면 안내를 따르세요.
+- 커넥터 전체 개수는 계속 바뀌어요. 예전 커넥터 페이지(claude.com/connectors)는 이제 Claude Marketplace 플러그인 페이지(claude.com/marketplace/plugins)로 연결되고, 이 페이지는 커넥터 개수를 따로 적지 않고 "2198 plugins"로 표시해요(2026-12-21 기준). 최신 목록은 그 페이지나 앱의 디렉터리에서 보세요.
 - 메뉴 위치가 최신 문서의 "Customize > Connectors"와 예전의 "Settings > Connectors"로 섞여 보일 수 있어요.
 </Aside>
 
@@ -141,7 +141,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 
 5. **(선택) Notion 등 원격 MCP 서버 연결하기**
 
-   Notion 커넥터는 claude.com/connectors/notion에 있고, 서버 주소는 `https://mcp.notion.com/mcp`이며 로그인이 필요해요(커넥터 페이지 기준). 이 페이지의 "Add to Claude" 버튼으로 추가할 수도 있어요. 디렉터리에 있으면 그것을 쓰고, 없거나 직접 연결하려면 웹에서 Customize > Connectors > Add > Custom에서 서버 URL을 입력해요. 지금 절차는 이래요. 서버 URL을 넣고 **Continue**를 누르고, Claude가 채운 이름을 확인한 뒤 **Sign-in method**에서 감지된 방식(**OAuth**, **API key**, **No sign-in**)을 확인하고 **Add**를 눌러요. OAuth에서 계정이 필요 없는 도구를 바로 쓰게 하는 "Sign in when needed"는 **Other options** 안에 있어요. API 키는 **Send as**에서 보내는 방식을 고르고, 테넌트 ID 같은 추가 헤더는 Other options > **Add extra header**에서 넣어요. 서버는 표준 HTTPS 포트(443)로 공개 접속이 돼야 해요(커스텀 커넥터 도움말, 2026-12-14 기준). 실제 화면 문구와 로그인·권한 승인 단계는 **화면 안내에 따르세요.** MCP 도구는 연결한 사용자의 권한으로 동작해요.
+   Notion 커넥터는 claude.com/marketplace/plugins/notion-connector에 있고(예전 주소 claude.com/connectors/notion은 이 페이지로 연결돼요), 서버 주소는 `https://mcp.notion.com/mcp`이며 로그인이 필요해요(커넥터 페이지 기준). 이 페이지의 "Add to Claude" 버튼으로 추가할 수도 있어요. 디렉터리에 있으면 그것을 쓰고, 없거나 직접 연결하려면 웹에서 Customize > Connectors > Add > Custom에서 서버 URL을 입력해요. 지금 절차는 이래요. 서버 URL을 넣고 **Continue**를 누르고, Claude가 채운 이름을 확인한 뒤 **Sign-in method**에서 감지된 방식(**OAuth**, **API key**, **No sign-in**)을 확인하고 **Add**를 눌러요. OAuth에서 계정이 필요 없는 도구를 바로 쓰게 하는 "Sign in when needed"는 **Other options** 안에 있어요. API 키는 **Send as**에서 보내는 방식을 고르고, 테넌트 ID 같은 추가 헤더는 Other options > **Add extra header**에서 넣어요. 서버는 표준 HTTPS 포트(443)로 공개 접속이 돼야 해요(커스텀 커넥터 도움말, 2026-12-14 기준). 실제 화면 문구와 로그인·권한 승인 단계는 **화면 안내에 따르세요.** MCP 도구는 연결한 사용자의 권한으로 동작해요.
 
    Claude Code에서는 이렇게 추가하고, `/mcp`로 OAuth 인증을 해요.
 

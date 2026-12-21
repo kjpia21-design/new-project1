@@ -19,3 +19,7 @@
 - 재열람: 11817273(채팅 검색 Pro~Enterprise; 2026-12-08 이후 생성 Team·Enterprise 조직은 기본 켜짐), 8230524, 9450526, Gemini 13278892·16920332·18560919, learn llms-full, OpenAI 10056348·8809935·7260999.
 - 수정: Gemini 기록 위치 Settings & help > Activity → 설정 > Gemini History, 용어 Gemini Apps Activity → Gemini History, "Don't auto-delete activity" → "Don't auto-delete history" (https://support.google.com/gemini/answer/13278892). Claude 삭제 경로: 사이드바나 claude.ai/recents, 여러 개 삭제는 recents에서 Select, Android 여러 개 삭제는 사이드 메뉴 Chats에서 길게 눌러 휴지통 (https://support.claude.com/en/articles/8230524). 'Chats and tasks' 표현 정리.
 - 참고: 9450526에는 여전히 "Exported data can't be imported into another personal Claude account" 문구 있음.
+
+## 2026-12-21 점검
+- 재열람: Claude 11817273·8230524·9450526, Gemini 13278892·16920332·18560919, learn.chatgpt.com/llms-full.txt, OpenAI 10056348·8809935·7260999.
+- 수정: Claude 도움말 8230524에 여러 대화 삭제 시 라이브러리에 탭이 있으면 Chats 탭(또는 Type=Chats)을 먼저 골라 "Select all"이 아티팩트까지 고르지 않게 하라는 안내가 추가됨 → 본문 반영. 기준일 → 2026-12-21.

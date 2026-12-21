@@ -28,3 +28,9 @@
 ## 재점검 2026-12-14
 - 이번 재점검에서 출처를 다시 읽고 lastVerified를 2026-12-14로 바꿈. 본문 수정 없음.
 - 공통으로 다시 읽은 출처: support.claude.com 8241126(업로드 20개·500MB·1000쪽), 11101966(음성 모드 전 플랜, 영어 외 베타, 웹·데스크톱·모바일), 10684626, 9517075; support.google.com/gemini 14903178(10개·100MB·영상 2GB), 15274899(Live는 웹 앱 불가, Gem 사용 불가), 14579026(한국·한국어 지원), 13695044(Customize > Connectors, History 꺼지면 연결 앱 제한), 15637730·16598625(지침 경로, 기억은 미국만); learn.chatgpt.com use-chatgpt, projects, features/voice(데스크톱 앱), web-search.md, image-inputs.md, personalize.
+
+## 2026-12-21 점검
+
+- 읽은 곳: Claude 10684626, learn.chatgpt.com/docs/web-search.md, Gemini 13695044
+- 바뀐 것(영어·한국어 동일): Claude 웹 검색 표의 'Team·Enterprise는 소유자가 먼저 켜야' 부분을 45편과 같은 내용으로 고침.
+- 확인 못 한 것: 전용 쇼핑·가격 추적 기능은 여전히 확인 못 함.

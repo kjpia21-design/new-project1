@@ -13,13 +13,13 @@ prerequisites:
   - "로컬 npx 예제를 해 보려면 Node.js 18 이상"
   - "자동화 5에서 MCP가 무엇인지 한 번 훑어본 상태"
 requires: ["coding/06-claude-code-start"]
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Connect Claude Code to tools via MCP"
     url: "https://code.claude.com/docs/en/mcp"
   - title: "Connect to MCP servers (quickstart)"
     url: "https://code.claude.com/docs/en/mcp-quickstart"
-  - title: "Claude Code changelog (2.1.346)"
+  - title: "Claude Code changelog (2.1.346, 2.1.349, 2.1.353)"
     url: "https://code.claude.com/docs/en/changelog"
 status: published
 ---
@@ -226,6 +226,10 @@ MCP의 "local 범위"는 `.claude/settings.local.json`(코딩 13의 일반 로�
 ### 출력 크기
 
 문서에 따르면 도구 출력이 10,000토큰을 넘으면 Claude Code가 경고하고, 기본 최대치는 25,000토큰이에요. Claude Code를 시작하기 전에 `MAX_MCP_OUTPUT_TOKENS` 환경 변수로 한도를 바꿀 수 있어요. 아주 큰 결과는 대화 대신 파일에 저장돼요. 이와 별도로, 도구가 자체 한도를 정하지 않았다면 텍스트 결과가 50,000자를 넘을 때 토큰 수와 상관없이 파일에 저장돼요. v2.1.346 변경 기록(2026-12-11)에 따르면 백그라운드 MCP 도구 호출에도 이 기준이 적용돼요(2026-12-14 기준).
+
+### MCP 서버의 스킬과 이벤트
+
+서버는 도구와 함께 **스킬**도 제공할 수 있어요. Claude Code 2.1.353(2026-12-18)에서 MCP 서버의 스킬이 정식 출시(GA)됐어요. MCP 문서에 따르면 Claude Code v2.1.331 이상이 필요하고, claude.ai 커넥터의 스킬은 v2.1.347 이상이 필요해요. Pro·Max·Ultra에서 `/login`으로 로그인하면 켜져 있고, Team·Enterprise는 조직이 켜기 전까지 꺼져 있다가 2027년 1월 21일부터 기본으로 켜져요. `claude -p`, GitHub Actions, Agent SDK에서는 지원되지 않아요. 이와 별도로 v2.1.349(2026-12-16)에서 빌드 완료 같은 MCP 서버의 **이벤트** 구독이 공개 베타로 추가됐어요. Claude가 내가 자리를 비운 동안에도 지금 권한으로 이벤트에 반응할 수 있으니, 문서 안내대로 믿을 수 있는 서버의 이벤트만 구독하세요(2026-12-21 기준).
 
 ### 조직 관리
 

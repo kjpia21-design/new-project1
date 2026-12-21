@@ -47,3 +47,11 @@
 - 모델 4종 ID·가격·기본 effort·컨텍스트·퇴역 약속, Fable 5.1 퇴역 약속(2027-09-01), Opus 4.5 퇴역 예정(2027-01-22), model-config의 최소 버전(Fable 5.1 v2.1.257 등) 변동 없음.
 - 반영: Sonnet 4.5는 2026-11-30에 Claude API에서 퇴역 완료(과거형으로 수정). changelog 2026-11-24: Free·Pro·Max·Ultra 앱 모델 선택기에서 Sonnet 4.6이 2026-12-08에 빠짐 → 본문 추가, 출처에 Claude changelog 추가.
 - 미반영 참고: 플랫폼 릴리스 노트 2026-11-30 Opus 4.8 fast mode 제거(본문이 다루지 않음). Bedrock ID 중 Fable 5.2는 `global.anthropic.claude-fable-5-2`(본문은 Opus 예시만 사용).
+
+
+## 2026-12-21 점검
+
+- 읽은 URL: https://platform.claude.com/docs/en/about-claude/models/overview, https://platform.claude.com/docs/en/about-claude/model-deprecations, https://platform.claude.com/docs/en/release-notes/overview (12-01~12-18), https://claude.com/pricing (API 섹션), https://code.claude.com/docs/en/model-config, https://support.claude.com/en/articles/8114491, https://support.claude.com/en/articles/17631495, https://claude.com/changelog
+- 확인: 4종 모델 ID·가격(Fable 5.2 $8/$40, Opus 5.5 $4/$20, Sonnet 5.5 $2/$10, Haiku 5.5 $0.10~/$0.50~), 1M 컨텍스트·128K 출력·컷오프 2026-06, 퇴역 약속일, Sonnet 4.5 퇴역(2026-11-30)·Opus 4.5 퇴역 예정(2027-01-22) 변동 없음. 새 모델·가격 변경 없음.
+- 바꾼 것: Claude Code 문서 인용문이 "Fable models are not the account-type default on any plan or provider"로 바뀌어 인용 갱신, /model로 고르면 저장돼 다음 세션도 그 모델로 시작한다는 점 추가. 날짜 표기 2026-11-16 → 2026-12-21.
+- 확인 못 한 것: 없음(Fable 5.1 최소 버전은 도움말 2.1.255 vs model-config 2.1.257로 여전히 다름).

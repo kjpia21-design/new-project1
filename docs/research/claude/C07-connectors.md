@@ -48,3 +48,11 @@
 
 ## 2026-10-26 점검 반영
 - 커넥터(11176164)·Google Workspace(10166901)·커스텀(11175166)·Notion 커넥터 페이지 재확인: 경로(Customize > Connectors, Org settings > Connectors), Free 커스텀 1개, 15분 전파, Notion URL 변동 없음. 모바일 커넥터 설치는 베타, Enterprise 관리형 인증 베타(본문 미반영). Docs/Sheets/Slides "베타" 표기는 이번 페이지에서 확인하지 못함. 변경 없음.
+
+
+## 2026-12-21 점검
+
+- 읽은 URL: https://claude.com/connectors(→ https://claude.com/marketplace/plugins 로 308), https://claude.com/connectors/notion(→ https://claude.com/marketplace/plugins/notion-connector), https://support.claude.com/en/articles/11176164, /11175166, /10166901, https://claude.com/changelog/skills-from-mcp-servers-are-generally-available, https://claude.com/changelog/files-now-work-with-connectors
+- 바꾼 것: 커넥터 디렉터리 주소가 Claude Marketplace 플러그인 페이지로 리다이렉트되고 "2198 plugins"만 표시(커넥터 개수 없음) → 본문·출처 URL 갱신. Notion 페이지도 marketplace 주소로 갱신(Made by Notion, Verified, Sign-in required, https://mcp.notion.com/mcp, Listed November 2025 그대로).
+- 본문에 반영하지 않은 새 소식: 커넥터로 파일 보내기·받기 GA(2026-12-18, Team/Enterprise는 Owner가 켜야 함), MCP 서버가 주는 스킬 GA(Pro/Max/Ultra 기본, Team/Enterprise 2027-01-21 기본 켜짐). C7·C8에 "베타" 표기가 없어 고치지 않음.
+- 확인 못 한 것: Salesforce in Claude, CC mcp 문서는 다시 읽지 않아 lastVerified 유지.

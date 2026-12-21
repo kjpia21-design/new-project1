@@ -24,3 +24,14 @@
 ## 2026-12-07 재확인 (C33)
 - 다시 읽음: claude.com/pricing, Claude Code Pro/Max·Team/Enterprise 도움말, Authentication, Overview, Costs 문서. 가격·좌석·HIPAA 안내·평균 비용($13/활성일, $150-250/월, 90%는 $30 미만) 변동 없음.
 - 반영: Authentication 문서상 `ANTHROPIC_API_KEY`는 대화형 모드에서 한 번 승인을 묻고 기억, `-p`에서는 항상 사용 → 본문·문제 해결 원인 문구 보강.
+
+
+## 2026-12-21 점검
+
+C33 점검.
+
+읽은 URL: https://claude.com/pricing , support 11145838, 11845131, https://code.claude.com/docs/en/authentication , /overview , /costs .
+
+바뀐 것(두 언어): "Usage limit reached · wrapping up"에 추가 — 임시 5시간 한도가 걸린 Ultra 계정은 해제될 때까지 Max 규칙, 한도 뒤 새 메시지에는 적용 안 됨.
+
+그대로 확인: Free에 Claude Code 없음, Pro $20/$17, Max $100, Ultra $200, Team $20/$25·$100/$125, Enterprise $20·20석, 평균 $13/일·$150-250/월·90%는 $30 미만, ANTHROPIC_API_KEY 경고.

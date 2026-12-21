@@ -12,7 +12,7 @@ prerequisites:
   - "3. Claude Agent SDK로 나만의 에이전트 만들기 (에이전트·도구·권한 개념)"
   - "Python 3.10 이상과 터미널 (TypeScript 예제는 Node.js)"
 requires: ["claude/c16-api", "dev/03-agent-sdk"]
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Claude Managed Agents overview"
     url: "https://platform.claude.com/docs/en/managed-agents/overview"
@@ -50,6 +50,8 @@ sources:
     url: "https://platform.claude.com/docs/en/managed-agents/amazon-bedrock"
   - title: "Async tools in Claude Managed Agents"
     url: "https://platform.claude.com/docs/en/managed-agents/async-tools"
+  - title: "Claude API restrictions in limited sandboxes"
+    url: "https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls"
   - title: "Terraform provider (beta)"
     url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform"
 status: published
@@ -143,6 +145,7 @@ Managed Agents는 세션이 길게 이어지고 대화 기록, 샌드박스 상�
    환경은 샌드박스 설정이에요. 아래는 클라우드 샌드박스에 `limited` 네트워킹을 쓰고 패키지 관리자만 허용해요. 에이전트는 모델, 시스템 프롬프트, 도구 묶음 `agent_toolset_20260401`을 정해요. 웹 검색과 웹 가져오기는 이 예제에 필요 없어서 끕니다.
 
    - `limited` 네트워킹에서는 `allowed_hosts` 목록이 웹 검색·가져오기에도 적용돼요. 호스트를 나열하지 않으면 두 도구는 결과를 가져오지 못해요. 필요한 사이트만 나열해서 켜세요.
+   - `limited` 샌드박스 안의 코드가 Claude API를 직접 부르면(예: 다른 Claude 조직의 키를 쓰거나, 에이전트·세션을 만드는 호출), 2026-12-15부터 API가 이런 호출을 더 많이 거부해요. "Access restricted by network policy" 같은 400, 403, 404 오류가 나요. 공식 문서는 이런 호출을 샌드박스 밖으로 옮기고, 세션을 실행하는 조직의 키로 바꿔 끼우지는 말라고 해요(2026-12-21 기준). 자세한 내용은 [Claude API restrictions in limited sandboxes](https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls)를 보세요.
    - 이 파일은 **준비용**이에요. 실행할 때마다 부르지 말고 한 번만 실행해서 ID를 저장하세요.
 
    `ma_setup.py`로 저장해요.

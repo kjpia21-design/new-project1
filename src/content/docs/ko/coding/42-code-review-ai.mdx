@@ -12,7 +12,7 @@ prerequisites:
   - "/code-review 부분은 Claude Code가 설치되고 로그인된 상태 (Claude Code 시작하기 참고)"
   - "GitHub 계정. Copilot 코드 리뷰는 Copilot 이용 권한이 필요해요"
 requires: ["coding/06-claude-code-start"]
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Review code locally (/code-review)"
     url: "https://code.claude.com/docs/en/code-review-local"
@@ -94,7 +94,9 @@ import PromptBox from '../../../../components/PromptBox.astro';
    /code-review
    ```
 
-   대상을 안 적으면, 문서에 따라 업스트림보다 앞선 브랜치의 커밋과 아직 커밋하지 않은 변경을 리뷰해요(업스트림이 없으면 `main`이나 이전 커밋과 비교해요). 리뷰는 자기 컨텍스트 창을 가진 백그라운드 서브에이전트로 돌고, 끝나면 결과가 대화에 도착해요. `/review`는 별칭이에요.
+   대상을 안 적으면, 문서(2026-12-21 확인)에 따라 `origin` 원격 저장소의 기본 브랜치보다 앞선 브랜치의 커밋과, 추적 중인 파일의 아직 커밋하지 않은 변경을 리뷰해요. Graphite나 git-town으로 쌓은 브랜치에서는 v2.1.347 이상이 대신 부모 브랜치와 비교하고, Claude Opus 5를 `medium`이나 `high` effort로 쓰면 브랜치의 업스트림과 비교해요. 리뷰는 자기 컨텍스트 창을 가진 백그라운드 서브에이전트로 돌고, 끝나면 결과가 대화에 도착해요. `/review`는 별칭이에요.
+
+   Fable 모델과 Claude Opus 5.5 이상에서 effort가 `max`보다 낮으면, 리뷰는 원래 있던 버그(pre-existing)와 사소한 문제(nit)를 기본으로 숨겨요. 단, Claude가 보안 문제나 `REVIEW.md` 위반으로 표시한 것은 보여요. 모두 보려면 `/code-review --include-nits --include-pre-existing`을 실행하세요(v2.1.339 이상).
 
    다른 것을 리뷰하려면 대상을 붙여요.
 
@@ -148,13 +150,13 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
    GitHub.com에서 풀 리퀘스트를 열고, 오른쪽 사이드바의 **Reviewers**에서 Copilot 옆의 **Request**를 눌러요. 문서에 따르면 보통 30초 안에 끝나고, 각 댓글에 High·Medium·Low 심각도가 붙어요. 가능하면 두어 번 클릭으로 적용할 수 있는 수정 제안이 들어 있고, **Fix with Copilot**으로 클라우드 에이전트에게 수정을 맡길 수도 있어요(Copilot 코드 리뷰와 클라우드 에이전트가 켜져 있어야 해요).
 
-   문서의 다른 사실이에요. 자동 리뷰 설정을 켜거나 재리뷰를 요청하지 않으면 새로 푸시한 내용은 다시 리뷰하지 않아요. 이미 해결한 댓글을 반복할 수도 있어요. VS Code에서는 PR을 열기 전에 선택한 코드나 커밋하지 않은 변경을 리뷰할 수 있어요. 노력 수준(Lite, Balanced, Max)은 철저함과 비용을 맞바꾸고, 기본값은 Balanced예요. 새로 생긴 **Adaptive**(공개 프리뷰)를 고르면 Copilot이 PR마다 셋 중 하나를 골라요. 다만 기업·조직·저장소에 정한 최대 수준을 넘지는 않아요(2026-12-14 기준). 페이지에 리뷰당 대략적인 평균 비용이 적혀 있지만 바뀔 수 있으니 의존하기 전에 확인하세요.
+   문서의 다른 사실이에요. 자동 리뷰 설정을 켜거나 재리뷰를 요청하지 않으면 새로 푸시한 내용은 다시 리뷰하지 않아요. 이미 해결한 댓글을 반복할 수도 있어요. VS Code에서는 PR을 열기 전에 선택한 코드나 커밋하지 않은 변경을 리뷰할 수 있어요. 노력 수준(Lite, Balanced, Max)은 철저함과 비용을 맞바꾸고, 기본값은 Balanced예요. 새로 생긴 **Adaptive**를 고르면 Copilot이 PR마다 셋 중 하나를 골라요. 다만 기업·조직·저장소에 정한 최대 수준을 넘지는 않아요. 문서에서 '공개 프리뷰' 표시는 빠졌어요(2026-12-21 기준). 페이지에 리뷰당 대략적인 평균 비용이 적혀 있지만 바뀔 수 있으니 의존하기 전에 확인하세요.
 
-   Copilot을 안내하려면 `.github/copilot-instructions.md`(저장소 전체)나 `.github/instructions/**/*.instructions.md`(경로별)를 추가해요. 문서는 Copilot 코드 리뷰가 `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `REVIEW.md`가 있으면 그것도 읽고, 기준 브랜치가 아니라 내 변경이 있는 브랜치의 지침을 쓴다고 해요. GitHub 플랜 표에 따르면 Copilot 코드 리뷰는 Student, Pro, Pro+, Max, Business, Enterprise, Copilot access에 들어 있고, Copilot Free는 VS Code의 "Review selection"만 돼요(2026-12-14 기준).
+   Copilot을 안내하려면 `.github/copilot-instructions.md`(저장소 전체)나 `.github/instructions/**/*.instructions.md`(경로별)를 추가해요. 문서는 Copilot 코드 리뷰가 `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `REVIEW.md`가 있으면 그것도 읽고, 기준 브랜치가 아니라 내 변경이 있는 브랜치의 지침을 쓴다고 해요. GitHub 플랜 표에 따르면 Copilot 코드 리뷰는 Student, Pro, Pro+, Max, Business, Enterprise, Copilot access에 들어 있고, Copilot Free는 VS Code의 "Review selection"만 돼요(2026-12-21 기준).
 
 6. **리뷰 안내를 쓰고, 마지막은 사람이 맡기**
 
-   Claude 관리형 서비스는 기본적으로 서식이나 빠진 테스트가 아니라 정확성에 집중해요. 그 밖에 중요한 것은 읽는 파일에 적어 주세요. `REVIEW.md` 시작 예시예요.
+   Claude 관리형 서비스는 기본적으로 서식이나 빠진 테스트가 아니라 정확성에 집중해요. 변경 기록에 따르면 Claude Code 2.1.353(2026-12-18)부터는 컴파일러나 타입 검사기가 잡을 오류도 더 이상 찾지 않으니, 그런 검사는 CI에 꼭 남겨 두세요. 그 밖에 중요한 것은 읽는 파일에 적어 주세요. `REVIEW.md` 시작 예시예요.
 
    ```markdown
    # Review guidance

@@ -14,7 +14,7 @@ prerequisites:
   - "Python 3.10 or later, pip install anthropic"
   - "You've read Dev 2 (cost basics) and Dev 14 (token counting)"
 requires: ["claude/c16-api", "dev/02-cost-optimization", "dev/14-token-counting"]
-lastVerified: 2026-12-07
+lastVerified: 2026-12-21
 sources:
   - title: "Batch processing"
     url: "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
@@ -31,7 +31,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 - Each request has a unique `custom_id` (1 to 64 characters: letters, digits, hyphens, underscores) and a `params` object with normal Messages parameters.
 - Limits from the docs: up to **100,000 requests or 256 MB** per batch (whichever comes first); a batch **expires after 24 hours**; results stay downloadable for **29 days** after creation.
 - Flow: create the batch, poll `processing_status` until `ended`, then read the `.jsonl` results. Results can come back **in any order**, so match them by `custom_id`.
-- Result types: `succeeded`, `errored`, `canceled`, `expired`. The last three are **not billed**. Not allowed in a batch: `stream: true`, `speed`, `fallbacks`, and `max_tokens: 0`.
+- Result types: `succeeded`, `errored`, `canceled`, `expired`. The last three are **not billed**. Not allowed in a batch: `stream: true`, `speed`, `fallbacks`, `max_tokens: 0`, and async tools (a `status` on a `tool_result` block, or the `wait_20261101` tool; as of 2026-12-21).
 - Batches are not eligible for zero data retention (29-day retention) and not available for Managed Agents, per the docs.
 - We read the official batch processing page on 2026-11-02 and ran our script's matching logic against a local stub. We **made no real API call** (no API key, no `anthropic` package here), so the SDK code is documented, not tested end to end. Prices are as of 2026-11-02.
 </Summary>
@@ -78,7 +78,7 @@ The docs list the Message Batches API as **not eligible for zero data retention*
 
    Good fits: many independent requests, no one waiting. Poor fits: a chat, anything interactive. Limits to remember: **100,000 requests or 256 MB** per batch, and a batch that is not finished within **24 hours** expires. For very large datasets the docs suggest splitting into several batches. Your limits on how many requests can wait in the queue are on a separate rate-limits page that we did not open (unconfirmed).
 
-   Almost any Messages request can be batched: vision, tool use (including server tools), system messages, multi-turn conversations, and extended thinking. You can mix different kinds in one batch. The exceptions are `stream: true`, `speed` (fast mode), `fallbacks` (server-side fallback), and `max_tokens: 0`. Each request needs `max_tokens` of at least 1.
+   Almost any Messages request can be batched: vision, tool use (including server tools), system messages, multi-turn conversations, and extended thinking. You can mix different kinds in one batch. The exceptions are `stream: true`, `speed` (fast mode), `fallbacks` (server-side fallback), `max_tokens: 0`, and async tools (a `status` on a `tool_result` block, or the `wait_20261101` tool; as of 2026-12-21). Each request needs `max_tokens` of at least 1.
 
 2. **Test one request first**
 
@@ -203,7 +203,7 @@ The docs say batch usage is charged at **50 percent of standard prices**, for in
 | Speed | Most done within 1 hour; expires after 24 hours |
 | Results kept | 29 days after creation |
 | Discount | 50 percent on all usage |
-| Not allowed | `stream: true`, `speed`, `fallbacks`, `max_tokens: 0` |
+| Not allowed | `stream: true`, `speed`, `fallbacks`, `max_tokens: 0`, async tools (`tool_result` `status`, `wait_20261101`) |
 | Order of results | Not guaranteed; use `custom_id` |
 | Availability | Every model; Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed) |
 | Data | Not eligible for zero data retention or HIPAA; 29-day storage |

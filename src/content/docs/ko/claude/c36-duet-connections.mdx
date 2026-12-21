@@ -11,7 +11,7 @@ tools: ["Claude Duet", "Claude", "Claude Code", "Claude Cowork"]
 duration: "25분"
 prerequisites:
   - "C34처럼 Claude Duet을 설정해 두었어요(지원 국가에서 결제한 유료 플랜)"
-lastVerified: 2026-12-13
+lastVerified: 2026-12-21
 sources:
   - title: "Get started with Claude Duet (Claude Help Center)"
     url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
@@ -36,7 +36,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 <Summary>
 - Claude Duet은 **Claude에 연결해 둔 앱**을 그대로 써요(도움말 예시: Gmail, Google Calendar, Google Drive, Slack, QuickBooks, HubSpot, Docusign, Calendly). 한쪽에서 앱을 끄면 양쪽에서 꺼져요. **연결은 언제나 내가 직접 시작**하고, 언제든 끊을 수 있어요.
 - 연결을 끊으면 새 접근은 멈추지만, **이미 읽은 내용은 남을 수 있어요**(채팅, 작업, 메모리). 메모리를 재설정하거나 Duet 데이터를 지울 때까지요.
-- **파트너 서비스**: Stripe(청구서용 커넥터), 그리고 승인한 구매를 결제하는 **Link**와 **Shop Pay**. Link와 Shop Pay는 지금은 Duet에서만, **미국의 Pro, Max, Ultra**에서 쓰고, Duet 안에서 연결해요.
+- **파트너 서비스**: Stripe(청구서용 커넥터), 그리고 승인한 구매를 결제하는 **Link**와 **Shop Pay**. Link와 Shop Pay는 지금은 Duet에서만, **Pro, Max, Ultra**에서 쓰고, Duet 안에서 연결해요. Link는 **미국, 브라질, 캐나다, 일본, 멕시코, 싱가포르**에서, Shop Pay는 **미국에서만** 쓸 수 있어요(2026-12-21 기준).
 - Duet은 **Search and reference chats** 설정으로 Duet과 Claude의 **지난 채팅을 검색**해요.
 - **프로젝트, Claude Code 세션, Cowork 작업**과 함께 일할 수 있어요. 무엇을 읽고 다룰지는 **Change Claude's access**에서 정해요. 클래식 프로젝트에는 메시지를 보낼 수 없어요.
 - **한계**: 정해진 간격으로만 확인해요. 내 컴퓨터의 파일은 내가 공유하지 않으면(또는 Mac 앱에서 허용하지 않으면) 보지 못해요. Slack 같은 일부 커넥터는 기능이 제한돼요. 모두 2026-12-13 기준이에요.
@@ -86,10 +86,10 @@ Duet은 닿을 수 있는 곳만큼 쓸모 있고, 닿게 해 준 곳만큼만 �
 | 서비스 | Duet에서 하는 일 | 쓸 수 있는 범위 (도움말) |
 | --- | --- | --- |
 | **Stripe** | Stripe 계정에서 미결제 청구서를 찾고, 내가 승인할 독촉 이메일 초안을 써요. Link와는 별개인 **Stripe 커넥터**를 써요. | 도움말에 따로 적힌 국가·플랜 제한은 없어요. |
-| **Link** | 내가 승인한 구매를 Stripe의 디지털 지갑 Link로 결제해요. | 지금은 Duet에서만, **미국**의 Pro, Max, Ultra 플랜. 커넥터 디렉터리가 아니라 **Duet 안에서** 연결해요. |
-| **Shop Pay** | 내가 승인한 구매를 Shopify의 지갑 Shop Pay로 결제해요. | Link와 같아요. |
+| **Link** | 내가 승인한 구매를 Stripe의 디지털 지갑 Link로 결제해요. | 지금은 Duet에서만, **미국·브라질·캐나다·일본·멕시코·싱가포르**의 Pro, Max, Ultra 플랜(2026-12-21 기준). 커넥터 디렉터리가 아니라 **Duet 안에서** 연결해요. |
+| **Shop Pay** | 내가 승인한 구매를 Shopify의 지갑 Shop Pay로 결제해요. | 지금은 Duet에서만, **미국**의 Pro, Max, Ultra 플랜이고 미국 결제 수단이 필요해요. **Duet 안에서** 연결해요. |
 
-Duet은 구매할 때마다 묻도록 설계됐고, 구매마다 **승인한 금액까지 한 번만 쓰이는 일회용 카드**를 써요. 읽은 페이지는 Link와 Shop Pay가 미국 전용이라고만 하고, 한국이나 다른 나라에서 쓸 수 있는지는 말하지 않아요. 설정과 승인 흐름은 [C38. Claude Duet 결제](/ko/claude/c38-duet-purchases/)에서 다뤄요.
+Duet은 구매할 때마다 묻도록 설계됐고, 구매마다 **승인한 금액까지 한 번만 쓰이는 일회용 카드**를 써요. 두 서비스의 지원 국가에 한국은 없고, 추가될지도 말하지 않아요. 설정과 승인 흐름은 [C38. Claude Duet 결제](/ko/claude/c38-duet-purchases/)에서 다뤄요.
 
 ## 3. 지난 채팅 검색하기 (Search your past chats)
 
@@ -203,7 +203,7 @@ Duet에 앱을 연결할 때마다 확인하세요.
 </PromptBox>
 
 <Aside type="note" title="확인하지 못한 것">
-2026-12-13에 출처의 페이지를 읽었고, Claude Duet을 직접 실행하지는 않았어요. 화면 이름은 공식 페이지 표기를 따랐으니 실제 화면과 다를 수 있어요. 다음은 공식 문서에 나오지 않아요. 기능이 제한된 커넥터의 전체 목록과 Slack에서 정확히 무엇이 빠지는지, Chrome 브라우저 옵션을 켜는 곳과 해당 플랜, "몇 시간마다"의 정확한 간격, Link와 Shop Pay가 한국에서 쓰일지, 한국어 지원 여부. Claude Code 세션과 프로젝트에 메시지를 보내는 방식은 도움말과 2026-12-10 블로그의 설명이 조금 달라서, 이 글은 도움말을 따랐어요.
+2026-12-13에 출처의 페이지를 읽고 2026-12-21에 다시 읽었고, Claude Duet을 직접 실행하지는 않았어요. 화면 이름은 공식 페이지 표기를 따랐으니 실제 화면과 다를 수 있어요. 다음은 공식 문서에 나오지 않아요. 기능이 제한된 커넥터의 전체 목록과 Slack에서 정확히 무엇이 빠지는지, Chrome 브라우저 옵션을 켜는 곳과 해당 플랜, "몇 시간마다"의 정확한 간격, Link와 Shop Pay가 한국에서 쓰일지, 한국어 지원 여부. Claude Code 세션과 프로젝트에 메시지를 보내는 방식은 도움말과 2026-12-10 블로그의 설명이 조금 달라서, 이 글은 도움말을 따랐어요.
 </Aside>
 
 ## 한눈에 보기
@@ -213,7 +213,7 @@ Duet에 앱을 연결할 때마다 확인하세요.
 | 연결한 앱 관리하기 | Claude 설정(Duet으로 그대로 넘어가요) |
 | 지난 채팅 검색 막기 | Settings > Your Claude(또는 Settings > Memory) > Search and reference chats 끄기 |
 | 프로젝트·Claude Code·Cowork 접근 정하기 | Change Claude's access: 웹 Settings > General, 모바일 Settings, Mac Settings > Connections > Other Claude apps |
-| Link·Shop Pay 연결하기(미국) | 커넥터 디렉터리가 아니라 Duet 안에서 |
+| Link(6개국)·Shop Pay(미국) 연결하기 | 커넥터 디렉터리가 아니라 Duet 안에서 |
 | Duet이 하는 일 보기 | Tasks 탭, 완성 파일은 Make 탭 |
 | 원래 서비스에서 접근 끊기 | 그 서비스의 연결된 앱 설정에서 Claude 지우기 |
 

@@ -74,3 +74,11 @@
 - 가격·배수·좌석·크레딧 금액·만료 규칙(2026-12-07 이후 구매분 12개월) 변동 없음.
 - 반영: (1) 가격 페이지가 Pro와 Team 카드에 Claude Science를 표기 → 표에 추가(Team에는 Claude Design/Slides/Docs도). (2) Fable 도움말: Enterprise에서 Fable 5.2는 관리자가 켜기 전까지 꺼져 있음 → 추가. (3) API 크레딧 문서의 Console 역할은 "Admin or Billing"(Owner 없음) → 수정.
 - 미반영 참고: Fable 5.2 출시 후 한시적 추가 Fable 사용량 제공(기간·양 미공개라 본문 생략). Pro 플랜 도움말, cloud sessions·routines 문서는 이번에 다시 읽지 않음.
+
+
+## 2026-12-21 점검
+
+- 읽은 URL: https://claude.com/pricing, https://support.claude.com/en/articles/8325606, /11049741, /9266767, /11145838, /11845131, /11647753, /12429409, /15424964, /17506494, https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers, https://code.claude.com/docs/en/costs, https://code.claude.com/docs/en/claude-code-on-the-web, https://code.claude.com/docs/en/routines, https://code.claude.com/docs/en/commands, 변경 기록(Sheets/Whiteboards/Motion GA)
+- 가격 변동 없음: Pro $20(연 $200, 월 $17), Max $100(API 크레딧 $100), Ultra $200($200), Team 스탠더드 $25/$20·프리미엄 $125/$100·풀링 크레딧 최대 $500, Enterprise 좌석 $20+API 요율·최소 20석.
+- 바꾼 것: 가격 페이지에서 Sheets·Whiteboards가 Free 포함 모든 플랜으로 표시되고 베타 표기 없음 → Free 행에 Sheets/Whiteboards 추가, Pro 행의 "Sheets and Whiteboards (beta)" 삭제, Team 행에 Sheets/Whiteboards/Motion/Data 추가, Motion은 Team/Enterprise 전용이라는 설명 추가. Enterprise 행에 Claude Security(베타) 추가. Duet의 선제 작업(아침 브리핑·체크인)은 주간 한도에만 잡히고 5시간 한도에는 안 잡힌다는 내용 추가(11647753). API 크레딧 위치를 Console Billing 페이지(platform.claude.com/spending/billing)의 Promotional credits 영역으로 갱신. 날짜 표기 2026-12-21.
+- 참고: support 12138966(Apps release notes)은 이제 claude.com/changelog로 302 리다이렉트됨. 출처 URL은 그대로 둠.

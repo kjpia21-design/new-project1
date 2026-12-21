@@ -41,3 +41,10 @@
 
 ## 2026-10-26 점검 반영
 - 시작 가이드(8114491), 데스크톱(10065433: macOS 13+, Windows 10+, Linux 베타 Ubuntu 22.04+/Debian 12+), iOS 18.0+(9266462), Android 8.0+(9612887), Cowork 통합(16761823) 다시 읽음. 변동 없음 — 단, 전역 지침 위치가 Settings > Your Claude(예전: Settings > Account)로 확인되어 본문 "설정 > 일반(General)"을 고침. 릴리스 노트 최신 항목(2026-10-21 Claude Duet 연구 프리뷰, Pro/Max)은 본문 미반영.
+
+
+## 2026-12-21 점검
+
+- 읽은 URL: https://support.claude.com/en/articles/10065433, /9266462, /9612887, /16761823, /8114491, https://code.claude.com/docs/en/setup, https://claude.com/pricing
+- 바꾼 것: Linux 베타에서 받아쓰기가 안 된다는 서술 → 채팅 안 받아쓰기는 되지만 "Dictate a new chat message" 단축키는 안 됨(컴퓨터 사용은 여전히 불가). Linux에서는 Free~Ultra가 X11에서 quick write(베타)를 쓸 수 있다는 내용은 본문에 넣지 않음.
+- 그 외(지원 OS 버전, 통합 경험 롤아웃) 변동 없음.

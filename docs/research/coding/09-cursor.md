@@ -64,3 +64,9 @@
 
 ## 재점검 2026-12-14 (부분)
 - cursor.com/help/account-and-billing/pricing → docs.grok.com/build/agents-window/help/account-and-billing/pricing 로 이동. Free $0, Plus $8, Premium $30(4x), Super $100(15x), Ultra $200(50x), Teams $30/$100/$200 좌석, 연간 $80/$300/$1,000/$2,000, 레거시(Hobby, Start ₹649, Pro $20, Pro+ $60, Ultra $200, Teams Standard $40, Teams Premium $120) 모두 본문과 일치. Plus는 Cloud Agents 제외, Premium 이상 포함 일치. 본문 수정 없음. 다른 출처는 읽지 않아 lastVerified 유지.
+
+## 2026-12-21 점검
+- 읽은 URL(curl, 리다이렉트 따라감): cursor.com/help/account-and-billing/pricing(→ docs.grok.com/build/agents-window/help/account-and-billing/pricing), cursor.com/docs/models-and-pricing, docs/get-started/quickstart, help/ai-features/agent, help/ai-features/ask-mode, help/getting-started/first-project.md, docs/rules, docs/context/ignore-files(→ reference/ignore-file), docs/context/codebase-indexing(→ agent/tools/search), docs/release-notes/ide(→ grok.com/product/build/changelog), cursor.com/data-use, grok.com/pricing, code.claude.com/docs/en/overview
+- 바뀐 것: 가격 단락의 기준일만 2026-12-14 → 2026-12-21(가격·리다이렉트 상황 재확인).
+- 그대로: Free / Plus $8 / Premium $30(4x) / Super $100(15x) / Ultra $200(50x) / Teams $30·$100·$200, 연간 $80·$300·$1,000·$2,000, 레거시(Hobby, Start ₹649, Pro $20, Pro+ $60, Ultra $200, Teams Standard $40, Teams Premium $120), Plus는 Cloud Agents 제외, 모드 4종·Shift+Tab·Cmd+I·Restore Checkpoint, `.mdc` 규칙과 적용 방식 4종, `.cursorignore`(Agent·Tab·@ 멘션, 터미널·MCP는 못 막음), 검색 인덱스 로컬, Privacy Mode·ZDR 문구.
+- 확인 못 함: 한국 제공 여부·원화 가격(공식 페이지에 없음).

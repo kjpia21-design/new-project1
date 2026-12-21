@@ -15,12 +15,14 @@ prerequisites:
   - "A Claude Console organization and the admin role (needed to create an Admin API key)"
   - "Python 3.10 or later, pip install anthropic"
 requires: ["claude/c16-api", "dev/02-cost-optimization"]
-lastVerified: 2026-12-07
+lastVerified: 2026-12-21
 sources:
   - title: "Usage and Cost Analytics API (beta)"
     url: "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api"
   - title: "Usage and Cost API (legacy)"
     url: "https://platform.claude.com/docs/en/manage-claude/usage-cost-api"
+  - title: "Report usage and cost by project and project tag"
+    url: "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags"
   - title: "Create an Admin API key"
     url: "https://platform.claude.com/docs/en/manage-claude/admin-api-keys"
   - title: "Claude Platform release notes"
@@ -76,6 +78,8 @@ The examples follow the request format in the official docs, and on 2026-10-31 w
 | Claude Enterprise (claude.ai) | Usage and Cost Analytics API (recommended). The cost and usage endpoints of the Enterprise Analytics API are legacy | A key with the `read:analytics` scope. The primary owner of the parent Enterprise organization creates it in claude.ai, and the Analytics API must be activated first |
 
 The same endpoints, parameters, and response fields are used for both Console and Enterprise organizations. However, **dimensions that don't apply to your organization are `null` in every row**: for example, `api_key_id` applies only to Console organizations and `slack_channel_id` only to Enterprise organizations (as of 2026-10-31).
+
+For Claude Enterprise only (beta, as of 2026-12-21): since 2026-12-10 you can break usage and cost down by claude.ai project and project tag, and since 2026-12-16 by chat and session tags too, such as a cost code. Grouping or filtering by `claude_project_id` or project tags returns a `400` error for any other organization, so Console organizations can skip this. See [Report usage and cost by project and project tag](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags).
 
 <Aside type="note" title="What we couldn't confirm">
 On 2026-12-07 we found one figure: the Analytics APIs page says the Claude Enterprise Analytics API is rate-limited per organization (not per key) at a default of **60 requests per minute** across its endpoints, and the Usage and Cost Analytics API page says that organization-level limit carries over when an Enterprise integration moves to it. The pages we read don't state a number for Console organizations, so we haven't listed one for them. The legacy docs say "sustained use supports polling once per minute," but we couldn't confirm whether the same value applies to the analytics API. Either way, the data is refreshed in units of several hours, so we think it's safest for a dashboard to pull data a few times a day and store it (this part is my own judgment, not what the docs say).
@@ -290,7 +294,7 @@ If you already use `usage_report/messages` and `cost_report`, there's no need to
 | Item | Legacy (Usage and Cost API) | Analytics API (beta) |
 | --- | --- | --- |
 | Beta header | None | `anthropic-beta: analytics-usage-cost-2026-08-24` required |
-| Data delay | Usually within 5 minutes | Usually within 4 hours, up to 24 hours |
+| Data delay | Usage usually within about 30 minutes (can be longer); cost data is daily (as of 2026-12-21) | Usually within 4 hours, up to 24 hours |
 | Response shape | A list of time buckets (including empty buckets, oldest first) | A list of rows (sorted with `order_by`; combinations with no data have no row) |
 | Bucket parameter | `bucket_width` (default `1d`) | `time_bucket_width` (no default) |
 | `limit` | Number of time buckets | Number of rows (1 to 1,000, default 20) |

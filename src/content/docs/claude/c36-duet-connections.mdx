@@ -11,7 +11,7 @@ tools: ["Claude Duet", "Claude", "Claude Code", "Claude Cowork"]
 duration: "25 min"
 prerequisites:
   - "Claude Duet set up as in C34 (a paid plan billed in a supported country)"
-lastVerified: 2026-12-13
+lastVerified: 2026-12-21
 sources:
   - title: "Get started with Claude Duet (Claude Help Center)"
     url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
@@ -36,7 +36,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 <Summary>
 - Claude Duet uses the **apps you connected in Claude** (the help center names Gmail, Google Calendar, Google Drive, Slack, QuickBooks, HubSpot, Docusign and Calendly). They carry over, and switching an app off in one place switches it off in both. **You start every connection yourself** and can disconnect at any time.
 - Disconnecting stops new access, but **what Duet already read can stay** in your chats, tasks and memory until you reset memory or delete Duet data.
-- **Partner services**: Stripe (a connector, for invoices), and **Link** and **Shop Pay** for purchases you approve. Link and Shop Pay are for now only in Duet, on **Pro, Max and Ultra in the US**, and you connect them inside Duet.
+- **Partner services**: Stripe (a connector, for invoices), and **Link** and **Shop Pay** for purchases you approve. Link and Shop Pay are for now only in Duet, on **Pro, Max and Ultra**, and you connect them inside Duet. Link works in the **US, Brazil, Canada, Japan, Mexico and Singapore**; Shop Pay is **US only** (as of 2026-12-21).
 - Duet **searches your past chats** in Duet and Claude using the **Search and reference chats** setting.
 - It can work with your **projects, Claude Code sessions and Cowork tasks**. Choose what it may read and act on in **Change Claude's access**. It cannot message classic projects.
 - **Limitations** include checking at set intervals, no access to files on your computer unless you share them (or allow it in the Mac app), and limited features for some connectors such as Slack. All as of 2026-12-13.
@@ -86,10 +86,10 @@ The product page describes what Duet can do in connected apps: read and search t
 | Service | What it does in Duet | Availability (help center) |
 | --- | --- | --- |
 | **Stripe** | Checks your Stripe account for unpaid invoices and drafts reminder emails for you to approve. Uses the **Stripe connector**, which is separate from Link. | The help center gives no separate country or plan limit for it. |
-| **Link** | Pays for purchases you approve with Link, Stripe's digital wallet. | Only in Duet for now, on Pro, Max and Ultra plans **in the US**. Connected **in Duet**, not in the connectors directory. |
-| **Shop Pay** | Pays for purchases you approve with Shop Pay, Shopify's wallet. | Same as Link. |
+| **Link** | Pays for purchases you approve with Link, Stripe's digital wallet. | Only in Duet for now, on Pro, Max and Ultra plans in the **US, Brazil, Canada, Japan, Mexico and Singapore** (as of 2026-12-21). Connected **in Duet**, not in the connectors directory. |
+| **Shop Pay** | Pays for purchases you approve with Shop Pay, Shopify's wallet. | Only in Duet for now, on Pro, Max and Ultra plans **in the US**, with a US payment method. Connected **in Duet**. |
 
-Duet is designed to ask before each purchase, and each purchase uses a **one-time card that works once, up to the amount you approved**. The pages we read say Link and Shop Pay are US only; they say nothing about South Korea or other countries for these two services. Setup and the approval flow are in [C38. Claude Duet purchases](/claude/c38-duet-purchases/).
+Duet is designed to ask before each purchase, and each purchase uses a **one-time card that works once, up to the amount you approved**. South Korea is not on either list, and the pages don't say whether it will be added. Setup and the approval flow are in [C38. Claude Duet purchases](/claude/c38-duet-purchases/).
 
 ## 3. Search your past chats
 
@@ -203,7 +203,7 @@ For my Google Calendar connection, tell me what you have used it for in the last
 </PromptBox>
 
 <Aside type="note" title="What we could not confirm">
-We read the pages in the sources on 2026-12-13 and did not run Claude Duet, so screen names come from the official pages and yours may differ. The official pages do not state: the full list of connectors with limited features or exactly what Slack lacks, where the Chrome browser option is set and on which plans, the exact interval for "every few hours", whether Link and Shop Pay will come to South Korea, or Korean-language support. The help center and the 2026-12-10 blog describe messaging Claude Code sessions and projects slightly differently; we followed the help center.
+We read the pages in the sources on 2026-12-13 (re-read on 2026-12-21) and did not run Claude Duet, so screen names come from the official pages and yours may differ. The official pages do not state: the full list of connectors with limited features or exactly what Slack lacks, where the Chrome browser option is set and on which plans, the exact interval for "every few hours", whether Link and Shop Pay will come to South Korea, or Korean-language support. The help center and the 2026-12-10 blog describe messaging Claude Code sessions and projects slightly differently; we followed the help center.
 </Aside>
 
 ## Quick reference
@@ -213,7 +213,7 @@ We read the pages in the sources on 2026-12-13 and did not run Claude Duet, so s
 | Manage connected apps | Your Claude settings (they carry over to Duet) |
 | Stop Duet searching past chats | Settings > Your Claude (or Settings > Memory) > Search and reference chats off |
 | Choose access to projects, Claude Code, Cowork | Change Claude's access: web Settings > General, mobile Settings, Mac Settings > Connections > Other Claude apps |
-| Connect Link or Shop Pay (US) | Inside Duet, not the connectors directory |
+| Connect Link (six countries) or Shop Pay (US) | Inside Duet, not the connectors directory |
 | See what Duet is working on | Tasks tab; finished files in the Make tab |
 | Cancel access at the source | Remove Claude in that service's connected-apps settings |
 

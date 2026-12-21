@@ -23,3 +23,7 @@
 ## 재점검 2026-12-14
 - 재열람: claude.com/pricing, 11647753, 9797557, 12260368, gemini.google/subscriptions/, 16275805, chatgpt.com/pricing, learn.chatgpt.com/docs/pricing, 18560919.
 - 수정: Gemini 무료 칸의 "Google Flow(제한적인 Nano Banana Pro 접근 언급)" → 요금제 페이지에서 Nano Banana Pro 문구가 사라짐. 비교표 Free "Google Flow Credits 100/mo + 50/day"로 교체 (https://gemini.google/subscriptions/). 기준일 2026-11-28 → 2026-12-14.
+
+## 2026-12-21 점검
+- 재열람: claude.com/pricing, chatgpt.com/pricing, learn.chatgpt.com/docs/pricing, gemini.google/subscriptions, Gemini 16275805·18560919, Claude 11647753·9797557·12260368.
+- 수정: Claude Free 목록에 Sheets·Whiteboards 추가, Gems 12-17 문장을 과거 예정형으로. 기준일 → 2026-12-21.

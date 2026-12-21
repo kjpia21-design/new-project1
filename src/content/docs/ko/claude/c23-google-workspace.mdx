@@ -11,12 +11,14 @@ prerequisites:
   - "claude.ai 계정"
   - "Google 계정 (처음에는 기밀 메일·파일 대신 연습용 데이터로 해 보세요)"
   - "(Team/Enterprise라면) 조직 Owner가 Google 커넥터를 켜 두었는지 확인"
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Use Google Workspace connectors"
     url: "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
   - title: "Use connectors to extend Claude's capabilities"
     url: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+  - title: "여러 Google 계정 연결 (Claude 변경 이력, 2026-12-16)"
+    url: "https://claude.com/changelog/connect-multiple-google-accounts"
 status: published
 ---
 
@@ -31,7 +33,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 - Google Workspace 커넥터(Gmail, Google 캘린더, Google 드라이브)는 Claude와 Claude Desktop의 **모든 사용자에게 제공**된다고 안내돼 있어요(2026-11-02 기준). Team·Enterprise에서는 처음부터 켜져 있는 새 조직이 많고, 그렇지 않으면 Owner가 먼저 조직에서 켜야 해요(2026-12-14 기준).
 - Claude는 **읽기**(메일 검색, 일정 보기, 드라이브 파일 읽기)와 **실행**(초안 작성·전송·답장·전달, 일정 만들기·수정·삭제, 파일 공유·이동·휴지통)을 할 수 있어요. 전송·답장·전달·공유·이동·휴지통 전에는 기본적으로 **내 승인**을 물어요.
 - 별도의 **Docs·Sheets·Slides** 커넥터는 채팅 옆 창에서 해당 파일을 실시간으로 편집해요. 웹의 Chrome이나 내장 브라우저를 켠 Claude Desktop에서 동작해요.
-- Claude는 내 Google 권한을 그대로 따르고, 연결한 계정의 데이터만 봐요. 가져온 데이터는 해당 채팅에 저장되고, Anthropic은 Gmail·드라이브·캘린더 커넥터 데이터로 모델을 학습하지 않는다고 밝혀요.
+- Claude는 내 Google 권한을 그대로 따르고, 연결한 계정의 데이터만 봐요. Free·Pro·Max에서는 Gmail·캘린더·드라이브 계정을 여러 개 연결할 수 있어요(베타, 2026-12-21 기준). 가져온 데이터는 해당 채팅에 저장되고, Anthropic은 Gmail·드라이브·캘린더 커넥터 데이터로 모델을 학습하지 않는다고 밝혀요.
 - 처음에는 읽기 요청부터, 그리고 **전송 말고 초안**으로 시키세요. Gmail 첨부 파일은 하나당 약 12MB까지 열어서 읽을 수 있어요(채팅에서는 코드 실행·파일 생성이 켜져 있어야 하고, 막아 둔 조직도 있어요)(2026-12-14 기준).
 </Summary>
 
@@ -139,10 +141,11 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 ## 개인정보와 권한
 
 - Google 계정으로 직접 인증해요. Claude는 연결한 계정의 Gmail·캘린더·드라이브 데이터에만 접근하고, 기존 권한을 그대로 따라요.
+- <strong>여러 Google 계정</strong>(베타, 2026-12-16부터): 개인용 Free·Pro·Max 요금제에서는 Customize에서 Gmail, Google Calendar, Google Drive를 열고 **Add another account**를 선택해요. 그러면 채팅 하나에서 여러 받은편지함을 한꺼번에 검색하거나, 연결한 모든 캘린더에 맞는 시간을 찾을 수 있어요. claude.ai, 데스크톱 앱, iOS·Android 앱에서 돼요. 변경 이력에는 Team·Enterprise 언급이 없어요(2026-12-21 기준).
 - 내가 그 정보가 필요한 질문이나 요청을 할 때만 접근하고, 필요한 최소한의 정보를 가져와요.
 - 가져온 데이터는 Anthropic 서버에 저장되고 해당 채팅과 함께 보관돼요. 채팅을 지우면 함께 지워져요. 데이터는 저장 시와 전송 시 암호화돼요.
 - Anthropic은 Gmail·드라이브·캘린더 커넥터 데이터로 모델을 학습하지 않는다고 밝혀요. 다만 도움말은 개인용 계정에서 채팅을 학습에 쓰도록 허용했다면, 이 서비스에서 복사해 붙여넣은 내용이나 그 정보가 들어간 Claude 응답은 모델 개선에 쓰일 수 있다고 덧붙여요.
-- Team·Enterprise Owner는 커넥터별로 동작을 제한할 수 있어요(Always allow, Needs approval, Blocked). 예를 들어 메일 검색은 허용하고 전송은 막을 수 있어요. [C7](/ko/claude/c07-connectors/)을 보세요. Owner는 Organization settings > Connectors에서 Google Workspace 커넥터를 조직 전체에서 끌 수도 있어요.
+- Team·Enterprise Owner는 커넥터별로 동작을 제한할 수 있어요(Always allow, Always ask(예전 이름 Needs approval), Blocked). 예를 들어 메일 검색은 허용하고 전송은 막을 수 있어요. [C7](/ko/claude/c07-connectors/)을 보세요. Owner는 Organization settings > Connectors에서 Google Workspace 커넥터를 조직 전체에서 끌 수도 있어요.
 - 메일과 문서 안의 글은 믿을 수 없는 입력으로 보세요. 내가 시키지 않은 동작은 승인하지 마세요. 일반 습관은 [개인정보·회사 정보 지키며 AI 쓰기](/ko/basics/05-privacy-safety/)를 보세요.
 
 ## 한눈에 보는 정리
@@ -155,6 +158,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 | Google 파일을 Claude가 편집하게 하기 | Docs/Sheets/Slides 커넥터를 켜고 요청에 Google을 명시 |
 | 커넥터 하나만 끄기 | **+** > Connectors > 토글 |
 | 다시 연결하기 | Customize > Connectors > Google 커넥터 > Disconnect |
+| Google 계정 하나 더 연결하기 (Free·Pro·Max, 베타) | Customize > Connectors > Gmail, Google Calendar, Google Drive 중 하나 > **Add another account** |
 
 ## 자주 막히는 지점
 
@@ -173,7 +177,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 
 ### 옆 창이 안 보여요
 
-- **원인**: 옆 창은 웹의 Chrome, 또는 내장 브라우저를 켠 Claude Desktop에서 동작해요. 또 Google 세션이 필요하니, 연결한 계정과 같은 계정으로 로그인하세요.
+- **원인**: 옆 창은 웹의 Chrome, 또는 내장 브라우저를 켠 Claude Desktop에서 동작해요. 또 Google 세션이 필요하니, 연결한 계정과 같은 계정으로 로그인하세요. 옆 창의 Google 계정이 Claude에 연결한 계정과 다르면 Claude가 알려 주고 계정을 바꾸자고 제안해요.
 - **해결**: 파일 카드의 **Open in Google**을 쓰세요.
 
 ### 슬라이드나 차트 편집이 안 돼요

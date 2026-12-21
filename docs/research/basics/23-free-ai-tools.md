@@ -32,3 +32,8 @@ Unconfirmed (stated as such in the page):
 - 재열람: claude.com/pricing, gemini.google/subscriptions/, 16275805, chatgpt.com/pricing, learn.chatgpt.com/docs/pricing, voice.md, image-generation.md, GitHub Copilot plans(무료, 인라인 제안 월 2000회), DeepL(월 5만 자, 파일 1개 5MB, 용어집 1개 5항목), papago.naver.com(가격 표기 없음), kanana.kakao.com(iPhone 14 Pro 이후, Galaxy S22 이후, 가격 없음, 온디바이스 처리).
 - 수정: Gemini 무료 이미지 생성 Nano Banana 2 → 3 (https://support.google.com/gemini/answer/16275805). 기준일 → 2026-12-14.
 - 그대로: Daily Brief(US only) 충돌 — 요금제 비교표는 Free 포함, 도움말 표는 미포함.
+
+## 2026-12-21 점검
+- 재열람: claude.com/pricing, chatgpt.com/pricing, learn.chatgpt.com(pricing, voice.md, image-generation.md), gemini.google/subscriptions, 16275805, docs.github.com Copilot plans, deepl.com/en/pro, papago.naver.com, kanana.kakao.com.
+- 수정: Claude Free 목록에 Sheets·Whiteboards 추가. 기준일 → 2026-12-21.
+- 변동 없음: Copilot Free 문구, DeepL Free 수치, Kanana 지원 기기(iPhone 14 Pro 이상, Galaxy S22 이상 등). Papago·Kanana 가격은 여전히 없음.

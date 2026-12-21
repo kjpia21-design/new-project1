@@ -25,3 +25,9 @@
 - 다시 읽음: support.claude.com 9517075, 9519177, 12512180, 12512198, docs/answer/148819.
 - 그대로: Projects 전 사용자·무료 5개, 새 버전(베타) 공유 불가, Skills 전 플랜·코드 실행 필요·Customize > Skills, SKILL.md name 64자·description 200자, Docs 템플릿 갤러리(일부 기능 직장·학교 계정). 본문 수정 없음.
 - 참고: 프로젝트 만들기 화면에 "Project coordinator"가 보이면 끄면 클래식 프로젝트(도움말).
+
+## 2026-12-21 점검
+- 다시 읽음: support.claude.com 9517075, 9519177, 12512180, 12512198, docs/answer/148819.
+- 변경(en/ko): (1) 커스텀 스킬 도움말의 description 최대 길이가 1,024자로 표기됨(본문은 200자) → 수정(https://support.claude.com/en/articles/12512198-how-to-create-custom-skills). (2) 스킬 사용 도움말이 업로드 경로를 "사이드바 Plugins(claude.ai/plugins) > Add > Upload plugin → Your plugins", 예전 화면은 Customize > Skills > + > + Create skill > Upload a skill로 안내 → 요약과 6단계 수정(https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+- 그대로: Projects 전 사용자·무료 5개, 새 버전(베타) 공유 불가·Project coordinator 끄면 클래식, Skills 전 플랜·코드 실행 필요, Docs 템플릿 갤러리(일부 기능 직장·학교 계정).
+- 범위 밖 보고: claude/c08-skills는 description '200자 이하'로 적혀 있음(도움말은 1,024자).

@@ -73,3 +73,9 @@
 - ScreenshotPlaceholder officialUrl 2개 모두 200.
 - lastVerified 2026-10-26 → 2026-12-14(영/한).
 - 다른 카테고리 문제: claude/c07-connectors에도 'Sign in now' 표기가 남아 있음(리드에게 보고).
+
+## 2026-12-21 점검
+- 다시 읽은 URL: https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md, https://py.sdk.modelcontextprotocol.io/, https://pypi.org/pypi/mcp/json (출처에 https://pypi.org/project/mcp/ 추가), https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md, .../docs/get-started/first-server.md, https://code.claude.com/docs/en/mcp, https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp, https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices
+- 바뀐 것: SDK 버전 안내 상자에 "PyPI 최신 2.4.0, 여전히 Python 3.11 이상(2026-12-21 기준)" 추가(영/한).
+- 확인하고 그대로 둔 것: v2 `MCPServer`, TS v2 `@modelcontextprotocol/server`(Node.js 20 이상, ESM), v1은 `v1.x` 브랜치, 커스텀 커넥터 추가 흐름(+ Add > Add custom connector > URL > Continue > Sign-in method OAuth/API key/No sign-in > Add), 공용 자격 증명 경고, 443 포트.
+- 확인 못 한 것: 커넥터 화면의 정확한 메뉴 경로("Customize > Connectors")는 도움말 본문이 "connectors page" 링크로만 적어서 문구로는 재확인 못 함. 서버 코드 재실행 안 함.

@@ -7,7 +7,7 @@ import NewsItem from '../../../components/NewsItem.astro';
 
 Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 모았어요. 모델 출시, 가격, Claude Code와 앱의 새 기능처럼 실제로 쓰는 분에게 의미 있는 것만 골랐고, 사소한 버그 수정은 뺐어요. 공식 채널을 점검해 계속 갱신해요.
 
-**마지막 업데이트: 2026-12-18**
+**마지막 업데이트: 2026-12-21**
 
 함께 보기: [이번 주 AI 변경점](/ko/weekly/), 모든 도구의 변화를 매주 정리하고 할 일을 알려 줘요.
 
@@ -21,8 +21,32 @@ Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 �
 
 ## 2026년 12월
 
+<NewsItem date="12월 18일" channel="Claude Code" href="https://claude.com/changelog/auto-mode-changes-february-16" tutorial="/ko/coding/40-settings-permissions/" tutorialLabel="40. 설정과 권한">
+**2027년 2월 16일부터 자동 모드(auto mode)가 바뀌어요.** 이날부터 Claude Code의 자동 모드는 Anthropic 서버에서 돌리는 안전 검사를 쓰고, 내 컴퓨터에서 하던 예전 검사는 더 이상 작동하지 않아요. 자동 모드를 계속 쓰려면 Claude Code 2.1.345 이상, Claude Desktop 19.9903.1 이상으로 업데이트하세요. 스크립트·CI는 Agent SDK 0.3.345 이상(TypeScript)이나 0.2.192 이상(Python), GitHub Action은 `@v1`(v1.0.298 이상)이 필요해요. LLM 게이트웨이나 프록시를 거친다면 요청과 응답을 바꾸지 않고 Claude 모델로 그대로 넘겨야 해요. 자체 호스팅 러너는 `CLAUDE_CODE_AUTO_MODE_SERVER=0` 설정도 지워야 해요. 그러지 않으면 자동 모드를 못 쓰게 되거나 스크립트·러너가 뚜렷한 오류 없이 실패할 수 있어요.
+</NewsItem>
+
+<NewsItem date="12월 18일" channel="Claude Code" href="https://code.claude.com/docs/en/changelog" sourceLabel="Claude Code 변경 이력" tutorial="/ko/claude/c14-claude-code-features/" tutorialLabel="C14 Claude Code 핵심 기능">
+Claude Code 2.1.353(12월 18일). **MCP 서버가 주는 스킬이 정식 기능**이 됐어요. 연결한 MCP 서버가 도구와 함께 스킬도 Claude에게 줄 수 있어요. Pro·Max·Ultra에서는 켜져 있고, Team·Enterprise에서는 관리자가 켜기 전까지 꺼져 있다가 2027년 1월 21일에 대상 멤버에게 기본으로 켜져요([변경 이력](https://claude.com/changelog/skills-from-mcp-servers-are-generally-available)). 그 밖에 `Ctrl+X D`로 막힌 사이트·명령을 거부하고 다음으로 넘어갈 수 있고, 시작할 때 나오는 폴더 신뢰 창이 짧아졌어요. 대부분의 claude.ai 계정에서 데스크톱 알림에 세션 이름과 Claude 답의 앞부분이 보여요(숨기려면 `/config`에서 "Show previews in local notifications"를 끄세요). **Claude Opus 4.1**이 2027년 1월 8일 Bedrock에서 종료된다는 경고도 추가됐어요. 웹용 Claude Code는 DSA나 초기 Diffie-Hellman만 지원하는 서버와의 연결을 2027년 1월 4일 이후 끊어요. 약 90건의 수정 중에는 `-prune`과 `-delete`를 함께 쓴 `find` 명령이 제외한 폴더의 파일까지 지울 수 있던 문제가 있어서, 이제 이런 명령은 거부돼요.
+</NewsItem>
+
+<NewsItem date="12월 18일" channel="Claude 앱" href="https://claude.com/changelog/files-now-work-with-connectors" tutorial="/ko/claude/c07-connectors/" tutorialLabel="C7 커넥터">
+**커넥터로 파일을 주고받을 수 있어요**(정식). Claude가 만든 슬라이드를 클라우드 저장소에 저장하는 것처럼 연결한 앱으로 파일을 보내 달라고 하거나, 연결한 앱의 파일을 가져와 저장하게 할 수 있어요. 개발사가 파일 지원을 넣은 디렉터리 커넥터에서 되고, 앱마다 첫 파일을 보내기 전에 Claude가 물어봐요. Pro·Max·Ultra는 켜져 있고, Free는 채팅에서만 되며 순차 적용 중이에요. Team·Enterprise는 소유자(Owner)가 켜기 전까지 꺼져 있어요. 웹, Claude Desktop, iOS, Android, Claude Code에서 되고 웹용 Claude Code에서는 안 돼요.
+</NewsItem>
+
+<NewsItem date="12월 18일" channel="Claude 앱" href="https://claude.com/changelog/claude-finds-verification-codes" tutorial="/ko/claude/c11-chrome-computer-use/" tutorialLabel="C11 Chrome과 컴퓨터 사용">
+브라우저 작업에 세 가지가 더해졌어요. **인증 코드:** 사이트가 2단계 인증 코드를 요구하면 Claude가 이메일 같은 연결된 앱에서 코드를 찾아, 내가 승인하면 입력해 줘요(Fill in, Type it instead, Dismiss 중 선택). Team에서 정식이 됐고 Pro·Max·Ultra에는 이미 있으며, Enterprise는 2027년 1월 19일에 기본으로 켜져요. 관리자는 Organization settings에서 끌 수 있어요. **보안 입력 양식:** PIN과 API 키를 채팅 대신 보안 양식에 넣으면 브라우저가 입력해 줘요(Pro·Max·Ultra와 대상 Team·Enterprise에 순차 적용, [변경 이력](https://claude.com/changelog/secure-form-pins-and-api-keys)). **로그인 저장**(베타, 미국 한정, Pro·Max·Ultra): 클라우드 브라우저 작업 중 로그인할 때 "Save for next time"을 고르면 다음부터 Claude가 그 사이트에 로그인할 수 있어요. 비밀번호는 브라우저가 입력하고 Claude는 비밀번호 칸을 볼 수 없어요. "Always allow"로 두면 Anthropic이 암호화 키를 갖고 있어 그 비밀번호를 열 수 있다는 점을 알아 두세요([변경 이력](https://claude.com/changelog/saved-logins-for-browser-tasks)).
+</NewsItem>
+
+<NewsItem date="12월 18일" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/ko/dev/05-mcp-server/" tutorialLabel="MCP 서버">
+개발자용: `mcp-client-2026-11-21` 베타 헤더를 쓰면 **MCP 커넥터가 도구가 돌려준 이미지를** `mcp_tool_result` 블록에 담아 Claude에게 넘겨요. Claude API, Claude Console, claude.ai의 **TLS 인증서가 P-384 키로 바뀌어요.** 대부분의 클라이언트는 바꿀 게 없지만, 클라이언트나 프록시가 P-384 없이 TLS 1.2를 쓴다면 지금 TLS 1.3(권장)이나 P-384를 켜고, 인증서 고정(pinning)을 쓴다면 확인하세요. API는 앞으로 TLS 1.3을 필수로 할 예정이에요. 조직 플러그인의 Git 동기화 업데이트는 이제 콘텐츠 검사가 끝날 때까지 멤버가 기존 버전을 쓰게 할 수 있어서, Plugins API 코드에서 최신 버전이 곧 제공 중인 버전이라고 가정하면 안 돼요.
+</NewsItem>
+
+<NewsItem date="12월 17일" channel="Claude 앱" href="https://claude.com/changelog/claude-sheets-is-generally-available" tutorial="/ko/claude/c06-artifacts/" tutorialLabel="C6 아티팩트">
+**Claude Sheets가 정식 출시**됐어요(Free 포함 모든 플랜에 순차 적용). 아무 채팅에서나 업무 추적표, 예산, 재무 모델을 부탁하면 Claude가 탭과 수식이 있는 스프레드시트를 만들고, 나와 팀, Claude가 함께 고칠 수 있어요. 새로 커넥터에서 탭을 채우고 클릭 한 번으로 새로 고치는 연결 시트, 슬라이더로 시나리오 비교, 말로 설명한 차트, 큰 시트 둘러보기 안내, 피벗 테이블과 필터 보기가 생겼어요. Enterprise에서는 설정을 고르지 않은 대상 조직이라면 1월 6일에 기본으로 켜져요. 또 iPhone·Android의 Pro·Max·Ultra에서는 휴대폰 한 대로 **마주 앉은 사람과의 대화를 소리 내어 통역**해 주는 기능이 베타로 나왔어요. 음성 모드의 50개 언어를 지원한다고 하지만 목록은 변경 이력에 없어요. "프랑스어 하는 사람과 대화하게 도와줘"처럼 부탁하면 돼요([변경 이력](https://claude.com/changelog/claude-translates-face-to-face-conversations)).
+</NewsItem>
+
 <NewsItem date="12월 17일" channel="Claude Code" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" sourceLabel="CHANGELOG.md" tutorial="/ko/coding/40-settings-permissions/" tutorialLabel="40. 설정과 권한">
-Claude Code CHANGELOG.md에 2.1.352 버전이 올라왔어요(12월 18일 KST 확인, 변경 이력 페이지에는 아직 날짜가 없음). 새 기능: `/code-review --stack`은 한 브랜치와 그 아래 쌓인 브랜치들을 한 번에 검토하고 결과를 브랜치별로 묶어 보여 줘요(`--comment`를 붙이면 각 결과가 해당 브랜치의 풀 리퀘스트에 달려요). 설정 파일에서 MCP 도구의 매개변수 하나에 대한 거부(deny)·확인(ask) 규칙을 쓸 수 있어요(예: `mcp__github__create_pull_request(repo:acme*)`). macOS에서는 `sandbox.network.allowLocalPorts`로 샌드박스 안 명령이 특정 localhost 포트에 접속하게 할 수 있어요. Claude Models on Google Cloud(Anthropic 관리형)에서도 Opus 5.5와 최신 Fable로 빠른 모드(`/fast`)를 쓸 수 있어요(Claude Desktop 제외). `claude -p` 결과에 Claude 답의 마지막 부분만 담기던 문제, 사용량 한도가 초기화된 뒤 워크플로 에이전트가 처음부터 다시 시작하던 문제(이제 멈춘 곳부터 이어 감), Claude Desktop이 `~/.claude.json`의 로그인 계정을 덮어써 터미널·VS Code 세션이 다른 계정으로 바뀔 수 있던 문제도 고쳤어요.
+Claude Code CHANGELOG.md에 2.1.352 버전이 올라왔어요(변경 이력 페이지 기준 12월 17일). 새 기능: `/code-review --stack`은 한 브랜치와 그 아래 쌓인 브랜치들을 한 번에 검토하고 결과를 브랜치별로 묶어 보여 줘요(`--comment`를 붙이면 각 결과가 해당 브랜치의 풀 리퀘스트에 달려요). 설정 파일에서 MCP 도구의 매개변수 하나에 대한 거부(deny)·확인(ask) 규칙을 쓸 수 있어요(예: `mcp__github__create_pull_request(repo:acme*)`). macOS에서는 `sandbox.network.allowLocalPorts`로 샌드박스 안 명령이 특정 localhost 포트에 접속하게 할 수 있어요. Claude Models on Google Cloud(Anthropic 관리형)에서도 Opus 5.5와 최신 Fable로 빠른 모드(`/fast`)를 쓸 수 있어요(Claude Desktop 제외). `claude -p` 결과에 Claude 답의 마지막 부분만 담기던 문제, 사용량 한도가 초기화된 뒤 워크플로 에이전트가 처음부터 다시 시작하던 문제(이제 멈춘 곳부터 이어 감), Claude Desktop이 `~/.claude.json`의 로그인 계정을 덮어써 터미널·VS Code 세션이 다른 계정으로 바뀔 수 있던 문제도 고쳤어요.
 </NewsItem>
 
 <NewsItem date="12월 17일" channel="Claude 앱" href="https://claude.com/changelog/claude-whiteboards-is-now-generally-available" tutorial="/ko/claude/c06-artifacts/" tutorialLabel="C6 아티팩트">

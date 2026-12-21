@@ -18,3 +18,15 @@
 - 플랜별 차이(문서는 "모든 사용자"만 기재). 한국 제공 여부는 별도 기재 없음.
 - 도움말에 이전 C7이 쓰던 "Docs/Sheets/Slides (beta)" 표기는 이번 페이지에서 찾지 못함(본문에 beta라 쓰지 않음).
 - 계정별 정보는 기재하지 않음.
+
+
+## 2026-12-21 점검
+
+읽은 URL: support 10166901(Google Workspace 커넥터, "Updated yesterday"), 11176164(커넥터), https://claude.com/changelog/connect-multiple-google-accounts .
+
+바뀐 것(두 언어):
+- 여러 Google 계정 연결(베타, 2026-12-16~): 개인용 Free·Pro·Max, Customize > Gmail/Calendar/Drive > Add another account, claude.ai·데스크톱·iOS·Android. 요약·개인정보 절·빠른 참조에 추가. 변경 이력 출처 추가.
+- Owner 도구 권한 이름: "Needs approval" → "Always ask(예전 이름 Needs approval)" (C7과 일치).
+- 옆 창 Google 계정이 연결 계정과 다르면 Claude가 알려 주고 바꾸자고 제안한다는 문장 추가.
+
+확인 못 한 것: 여러 계정 연결의 Team·Enterprise 제공 여부(변경 이력은 개인 계정만 언급, 도움말은 다루지 않음).

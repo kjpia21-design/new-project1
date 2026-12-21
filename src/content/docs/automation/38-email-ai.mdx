@@ -12,7 +12,7 @@ duration: "30 min"
 prerequisites:
   - "A Gmail or Outlook account (depending on the feature, a paid or work plan may be required)"
   - "A made-up practice email thread (don't use emails with real customer information or confidential content)"
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Manage to-dos & topics with AI Inbox (Gmail Help)"
     url: "https://support.google.com/mail/answer/16845247"
@@ -144,7 +144,7 @@ The example is "a long email thread with a partner about coordinating schedules.
    Find the emails I exchanged with Ms. Kim at our partner company over the past week and summarize the key points in 3 lines. Tell me separately if there are any questions I need to answer, and write a reply draft. Don't send it; just leave it as a draft.
    </PromptBox>
 
-   According to the official documentation, Claude can see the metadata of attachments in Gmail but not their contents, and it can only see information you can already see. The data it pulls stays in that conversation, and is described as being deleted along with the conversation if you delete it.
+   According to the official documentation, Claude can see attachment metadata in Gmail and can open attachments up to about 12 MB each (in chat, code execution and file creation must be on; some organizations block it) (as of 2026-12-21). It can only see information you can already see. The data it pulls stays in that conversation, and is described as being deleted along with the conversation if you delete it.
 
 6. **Check before sending**
 
@@ -196,8 +196,8 @@ Email mixes in names, contact details, contract details, and customer informatio
 
 ### It can't read the contents of attachments
 
-- **Cause**: Claude's Gmail connector accesses only attachment metadata and can't read attachment contents.
-- **Fix**: Upload the attachments you need directly into the chat and make your request there.
+- **Cause**: Claude can't open Gmail attachments over about 12 MB. Opening attachments isn't available in every organization (or needs approval there), and in chat it needs code execution and file creation turned on (as of 2026-12-21).
+- **Fix**: Check that code execution and file creation is on under Settings > Capabilities. For a large attachment, or if your organization blocks it, upload the file directly into the chat and make your request there.
 
 ## Practical tips
 

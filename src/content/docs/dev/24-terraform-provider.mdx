@@ -14,7 +14,7 @@ prerequisites:
   - "A Claude Console organization and a member with the admin role (to manage workspaces)"
   - "Terraform installed, and the ant CLI for signing in"
 requires: ["dev/22-admin-api"]
-lastVerified: 2026-12-07
+lastVerified: 2026-12-21
 sources:
   - title: "Claude Platform release notes (December 3, 2026)"
     url: "https://platform.claude.com/docs/en/release-notes/overview"
@@ -28,6 +28,8 @@ sources:
     url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior"
   - title: "anthropics/anthropic on the Terraform Registry"
     url: "https://registry.terraform.io/providers/anthropics/anthropic/latest/docs"
+  - title: "terraform-provider-anthropic CHANGELOG (GitHub)"
+    url: "https://github.com/anthropics/terraform-provider-anthropic/blob/main/CHANGELOG.md"
 status: published
 ---
 
@@ -37,13 +39,13 @@ import Checklist from '../../../components/Checklist.astro';
 import PromptBox from '../../../components/PromptBox.astro';
 
 <Summary>
-- On **2026-12-03** Anthropic launched an official **Terraform provider in beta**. Its only official source address is `anthropics/anthropic`. The Registry listed one release, `0.1.0`, as of 2026-12-07.
+- On **2026-12-03** Anthropic launched an official **Terraform provider in beta**. Its only official source address is `anthropics/anthropic`. As of 2026-12-21 the provider's changelog lists releases up to `0.4.0` (2026-12-18); `0.2.0` (2026-12-15) and `0.3.0` (2026-12-16) include **breaking changes** (see step 5).
 - It manages **organization resources** (workspaces, workspace members, service accounts, Workload Identity Federation issuers and rules, encryption keys, OpenTelemetry destinations) and **Claude Managed Agents resources** (agents, environments, vaults, skills, memory stores, deployments).
 - It does **not** manage Developer API keys, invites or usage reports. The docs say to call the [Admin API](/dev/22-admin-api/) directly for those.
 - Credentials: at a terminal, sign in with `ant auth login`; in pipelines, use Workload Identity Federation. For workspaces you need an Admin API key or a login with the `org:admin` scope. Never write a key in the provider block.
 - `deletion_protection` is **on by default**, and `terraform destroy` on a workspace **archives it and its Developer API keys permanently**.
 - State and plans hold your configuration **in plain text**. Use an encrypted remote backend and never commit `.tfstate` files.
-- On 2026-12-07 I read the release notes, four provider pages and the Registry docs. **I did not run Terraform** (no organization credentials). Every block below copies resource and argument names from those pages and is marked "not run".
+- On 2026-12-07 I read the release notes, four provider pages and the Registry docs, and on 2026-12-21 I re-read the provider pages, the release notes and the provider's changelog. **I did not run Terraform** (no organization credentials). Every block below copies resource and argument names from those pages and is marked "not run".
 </Summary>
 
 ## What you'll be able to do after this tutorial
@@ -77,7 +79,7 @@ The "How the provider behaves" page lists these resources on the Claude API. It 
 | Workspaces | `anthropic_workspace`, `anthropic_workspace_member` | Archives the workspace and its Developer API keys permanently; removes a member from the workspace |
 | Service accounts | `anthropic_service_account`, `anthropic_workspace_service_account` | Archives the account permanently; removes it from the workspace |
 | Federation | `anthropic_federation_issuer`, `anthropic_federation_rule`, `anthropic_federation_rule_workspace` | Archives the issuer or rule permanently; disables the rule in that workspace |
-| Encryption and telemetry | `anthropic_external_key`, `anthropic_beta_telemetry_destination` | Deletes the key configuration (only while no workspace uses it); deletes the destination |
+| Encryption and telemetry | `anthropic_external_key`, `anthropic_telemetry_destination` (generally available since `0.3.0`; the older `anthropic_beta_telemetry_destination` still works) | Deletes the key configuration (only while no workspace uses it); deletes the destination |
 | Managed Agents | `anthropic_beta_agent`, `anthropic_beta_environment`, `anthropic_beta_vault`, `anthropic_beta_vault_credential`, `anthropic_skill`, `anthropic_beta_memory_store`, `anthropic_beta_memory`, `anthropic_beta_deployment` | Archives agents and deployments; deletes the others |
 
 On Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed) and Claude Managed Agents on Amazon Bedrock only some of these work. The behavior page has a list for each platform. This lesson uses the Claude API.
@@ -176,6 +178,14 @@ On Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed) and
 
    `terraform init` records the chosen release in `.terraform.lock.hcl`. The docs say to commit it so every machine uses the same release until you run `terraform init -upgrade`. This matters more during the beta, when a minor version can carry breaking changes.
 
+   <Aside type="caution" title="Upgrading from 0.1.0 (as of 2026-12-21)">
+   The changelog lists breaking changes in two releases. Read it before `terraform init -upgrade`.
+
+   - **0.2.0 (2026-12-15):** some settings that were strings are now objects. `effort = "high"` becomes `effort = { high = {} }`, and `permission_policy = "always_ask"` becomes `permission_policy = { always_ask = {} }`. Until you edit them, `validate` and `plan` fail with "object required, but have string". A comparison such as `model.effort == "high"` gives **no error** but is now always false, so a `count` built on it can plan to destroy a resource. Read the first plan before you apply. After the first apply with 0.2.0 there is no way back to 0.1.0, so keep a copy of the state file.
+   - **0.3.0 (2026-12-16):** adds `anthropic_telemetry_destination`, matching the OpenTelemetry API that left beta on 2026-12-16. To switch from `anthropic_beta_telemetry_destination` without recreating the destination, change the type, remove `betas`, and add a `moved` block (Terraform 1.8 or later). The beta type's `delivery_health` fields moved under `delivery_health.traces`.
+   - **0.4.0 (2026-12-18):** skills and RBAC groups can move out of beta the same way, with a `moved` block. The beta types stay available.
+   </Aside>
+
    Keep state in an encrypted, versioned, access-logged, access-controlled remote backend with locking, readable only by the pipeline that applies it (the docs give S3 with a KMS key, GCS with a customer-managed key, or HCP Terraform as examples). Never commit `.tfstate` files, and treat saved plans and CI artifacts as secrets.
 
 6. **Removing something takes two applies**
@@ -202,7 +212,7 @@ The behavior page says state and plan output contain everything you configure, i
 
 ## Terraform or the Admin API?
 
-| Task | Where to do it (as of 2026-12-07) |
+| Task | Where to do it (as of 2026-12-07; not re-checked on 2026-12-21) |
 | --- | --- |
 | Create and change workspaces, workspace members, service accounts, federation | Terraform provider (it calls the Admin API for you) |
 | Agents, environments, vaults, skills, memory stores, deployments | Terraform provider |

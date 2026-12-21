@@ -54,3 +54,9 @@
 - 추가 (출처 https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription): Max·Ultra·Team 월간 API 크레딧은 환불 불가, 해지 후 새 크레딧 중단, 받은 크레딧은 결제 주기 끝 만료 때까지 사용 가능. 한국어판 '사용량 크레딧' → 사이트 용어 '추가 사용량(usage credits)'.
 - 나머지(OpenAI 7일 재량 환불·EU/UK/튀르키예 14일, Google One 해지·15GB, Apple 24~48시간, Play 정책)는 변동 없음 → 본문 기준일 2026-11-23 → 2026-12-14.
 - Google One 해지 페이지는 여전히 Android 절차만(컴퓨터·iPhone 일반 해지 절차 없음, deleteservices 경로는 '다른 회사로 결제 이전' 상황용).
+
+## 2026-12-21 점검
+
+- 읽은 곳: help.openai.com 7232927·7232895, Claude 8325617·12386328·10185996·9267323, Google One 9056360·9003633, Google Play 7018481·2479637, Apple 118223·118428
+- 바뀐 것(영어·한국어 동일): ChatGPT 환불 표에 OpenAI 페이지의 대한민국 규칙을 요약해 넣음: 구매 후 7일 안에 요청하고 그 기간에 서비스를 쓰지 않았으면 전액 환불, 그 밖에는 남은 기간 일할 환불, 환불 요청 시 해지 즉시 적용. '확인 못 한 것'의 OpenAI 한국 안내 문장도 맞춰 고침. 나머지 해지 경로·24시간 안내·Claude 크레딧·Google One 15GB 제한·Apple 24~48시간은 그대로 맞음.
+- 확인 못 한 것: Claude·Google의 한국 전용 환불 규칙은 여전히 페이지에 없음. ChatGPT 다운그레이드 절차, Claude Max·Ultra 하향 절차도 없음.

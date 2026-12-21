@@ -26,3 +26,9 @@
 
 ## 재확인 2026-10-26
 - Gemini YouTube 도움말(Keep Activity, Live 불가, Messages 불가), Gemini 파일 업로드 도움말(영상 2GB·총 5분/Pro·Ultra 1시간, 10개), YouTube 도움말 5건(Shorts 최대 3분, AI use 공개, 1~3분 Shorts 클레임 시 차단), Vrew 홈페이지(Mac/Windows/Ubuntu)·이용약관·공지사항을 다시 열어 본문과 일치 확인(변경 없음). Vrew 공지에는 2026-04-22 통합 크레딧 이후 새 공지(AI 이미지·비디오 모델 소개, 일부 모델 2026-10-31 종료, Vrew 에이전트 유료화)가 올라와 있으나 본문은 요금·모델을 단정하지 않으므로 수정 불필요.
+
+## 2026-12-21 점검
+- 읽은 URL: support.google.com/gemini/answer/16622858, 13594961(Privacy Hub), 14903178; support.google.com/youtube/answer/10059070, 15260303, 1311392, 14328491, 6013276; vrew.ai/ko/pricing, vrew.ai/ko/.
+- 바뀐 것(EN/KO): Gemini YouTube 도움말이 조건을 "Keep Activity on"으로 적고, Privacy Hub는 "History setting"으로 적어 표기가 갈림 → '예전 이름 Keep Activity' 문구를 'YouTube 도움말 표기는 Keep Activity'로 바꾸고 확인된 제약 표에 두 표기를 함께 적음.
+- 그대로: Live·Google Messages 불가, 시청 기록 목록·재생목록 저장 불가, 영상 2GB·총 5분(Pro·Ultra 1시간)·10개, Shorts 최대 3분, Vrew Free 200크레딧(200분).
+- 확인 못 함: Vrew 공지(docs.channel.io)와 약관(이번에 열지 않음).

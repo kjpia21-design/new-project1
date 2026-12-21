@@ -22,3 +22,9 @@
 
 ## 2026-12-07 재확인
 - 다시 읽음: learn.chatgpt.com/docs/prompting.md("Keep approved dates and budget figures unchanged", "Prepare the message as a draft. Don't send it."), Gemini 15216790(Brainstorm ideas), Claude 10684626. 변경 없음.
+
+## 2026-12-21 점검
+
+- 읽은 곳: Claude 10684626, learn.chatgpt.com/docs/prompting.md, Gemini 15216790
+- 바뀐 것(영어·한국어 동일): Claude 웹 검색 표의 'Team·Enterprise는 소유자가 먼저 켜야' 부분을 45편과 같은 내용으로 고침.
+- 확인 못 한 것: 없음.

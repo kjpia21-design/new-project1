@@ -12,7 +12,7 @@ duration: "15 min"
 prerequisites:
   - "A phone with the ChatGPT, Gemini, or Claude app, or a computer with a browser"
   - "Permission for the app or browser to use your microphone"
-lastVerified: 2026-12-11
+lastVerified: 2026-12-21
 sources:
   - title: "Voice Mode FAQ (OpenAI Help Center)"
     url: "https://help.openai.com/en/articles/8400625-voice-mode"
@@ -43,9 +43,9 @@ import PromptBox from '../../../components/PromptBox.astro';
 <Summary>
 - **All three let you talk instead of type.** ChatGPT calls it **Voice**, Google calls it **Gemini Live**, and Claude calls it **voice mode**. (as of 2026-12-07)
 - **Where it works:** ChatGPT Voice works on the web, iOS, and Android. Gemini Live works in the Gemini app on Android, iPhone, and iPad, but **not in the Gemini web app**; on a computer, Google offers a separate **Go Live** in Gemini in Chrome. Claude voice mode works in the Claude mobile apps, Claude Desktop, and the web, and is built to work best on a phone.
-- **Free plans:** Claude says voice mode is available on all plans, including Free, and counts toward your usage limits. OpenAI lists "limited access" on Free. Google lists Gemini Live among Free-plan features on its subscriptions page (see [Prices and free limits](/basics/22-ai-pricing-free-limits/)).
-- **Korean:** OpenAI lists a Korean Live voice. Google lists Korean as a Gemini app language. Claude says languages other than English are in beta.
-- **Each service keeps a text record.** All three add a transcript to your chat history. OpenAI keeps Live and Advanced audio clips for 30 days; Claude does not keep audio by default; Google saves Live audio in Gemini History when History is on.
+- **Free plans:** Claude says voice mode is available on all plans, including Free, and counts toward your usage limits. OpenAI lists "limited access" to Live 1.2 Quip on Free and 3 hours on Go (as of 2026-12-21). Google lists Gemini Live among Free-plan features on its subscriptions page (see [Prices and free limits](/basics/22-ai-pricing-free-limits/)).
+- **Korean:** OpenAI lists a Korean Live voice. Google lists Korean as a Gemini app language. Claude lists Korean among its voice languages and says languages other than English are in beta (as of 2026-12-21).
+- **Each service keeps a text record.** All three add a transcript to your chat history. OpenAI keeps Live audio clips for 30 days; Claude does not keep audio by default; Google saves Live audio in Gemini History when History is on.
 - **Driving:** follow your local traffic law. OpenAI's page says to use your device only when allowed by law and to set the app up before you drive.
 </Summary>
 
@@ -79,7 +79,7 @@ Per [OpenAI's Voice page](https://help.openai.com/en/articles/8400625-voice-mode
 
 - **iPhone or Android:** tap the **Voice** icon in the message bar, allow microphone access, pick a voice the first time, and start talking.
 - **Web (chatgpt.com):** click **Start Voice** in the message box. The separate **Dictate** button is dictation only.
-- **Modes:** the page lists **Live**, **Advanced**, and **Standard**, depending on plan, region, and settings. OpenAI's retirement notice says Advanced and Standard retire on **December 11, 2026**: users who selected them are moved to **Live**, and **Settings > Voice** no longer offers them. Your chat history stays, and **Read Aloud** on written answers is not affected. (as of 2026-12-11, the Voice page itself still describes the retirement as upcoming; if you still see Advanced or Standard, the change may not have reached your account yet)
+- **Modes:** Voice now uses **Live** by default: **Live 1.2** on Plus and Pro, **Live 1.2 Quip** (audio only) on Free and Go. OpenAI says Advanced and Standard were removed from **Settings > Voice** on **December 11, 2026**, and voice with custom GPTs ended the same day. Your chat history stays, and **Read Aloud** on written answers is not affected. (as of 2026-12-21)
 - **Language:** Settings, **Voice**, **Language**, or simply ask ChatGPT during the call to switch. The page lists extra Live voices for several languages, including Korean, with availability varying by region and account.
 - **End:** use the microphone control to mute or unmute and the exit control to end the call. A call can also end at a usage limit, the maximum session length, or a context limit.
 
@@ -108,17 +108,17 @@ Per [Claude's voice mode page](https://support.claude.com/en/articles/11101966-u
 
 | | ChatGPT | Gemini Live | Claude |
 | --- | --- | --- | --- |
-| **Captions while talking** | In Live, answers appear as text in the chat while spoken. In Advanced on iOS/Android, the **cc** button | **Turn captions on** at the top right; stays on for all Live chats | The page does not describe live captions |
+| **Captions while talking** | In Live, answers appear as text in the chat while spoken | **Turn captions on** at the top right; stays on for all Live chats | The page does not describe live captions |
 | **Transcript afterward** | Added to the chat history; may not match exactly | Shown when you tap **End** | Saved in your chat history |
-| **Audio** | Live and Advanced audio clips are stored with the transcript for 30 days; Standard deletes audio after transcription | Saved in Gemini History when History is on; not used to train models by default | Not kept by default; the recording is deleted after it is turned into text |
+| **Audio** | Live audio clips are stored with the transcript for 30 days (the retired Standard voice deleted audio after transcription) | Saved in Gemini History when History is on; not used to train models by default | Not kept by default; the recording is deleted after it is turned into text |
 
-(as of 2026-12-07; sources: [OpenAI](https://help.openai.com/en/articles/8400625-voice-mode), [Gemini Live](https://support.google.com/gemini/answer/15274899?hl=en&co=GENIE.Platform%3DAndroid), [Gemini Apps Privacy Hub](https://support.google.com/gemini/answer/13594961?hl=en), [Claude](https://support.claude.com/en/articles/11101966-use-voice-mode))
+(as of 2026-12-21; sources: [OpenAI](https://help.openai.com/en/articles/8400625-voice-mode), [Gemini Live](https://support.google.com/gemini/answer/15274899?hl=en&co=GENIE.Platform%3DAndroid), [Gemini Apps Privacy Hub](https://support.google.com/gemini/answer/13594961?hl=en), [Claude](https://support.claude.com/en/articles/11101966-use-voice-mode))
 
 Google's Privacy Hub also says transcripts of Live chats and the attachments you share can be used to train its models, depending on your settings. OpenAI says deleting a chat removes its clips within 30 days, and archiving does not. Claude says on Free, Pro, Max, and Ultra you can choose to share voice recordings to help improve voice mode.
 
 ## Step 3: Camera and screen sharing (where offered)
 
-- **ChatGPT:** the page says Live does not support video or screen sharing. On iOS and Android, eligible users can share video with the camera button or the screen from the **•••** menu, **Share Screen**. OpenAI's retirement notice says live video and screen sharing "will continue to be powered by Advanced voice until GPT-Live has this capability," so these stay available after December 11, 2026, even though you can no longer pick Advanced as your voice (as of 2026-12-11).
+- **ChatGPT:** live video and screen sharing are for Plus and all Pro plans, in the iOS and Android apps only (Free and Go are audio only; not on the web or desktop). During a Voice conversation, select the camera control, or **+**, then **Share screen**. Both need app version 1.2026.314 or later. OpenAI's release notes of December 18, 2026 describe this as part of Live 1.2, while its retirement notice still says these features use Advanced Voice until GPT-Live supports them (as of 2026-12-21).
 - **Gemini Live:** tap **Camera** to share your camera. To share your screen, turn on notifications for Gemini Live first, then use the screen sharing button. Your whole screen is shared. Screen sharing stops when Live is on hold or your screen locks and does not resume on its own; share it again. The camera also turns off on hold (it comes back when you continue) and when your screen locks.
 - **Claude:** the voice mode page does not mention camera or screen sharing.
 
@@ -155,9 +155,7 @@ Say it out loud instead of typing. Try interrupting once by speaking while it an
 ## What we could not confirm
 
 - **Gemini Live free-plan limits and Korean language support for Live specifically.** Google lists Korean for the Gemini app and Gemini Live among Free-plan features, but we did not find a page listing Gemini Live's languages or a time limit.
-- **Which languages Claude voice mode supports, including Korean.** The page says non-English languages are in beta without a list we could read.
-- **ChatGPT's exact Free limit.** The page says "limited access" and that limits may change.
+- **ChatGPT's exact Free limit.** The page says "Limited access to Live 1.2 Quip" and that limits may change.
 - **Gemini Live on iPhone with "Hey Google".** The phrase is on the Android page; we did not confirm it for iPhone.
 - **How Go Live in Chrome is ended.** The page describes **Switch to text mode** and starting a new chat, not a stop button.
-- **Whether the December 11, 2026 ChatGPT change has reached every account.** On 2026-12-11 OpenAI's Voice page still described it as upcoming, and we could not see the result in an account.
 - We did not test any of these flows on a real account. Buttons may differ by plan, country, and app version.

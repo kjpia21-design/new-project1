@@ -1,8 +1,8 @@
 ---
 title: "Claude Duet으로 결제하기: Link by Stripe와 Shop Pay 따라 하기"
-description: "Claude Duet의 결제 기능을 공식 페이지만 근거로 안내해요. Link by Stripe와 Shop Pay를 누가 쓸 수 있는지(도움말 기준 미국만), 연결 방법, 승인과 일회용 카드, 현재 제한, 환불·문제 문의처, 연결 해제, 결제 안전 수칙을 다뤄요"
+description: "Claude Duet의 결제 기능을 공식 페이지만 근거로 안내해요. Link by Stripe(6개국)와 Shop Pay(미국만)를 누가 쓸 수 있는지(도움말 기준), 연결 방법, 승인과 일회용 카드, 현재 제한, 환불·문제 문의처, 연결 해제, 결제 안전 수칙을 다뤄요"
 seoTitle: "Claude Duet(클로드 듀엣) 결제: Link by Stripe·Shop Pay"
-seoDescription: "클로드 듀엣(Claude Duet)의 Link by Stripe·Shop Pay 결제. 미국 전용 조건, 연결과 승인, 일회용 카드, 환불 문의처, 안전 수칙을 정리했어요."
+seoDescription: "클로드 듀엣(Claude Duet)의 Link by Stripe·Shop Pay 결제. 쓸 수 있는 나라, 연결과 승인, 일회용 카드, 환불 문의처, 안전 수칙을 정리했어요."
 sidebar:
   label: "C38. Claude Duet 결제"
 level: practical
@@ -10,9 +10,9 @@ category: claude
 tools: ["Claude Duet", "Link by Stripe", "Shop Pay"]
 duration: "20분"
 prerequisites:
-  - "미국의 Pro, Max 또는 Ultra 플랜에서 쓰는 Claude Duet"
-  - "Link 또는 Shop Pay 계정에 등록한 미국 결제 수단"
-lastVerified: 2026-12-13
+  - "지갑을 쓸 수 있는 나라(Link: 미국·브라질·캐나다·일본·멕시코·싱가포르, Shop Pay: 미국)의 Pro, Max 또는 Ultra 플랜에서 쓰는 Claude Duet"
+  - "Link 계정, 또는 미국 결제 수단을 등록한 Shop Pay 계정"
+lastVerified: 2026-12-21
 sources:
   - title: "How to use Link by Stripe with Claude Duet (Claude Help Center)"
     url: "https://support.claude.com/en/articles/17666484-how-to-use-link-by-stripe-with-claude-duet"
@@ -33,14 +33,14 @@ import Checklist from '../../../../components/Checklist.astro';
 import PromptBox from '../../../../components/PromptBox.astro';
 
 <Summary>
-- Claude Duet은 내가 승인한 구매를 **Link**(Stripe의 디지털 지갑)나 **Shop Pay**(Shopify의 지갑)로 결제할 수 있어요. 둘 다 **Claude Duet 안에서만, 미국의 Pro, Max, Ultra 플랜**에서 쓸 수 있고, **미국 결제 수단이 필요해요.** 지금은 Claude, Cowork, Claude Code에서는 쓸 수 없어요.
-- **한국**: 도움말에는 미국만 나와요. 한국에 대해서는 따로 말하지 않아요. Claude Duet 자체는 한국에서 쓸 수 있지만, 공식 페이지 기준으로 이 결제 기능은 한국에서 쓸 수 있다고 기대할 수 없어요.
+- Claude Duet은 내가 승인한 구매를 **Link**(Stripe의 디지털 지갑)나 **Shop Pay**(Shopify의 지갑)로 결제할 수 있어요. 둘 다 **Claude Duet 안에서만, Pro, Max, Ultra 플랜**에서 쓸 수 있어요. **Link**는 **미국, 브라질, 캐나다, 일본, 멕시코, 싱가포르**에서, **Shop Pay**는 **미국에서만** 쓸 수 있고 미국 결제 수단이 필요해요(2026-12-21 기준). 지금은 Claude, Cowork, Claude Code에서는 쓸 수 없어요.
+- **한국**: 두 도움말 모두 한국을 지원 국가로 적지 않아요. Claude Duet 자체는 한국에서 쓸 수 있지만, 공식 페이지 기준으로 이 결제 기능은 한국에서 쓸 수 있다고 기대할 수 없어요. (Link의 통화 목록에는 원화(KRW)가 있지만, 한국은 지원 국가에 없어요.)
 - Duet은 **구매할 때마다 먼저 묻도록** 설계됐고, **Link 앱이나 Shop Pay에서 내가 승인하기 전에는 결제할 수 없어요.** 구매마다 승인한 금액까지 한 번만 쓰이는 **일회용 카드**를 써요.
 - Duet은 저장된 결제 수단의 **마지막 네 자리**와 청구 주소를 볼 수 있어요. 카드나 계좌 전체 번호는 볼 수 없어요.
 - **환불, 반품, 주문 문제는 상점에 문의해요.** 지갑 결제 문제는 Link Support나 Shop support에, Duet이 다른 상품·상점·수량·옵션을 골랐다면 Claude 지원팀에 문의하거나 채팅에서 Duet에게 알려요.
 </Summary>
 
-결제는 에이전트의 실수가 바로 돈이 되는 곳이라, 공식 페이지는 여러 안전장치를 설명해요. 이 글은 도움말과 안전 안내 글(2026-12-13 기준)이 말하는 그대로 정리하고, 말하지 않는 부분은 분명히 밝혀요. Claude Duet 기본은 [C34. Claude Duet](/ko/claude/c34-claude-duet/)부터 보세요.
+결제는 에이전트의 실수가 바로 돈이 되는 곳이라, 공식 페이지는 여러 안전장치를 설명해요. 이 글은 도움말과 안전 안내 글(2026-12-21 기준)이 말하는 그대로 정리하고, 말하지 않는 부분은 분명히 밝혀요. Claude Duet 기본은 [C34. Claude Duet](/ko/claude/c34-claude-duet/)부터 보세요.
 
 ## 이 글을 마치면 할 수 있는 것
 
@@ -61,25 +61,26 @@ import PromptBox from '../../../../components/PromptBox.astro';
 | **일회용 카드** | 구매 한 번을 위해 만들어지고, 승인한 금액까지 한 번만 쓰이는 카드예요. 안전 안내 글은 그 상점과 금액으로 제한되고, 내 실제 카드 번호는 공유되지 않는다고 해요. |
 | **임시 승인(temporary authorization)** | Link에서 내가 승인하면 선택한 결제 수단에 걸릴 수 있는 일시적인 보류예요. 최종 청구는 판매자가 구매를 끝냈을 때만 이뤄져요. |
 
-## 누가 쓸 수 있나요 (2026-12-13 기준)
+## 누가 쓸 수 있나요 (2026-12-21 기준)
 
 | 항목 | Link by Stripe | Shop Pay |
 | --- | --- | --- |
 | 플랜 | Pro, Max, Ultra | Pro, Max, Ultra |
-| 지역 | 미국만 | 미국만 |
-| 결제 수단 | 미국 결제 수단 필요 | 미국 결제 수단 필요 |
+| 지역 | 미국, 브라질, 캐나다, 일본, 멕시코, 싱가포르 | 미국만 |
+| 결제 수단 | 결제 수단의 국가 조건은 적혀 있지 않음 | 미국 결제 수단 필요 |
+| 통화 | Link 도움말 FAQ에 나온 통화 | 적혀 있지 않음 |
 | 제품 | Claude Duet만(지금은 Claude, Cowork, Claude Code 안 됨) | Claude Duet만(지금은 Claude, Cowork, Claude Code 안 됨) |
 | Team 플랜 | 목록에 없음 | 목록에 없음 |
 | 한국 | 언급 없음 | 언급 없음 |
 
-<Aside type="caution" title="미국 밖에서 쓰고 있다면">
-도움말은 Claude Duet의 Link와 Shop Pay를 미국에서, 미국 결제 수단으로만 쓸 수 있다고 해요. 한국을 포함한 다른 나라에 언제 생기는지, 생기는지 자체도 말하지 않아요. 미국 밖이라면 결제는 직접 하세요. 이 글은 VPN, 해외 주소 등 지역 제한을 피하는 방법을 다루지 않아요.
+<Aside type="caution" title="지원 국가 밖에서 쓰고 있다면">
+도움말은 Claude Duet의 Link는 미국, 브라질, 캐나다, 일본, 멕시코, 싱가포르에서, Shop Pay는 미국에서 미국 결제 수단으로만 쓸 수 있다고 해요. 한국을 포함한 다른 나라에 언제 생기는지, 생기는지 자체도 말하지 않아요. 지원 국가 밖이라면 결제는 직접 하세요. 이 글은 VPN, 해외 주소 등 지역 제한을 피하는 방법을 다루지 않아요.
 </Aside>
 
 ## 단계별 따라 하기
 
 <Checklist items={[
-  '미국의 Pro, Max 또는 Ultra 플랜이고 미국 결제 수단이 있는지 확인했다',
+  '지갑을 쓸 수 있는 나라의 Pro, Max 또는 Ultra 플랜인지 확인했다(Shop Pay는 미국, 미국 결제 수단 필요)',
   'Link나 Shop Pay를 커넥터 디렉터리가 아니라 Claude Duet 안에서 연결했다',
   '승인하기 전에 상품, 상점, 수량, 총액을 승인 카드에서 읽었다',
   'Link 앱이나 Shop Pay에서 정확한 금액을 내가 직접 승인했다',
@@ -136,8 +137,10 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 | 제한 | Link | Shop Pay |
 | --- | --- | --- |
-| Claude Duet에서만, 미국의 Pro·Max·Ultra에서만 | 예 | 예 |
-| 미국 결제 수단 필요 | 예 | 예 |
+| Claude Duet에서만, Pro·Max·Ultra에서만 | 예 | 예 |
+| 지원 국가 | 미국, 브라질, 캐나다, 일본, 멕시코, 싱가포르 | 미국만 |
+| 미국 결제 수단 필요 | 적혀 있지 않음 | 예 |
+| 도움말 FAQ에 나온 통화만 | 예 | 적혀 있지 않음 |
 | 지갑에서 승인하기 전에는 결제 불가 | 예 | 예 |
 | 승인한 뒤에도 업체가 결제를 거절하거나 막을 수 있음 | 예 | 예 |
 | 반복 결제(정기 결제) 불가 | 예 | 예 |
@@ -179,7 +182,7 @@ Claude Duet 데이터를 지워도 1Password, Link, Shop Pay 연결이 끊겨요
 </PromptBox>
 
 <Aside type="note" title="확인하지 못한 것">
-출처의 페이지들을 2026-12-13에 읽었어요. 지갑을 연결하거나 실제로 결제해 보지 않았으므로 버튼 이름은 공식 페이지 기준이고, 실제 화면은 다를 수 있어요. 버튼 이름은 영어 도움말을 따랐어요. 읽은 페이지에 다음은 적혀 있지 않아요(확인하지 못함): Link나 Shop Pay가 Team 플랜이나 미국 밖(한국 포함)에 생기는지, 구매 한 번의 최대 금액, 임시 승인이 얼마나 오래 보류되는지, Duet이 주문을 대신 취소할 수 있는지, Shop Pay에서도 실패한 구매가 보류 중으로 보이는지.
+출처의 페이지들을 2026-12-13에 읽고 2026-12-21에 다시 읽었어요. 그사이 Link 도움말의 지원 국가가 미국에서 6개국으로 늘었어요. 지갑을 연결하거나 실제로 결제해 보지 않았으므로 버튼 이름은 공식 페이지 기준이고, 실제 화면은 다를 수 있어요. 버튼 이름은 영어 도움말을 따랐어요. 읽은 페이지에 다음은 적혀 있지 않아요(확인하지 못함): Link나 Shop Pay가 Team 플랜이나 다른 나라(한국 포함)에 생기는지, 구매 한 번의 최대 금액, 임시 승인이 얼마나 오래 보류되는지, Duet이 주문을 대신 취소할 수 있는지, Shop Pay에서도 실패한 구매가 보류 중으로 보이는지.
 </Aside>
 
 ## 자주 막히는 곳

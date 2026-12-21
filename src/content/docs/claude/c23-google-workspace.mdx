@@ -13,12 +13,14 @@ prerequisites:
   - "A claude.ai account"
   - "A Google account (use practice data first, not confidential mail or files)"
   - "(Team/Enterprise) Your organization Owner has turned the Google connectors on"
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Use Google Workspace connectors"
     url: "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
   - title: "Use connectors to extend Claude's capabilities"
     url: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
+  - title: "Connect multiple Google accounts (Claude changelog, 2026-12-16)"
+    url: "https://claude.com/changelog/connect-multiple-google-accounts"
 status: published
 ---
 
@@ -33,7 +35,7 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 - The Google Workspace connectors (Gmail, Google Calendar, Google Drive) are described as **available for all users** on Claude and Claude Desktop (as of 2026-11-02). On Team and Enterprise, many new organizations start with them enabled; otherwise an Owner must enable them for the organization first (as of 2026-12-14).
 - Claude can **read** (search mail, view events, read Drive files) and **act** (draft, send, reply, forward; create, update and delete events; share, move and trash files). By default it **asks for your approval** before sending, replying, forwarding, sharing, moving or trashing.
 - Separate **Docs, Sheets and Slides** connectors let Claude edit those files live in a pane beside the chat, on Claude on the web in Chrome or on Claude Desktop with the built-in browser turned on.
-- Claude mirrors your Google permissions and sees only the connected account. Retrieved data stays with its chat, and Anthropic says it does not train on Gmail, Drive or Calendar connector data.
+- Claude mirrors your Google permissions and sees only the account(s) you connected. On Free, Pro and Max, you can connect more than one Gmail, Calendar or Drive account (beta, as of 2026-12-21). Retrieved data stays with its chat, and Anthropic says it does not train on Gmail, Drive or Calendar connector data.
 - Start with read-only requests and ask for **drafts, not sends**. Claude can open Gmail attachments up to about 12 MB each (in chat, code execution and file creation must be on; some organizations block it) (as of 2026-12-14).
 </Summary>
 
@@ -141,10 +143,11 @@ The help article says the Google Workspace connectors are available for all user
 ## Privacy and permissions
 
 - You authenticate directly with your own Google account. Claude can only reach the Gmail, Calendar and Drive data of the account you connected, and mirrors your existing permissions.
+- **Several Google accounts** (beta, from 2026-12-16): on individual Free, Pro and Max plans, open Gmail, Google Calendar or Google Drive under Customize and select **Add another account**. Claude can then search across all your inboxes or find a time that fits every connected calendar from one chat, on claude.ai, the desktop app and the iOS and Android apps. The changelog doesn't mention Team or Enterprise (as of 2026-12-21).
 - It accesses data only when you ask for something that needs it, and retrieves the minimum needed.
 - Retrieved data is stored on Anthropic servers and kept with its chat, so deleting the chat deletes it. Data is encrypted at rest and in transit.
 - Anthropic says it does not train on your Gmail, Drive or Calendar connector data. The help article adds a caveat for consumer accounts: if you allowed chats to be used for training, content you copy and paste from those services, or Claude responses that include specific information from them, may be used.
-- Owners on Team and Enterprise can restrict actions per connector (Always allow, Needs approval, Blocked), for example allowing mail search but blocking sending. See [C7](/claude/c07-connectors/). Owners can also disable the Google Workspace connectors in Organization settings > Connectors.
+- Owners on Team and Enterprise can restrict actions per connector (Always allow, Always ask (formerly Needs approval), Blocked), for example allowing mail search but blocking sending. See [C7](/claude/c07-connectors/). Owners can also disable the Google Workspace connectors in Organization settings > Connectors.
 - Treat text inside emails and documents as untrusted. Don't approve actions you didn't ask for. For general habits, see [Using AI while keeping personal and company information safe](/basics/05-privacy-safety/).
 
 ## Quick reference
@@ -157,6 +160,7 @@ The help article says the Google Workspace connectors are available for all user
 | Have Claude edit a Google file | Turn on Docs/Sheets/Slides connectors; name Google in the request |
 | Turn one connector off | **+** > Connectors > toggle |
 | Reconnect | Customize > Connectors > the Google connector > Disconnect |
+| Add a second Google account (Free, Pro, Max; beta) | Customize > Connectors > Gmail, Google Calendar or Google Drive > **Add another account** |
 
 ## Common sticking points
 
@@ -175,7 +179,7 @@ The help article says the Google Workspace connectors are available for all user
 
 ### The live-edit pane doesn't show
 
-- **Cause**: The pane works on Claude on the web in Chrome, or Claude Desktop with the built-in browser on. It also needs a Google session; sign in with the same account you connected.
+- **Cause**: The pane works on Claude on the web in Chrome, or Claude Desktop with the built-in browser on. It also needs a Google session; sign in with the same account you connected. If the pane's Google account differs from the one connected to Claude, Claude tells you and offers to switch.
 - **Fix**: Use **Open in Google** on the file card.
 
 ### Edits to a Slides deck or a chart don't work

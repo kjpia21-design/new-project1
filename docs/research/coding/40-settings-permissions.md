@@ -52,3 +52,10 @@
 - 변경: "권한 모드 요약" 표의 acceptEdits 행에서 `mv`를 빼고 2.1.340 변경을 괄호로 표기. 출처에 changelog 추가.
 - 참고(본문 미반영): 2.1.341에서 최상위 `"defaultMode": "default"`인데 auto로 시작하던 버그 수정(본문 예시는 `permissions.defaultMode`라 해당 없음). 2.1.345 auto 모드가 샌드박스 Bash도 검사(`sandbox.autoAllowBashIfSandboxed`가 더는 승인 안 함), 2.1.341 샌드박스 명령이 저장된 SSH·클라우드 로그인을 기본으로 읽지 않음 — 본문은 샌드박스 세부를 다루지 않아 수정 없음.
 - settings, permissions, settings-reference는 다시 읽지 않아 lastVerified 유지.
+
+## 2026-12-21 점검
+- 읽은 URL: code.claude.com/docs/en/settings, permissions, permission-modes, settings-reference(다운로드), sandbox-setup, changelog(2.1.347~2.1.353), https://claude.com/changelog/auto-mode-changes-february-16
+- 바뀐 것: 5단계 끝에 주의 상자 추가 — 2027-02-16부터 auto 모드는 서버 쪽 안전 검사가 필수, Claude Code 2.1.345 이상·Claude Desktop 19.9903.1 이상 필요, `claude -p` 쓰는 곳도 업데이트, 게이트웨이·프록시는 요청과 응답을 그대로 전달, `CLAUDE_CODE_AUTO_MODE_SERVER=0` 같은 설정은 더 이상 적용 안 됨. 근거: claude.com/changelog/auto-mode-changes-february-16(2026-12-18 게시), permission-modes 문서의 "To keep auto mode working from February 16, 2027, update Claude Code to v2.1.345 or later". 출처 추가.
+- 바뀐 것: acceptEdits 행의 "권한 모드 문서에는 아직 `mv`가 자동 승인 목록에 있음" 기준일 2026-12-14 → 2026-12-21(문서 그대로).
+- 그대로: 설정 우선순위(관리형 > 명령줄 > 로컬 > 공유 프로젝트 > 사용자), deny→ask→allow, 엄격한 JSON·Settings Error, `/status`의 Setting sources, `Write(path)` 규칙 불일치, `.claudeignore` 무효, v2.1.283 auto 기본, `manual mode on`, v2.1.341 샌드박스 자격 증명 숨김.
+- 참고(본문 미반영): 2.1.347 `Bash(rm *)`·`Bash(sed *)` allow 규칙이 `xargs` 실행은 덮지 않음(breaking), 2.1.352 MCP 도구 파라미터 하나에 대한 deny·ask 규칙 지원(`mcp__github__create_pull_request(repo:acme*)`), 2.1.353 user 설정의 `disableAllHooks` 등이 프로젝트 `.claude/settings.json`보다 우선(permissions 문서 900행은 아직 예전 설명). 본문이 다루는 범위 밖이라 그대로 둠.

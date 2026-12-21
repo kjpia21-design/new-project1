@@ -42,3 +42,9 @@
 ## 재점검 2026-12-14
 - 이번 재점검에서 출처를 다시 읽고 lastVerified를 2026-12-14로 바꿈. 본문 수정 없음.
 - 공통으로 다시 읽은 출처: support.claude.com 8241126(업로드 20개·500MB·1000쪽), 11101966(음성 모드 전 플랜, 영어 외 베타, 웹·데스크톱·모바일), 10684626, 9517075; support.google.com/gemini 14903178(10개·100MB·영상 2GB), 15274899(Live는 웹 앱 불가, Gem 사용 불가), 14579026(한국·한국어 지원), 13695044(Customize > Connectors, History 꺼지면 연결 앱 제한), 15637730·16598625(지침 경로, 기억은 미국만); learn.chatgpt.com use-chatgpt, projects, features/voice(데스크톱 앱), web-search.md, image-inputs.md, personalize.
+
+## 2026-12-21 점검
+
+- 읽은 곳: learn.chatgpt.com/docs/use-chatgpt(.md 포함)가 get-started-with-chatgpt로 리다이렉트됨(WebFetch는 404, curl -L로 확인), developers.openai.com 파일 입력, help.openai.com 8555545, Claude 8241126·8606394·11647753·12111783·9517075, Gemini 14903178·16275805, learn.chatgpt.com projects, platform.claude.com 모델 개요·프롬프트 가이드
+- 바뀐 것(영어·한국어 동일): 출처의 "Use ChatGPT" 항목을 "Get started with ChatGPT"(https://learn.chatgpt.com/docs/get-started-with-chatgpt)로 바꿈(영어·한국어). 본문 수치(업로드 500MB/20개/1,000쪽, Gemini 10개/100MB/2GB, 컨텍스트 32K/128K/1M, ChatGPT 512MB·80개/3시간·무료 하루 3개, API 파일 50MB)는 그대로 맞음.
+- 확인 못 한 것: ChatGPT 앱의 PDF 쪽수 한도·컨텍스트 수치, Gemini 프로젝트 파일 한도는 여전히 공식 페이지에 없음.

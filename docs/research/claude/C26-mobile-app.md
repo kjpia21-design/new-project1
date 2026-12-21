@@ -28,3 +28,16 @@
 - 읽음: Install Claude for iOS(iOS/iPadOS 18.0+, Claude for Intune), Install Claude for Android(8.0+), Restrict access to Claude mobile apps, changelog "Claude is now available on Apple Watch"(2026-12-01 GA, 모든 플랜, Enterprise는 Owner가 켜야 함, HIPAA 조직 등 불가). 
 - 반영: "한계와 알아둘 점"에 회사 계정 모바일 차단 가능성과 Apple Watch 항목 추가, 출처 2건 추가.
 - Apple Watch 도움말 문서(18637277)는 읽지 않음. 음성·받아쓰기·iOS 위젯·Android 앱 연동 페이지는 다시 읽지 않아 lastVerified 유지.
+
+
+## 2026-12-21 점검
+
+읽은 URL: support 9266462, 9612887, 11101966(curl 원문), 10065434, 10263469, 11869629, 8241126(curl), 18704443, 17631495; changelog voice-conversations-in-claude-code, claude-comes-to-apple-watch, home-screen-widgets-from-claude.
+
+바뀐 것(두 언어):
+- 받아쓰기 언어 설정: 플랜별 두 경로 → 모든 플랜 "Voice and dictation > Dictation 아래 Language" 하나로. 지원 언어 12개 나열 → "한국어 포함 60개".
+- 음성 모드 언어(휴대폰): Settings > Voice and dictation > Voice mode 아래 Language(웹·데스크톱은 Capabilities > Voice).
+- 새 내용: 음성 모드로 작업 맡기기(Pro·Max·Ultra·Team, Free·Enterprise·Apple Watch 제외, 작업은 사용량 차감).
+- "Enterprise는 음성 모드를 끄려면 Support 문의" → Team·Enterprise Owner/Primary Owner가 Organization settings > Capabilities에서 끔(Claude Code 음성 통화도 꺼지고, 받아쓰기·read aloud는 유지).
+- Cowork·Claude Code 문장 정리(Cowork는 받아쓰기만).
+- 휴대폰 첨부 메뉴: 업로드 문서가 이제 "+ > Camera/Photos/Files(iOS 일부 'Add files')"를 안내 → '휴대폰 메뉴 설명 없음' 문구 삭제. Enterprise 업로드 검사 조직은 30MB 이하일 수 있음 추가.

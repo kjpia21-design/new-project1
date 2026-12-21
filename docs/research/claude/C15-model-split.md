@@ -52,3 +52,10 @@
 
 ## 2026-10-26 점검 반영
 - choosing-a-model(시작 전략 두 가지, Opus 5.5 권장 시작점), model-config(별칭, 최소 버전, 기본 모델 Opus 5.5), costs(Sonnet 위주·Opus 아껴 쓰기, 에이전트 팀 약 7배), advisor(실험 기능·Anthropic API 한정·페어링 표), 서브에이전트 모델 결정 순서(4단계) 모두 변동 없음. 가격 비율(Sonnet = Opus의 절반, Fable = 2.5배) 유지. 변경 없음.
+
+
+## 2026-12-21 점검
+
+- 읽은 URL: https://code.claude.com/docs/en/advisor, https://code.claude.com/docs/en/model-config, https://code.claude.com/docs/en/sub-agents, https://code.claude.com/docs/en/workflows, https://code.claude.com/docs/en/costs, https://platform.claude.com/docs/en/about-claude/models/choosing-a-model, CHANGELOG.md
+- 바꾼 것: advisor가 deprecated로 바뀜 → 5단계 제목에 "지원 종료 예정", 주의 상자 추가(구독·Console 2027-01-05 UTC, AWS Marketplace 청구 Enterprise 2027-01-20, Claude Platform on AWS·Google Cloud(Anthropic managed) 2027-01-20 with v2.1.353+, 계속 쓰려면 CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1). "실험 기능" 문구 삭제. 빠른 참조표에도 표기.
+- 확인 못 한 것: `CLAUDE_CODE_WORKFLOW_SUBAGENT_MODEL`은 현재 workflows·model-config·sub-agents 문서에서 찾지 못함(CHANGELOG 2.1.296 항목만 있음). 본문은 이미 "공식 환경변수 문서에 설명 없음"이라고 적고 있어 그대로 둠.

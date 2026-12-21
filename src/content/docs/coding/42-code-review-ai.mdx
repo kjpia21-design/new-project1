@@ -13,7 +13,7 @@ prerequisites:
   - "Claude Code installed and signed in for the /code-review part (see Getting started with Claude Code)"
   - "A GitHub account; Copilot code review needs Copilot access"
 requires: ["coding/06-claude-code-start"]
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Review code locally (/code-review)"
     url: "https://code.claude.com/docs/en/code-review-local"
@@ -95,7 +95,9 @@ The managed Code Review posts comments and a check run, and the docs say a revie
    /code-review
    ```
 
-   With no target, the docs say it reviews your branch's commits ahead of its upstream plus your uncommitted changes (if there is no upstream, it compares against `main` or the previous commit). The review runs as a background subagent with its own context window, and the findings arrive in your conversation when it finishes. `/review` is an alias.
+   With no target, the docs (checked 2026-12-21) say it reviews your branch's commits ahead of your `origin` remote's default branch, plus your uncommitted changes to tracked files. On a branch stacked with Graphite or git-town, v2.1.347 or later compares against the parent branch instead, and on Claude Opus 5 at `medium` or `high` effort it compares against your branch's upstream. The review runs as a background subagent with its own context window, and the findings arrive in your conversation when it finishes. `/review` is an alias.
+
+   Below `max` effort on Fable models and Claude Opus 5.5 or later, the review hides pre-existing bugs and minor issues (nits) by default, unless Claude marks them as a security problem or a `REVIEW.md` violation. To see them, run `/code-review --include-nits --include-pre-existing` (v2.1.339 or later).
 
    To review something else, add a target:
 
@@ -149,13 +151,13 @@ The managed Code Review posts comments and a check run, and the docs say a revie
 
    On GitHub.com, open a pull request, find **Reviewers** in the right sidebar, and click **Request** next to Copilot. The docs say a review usually takes under 30 seconds, and each comment is labeled High, Medium or Low severity. Where possible a comment includes a suggested change you can apply with a couple of clicks, and **Fix with Copilot** can ask the cloud agent to implement a fix (this needs Copilot code review and the cloud agent enabled).
 
-   Other facts from the docs: Copilot does not re-review new pushes unless an automatic-review setting is on or you request a re-review; it can repeat comments you already resolved; and in VS Code you can review a selection or your uncommitted changes before you even open a PR. Effort levels (Lite, Balanced, Max) trade thoroughness for cost, and the default is Balanced. A newer **Adaptive** option (public preview) lets Copilot pick one of the three for each PR, never above the maximum your enterprise, organization or repository allows (as of 2026-12-14); the page gives rough per-review averages, which can change, so check it before relying on them.
+   Other facts from the docs: Copilot does not re-review new pushes unless an automatic-review setting is on or you request a re-review; it can repeat comments you already resolved; and in VS Code you can review a selection or your uncommitted changes before you even open a PR. Effort levels (Lite, Balanced, Max) trade thoroughness for cost, and the default is Balanced. A newer **Adaptive** option lets Copilot pick one of the three for each PR, never above the maximum your enterprise, organization or repository allows; the page no longer labels it a public preview (as of 2026-12-21); the page gives rough per-review averages, which can change, so check it before relying on them.
 
-   To steer Copilot, add `.github/copilot-instructions.md` (repository-wide) or `.github/instructions/**/*.instructions.md` (path-specific). The docs add that Copilot code review also reads `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `REVIEW.md` if they exist, and takes instructions from the head branch (your changes), not the base branch. GitHub's plans table lists Copilot code review on Student, Pro, Pro+, Max, Business, Enterprise and Copilot access, while Copilot Free gets only "Review selection" in VS Code (as of 2026-12-14).
+   To steer Copilot, add `.github/copilot-instructions.md` (repository-wide) or `.github/instructions/**/*.instructions.md` (path-specific). The docs add that Copilot code review also reads `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `REVIEW.md` if they exist, and takes instructions from the head branch (your changes), not the base branch. GitHub's plans table lists Copilot code review on Student, Pro, Pro+, Max, Business, Enterprise and Copilot access, while Copilot Free gets only "Review selection" in VS Code (as of 2026-12-21).
 
 6. **Write review guidance, then finish with a person**
 
-   By default the managed Claude service focuses on correctness, not formatting or missing tests. Tell it what else matters in the files it reads. A starter `REVIEW.md` might say:
+   By default the managed Claude service focuses on correctness, not formatting or missing tests. Since Claude Code 2.1.353 (2026-12-18), the changelog says it also stops looking for errors your compiler or type checker would catch, so keep those checks in your CI. Tell it what else matters in the files it reads. A starter `REVIEW.md` might say:
 
    ```markdown
    # Review guidance

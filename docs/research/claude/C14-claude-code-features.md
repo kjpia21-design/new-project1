@@ -71,3 +71,11 @@
 - permission-modes 문서(앞 100,000자) 재확인: 모드 6종과 Shift+Tab 순환, plan 모드(/plan, Ctrl+G), auto는 v2.1.283+에서 터미널·VS Code 시작 모드, 신규: `claude -p`·Agent SDK는 v2.1.302+에서 Manual 시작(auto는 `--permission-mode auto`), 프로젝트 settings의 `defaultMode: "auto"`는 무효(사용자 설정에만) — 본문 auto 박스에 반영.
 - sub-agents 문서: 내장 서브에이전트 표가 Explore / Plan / general-purpose / statusline-setup / claude-code-guide 5종(이전 본문의 "claude(만능 에이전트)"는 현재 표에 없어 삭제). model 값, 위치 우선순위, autoCompactWindow(v2.1.296+), 중첩 깊이 3·동시 20개(본문 미반영) 확인.
 - memory(200줄 권장, auto memory 첫 200줄/25KB), hooks-guide(exit 2 차단, onFailure "block"), mcp(스코프 local/project/user, SSE deprecated, v2.1.265+ HTTP 우선 자동 폴백, claude.ai 커넥터 자동 표시) 변동 없음. 문서 후반부 일부(각 50,000자 이상 페이지)는 읽지 못함.
+
+
+## 2026-12-21 점검
+
+- 읽은 URL: https://claude.com/changelog/auto-mode-changes-february-16, https://code.claude.com/docs/en/permission-modes, https://code.claude.com/docs/en/memory, https://code.claude.com/docs/en/commands
+- 바꾼 것: auto 모드 메모에 2027-02-16 변경 추가(서버 측 안전 검사 필수, Claude Code 2.1.345+·Claude Desktop 19.9903.1+, 게이트웨이는 요청·응답을 그대로 전달, `CLAUDE_CODE_AUTO_MODE_SERVER=0` 무효). 출처에 변경 기록 추가.
+- 참고(본문 미반영): permission-modes 문서에 2027-02-16부터 v2.1.348+에서 계획 모드의 분류기 검토를 권한 프롬프트가 대신할 수 있다는 항목이 새로 있음.
+- lastVerified 유지: hooks·subagents·mcp·skills·plugins 문서는 다시 읽지 않음.

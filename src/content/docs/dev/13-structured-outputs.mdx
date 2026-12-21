@@ -14,12 +14,14 @@ prerequisites:
   - "Python 3.10 or later, pip install anthropic pydantic"
   - "A feel for the tool_use loop (Dev 1)"
 requires: ["claude/c16-api", "dev/01-tool-use"]
-lastVerified: 2026-12-07
+lastVerified: 2026-12-21
 sources:
   - title: "Structured outputs"
     url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
   - title: "Strict tool use"
     url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use"
+  - title: "Structured outputs: schema rules and limits"
+    url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules"
 status: published
 ---
 
@@ -232,10 +234,10 @@ The docs say compiled schemas are cached separately from message content. For HI
 
 | Supported | Not supported |
 | --- | --- |
-| object, array, string, integer, number, boolean, null | Recursive schemas |
+| object, array, string, integer, number, boolean, null | Recursive schemas; `oneOf` (use `anyOf`) and `not` (schema rules page, as of 2026-12-21) |
 | `enum` (strings, numbers, booleans, nulls only), `const` | Complex types inside `enum`; external `$ref` |
 | `anyOf`, `allOf` (but `allOf` with `$ref` is not supported) | Numerical constraints (`minimum`, `maximum`, `multipleOf`) |
-| `$ref`, `$def`, `definitions` (internal only) | String constraints (`minLength`, `maxLength`) |
+| `$ref`, `$defs`, `definitions` (internal only) | String constraints (`minLength`, `maxLength`) |
 | `default`; `required`; `additionalProperties` set to `false` | `additionalProperties` set to anything other than `false` |
 | String formats: `date-time`, `time`, `date`, `duration`, `email`, `hostname`, `uri`, `ipv4`, `ipv6`, `uuid` | Array constraints beyond `minItems` of 0 or 1 |
 | Array `minItems` of 0 or 1 | Regex backreferences, lookahead/lookbehind, `\b`, large `{n,m}` ranges |

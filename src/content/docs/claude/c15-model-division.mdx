@@ -13,7 +13,7 @@ prerequisites:
   - "A Claude Code environment (terminal or cloud session)"
   - "Basic subagent concepts (see C14)"
 requires: ["claude/c14-claude-code-features"]
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
@@ -184,7 +184,11 @@ The Claude Code cost guide recommends: "Sonnet handles most coding tasks well an
 
    This example assumes the value format (alias or model ID) is the same as `CLAUDE_CODE_SUBAGENT_MODEL`. The official environment variable docs don't describe this variable yet, so we only confirmed the description in the changelog (CHANGELOG).
 
-5. **Ask a higher model only at the hard moments: `/advisor` (optional)**
+5. **Ask a higher model only at the hard moments: `/advisor` (optional, deprecated)**
+
+   <Aside type="caution" title="The advisor is being turned off">
+   The advisor in Claude Code is now **deprecated**. It turns off on 2027-01-05 (UTC) for Claude subscriptions and Anthropic Console accounts (2027-01-20 for Enterprise organizations billed through AWS Marketplace), and on 2027-01-20 on Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed) with Claude Code v2.1.353 or later. The official docs recommend choosing a single strong model with `/model` instead. To keep using it after the shutoff, set `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1` and restart (v2.1.353 or later) (as of 2026-12-21).
+   </Aside>
 
    You keep the main model fast, and only get advice from a stronger model before planning, when the same error keeps repeating, or before declaring the work done. The advice comes from an advisor tool running on Anthropic's servers, and Claude decides when to call it.
 
@@ -194,7 +198,7 @@ The Claude Code cost guide recommends: "Sonnet handles most coding tasks well an
 
    - Typing just `/advisor` opens a picker, and `/advisor off` turns it off. The model you pick is saved in the `advisorModel` setting. To use it for this session only, start with `claude --advisor opus`.
    - The advisor model must be the same tier as the main model or higher. For example, with a Sonnet 5.5 main model you can use Fable, Opus 5 or later, or Sonnet 5.5.
-   - It's an experimental feature and works on the Anthropic API, and also on Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed) with Claude Code v2.1.300 or later (not on Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry; as of 2026-11-16). A Fable 5.2 main model accepts only Fable 5.2 as its advisor. Advisor calls are billed at the advisor model's rate and count toward your limits on subscription plans. Unlike `/model` or `opusplan`, which swap the whole model, this is used only at decision moments, so the official docs say it usually costs less than running a strong model throughout.
+   - It works on the Anthropic API, and also on Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed) with Claude Code v2.1.300 or later (not on Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry; as of 2026-11-16). A Fable 5.2 main model accepts only Fable 5.2 as its advisor. Advisor calls are billed at the advisor model's rate and count toward your limits on subscription plans. Unlike `/model` or `opusplan`, which swap the whole model, this is used only at decision moments, so the official docs say it usually costs less than running a strong model throughout.
 
 6. **Check your usage**
 
@@ -289,7 +293,7 @@ The Claude Code cost guide recommends: "Sonnet handles most coding tasks well an
 | Pin the model for one subagent | `model: sonnet` etc. in the definition file |
 | One model for all subagents | `CLAUDE_CODE_SUBAGENT_MODEL` + `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` |
 | One model for workflow agents only | `CLAUDE_CODE_WORKFLOW_SUBAGENT_MODEL` (v2.1.296 or later) |
-| Get advice from a strong model only at hard moments | `/advisor opus`, `claude --advisor opus` |
+| Get advice from a strong model only at hard moments | `/advisor opus`, `claude --advisor opus` (deprecated; turns off 2027-01-05 for subscriptions and Console accounts) |
 | Stop subagents from inheriting a big model | Switch models before delegating, or set `model` in the definition |
 | Check a running subagent's model | `/tasks` |
 | See where usage goes | `/usage` |

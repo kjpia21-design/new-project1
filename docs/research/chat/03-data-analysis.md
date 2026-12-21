@@ -41,3 +41,9 @@
 - 다시 읽음: Claude 도움말 12111783(Free~Enterprise 기본 켜짐, "Code execution and file creation"/새 화면 "Create and edit files", 30MB), 8241126(XLSX 업로드는 코드 실행·파일 생성 필요, 20개/500MB/1000쪽), 8325621, claude.com/pricing, 프롬프트 가이드, Gemini 14903178(10개/100MB/영상 2GB, 차트), Gemini 개인정보 허브 13594961, learn.chatgpt.com(use-chatgpt, artifacts-viewer, visualizations, pricing).
 - 바뀐 것(영·한): (1) 가격 페이지 모델 학습 항목: 개인 플랜 열이 Free·Pro·Max·Ultra 네 개이고 모두 "Opt-out" → 표와 팁에 Ultra 추가 (https://claude.com/pricing). (2) Gemini 개인정보 허브가 "Keep Activity" 대신 "History"(Gemini History)로 설명. 학습 여부는 Gemini History 안의 별도 설정, 임시 채팅은 학습 미사용, History 끄고 피드백 안 보내면 이후 대화 학습 미사용, 단 약 2개월 보관·사람 검토 가능 → 팁 문단 전면 수정 (https://support.google.com/gemini/answer/13594961).
 - 참고: chatgpt.com/pricing은 Free에 "Limited image creation", learn.chatgpt.com/docs/pricing은 "Image generation isn't available on the Free plan". 이 편 본문은 해당 없음(basics 담당에 보고).
+
+## 2026-12-21 점검
+
+- 읽은 곳: learn.chatgpt.com/docs/whats-new/chat-and-work(2026-12-14), get-started-with-chatgpt, artifacts-viewer, visualizations, help.openai.com 8555545, Claude 12111783·8241126·8325621·claude.com/pricing, Gemini 14903178·13594961
+- 바뀐 것(영어·한국어 동일): ChatGPT의 'Work 모드/Chat·Work 전환' 표현을 고침: OpenAI가 2026-12-14부터 예전 Work 탭 도구를 모든 대화에서 쓰게 바꾸는 중(Plus·Pro·Business 순차, Enterprise는 베타)이라고 안내. 'ChatGPT 한도: 찾지 못함'을 OpenAI 도움말 수치(스프레드시트·CSV 약 50MB, 3시간 80개, 무료 하루 3개)로 바꿈. 출처에 8555545와 chat-and-work 추가, use-chatgpt → get-started-with-chatgpt.
+- 확인 못 한 것: ChatGPT 행 수 한도는 여전히 없음. Claude 요금 페이지의 'EEA·영국 14일 철회' 문구는 이번 WebFetch 결과(잘림)에서 찾지 못함(05편 관련).
