@@ -12,7 +12,7 @@ duration: "30분"
 prerequisites:
   - "지원 국가에서 결제한 유료 Claude 플랜(Pro, Max, Ultra 또는 Team)"
   - "Team이라면 조직에서 Claude Duet이 켜져 있어야 해요"
-lastVerified: 2026-12-13
+lastVerified: 2026-12-21
 sources:
   - title: "Claude Duet is out of research preview (Claude changelog, 2026-12-10)"
     url: "https://claude.com/changelog/claude-duet-out-of-research-preview"
@@ -38,9 +38,9 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 <Summary>
 - **Claude Duet**은 Claude가 **먼저 움직이는 에이전트**로 일하는 별도 앱이에요. 몇 시간마다 연결한 앱을 살펴보고, <strong>아침 요약(morning brief)</strong>을 보내고, 맡긴 일을 처리하며, 이메일 보내기나 결제처럼 **중요한 행동 전에는 묻도록** 설계됐어요. **2026-12-10**에 리서치 프리뷰를 마치고 대기자 명단 없이 열렸어요.
-- **Pro, Max, Ultra, Team** 플랜에 추가 비용 없이 포함되고, iPhone, Android, Mac, 웹(claude.ai/duet)에서 써요. Enterprise는 비공개 베타를 신청할 수 있어요. **EEA·영국·스위스에서 결제한 플랜은 쓸 수 없어요.** **한국(South Korea)은 공식 국가 목록**(153개국)에 있어요(2026-12-11 기준).
+- **Pro, Max, Ultra, Team** 플랜에 추가 비용 없이 포함되고, iPhone, Android, Mac, 웹(claude.ai/duet)에서 써요. Enterprise는 비공개 베타를 신청할 수 있어요. **EEA·영국·스위스에서 결제한 플랜은 쓸 수 없어요.** **한국(South Korea)은 공식 국가 목록**(153개국)에 있어요(2026-12-21 기준).
 - **플랜 사용량 한도를 함께 써요.** 아침 요약과 확인(check-in) 같은 백그라운드 작업은 5시간 한도가 아니라 **주간 한도**에 포함돼서, 주간 한도에 더 빨리 닿을 수 있어요.
-- **Team:** 지원 국가의 Team 조직은 **2026-12-17**에 Claude Duet이 켜져요. 원하지 않으면 Owner가 Organization settings > Products > Claude Duet에서 "Keep disabled"를 골라야 해요.
+- **Team:** **2026-12-17**부터 지원 국가의 Team 조직은 Claude Duet이 켜져 있어요. Owner가 "Keep disabled"를 고른 경우는 예외예요. Owner는 Organization settings > Products > Claude Duet에서 언제든 바꿀 수 있어요.
 - 승인해도 할 수 없는 일이 있어요(증권 거래, 계좌 간 이체, 남의 계정 접근). 내가 예약한 루틴은 스스로 실행되므로 **항상 먼저 묻지는 않아요**.
 </Summary>
 
@@ -52,7 +52,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - 앱을 설치하고 로그인한 뒤, 살펴볼 앱을 연결해요.
 - 아침 요약, Tasks 탭, 승인 카드를 쓰고 상시 규칙을 조심해서 정해요.
 - 플랜 한도를 어떻게 쓰는지, 덜 쓰려면 어떻게 하는지 알아요.
-- Team Owner라면 2026-12-17에 어떻게 할지 정해요.
+- Team Owner라면 조직에서 Duet이 켜져 있는지 확인하고, 필요하면 바꿔요.
 - 일시 중지, 앱 연결 해제, 데이터 삭제를 할 수 있어요.
 
 ## 먼저 알아둘 개념
@@ -145,7 +145,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - **특히 조심할 일**: 결제, 삭제, 고객에게 보내는 메시지, 법률 관련처럼 되돌릴 수 없는 일이에요. 도움말은 Duet이 스레드를 잘못 읽거나 급한 정도를 잘못 판단할 수 있다고 하니, 확인 전에 초안과 승인 카드를 검토하세요. 블로그는 티켓 예매 같은 개인 용무가 업무만큼 강하지 않다고도 해요.
 - **민감한 정보**: 안전 안내 글은 로그인 정보, 카드·계좌 전체 번호, 신분증 번호는 절대 공유하지 않고, 건강·재정 정보는 내가 분명히 동의할 때만 공유하도록 설계된 검사를 설명해요. 이 검사도 가끔 놓친다고 해요. 유일한 안전장치로 믿지 마세요.
 - **프롬프트 인젝션**: Duet은 다른 사람이 쓴 메일과 웹 페이지를 읽고, 거기에 속이려는 지시가 들어 있을 수 있어요. 도움말은 완벽한 방어는 없다고 해요. 승인을 습관처럼 누르면 안 되는 이유예요. [개인 AI 에이전트 안전하게 쓰는 법](/ko/agents/05-agent-safety/)도 보세요.
-- **구매**: 미국의 Pro, Max, Ultra 사용자는 Duet 안에서 Link(Stripe 지갑)나 Shop Pay를 연결할 수 있어요. 구매마다 승인한 금액까지만 쓰이는 일회용 카드를 써요. 읽은 페이지 기준으로 미국 밖에서는 쓸 수 없어요.
+- **구매**: Pro, Max, Ultra 사용자는 Duet 안에서 Link(Stripe 지갑)를 미국·브라질·캐나다·일본·멕시코·싱가포르에서, Shop Pay를 미국에서 연결할 수 있어요. 구매마다 승인한 금액까지만 쓰이는 일회용 카드를 써요. 두 목록 모두 한국은 없어요(2026-12-21 기준, [C38](/ko/claude/c38-duet-purchases/) 참고).
 
 ## 사용량과 한도
 
@@ -154,23 +154,23 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - 재무 모델이나 슬라이드 같은 **큰 작업**은 더 많이 쓰고, 이를 제공하는 플랜에서는 Fable 5.2와 높은 effort도 더 많이 써요.
 - 한도에 닿으면 아침 요약과 확인은 **한도가 다시 채워질 때까지 멈춰요.** 루틴을 포함한 다른 작업은 사용량 크레딧(usage credits)이 켜져 있을 때만 계속돼요. Team은 관리자가 아침 요약과 확인에도 크레딧을 쓰게 할 수 있어요.
 - 덜 쓰려면 아침 요약이나 확인을 끄거나, 필요 없는 루틴을 멈추거나, 설정에서 백그라운드 작업 전체를 멈추세요.
-- 리서치 프리뷰 기간에 받은 한도 리셋(limit reset)은 웹이나 Claude Desktop의 Settings > Usage에서 쓸 수 있고, 쓰지 않은 것은 **2026-12-15에 만료**돼요.
+- 리서치 프리뷰 기간에 받은 한도 리셋(limit reset)은 웹이나 Claude Desktop의 Settings > Usage에서 쓸 수 있었고, 쓰지 않은 것은 **2026-12-15에 만료**됐어요.
 
 한도의 뜻과 한도에 걸렸을 때 할 일은 [C2. 요금제와 사용량 한도](/ko/claude/c02-plans-limits/)와 [C32. 사용량 한도에 걸렸을 때](/ko/claude/c32-usage-limit-reached/)를 보세요.
 
 ## Team Owner용: 2026-12-17부터 기본 켜짐
 
-도움말에 따르면 지원 국가의 Team 플랜은 **2026년 12월 17일**에 Claude Duet이 켜져요. 그 전까지 Owner는 미리 켜거나 계속 끈 채로 둘 수 있어요.
+도움말에 따르면 지원 국가의 Team 플랜은 **2026년 12월 17일**에 Claude Duet이 켜졌어요. Owner가 미리 끄기로 고른 조직은 예외예요. 지금도 바꿀 수 있어요.
 
 1. **Organization settings > Products > Claude Duet**으로 가요.
-2. 바로 켜려면 **"Enable now"**, 12월 17일 이후에도 끄려면 <strong>"Keep disabled"</strong>를 골라요.
+2. 켜려면 **"Enable now"**, 끄려면 <strong>"Keep disabled"</strong>를 골라요.
 
-Owner가 아무것도 고르지 않으면 12월 17일에 조직에서 켜져요. 네트워크 egress를 끈 조직이나 신뢰할 수 있는 기기(trusted devices)를 켠 조직 등 일부는 자동으로 켜지지 않아요. Owner는 언제든 설정을 바꿀 수 있고, Duet이 각 사용자의 채팅, 프로젝트, Claude Code 세션, Cowork 작업과 함께 일할 수 있는지도 정할 수 있어요.
+Owner가 아무것도 고르지 않은 조직은 12월 17일에 켜졌어요. 네트워크 egress를 끈 조직이나 신뢰할 수 있는 기기(trusted devices)를 켠 조직 등 일부는 자동으로 켜지지 않았어요. Owner는 언제든 설정을 바꿀 수 있고, Duet이 각 사용자의 채팅, 프로젝트, Claude Code 세션, Cowork 작업과 함께 일할 수 있는지도 정할 수 있어요.
 
-날짜 전에 Owner가 알아 둘 것:
+Owner가 알아 둘 것:
 
 - Mac 앱은 조직의 Duet 설정을 따르고, Mobile app restriction 설정은 적용되지 않아요. Mac에서 컴퓨터 사용과 폴더는 Claude Desktop의 **Computer use** 조직 설정(기본 꺼짐)을 따라요. [C31. Team·Enterprise용 컴퓨터 사용](/ko/claude/c31-computer-use-team/)을 보세요.
-- Mac 도움말에 따르면 Duet 채팅(스크린숏과 파일 텍스트 포함)은 **아직 Compliance API에 들어가지 않고**, 조직에서 Cowork나 auto mode를 꺼도 Duet에는 영향이 없어요.
+- Mac 도움말에 따르면 Enterprise에서는 Duet 채팅이 **Compliance API에 베타로** 들어가요. 다만 컴퓨터 사용과 폴더는 Claude가 쓴 도구만 보이고, 도구가 돌려준 스크린숏이나 파일 텍스트는 빠지며, 음성 통화에서 Claude가 한 말 같은 일부 내용도 들어가지 않아요(2026-12-21 기준). 조직에서 Cowork나 auto mode를 꺼도 Duet에는 영향이 없어요. Duet 활동과 설정은 감사 로그 내보내기에도 들어가지 않아요.
 - Owner는 조직의 Duet 데이터를 지울 수 있어요(아래 참고). 다만 규제 대상 조직 일부는 이 옵션이 없어요.
 
 관리자 설정 전반은 [C29. Team·Enterprise 관리자 기본](/ko/claude/c29-team-admin-basics/)을 보세요.
@@ -189,7 +189,7 @@ Owner가 아무것도 고르지 않으면 12월 17일에 조직에서 켜져요.
 내 Duet 데이터를 지우면 Duet의 예약 작업은 멈추고(프로젝트의 예약 작업은 계속 돌아요) 1Password, Link, Shop Pay 연결이 끊겨요. 다른 커넥터와 Claude 계정에 저장된 메모리는 지워지지 않고, 일부 아티팩트와 파일은 남을 수 있어요. Duet에 더 이상 접근할 수 없다면 claude.ai의 Settings > Privacy를 쓰거나 지원팀에 문의하세요.
 
 <Aside type="note" title="확인하지 못한 것">
-출처의 페이지들을 2026-12-11에 읽었어요. Claude Duet을 직접 설치하거나 써 보지 않았으므로 메뉴 이름은 공식 페이지 기준이고, 실제 화면은 다를 수 있어요. 읽은 페이지에 다음은 적혀 있지 않아요(확인하지 못함): 한국어 품질이나 한국어 화면 지원, "몇 시간마다"의 정확한 간격, 삭제하지 않고 쓰지 않을 때 대화 기록과 메모리 보관 기간, 기능이 제한되는 커넥터 전체 목록, 아침 요약 한 번이 쓰는 사용량. 10월 블로그는 커넥터·플러그인이 6,000개 이상, 12월 글은 15,000개 이상이라고 해서, 최신 숫자를 썼어요.
+출처의 페이지들을 2026-12-11에 읽고 2026-12-21에 다시 읽었어요. Claude Duet을 직접 설치하거나 써 보지 않았으므로 메뉴 이름은 공식 페이지 기준이고, 실제 화면은 다를 수 있어요. 읽은 페이지에 다음은 적혀 있지 않아요(확인하지 못함): 한국어 품질이나 한국어 화면 지원, "몇 시간마다"의 정확한 간격, 삭제하지 않고 쓰지 않을 때 대화 기록과 메모리 보관 기간, 기능이 제한되는 커넥터 전체 목록, 아침 요약 한 번이 쓰는 사용량. 10월 블로그는 커넥터·플러그인이 6,000개 이상, 12월 글은 15,000개 이상이라고 해서, 최신 숫자를 썼어요.
 </Aside>
 
 ## 빠른 참조
@@ -226,7 +226,7 @@ Owner가 아무것도 고르지 않으면 12월 17일에 조직에서 켜져요.
 - 앱은 한두 개만 먼저 연결하고, 일주일 동안 아침 요약을 본 뒤 늘리세요.
 - 규칙은 좁게 정하세요. 채널 하나, 행동 한 가지. "묻지 말고 답장 보내" 같은 규칙은 피하세요.
 - 숫자나 요약을 받으면 어느 메일이나 파일에서 나왔는지 물어보고 확인하세요.
-- Team Owner는 2026-12-17 전에 정하고, Duet이 켜지는지 구성원에게 알려 두세요. 백그라운드 활동에 놀라는 사람이 없게요.
+- Team Owner는 조직에서 Duet이 켜져 있는지 구성원에게 알려 두세요. 백그라운드 활동에 놀라는 사람이 없게요.
 
 ## Duet 심화 시리즈
 

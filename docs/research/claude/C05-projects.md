@@ -32,3 +32,10 @@
 
 ## 2026-10-26 점검 반영
 - 프로젝트 도움말(9517075, 9519177) 재확인: 전 플랜 사용 가능, Free 최대 5개, RAG 유료 최대 10배, 공유 Team/Enterprise, 메뉴명 변동 없음. 새 베타 Projects는 Claude Code(일부 Pro/Max)부터, Chat·Cowork·Team·Enterprise는 이후 예정. 대기자 명단 언급은 이번 페이지에서 확인하지 못함(본문 유지). 변경 없음.
+
+
+## 2026-12-21 점검
+
+- 읽은 URL: https://support.claude.com/en/articles/9517075, /9519177, /11817273, /11176164, /18672918, https://claude.com/changelog/move-chats-into-projects, https://code.claude.com/docs/en/claude-code-on-the-web
+- 바꾼 것: Team 조직의 새 버전 프로젝트 기본 켜짐(2026-12-17)을 과거형으로("켜지기 시작했어요").
+- 그 외 변동 없음.

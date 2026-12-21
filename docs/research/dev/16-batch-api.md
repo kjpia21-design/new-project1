@@ -35,3 +35,9 @@ Opened one page with plain `curl -sSL -m 60 <url>.md` (default options, no heade
 
 ## 2026-12-07 재확인
 - 다시 읽은 페이지: batch-processing. 50% 할인, 100,000건/256MB, 24시간 만료, 29일 보관, custom_id 1~64자, errored/canceled/expired 비과금, 금지 매개변수(stream, speed, fallbacks, max_tokens 0), 지원 플랫폼 모두 일치. 변경 없음. lastVerified 2026-12-07.
+
+## 2026-12-21 점검
+- 다시 읽은 URL: https://platform.claude.com/docs/en/build-with-claude/batch-processing, https://platform.claude.com/docs/en/about-claude/pricing
+- 바뀐 것: 배치에서 쓸 수 없는 항목에 비동기 도구(`tool_result` 블록의 `status`, `wait_20261101` 도구) 추가(요약·2단계·빠른 참조, 영/한).
+- 확인하고 그대로 둔 것: 50% 할인과 배치 가격표, 100,000건/256MB, 대부분 1시간 안, 24시간 만료, 29일 보관, `custom_id` 1~64자, errored/canceled/expired 미과금, `stream`·`speed`·`fallbacks`·`max_tokens: 0` 불가, ZDR 불가(29일 보관).
+- 확인 못 한 것: 실제 API 호출 없음.

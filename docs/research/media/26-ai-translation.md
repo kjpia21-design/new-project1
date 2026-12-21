@@ -39,3 +39,9 @@
 - 다시 연 출처: deepl.com/en/pro(Free 50,000자·1파일·5MB / Individual 300,000·3·30MB / Team 1,000,000·20·30MB / Business 무제한·100·100MB), DeepL 문서 번역 페이지(무료 월 1파일·5MB·100,000자), papago.naver.com/docs(curl, 20MB·HWPX 그대로), Claude 파일 생성(12111783: 30MB, Settings > Capabilities), Claude 민감 데이터 도움말(8325621).
 - 변경 없음. (참고: Claude 업로드 도움말 8241126은 채팅 업로드를 파일당 500MB·20개로 안내하지만, 본문의 30MB는 파일 생성 기능의 업·다운로드 한도라 그대로 둠.)
 - 미확인(재열람 안 함): DeepL 보안·지원 언어 페이지, 네이버 고객센터. papago.naver.com은 WebFetch 불가라 curl로 확인.
+
+## 2026-12-21 점검
+- 읽은 URL: deepl.com/en/pro, deepl.com/en/features/document-translation, deepl.com/en/pro-data-security, developers.deepl.com supported-languages, papago.naver.com/docs, support.claude.com 12111783·8325621·8241126.
+- 바뀐 것(EN/KO): Claude 파일 생성 도움말이 새 설정 화면에서는 "Code execution and file creation" 항목 이름이 "Create and edit files"라고 안내 → 4단계 괄호에 추가.
+- 그대로: DeepL 표(Free 50,000자·1파일·5MB, Individual 300,000·3·30MB, Team 1,000,000·20·30MB, Business 무제한·100·100MB, 용어집 1/1/5/무제한, 항목 5/5/1,000/무제한), 무료 문서 5MB·10만 자, Papago PDF·DOCX·XLSX·PPTX·HWPX 20MB, Claude 파일 30MB·모든 플랜 제공.
+- 확인 못 함: help.naver.com 파파고 도움말(이번에 열지 않음), support.deepl.com.

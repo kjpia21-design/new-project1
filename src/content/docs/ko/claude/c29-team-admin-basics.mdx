@@ -10,7 +10,7 @@ duration: "40분"
 prerequisites:
   - "Admin, Owner 또는 Primary Owner 역할이 있는 Claude Team·Enterprise 조직 (또는 그 역할을 가진 사람에게 요청할 준비)"
   - "SSO 설정 시: 회사 DNS 설정과 ID 공급자(IdP)에 접근할 수 있거나 IT 담당자의 도움"
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Roles and permissions (Claude Help Center)"
     url: "https://support.claude.com/en/articles/9267276-roles-and-permissions"
@@ -72,7 +72,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - Claude 관리 작업은 대부분 **Organization settings**(조직 설정)에서 해요. 보이는 것과 바꿀 수 있는 것은 **역할**(User, Admin, Owner, Primary Owner)에 따라 다르고, 일부 기능은 **Enterprise에만** 있어요(2026-11-06 기준 공식 페이지).
 - 안전한 순서: Owner 역할 확인, **도메인 확인**, **SSO** 설정 후 필수 적용 전에 테스트, 구성원 **프로비저닝** 방식 선택, 그다음 데이터 보관·감사 로그·새 보안 센터 확인.
 - 되돌리기 어려운 설정이 있어요. SSO 필수 적용은 접속을 막을 수 있고, 보관 기간을 줄이면 데이터가 영구 삭제되며, 도메인 캡처는 되돌릴 수 없어요. 저장 전에 경고를 꼭 읽으세요.
-- **Team Owner는 2026-12-17 전에 Claude Duet을 정하세요.** Owner가 아무것도 고르지 않으면 지원 국가의 Team 조직은 그날 Duet이 켜져요. Organization settings > Products > Claude Duet에서 "Enable now"나 "Keep disabled"를 고르세요(2026-12-14 기준).
+- **2026-12-17부터 지원 국가의 Team 조직은 Claude Duet이 기본으로 켜져 있어요.** Owner가 "Keep disabled"를 고른 경우는 예외예요. Owner는 Organization settings > Products > Claude Duet에서 언제든 바꿀 수 있어요(2026-12-21 기준).
 - Enterprise **보안 센터**(2026-12-09 정식 출시)는 내 설정을 Anthropic 권장 구성과 비교해 보여 주는 읽기 전용 페이지예요. 참고용 안내이지 보안 인증이 아니에요.
 - 이 글은 기본 지도일 뿐 법률·컴플라이언스 조언이 아니에요. 설정을 바꾸기 전에 링크한 공식 페이지와 보안 담당자와 확인하세요.
 </Summary>
@@ -140,7 +140,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 6. **데이터 보관 설정과 감사 로그 위치 알기**
 
-   Enterprise에서 Owner는 Organization settings > Data and Privacy에서 사용자 지정 보관 기간을 설정할 수 있어요(최소 30일, 마지막 활동 기준이며 기본은 무기한 보관). 기간을 줄이면 저장하는 즉시 오래된 데이터가 영구 삭제 대상이 되고 복구할 수 없어요. 페이지에 따르면 claude.ai/design의 독립형 Claude Design, Claude Tag, Claude Managed Agents, Claude Code 루틴, 클라우드에서 Claude Code를 실행하는 기능에는 적용되지 않아요(채팅에서 Claude가 시작한 클라우드 세션은 그 채팅과 함께 삭제돼요). Claude로 옮긴 Claude Design 프로젝트는 아티팩트가 되고, 그때부터 아티팩트 보관 기간이 적용될 수 있어요(2026-12-07 기준). 독립형 claude.ai/design은 2026-12-14에 닫혀요. 자세한 내용은 [C20](/ko/claude/c20-claude-design/)을 보세요. 감사 로그는 Enterprise 전용이에요. Owner가 Data and Privacy의 Export logs로 최근 180일치를 이메일로 받고, 다운로드 링크는 24시간 유효해요. 채팅 제목과 내용은 감사 로그에 없고 식별자만 있어요.
+   Enterprise에서 Owner는 Organization settings > Data and Privacy에서 사용자 지정 보관 기간을 설정할 수 있어요(최소 30일, 마지막 활동 기준이며 기본은 무기한 보관). 기간을 줄이면 저장하는 즉시 오래된 데이터가 영구 삭제 대상이 되고 복구할 수 없어요. 페이지에 따르면 claude.ai/design의 독립형 Claude Design, Claude Tag, Claude Managed Agents, Claude Code 루틴, 클라우드에서 Claude Code를 실행하는 기능에는 적용되지 않아요(채팅에서 Claude가 시작한 클라우드 세션은 그 채팅과 함께 삭제돼요). Claude로 옮긴 Claude Design 프로젝트는 아티팩트가 되고, 그때부터 아티팩트 보관 기간이 적용될 수 있어요(2026-12-07 기준). 독립형 claude.ai/design은 2026-12-14에 닫혀요. 자세한 내용은 [C20](/ko/claude/c20-claude-design/)을 보세요. 감사 로그는 Enterprise 전용이에요. Owner가 Data and Privacy의 Export logs로 최근 30일·90일·180일치(또는 최근 180일 안의 원하는 날짜, 기본값은 30일)를 이메일로 받고, 다운로드 링크는 24시간 유효해요(2026-12-21 기준). 채팅 제목과 내용은 감사 로그에 없고 식별자만 있어요.
 
    회사에서 Microsoft Purview로 파일에 레이블을 붙인다면, Enterprise Owner는 Organization settings > Data and privacy > Blocked sensitivity labels에서 고른 민감도 레이블을 차단할 수도 있어요(2026-12-02 정식 출시). 그러면 Claude가 Microsoft 365 커넥터와 Word·Excel·PowerPoint·Outlook용 Claude에서 그 레이블이 붙은 파일과 메일을 읽지 않아요. 공식 페이지는 모든 파일과 화면을 막지는 못하는 최선 노력(best-effort) 필터라고 설명하고, HIPAA를 켠 조직에서는 쓸 수 없어요(2026-12-07 기준).
 
@@ -154,9 +154,9 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 8. **조직 전체 지침은 마지막에**
 
-   Team·Enterprise Owner는 모든 대화에 적용되는 조직 지침을 설정할 수 있어요(최대 3,000자, 반영까지 최대 1시간). 구성원의 개인 지침과 충돌하면 Claude는 조직 지침을 우선해요. 짧게 쓰고 테스트하세요. 큰 규모의 Enterprise 설정에는 추론 훅(모든 프롬프트와 도구 호출을 직접 운영하는 서버가 확인한 뒤에 Claude가 진행하며 Owner·Primary Owner가 관리)과 중앙 관리(2026-12-08 정식 출시, admin.claude.com의 상위 조직 콘솔)도 있어요. 계획하기 전에 보안팀과 함께 해당 페이지를 읽으세요. 커넥터를 관리한다면 Team·Enterprise 관리자는 Organization settings > Connectors > 커넥터 선택 > Configuration에서 **자동 연결(auto-connect)** 기능도 켤 수 있어요(2026-12-01 정식 출시). 계정이 일치하는 구성원은 처음 쓸 때 로그인 화면 없이 바로 연결돼요(커넥터 전반은 [C7](/ko/claude/c07-connectors/) 참고).
+   Team·Enterprise Owner는 모든 대화에 적용되는 조직 지침을 설정할 수 있어요(최대 3,000자, 반영까지 최대 1시간). 구성원의 개인 지침과 충돌하면 Claude는 조직 지침을 우선해요. 짧게 쓰고 테스트하세요. 큰 규모의 Enterprise 설정에는 추론 훅(모든 프롬프트와 도구 호출을 직접 운영하는 서버가 확인한 뒤에 Claude가 진행하며 Owner·Primary Owner가 관리)과 중앙 관리(2026-12-08 정식 출시, admin.claude.com의 상위 조직 콘솔)도 있어요. 계획하기 전에 보안팀과 함께 해당 페이지를 읽으세요. 커넥터를 관리한다면 Team·Enterprise 관리자는 Organization settings > Connectors > 커넥터 선택 > Auto-connect 옆 **Set up**(또는 Organization settings > Roles > 사용자 지정 역할의 Connectors 탭)에서 **자동 연결(auto-connect)** 기능도 켤 수 있어요(2026-12-01 정식 출시). 계정이 일치하는 구성원은 처음 쓸 때 로그인 화면 없이 바로 연결돼요(커넥터 전반은 [C7](/ko/claude/c07-connectors/) 참고).
 
-   **Team의 Claude Duet**(2026-12-14 기준): 지원 국가의 Team 플랜은 2026-12-17에 Duet이 켜져요. 그 전까지 Owner는 Organization settings > Products > Claude Duet에서 "Enable now"(지금 켜기)나 "Keep disabled"(계속 끄기)를 고를 수 있어요. 아무것도 고르지 않으면 2026-12-17에 조직 전체에 켜져요. 네트워크 송신(egress)을 끄거나 신뢰할 수 있는 기기(trusted devices)를 켠 조직 등 일부는 자동으로 켜지지 않아요. Owner는 언제든 설정을 바꿀 수 있고, Duet이 각 사용자의 대화·프로젝트·Claude Code 세션·Cowork 작업과 함께 일할 수 있는지도 정할 수 있어요. Enterprise는 비공개 베타를 신청할 수 있어요. EEA·영국·스위스에서 결제하는 플랜은 아직 지원하지 않아요. Duet이 하는 일과 안전 수칙은 [C34. Claude Duet](/ko/claude/c34-claude-duet/)을 보세요.
+   **Team의 Claude Duet**(2026-12-21 기준): 도움말에 따르면 지원 국가의 Team 플랜은 2026-12-17에 Duet이 켜졌어요. Owner가 Organization settings > Products > Claude Duet에서 "Keep disabled"(계속 끄기)를 골라 둔 조직은 예외이고, 네트워크 송신(egress)을 끄거나 신뢰할 수 있는 기기(trusted devices)를 켠 조직 등 일부는 자동으로 켜지지 않았어요. Owner는 같은 곳에서 언제든 "Enable now"(지금 켜기)나 "Keep disabled"로 바꿀 수 있고, Duet이 각 사용자의 대화·프로젝트·Claude Code 세션·Cowork 작업과 함께 일할 수 있는지도 정할 수 있어요. Enterprise는 비공개 베타를 신청할 수 있어요. EEA·영국·스위스에서 결제하는 플랜은 아직 지원하지 않아요. Duet 활동과 설정은 감사 로그 내보내기에 들어가지 않아요. Duet이 하는 일과 안전 규칙은 [C34. Claude Duet](/ko/claude/c34-claude-duet/)을 보세요.
 
 </Steps>
 
@@ -206,7 +206,7 @@ SSO를 필수로 하면 IdP에 배정되지 않은 사람이 잠길 수 있어�
 | 보안 센터 열기(Enterprise) | Organization settings > Security posture |
 | 조직 지침 설정 | Organization and access > Organization instructions |
 | 모바일 앱 접근 제한 | Organization settings > Capabilities > Claude mobile apps |
-| Claude Duet 미리 켜기 또는 계속 끄기 (Team) | Organization settings > Products > Claude Duet |
+| Claude Duet 켜기 또는 끄기 (Team) | Organization settings > Products > Claude Duet |
 | Purview 민감도 레이블 차단(Enterprise) | Data and privacy > Blocked sensitivity labels |
 
 ## 자주 막히는 부분
@@ -244,5 +244,5 @@ SSO를 필수로 하면 IdP에 배정되지 않은 사람이 잠길 수 있어�
 - [C2. 요금제와 한도](/ko/claude/c02-plans-limits/) — Team·Enterprise와 개인 플랜 비교
 - [C24. 프로젝트·대화 공유](/ko/claude/c24-sharing-projects/) — 구성원이 공유할 수 있는 것과 관리자가 끌 수 있는 것
 - [C28. Slack의 Claude Tag](/ko/claude/c28-claude-tag/) — Team·Enterprise 관리자가 설정하는 Slack 기능
-- [C34. Claude Duet](/ko/claude/c34-claude-duet/) — 2026-12-17에 Team에서 켜지는 먼저 움직이는 에이전트
+- [C34. Claude Duet](/ko/claude/c34-claude-duet/) — 2026-12-17부터 Team에서 기본으로 켜진 먼저 움직이는 에이전트
 - [개인정보·회사 정보 지키며 AI 쓰기](/ko/basics/05-privacy-safety/) — 어떤 AI에도 붙여 넣으면 안 되는 것

@@ -11,7 +11,7 @@ duration: "20 min"
 prerequisites:
   - "A Google account that can use Gemini Notebook"
   - "One or two documents you may upload (no confidential or personal information)"
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Generate Audio Overview in Gemini Notebook (Google official help)"
     url: "https://support.google.com/gemininotebook/answer/16212820"
@@ -33,7 +33,7 @@ import FlowSteps from '../../../components/FlowSteps.astro';
 <Summary>
 - An **Audio Overview** is a spoken discussion between AI hosts about the sources you upload. Google describes it as meant to reflect your sources objectively, not as the hosts' opinions.
 - It is a way to **listen** to a long document, for example on a commute. It is not a replacement for reading anything you must get exactly right.
-- You pick a format (Deep Dive, Brief, Critique, Debate), a language (80+ languages, Korean included on the list) and a length, and can add a prompt to set the focus.
+- You pick a format (as of 2026-12-21 Google's help lists Deep Dive, Brief and the new Immersive), a language (80+ languages, Korean included on the list) and other on-screen options, and can add a prompt to set the focus.
 - Google says the audio, voices included, is AI-generated and **may contain inaccuracies or audio glitches**. Check names, numbers and dates against the original.
 - Usage limits depend on your plan and refresh on a schedule. Pricing and exact plan details were not confirmed here.
 </Summary>
@@ -61,8 +61,8 @@ Everything you add becomes a source in a Google service. Do not upload other peo
 | **Studio panel** | The area where you generate outputs such as Audio Overviews. |
 | **Deep Dive** | The default format: two hosts talk through and connect the topics in your sources. |
 | **The Brief** | One speaker gives the key takeaways in under two minutes. |
-| **The Critique** | Two hosts give a constructive evaluation of something like an essay or design document. |
-| **The Debate** | Two hosts hold a formal back-and-forth on the topic. |
+| **Immersive** | A multi-speaker dialogue with music and sound effects. You can prompt for accents, tone and vibe or pick a suggested show format. 18+ only and still rolling out (added to the help page as of 2026-12-21). |
+| **The Critique / The Debate** | Formats the help page described until 2026-12-14 (a constructive evaluation; a formal back-and-forth). As of 2026-12-21 the page no longer lists them, so use them only if your screen still shows them. |
 | **Interactive mode** | You join the conversation by voice. Currently English only, per Google's page. |
 
 ### What Google's pages say (as of 2026-11-04)
@@ -73,8 +73,8 @@ Everything you add becomes a source in a Google service. Do not upload other peo
 | Source size | Up to 500,000 words per source, or 200MB per uploaded file |
 | Number of sources | Up to 50 per notebook for free users |
 | Languages | 80+ output languages. Default is your Google Account's preferred language |
-| Length | Shorter, Default, or Longer (Longer is English only) |
-| Time to generate | "A couple of minutes". It runs in the background |
+| Length | Until 2026-12-14 the page listed Shorter, Default and Longer (Longer English only). As of 2026-12-21 it only says to follow the on-screen instructions to customize the audio |
+| Time to generate | It "may take a while" (as of 2026-12-21); you can choose Generate now or Generate later and come back |
 | Who can generate | You need edit access to the notebook |
 | Playback | You can change the speed. You can keep working and listen at the same time |
 | Mobile | The mobile app may have limitations for this feature |
@@ -106,18 +106,17 @@ The example is "turning a 20-page report you wrote yourself into a short audio s
 
 2. **Open the Studio panel and choose Audio Overview**
 
-   In the Studio panel select Audio Overview. In the generation panel you can set the format, the language and the length, and write a prompt. The audio is generated in the background, so you can do other things meanwhile.
+   In the Studio panel select Audio Overview, follow the on-screen instructions to customize it (format, language and any other options your screen shows, plus a prompt), then select Generate now or Generate later. The audio is generated in the background, so you can do other things meanwhile.
 
    | Goal | Format to try |
    | --- | --- |
    | Understand a topic in depth | Deep Dive |
    | A quick pre-meeting recap | The Brief |
-   | Get feedback on your own draft | The Critique |
-   | See both sides of an issue | The Debate |
+   | A produced, show-style audio with music (18+, rolling out) | Immersive |
 
 3. **Steer it with a short prompt**
 
-   Google's page says the prompt can focus on specific topics or adjust the expertise level.
+   Until 2026-12-14 Google's page said the prompt can focus on specific topics or adjust the expertise level; as of 2026-12-21 it describes prompts mainly for Immersive (accents, tone and vibe), and you can view the prompt used later from the "View custom prompt" option in the Studio panel.
 
    <PromptBox label="Prompt for the Audio Overview box">
    Focus on the three main conclusions and the budget section. Explain it for someone who has not read the report and is new to the subject. Say the figures clearly and mention where the report is unsure.
@@ -153,7 +152,7 @@ The example is "turning a 20-page report you wrote yourself into a short audio s
 | --- | --- |
 | Hear a short summary | Choose The Brief |
 | Another language | Choose a language in the generation panel (default follows your Google Account) |
-| Shorter or longer | Shorter, Default, Longer (Longer is English only) |
+| Shorter or longer | Use the options on your screen; for a short take choose The Brief (the help page no longer lists a separate length setting as of 2026-12-21) |
 | Focus on one chapter | Add a prompt, or select only that source |
 | Out of usage | Wait for the refresh, or use Generate later (web only) |
 | Check your usage | Settings > Usage |

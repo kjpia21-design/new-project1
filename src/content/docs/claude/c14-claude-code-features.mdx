@@ -38,6 +38,8 @@ sources:
     url: "https://code.claude.com/docs/en/plugins/cli-reference"
   - title: "Claude Code changelog (2.1.340)"
     url: "https://code.claude.com/docs/en/changelog"
+  - title: "Auto mode changes on February 16, 2027 (Claude changelog, 2026-12-18)"
+    url: "https://claude.com/changelog/auto-mode-changes-february-16"
   - title: "Claude Code CHANGELOG (v2.1.246, 2.1.288, 2.1.292, 2.1.295, 2.1.296)"
     url: "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
 status: published
@@ -283,6 +285,7 @@ You switch with `Shift+Tab` in the CLI, `claude --permission-mode <mode>` at sta
 
 - **Starting conditions**: On v2.1.283 and later, terminal and VS Code sessions start in auto if no mode is specified. `--permission-mode` and `permissions.defaultMode` take priority, and if your organization turns it off with `disableAutoMode`, it starts in Manual. It also starts in Manual if the model doesn't support auto. `claude -p` and Agent SDK runs start in Manual on v2.1.302 and later, so pass `--permission-mode auto` to use auto (as of 2026-10-26). Writing `defaultMode: "auto"` in `.claude/settings.json` has no effect; it has to go in `~/.claude/settings.json`.
 - **Classifier**: On a direct Anthropic API connection, the server doing the check is the default, and in environments where the server doesn't check (such as when a gateway blocks the request), Claude Code substitutes its own classifier request. With `CLAUDE_CODE_AUTO_MODE_SERVER=0`, it always uses its own classifier. In that case, classifier calls may count toward token usage.
+- **Change on 2027-02-16**: From February 16, 2027, auto mode requires server-side safety checks, and client-side checks stop working. To keep using auto mode, update to Claude Code 2.1.345 or later and Claude Desktop 19.9903.1 or later, and make sure any LLM gateway passes requests and responses through unchanged. From that date, settings that turn off server-side checks, such as `CLAUDE_CODE_AUTO_MODE_SERVER=0`, no longer apply on 2.1.345 or later (per the Claude changelog, as of 2026-12-21).
 - **Viewing the rules**: In the **Auto mode** tab of `/permissions`, you can view and edit the classifier rules (v2.1.246 and later). For blocked actions, the **Recently denied** tab lets you press `r` to retry with manual approval.
 
 ### Hooks summary

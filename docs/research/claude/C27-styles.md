@@ -23,3 +23,12 @@
 - 프로젝트 지침의 플랜 조건: 같은 문서 안에서 "모든 사용자 프로젝트 가능"과 "paid plans only"가 함께 나와 본문은 둘 다 그대로 옮김.
 - Claude Code를 직접 실행하지 않음(공식 문서 기반). 한국어 응답 품질 영향은 확인하지 못함.
 - C4, C5, C8, C9, coding/40, basics/05는 사이트 내 기존 글, 재조사하지 않음.
+
+
+## 2026-12-21 점검
+
+읽은 URL: https://code.claude.com/docs/en/output-styles , support 10185728(curl 원문), 12260368, 12738598.
+
+바뀐 것(두 언어): 개인화 문서의 "프로젝트 지침은 유료 플랜" 표현이 사라지고 "프로젝트는 무료 계정 포함 모든 사용자, 무료는 최대 5개"만 남음 → 요약과 4단계 수정.
+
+그대로 확인: 내장 스타일 Default·Proactive·Concise·Explanatory·Learning, /output-style·/config, Remote Control v2.1.269, VS Code v2.1.257. 앱용 'styles' 선택기 문서는 여전히 없음.

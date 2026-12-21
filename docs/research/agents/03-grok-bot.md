@@ -158,3 +158,12 @@
 - 한국 App Store(curl): 19+, KO 외 36개 언어, Pro ₩44,000 / Pro+ ₩129,000 / Ultra ₩449,000, 크레딧 $5 ₩9,900 · $20 ₩44,000 · $50 ₩99,000 · $100 ₩229,000 — 동일.
 - grok.com/news: 12/2 "Grok Bot connectors for small businesses" 외 Grok Bot 관련 새 글 없음, 한국 언급 없음.
 - 변경 없음. lastVerified 2026-12-14. Google Play·Legacy plans·Security 페이지는 이번에 다시 읽지 않음.
+
+## 2026-12-21 점검
+- 읽은 곳: docs.grok.com/grok-bot/faq, grok.com/help/grok-bot/plans, docs.grok.com/x-subscription/pricing, docs.grok.com/grok-bot/tag-on-x, grok.com/news(목록), grok.com/news/grok-bot-1-0, 한국 App Store Grok Bot(curl), docs.grok.com/grok-bot/get-started(로드 확인).
+- 플랜 포함: 변동 없음. FAQ "Grok Bot is included on Premium, Super, and Ultra, for individuals and team seats", "Plus and Free don't include it", legacy Grok Build 유료 개인 플랜 포함, SuperGrok·SuperGrok Plus·Heavy·X Premium+ 연결 가능, SuperGrok Lite·Grok Enterprise 연결 불가, Grok Build Enterprise는 관리자가 켬. 같은 주간 풀. 38개 언어. 지역 제한 언급 없음.
+- X Subscription: Plus $8, Premium $30, Super $100, Ultra $200(연간 $80/$300/$1,000/$2,000), 팀 좌석 $30/$100/$200 월결제만 — 본문 월 가격과 동일(연간 가격은 본문에 추가하지 않음).
+- tag-on-x 제외 지역 동일(호주·영국·EU·아이슬란드·리히텐슈타인·노르웨이, 국가 미상 계정). 한국 없음.
+- 한국 App Store: 19+, KO 외 36개 언어, Pro ₩44,000 / Pro+ ₩129,000 / Ultra ₩449,000, 크레딧 $5 ₩9,900 · $20 ₩44,000 · $50 ₩99,000 · $100 ₩229,000 — 동일.
+- **새로 반영:** grok.com/news/grok-bot-1-0(2026-11-11) "Grok Bot 1.0 is available starting today", "Since introducing Grok Bot in beta" — 베타 종료를 직접 말하지는 않음. Team Bots는 Team·Enterprise, Meetings는 Team·Enterprise·Ultra. 03 요약·출시 행·"확인 못 함"(베타 종료 항목) 수정, 01 출시 행·기준일 상자 수정, 출처 추가. lastVerified 2026-12-21.
+- 확인 못 함: Google Play 목록, Legacy plans·Security 페이지, SuperGrok·X Premium+ 원화 가격. grok.com/news 12월 글(Salesforce 연동 12-18 등)은 제목만 봄.

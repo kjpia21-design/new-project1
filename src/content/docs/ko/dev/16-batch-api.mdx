@@ -12,7 +12,7 @@ prerequisites:
   - "Python 3.10 이상, pip install anthropic"
   - "개발 2(비용 기초)와 개발 14(토큰 세기)를 읽은 상태"
 requires: ["claude/c16-api", "dev/02-cost-optimization", "dev/14-token-counting"]
-lastVerified: 2026-12-07
+lastVerified: 2026-12-21
 sources:
   - title: "Batch processing"
     url: "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
@@ -29,7 +29,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - 요청마다 고유한 `custom_id`(1~64자, 영문·숫자·하이픈·밑줄)와 일반 Messages 매개변수가 든 `params` 객체가 있어요.
 - 문서의 한도: 배치 하나에 **요청 100,000건 또는 256MB**(먼저 닿는 쪽), 24시간 안에 끝나지 않으면 **만료**, 결과는 생성 후 **29일** 동안 내려받을 수 있어요.
 - 흐름: 배치 생성, `processing_status`가 `ended`가 될 때까지 폴링, `.jsonl` 결과 읽기. 결과는 **어떤 순서로든** 올 수 있으니 `custom_id`로 맞추세요.
-- 결과 종류: `succeeded`, `errored`, `canceled`, `expired`. 뒤의 셋은 **과금되지 않아요**. 배치에서 쓸 수 없는 것: `stream: true`, `speed`, `fallbacks`, `max_tokens: 0`.
+- 결과 종류: `succeeded`, `errored`, `canceled`, `expired`. 뒤의 셋은 **과금되지 않아요**. 배치에서 쓸 수 없는 것: `stream: true`, `speed`, `fallbacks`, `max_tokens: 0`, 비동기 도구(`tool_result` 블록의 `status`나 `wait_20261101` 도구, 2026-12-21 기준).
 - 문서상 배치는 제로 데이터 보존(ZDR) 대상이 아니고(29일 보존) Managed Agents에서는 쓸 수 없어요.
 - 2026-11-02에 공식 배치 처리 페이지를 읽었고, 스크립트의 결과 매칭 로직을 로컬 스텁으로 실행했어요. 하지만 **실제 API 호출은 하지 못했어요**(API 키와 `anthropic` 패키지가 없었어요). SDK 코드는 문서 기준이고 끝까지 테스트하지 않았어요. 가격은 2026-11-02 기준이에요.
 </Summary>
@@ -76,7 +76,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
    잘 맞는 경우: 서로 독립적인 요청이 많고 기다리는 사람이 없는 작업. 맞지 않는 경우: 채팅처럼 상호작용하는 작업. 기억할 한도: 배치 하나에 **요청 100,000건 또는 256MB**, **24시간** 안에 끝나지 않으면 만료돼요. 데이터가 아주 크면 여러 배치로 나누라고 문서가 권해요. 대기열에 둘 수 있는 요청 수 제한은 별도의 한도 페이지에 있는데 열어보지 못했어요(확인하지 못함).
 
-   비전, 도구 사용(서버 도구 포함), 시스템 메시지, 멀티턴 대화, 확장 사고 등 거의 모든 Messages 요청을 배치에 넣을 수 있고, 한 배치에 서로 다른 종류를 섞어도 돼요. 예외는 `stream: true`, `speed`(빠른 모드), `fallbacks`(서버 측 폴백), `max_tokens: 0`이에요. 요청마다 `max_tokens`는 1 이상이어야 해요.
+   비전, 도구 사용(서버 도구 포함), 시스템 메시지, 멀티턴 대화, 확장 사고 등 거의 모든 Messages 요청을 배치에 넣을 수 있고, 한 배치에 서로 다른 종류를 섞어도 돼요. 예외는 `stream: true`, `speed`(빠른 모드), `fallbacks`(서버 측 폴백), `max_tokens: 0`, 그리고 비동기 도구(`tool_result` 블록의 `status`나 `wait_20261101` 도구, 2026-12-21 기준)예요. 요청마다 `max_tokens`는 1 이상이어야 해요.
 
 2. **요청 하나를 먼저 테스트하기**
 
@@ -201,7 +201,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 | 속도 | 대부분 1시간 안에 완료, 24시간 뒤 만료 |
 | 결과 보관 | 생성 후 29일 |
 | 할인 | 모든 사용량 50% |
-| 쓸 수 없는 것 | `stream: true`, `speed`, `fallbacks`, `max_tokens: 0` |
+| 쓸 수 없는 것 | `stream: true`, `speed`, `fallbacks`, `max_tokens: 0`, 비동기 도구(`tool_result`의 `status`, `wait_20261101`) |
 | 결과 순서 | 보장 안 됨, `custom_id` 사용 |
 | 제공 범위 | 모든 모델, Claude API, Claude Platform on AWS, Claude Models on Google Cloud(Anthropic 관리형) |
 | 데이터 | 제로 데이터 보존·HIPAA 대상 아님, 29일 저장 |

@@ -37,3 +37,9 @@
 ## 재점검 2026-12-14
 - 이번 재점검에서 출처를 다시 읽고 lastVerified를 2026-12-14로 바꿈. 본문 수정 없음.
 - 공통으로 다시 읽은 출처: support.claude.com 8241126(업로드 20개·500MB·1000쪽), 11101966(음성 모드 전 플랜, 영어 외 베타, 웹·데스크톱·모바일), 10684626, 9517075; support.google.com/gemini 14903178(10개·100MB·영상 2GB), 15274899(Live는 웹 앱 불가, Gem 사용 불가), 14579026(한국·한국어 지원), 13695044(Customize > Connectors, History 꺼지면 연결 앱 제한), 15637730·16598625(지침 경로, 기억은 미국만); learn.chatgpt.com use-chatgpt, projects, features/voice(데스크톱 앱), web-search.md, image-inputs.md, personalize.
+
+## 2026-12-21 점검
+
+- 읽은 곳: help.openai.com/en/articles/8400625-voice-mode, learn.chatgpt.com/docs/features/voice, chatgpt.com/pricing, Claude 11101966, Gemini 15274899(Android·iOS)·14579026·18560919, claude.com/pricing
+- 바뀐 것(영어·한국어 동일): 새로 확인된 사실 반영: Claude 음성 언어 목록(50개)에 한국어 포함. ChatGPT Voice는 웹·데스크톱·iOS·Android, Free는 Live 1.2 Quip 제한적 이용·Go 3시간(OpenAI 도움말 8400625), 언어 설정 Settings > Voice > Language, 통화 종료 후 기록이 채팅에 추가. Gemini Live는 iPhone·iPad에서도 됨(15274899 iOS판). Gems 삭제일(12-17)이 지났다고 표현을 고침. 출처에 8400625 추가.
+- 확인 못 한 것: 발음 인식·교정 정확도는 여전히 공식 문서에 없음. Gemini Live 지원 언어 목록 없음.

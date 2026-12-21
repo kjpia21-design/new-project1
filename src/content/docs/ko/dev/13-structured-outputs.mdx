@@ -12,12 +12,14 @@ prerequisites:
   - "Python 3.10 이상, pip install anthropic pydantic"
   - "tool_use 루프(개발 1)에 대한 감"
 requires: ["claude/c16-api", "dev/01-tool-use"]
-lastVerified: 2026-12-07
+lastVerified: 2026-12-21
 sources:
   - title: "Structured outputs"
     url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
   - title: "Strict tool use"
     url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use"
+  - title: "Structured outputs: schema rules and limits"
+    url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules"
 status: published
 ---
 
@@ -230,10 +232,10 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 | 지원 | 미지원 |
 | --- | --- |
-| object, array, string, integer, number, boolean, null | 재귀 스키마 |
+| object, array, string, integer, number, boolean, null | 재귀 스키마, `oneOf`(`anyOf`를 쓰세요)와 `not`(스키마 규칙 페이지, 2026-12-21 기준) |
 | `enum`(문자열·숫자·불리언·null만), `const` | `enum` 안의 복합 타입, 외부 `$ref` |
 | `anyOf`, `allOf` (`allOf`와 `$ref` 조합은 불가) | 숫자 제약(`minimum`, `maximum`, `multipleOf`) |
-| `$ref`, `$def`, `definitions` (내부만) | 문자열 제약(`minLength`, `maxLength`) |
+| `$ref`, `$defs`, `definitions` (내부만) | 문자열 제약(`minLength`, `maxLength`) |
 | `default`, `required`, `additionalProperties: false` | `false` 이외의 `additionalProperties` |
 | 문자열 형식: `date-time`, `time`, `date`, `duration`, `email`, `hostname`, `uri`, `ipv4`, `ipv6`, `uuid` | `minItems` 0·1 이외의 배열 제약 |
 | 배열 `minItems` 0 또는 1 | 정규식 역참조, lookahead/lookbehind, `\b`, 큰 범위의 `{n,m}` |

@@ -75,3 +75,9 @@ Aside: "확인 중인 튜토리얼" 제거, 대신 "ChatGPT·Adobe 부분은 원
 
 ## 재점검 2026-12-14
 - Nano Banana 3(2026-12-08 출시) 반영: 무료 행·Redo with Pro 삭제·다운로드 해상도(1K/2K)·한도 원인·C2PA 문장 수정, 출처에 NB3 블로그와 16275805 추가. 상세: recheck-2026-12-14.md
+
+## 2026-12-21 점검
+- 읽은 URL(curl 기본 옵션, 한 번에 한 페이지): support.google.com/gemini/answer/14286560, 16275805, 13575153; gemini.google/overview/image-generation/; learn.chatgpt.com/docs/image-generation(.md), learn.chatgpt.com/docs/pricing; apps.apple.com/kr/app/chatgpt/id6448311069; developers.openai.com/api/docs/guides/content-provenance; openai.com/policies/row-terms-of-use/ (이번엔 200, 시행 2026-01-01); openai.com/policies/usage-policies/ (200, 시행 2026-12-17); www.adobe.com/products/firefly.html (200); blog.google Nano Banana 3 앱 글.
+- 바뀐 것(EN/KO): OpenAI 약관·사용 정책과 Adobe Firefly 원문을 처음 열 수 있어서 '원문 미확인' 표시를 걷어냄. 상단 Aside 제목·문장, 비교표 소유권 행(약관: 이용자와 OpenAI 사이에서 출력물은 이용자 소유, 출력물이 유일하지 않을 수 있음), Firefly 열(자체 Firefly 모델 "commercially safe", Adobe Stock 라이선스·퍼블릭 도메인 학습, Google·OpenAI 등 파트너 모델 제공), 초상권 Aside(사용 정책: 동의 없이 사실적 이미지·목소리 등 타인 모습을 진위를 헷갈리게 쓰는 것 금지, 약관: 사람이 만든 것처럼 내세우기 금지), 체크표 소유권 행, 출처 제목 수정. 'beta features may be limited to personal use'는 Firefly 페이지에 없어 삭제.
+- 그대로: 웹 앱 70개+ 언어·230개+ 국가(한국 포함), Nano Banana 3(18세 이상, 4장/Pro·Ultra 10장, 다운로드 1K/2K), 5시간·주간 한도, ChatGPT Free $0·Go $8·Plus $20, 한국 App Store Go ₩13,000·Plus ₩29,000.
+- 확인 못 함: Firefly 한국어 도움말 여부, 'commercially safe'가 파트너 모델에도 적용되는지.

@@ -34,3 +34,9 @@
 - 다시 읽음: Gmail 16845247(AI Inbox), 16561387, 13955415, 14925782, 14199860, Outlook Copilot 도움말, Claude 12542951(M365 커넥터), 15183774(개인 Microsoft 계정), 10166901(Google Workspace 커넥터).
 - 변경(en/ko): AI Inbox 도움말에 "다른 지역·언어는 2027년 지원 예정" 문구 → 미국·영어 한정 안내 문장에 추가(https://support.google.com/mail/answer/16845247).
 - 그대로: AI Overview 전 사용자·일부 언어, Help me write 개인 계정 미국만·Formalize/Friendly/Shorten·Sources, Proofread 한국어 없음, M365 커넥터 전 플랜·읽기 전용 기본·쓰기 도구 Mail.Send·첨부 거부, 개인 계정은 Free·Pro·Max·Ultra만(Outlook·OneDrive), Gmail 보내기 전 승인(Auto mode 제외).
+
+## 2026-12-21 점검
+- 다시 읽음: Gmail 16845247(AI Inbox), 16561387, 13955415, 14199860, docs/answer/14925782, Outlook Copilot 도움말, Claude 10166901, 12542951(M365 커넥터), 15183774(개인 Microsoft 계정).
+- 변경(en/ko): Claude Google Workspace 커넥터 도움말이 Gmail 첨부를 하나당 약 12MB까지 열 수 있다고 안내(채팅은 코드 실행·파일 생성 필요, 조직에 따라 막힘/승인 필요) → 4단계 설명과 '첨부 파일 내용을 못 읽어요' 문제 해결 항목을 수정(https://support.claude.com/en/articles/10166901-use-google-workspace-connectors).
+- 그대로: AI Inbox 베타·미국·영어 한정·2027년 확대 예정·Google AI Plus/Pro/Ultra, AI Overview 전 사용자·일부 언어, Help me write 개인 계정 미국만·Formalize/Friendly/Shorten·Sources, M365 커넥터 전 플랜·쓰기 도구 첨부 불가, 개인 Microsoft 계정은 Free·Pro·Max·Ultra(Outlook·OneDrive).
+- 참고(미반영): M365 커넥터는 2026-11-09 이후 추가한 조직은 쓰기 도구가 기본 켜짐, 이전 조직은 2026-12-09 이후 11개 도구 제한 해제(미설정 도구는 Always ask).

@@ -11,7 +11,7 @@ prerequisites:
   - "Claude 계정"
   - "Claude Code 부분: Claude Code 설치(coding/06 참고)"
   - "개인 정보가 없는 짧은 글이나 작은 연습 프로젝트"
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Output styles (Claude Code Docs)"
     url: "https://code.claude.com/docs/en/output-styles"
@@ -32,7 +32,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 <Summary>
 - **Claude Code 출력 스타일**은 공식 문서에서 확인했어요. 스타일은 한 세션 동안 Claude의 역할·말투·답변 형식을 정하는 지침이에요. 기본 제공: **Proactive, Concise, Explanatory, Learning**, 그리고 표준 상태인 **Default**.
 - `/output-style <스타일>` 또는 `/config` > Output style로 바꿔요. Markdown 파일로 **직접 만든 스타일**도 쓸 수 있어요.
-- Claude 앱에서는 공식 개인화 문서가 세 가지를 안내해요: 계정 전체 **Instructions(지침)**, **프로젝트 지침**(유료 플랜), 말투·형식을 필요할 때 적용하는 **스킬**.
+- Claude 앱에서는 공식 개인화 문서가 세 가지를 안내해요: 계정 전체 **Instructions(지침)**, **프로젝트 지침**(프로젝트는 모든 사용자가 쓸 수 있고, Free는 최대 5개), 말투·형식을 필요할 때 적용하는 **스킬**.
 - 스타일은 Claude가 따르는 지침이지 보장이 아니에요. 매번 반드시 일어나야 하는 일에는 문서가 hook을 안내해요.
 - 범위 안내: 채팅 앱의 별도 "스타일" 선택 기능은 공식 도움말 페이지에서 찾지 못해서 이 글에서 설명하지 않아요(2026-11-02 기준).
 </Summary>
@@ -94,7 +94,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 4. **Claude 앱: 지침, 프로젝트, 스킬**
 
-   공식 개인화 문서는 이렇게 안내해요. 이니셜 > Settings > "Your Claude"(예전 화면은 "Account")에서 지침을 적으면 모든 대화에 적용돼요. 프로젝트 지침은 그 프로젝트의 대화에만 적용돼요(문서는 이 용도를 유료 플랜으로 안내하고, 프로젝트 자체는 무료 계정도 최대 5개까지 가능해요). 스킬은 쓸 때 말투·형식을 조정하거나 나만의 소통 방식을 적용해요. [C5. 프로젝트](/ko/claude/c05-projects/), [C8. 스킬](/ko/claude/c08-skills/)을 참고하세요.
+   공식 개인화 문서는 이렇게 안내해요. 이니셜 > Settings > "Your Claude"(예전 화면은 "Account")에서 지침을 적으면 모든 대화에 적용돼요. 프로젝트 지침은 그 프로젝트의 대화에만 적용돼요(문서는 이제 프로젝트를 무료 계정을 포함한 모든 사용자가 쓸 수 있고, 무료 계정은 최대 5개까지 만들 수 있다고 안내해요, 2026-12-21 기준). 스킬은 쓸 때 말투·형식을 조정하거나 나만의 소통 방식을 적용해요. [C5. 프로젝트](/ko/claude/c05-projects/), [C8. 스킬](/ko/claude/c08-skills/)을 참고하세요.
 
    <PromptBox label="고쳐 쓸 시작 지침">
    쉽고 친근한 말로 답해 줘. 결론을 먼저, 그다음 뒷받침 내용을 세 가지 이내로 써 줘. 요청이 불분명하면 추측하지 말고 질문을 한 가지만 해 줘.

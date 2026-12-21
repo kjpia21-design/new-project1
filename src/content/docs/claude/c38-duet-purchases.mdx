@@ -1,8 +1,8 @@
 ---
 title: "Paying with Claude Duet: Link by Stripe and Shop Pay, step by step"
-description: "An official-pages-only guide to purchases in Claude Duet: who can use Link by Stripe and Shop Pay (US only, per the help center), how to connect them, how approval and one-time cards work, current limitations, who to contact about refunds and problems, how to disconnect, and payment safety habits"
+description: "An official-pages-only guide to purchases in Claude Duet: who can use Link by Stripe (six countries) and Shop Pay (US only), per the help center, how to connect them, how approval and one-time cards work, current limitations, who to contact about refunds and problems, how to disconnect, and payment safety habits"
 seoTitle: "Claude Duet Payments: Link by Stripe and Shop Pay"
-seoDescription: "How Claude Duet pays with Link by Stripe and Shop Pay: US-only availability, connecting a wallet, approvals, one-time cards, refunds and payment safety."
+seoDescription: "How Claude Duet pays with Link by Stripe and Shop Pay: where each works, connecting a wallet, approvals, one-time cards, refunds and payment safety."
 sidebar:
   label: "C38. Claude Duet purchases"
 level: practical
@@ -10,9 +10,9 @@ category: claude
 tools: ["Claude Duet", "Link by Stripe", "Shop Pay"]
 duration: "20 min"
 prerequisites:
-  - "Claude Duet on a Pro, Max or Ultra plan in the US"
-  - "A US payment method in a Link or Shop Pay account"
-lastVerified: 2026-12-13
+  - "Claude Duet on a Pro, Max or Ultra plan in a country where your wallet works (Link: US, Brazil, Canada, Japan, Mexico, Singapore; Shop Pay: US)"
+  - "A Link account, or a Shop Pay account with a US payment method"
+lastVerified: 2026-12-21
 sources:
   - title: "How to use Link by Stripe with Claude Duet (Claude Help Center)"
     url: "https://support.claude.com/en/articles/17666484-how-to-use-link-by-stripe-with-claude-duet"
@@ -33,14 +33,14 @@ import Checklist from '../../../components/Checklist.astro';
 import PromptBox from '../../../components/PromptBox.astro';
 
 <Summary>
-- Claude Duet can pay for purchases you approve with **Link** (Stripe's digital wallet) or **Shop Pay** (Shopify's wallet). Both are available **only in Claude Duet, on Pro, Max and Ultra plans in the US**, and **a US payment method is required**. They aren't available in Claude, Cowork or Claude Code for now.
-- **South Korea**: the help pages name only the US. They don't say anything specific about South Korea, so per the official pages you can't count on these payment features there, even though Claude Duet itself is available in South Korea.
+- Claude Duet can pay for purchases you approve with **Link** (Stripe's digital wallet) or **Shop Pay** (Shopify's wallet). Both work **only in Claude Duet, on Pro, Max and Ultra plans**. **Link** is available in the **US, Brazil, Canada, Japan, Mexico and Singapore**; **Shop Pay** is **US only** and needs a US payment method (as of 2026-12-21). They aren't available in Claude, Cowork or Claude Code for now.
+- **South Korea**: neither help page lists South Korea, so per the official pages you can't count on these payment features there, even though Claude Duet itself is available in South Korea. (Link's currency list includes the Korean won, but South Korea is not one of its countries.)
 - Duet is designed to **ask before each purchase**, and it **can't pay until you approve in the Link app or in Shop Pay**. Each purchase uses a **one-time card** that works once, up to the amount you approved.
 - Duet sees the **last four digits** of your saved payment methods and your billing address, not your full card or bank account numbers.
 - **Refunds, returns and order problems go to the store.** Wallet charges go to Link Support or Shop support. If Duet picked the wrong product, store, quantity or option, contact Claude Support or tell Duet in the chat.
 </Summary>
 
-Paying is where an agent's mistake costs real money, so the official pages describe several safeguards. This guide lists them exactly as the help center and safety post describe them (as of 2026-12-13), and is clear about what they don't say. For the basics of Claude Duet, start with [C34. Claude Duet](/claude/c34-claude-duet/).
+Paying is where an agent's mistake costs real money, so the official pages describe several safeguards. This guide lists them exactly as the help center and safety post describe them (as of 2026-12-21), and is clear about what they don't say. For the basics of Claude Duet, start with [C34. Claude Duet](/claude/c34-claude-duet/).
 
 ## What you'll be able to do
 
@@ -61,25 +61,26 @@ Paying is where an agent's mistake costs real money, so the official pages descr
 | **One-time card** | A card created for one purchase that works once, up to the amount you approved. The safety post says it is limited to that merchant and amount, and your real card number isn't shared. |
 | **Temporary authorization** | With Link, a hold that may be placed on your selected payment method when you approve. The final charge happens only if the merchant completes the purchase. |
 
-## Who can use it (as of 2026-12-13)
+## Who can use it (as of 2026-12-21)
 
 | Item | Link by Stripe | Shop Pay |
 | --- | --- | --- |
 | Plans | Pro, Max and Ultra | Pro, Max and Ultra |
-| Where | US only | US only |
-| Payment method | A US payment method is required | A US payment method is required |
+| Where | US, Brazil, Canada, Japan, Mexico and Singapore | US only |
+| Payment method | The page doesn't state a country requirement for the payment method | A US payment method is required |
+| Currencies | The currencies listed in the Link help page's FAQ | Not stated |
 | Products | Claude Duet only (not Claude, Cowork or Claude Code for now) | Claude Duet only (not Claude, Cowork or Claude Code for now) |
 | Team plans | Not listed | Not listed |
 | South Korea | Not mentioned | Not mentioned |
 
-<Aside type="caution" title="If you are outside the US">
-The help pages say Link and Shop Pay in Claude Duet are available only in the US with a US payment method. They don't say whether or when other countries, including South Korea, will be added. Outside the US, finish purchases yourself. This guide does not cover VPNs, foreign addresses or other ways around regional limits.
+<Aside type="caution" title="If you are outside the supported countries">
+The help pages say Link in Claude Duet works in the US, Brazil, Canada, Japan, Mexico and Singapore, and Shop Pay only in the US with a US payment method. They don't say whether or when other countries, including South Korea, will be added. Outside those countries, finish purchases yourself. This guide does not cover VPNs, foreign addresses or other ways around regional limits.
 </Aside>
 
 ## Step-by-step
 
 <Checklist items={[
-  'I confirmed I am on Pro, Max or Ultra in the US with a US payment method',
+  'I confirmed I am on Pro, Max or Ultra in a country where my wallet works (Shop Pay: US, with a US payment method)',
   'I connected Link or Shop Pay inside Claude Duet, not in the connectors directory',
   'I read the item, store, quantity and total on the approval card before approving',
   'I approved the exact amount in the Link app or in Shop Pay myself',
@@ -136,8 +137,10 @@ The help pages say Link and Shop Pay in Claude Duet are available only in the US
 
 | Limitation | Link | Shop Pay |
 | --- | --- | --- |
-| Only in Claude Duet, on Pro, Max and Ultra in the US | Yes | Yes |
-| A US payment method is required | Yes | Yes |
+| Only in Claude Duet, on Pro, Max and Ultra | Yes | Yes |
+| Countries | US, Brazil, Canada, Japan, Mexico, Singapore | US only |
+| A US payment method is required | Not stated | Yes |
+| Only the currencies listed in the help page's FAQ | Yes | Not stated |
 | Can't pay until you approve in the wallet | Yes | Yes |
 | A business may decline or block checkout after you approve | Yes | Yes |
 | Can't make recurring payments | Yes | Yes |
@@ -179,7 +182,7 @@ I need to reorder office supplies this month. Do not buy anything yet. Make a li
 </PromptBox>
 
 <Aside type="note" title="What we could not confirm">
-We read the pages listed in the sources on 2026-12-13. We did not connect a wallet or make a purchase, so button names come from the official pages and your screen may differ. The pages we read do not state: whether Link or Shop Pay will come to Team plans or to countries other than the US (including South Korea), a maximum amount per purchase, how long a temporary authorization stays pending, whether Duet can cancel an order for you, or whether Shop Pay shows a pending charge after a failed purchase.
+We read the pages listed in the sources on 2026-12-13 and re-read them on 2026-12-21, by which time the Link page listed six countries instead of the US only. We did not connect a wallet or make a purchase, so button names come from the official pages and your screen may differ. The pages we read do not state: whether Link or Shop Pay will come to Team plans or to other countries (including South Korea), a maximum amount per purchase, how long a temporary authorization stays pending, whether Duet can cancel an order for you, or whether Shop Pay shows a pending charge after a failed purchase.
 </Aside>
 
 ## Common sticking points

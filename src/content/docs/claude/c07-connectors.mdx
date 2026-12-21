@@ -20,7 +20,7 @@ sources:
   - title: "Use connectors to extend Claude's capabilities"
     url: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
   - title: "Claude connectors directory"
-    url: "https://claude.com/connectors"
+    url: "https://claude.com/marketplace/plugins"
   - title: "Use Google Workspace connectors"
     url: "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
   - title: "Get started with custom connectors using remote MCP"
@@ -30,7 +30,7 @@ sources:
   - title: "Automate work with routines"
     url: "https://code.claude.com/docs/en/routines"
   - title: "Notion connector"
-    url: "https://claude.com/connectors/notion"
+    url: "https://claude.com/marketplace/plugins/notion-connector"
   - title: "Claude release notes"
     url: "https://support.claude.com/en/articles/12138966-release-notes"
 status: published
@@ -85,8 +85,8 @@ By default they ask for user approval before sending, replying, forwarding, shar
 Salesforce in Claude appeared as a beta in the 2026-09-15 release notes. It's available on all paid plans, but only for organizations that Salesforce approved through the beta application. Check the official announcement for whether you're approved and for specific usage.
 
 <Aside type="note" title="Notes on Notion and the directory">
-- **Notion**: There's no dedicated click-by-click help article (support.claude.com), only the general connectors help. On the official connector page (claude.com/connectors/notion), we confirmed that it's a connector built by Notion and verified by Anthropic (added November 2025), that it requires login, and that the server address is `https://mcp.notion.com/mcp` (as of 2026-10-12). The same page lists read and write capabilities such as search, fetch, creating, editing, and moving pages, creating databases, and writing comments, but it doesn't say which plans can use it. The Notion connection steps below are general principles, so follow the actual on-screen guidance.
-- The total number of connectors keeps changing. The official connectors page (claude.com/connectors) shows "1302 connectors" as of 2026-12-14. For the latest list, see that page or the directory in the app.
+- **Notion**: There's no dedicated click-by-click help article (support.claude.com), only the general connectors help. On the official page (claude.com/connectors/notion, which now redirects to the Claude Marketplace listing claude.com/marketplace/plugins/notion-connector as of 2026-12-21), we confirmed that it's a connector built by Notion and verified by Anthropic (added November 2025), that it requires login, and that the server address is `https://mcp.notion.com/mcp` (as of 2026-10-12). The same page lists read and write capabilities such as search, fetch, creating, editing, and moving pages, creating databases, and writing comments, but it doesn't say which plans can use it. The Notion connection steps below are general principles, so follow the actual on-screen guidance.
+- The total number of connectors keeps changing. The old connectors page (claude.com/connectors) now redirects to the Claude Marketplace plugins page (claude.com/marketplace/plugins), which shows "2198 plugins" and no separate connector count (as of 2026-12-21). For the latest list, see that page or the directory in the app.
 - The menu location may appear as "Customize > Connectors" in the latest docs and "Settings > Connectors" in older ones.
 </Aside>
 
@@ -143,7 +143,7 @@ Salesforce in Claude appeared as a beta in the 2026-09-15 release notes. It's av
 
 5. **(Optional) Connect a remote MCP server such as Notion**
 
-   The Notion connector is at claude.com/connectors/notion, the server address is `https://mcp.notion.com/mcp`, and it requires login (per the connector page). You can also add it with the "Add to Claude" button on that page. If it's in the directory, use that; if it isn't, or if you want to connect it yourself, go to Customize > Connectors > Add > Custom on the web and enter the server URL. The procedure is now: enter the server URL and click **Continue**, check the name Claude fills in, then under **Sign-in method** check the detected option (**OAuth**, **API key**, or **No sign-in**) and click **Add**. For OAuth, "Sign in when needed" (so tools that don't need an account work right away) is under **Other options**. For an API key, choose how it's sent under **Send as**; extra headers such as a tenant ID go under Other options > **Add extra header**. The server must be publicly reachable on the standard HTTPS port (443) (per the custom connectors help, as of 2026-12-14). For the actual on-screen wording and the login and permission approval steps, **follow the on-screen guidance.** MCP tools act with the permissions of the user who connected them.
+   The Notion connector is listed at claude.com/marketplace/plugins/notion-connector (the old claude.com/connectors/notion address redirects there), the server address is `https://mcp.notion.com/mcp`, and it requires login (per the connector page). You can also add it with the "Add to Claude" button on that page. If it's in the directory, use that; if it isn't, or if you want to connect it yourself, go to Customize > Connectors > Add > Custom on the web and enter the server URL. The procedure is now: enter the server URL and click **Continue**, check the name Claude fills in, then under **Sign-in method** check the detected option (**OAuth**, **API key**, or **No sign-in**) and click **Add**. For OAuth, "Sign in when needed" (so tools that don't need an account work right away) is under **Other options**. For an API key, choose how it's sent under **Send as**; extra headers such as a tenant ID go under Other options > **Add extra header**. The server must be publicly reachable on the standard HTTPS port (443) (per the custom connectors help, as of 2026-12-14). For the actual on-screen wording and the login and permission approval steps, **follow the on-screen guidance.** MCP tools act with the permissions of the user who connected them.
 
    In Claude Code, add it like this and authenticate with OAuth using `/mcp`.
 

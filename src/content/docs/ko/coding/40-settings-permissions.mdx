@@ -12,7 +12,7 @@ prerequisites:
   - "연습용 프로젝트 폴더 (복사본 권장, git 저장소면 더 좋아요)"
   - "C14와 코딩 10에서 권한 모드와 훅을 한 번 훑어본 상태"
 requires: ["coding/06-claude-code-start", "claude/c14-claude-code-features", "coding/37-claude-code-hooks"]
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Settings files and precedence"
     url: "https://code.claude.com/docs/en/settings"
@@ -26,6 +26,8 @@ sources:
     url: "https://code.claude.com/docs/en/changelog"
   - title: "Sandbox setup"
     url: "https://code.claude.com/docs/en/sandbox-setup"
+  - title: "Auto mode changes on February 16, 2027 (Claude changelog)"
+    url: "https://claude.com/changelog/auto-mode-changes-february-16"
 status: published
 ---
 
@@ -82,7 +84,7 @@ Claude Code를 설치해도 이 파일들은 만들어지지 않아요. `/config
 | 모드 | 묻지 않고 하는 일 |
 | --- | --- |
 | `default` (Manual로 표시) | 읽기만 |
-| `acceptEdits` | 읽기, 파일 편집, `mkdir`·`cp` 같은 흔한 파일 명령(v2.1.340 변경 기록(2026-12-08)에 따르면 `mv`는 이제 매번 묻고, 이 모드의 헤드리스·백그라운드·예약 실행에는 `Bash(mv *)` 같은 allow 규칙이 필요해요. 다만 권한 모드 문서에는 2026-12-14 기준으로도 `mv`가 자동 승인 목록에 남아 있어요) |
+| `acceptEdits` | 읽기, 파일 편집, `mkdir`·`cp` 같은 흔한 파일 명령(v2.1.340 변경 기록(2026-12-08)에 따르면 `mv`는 이제 매번 묻고, 이 모드의 헤드리스·백그라운드·예약 실행에는 `Bash(mv *)` 같은 allow 규칙이 필요해요. 다만 권한 모드 문서에는 2026-12-21 기준으로도 `mv`가 자동 승인 목록에 남아 있어요) |
 | `plan` | 읽기. 계획을 제안하고 소스 파일은 편집하지 않아요 |
 | `auto` | 대부분의 동작. 백그라운드 분류기가 검사해요 |
 | `dontAsk` | 미리 승인한 도구만. 프롬프트가 필요한 것은 거부돼요 (CI용) |
@@ -185,6 +187,10 @@ Claude Code를 설치해도 이 파일들은 만들어지지 않아요. `/config
    ```
 
    문서에 따르면 다음 세션의 상태 표시줄에 `manual mode on`이 보여요. Claude Code v2.1.283 이상에서는 모드를 정하지 않은 터미널·VS Code 세션이 **auto** 모드로 시작해요. 직접 승인하고 싶다면 의도적으로 정하세요. auto나 bypass 모드를 아예 없애려면 `permissions.disableAutoMode` 또는 `permissions.disableBypassPermissionsMode`를 `"disable"`로 설정해요. 어느 설정 파일에서든 동작하지만 관리형 설정에서 가장 쓸모 있어요.
+
+   <Aside type="caution" title="2027년 2월 16일부터 auto 모드는 Claude Code 2.1.345 이상이 필요해요">
+   Anthropic 변경 기록에 따르면 2027년 2월 16일부터 auto 모드는 서버 쪽 안전 검사가 필수가 되고, 클라이언트 쪽 검사는 더 이상 동작하지 않아요. auto 모드를 계속 쓰려면 Claude Code 2.1.345 이상(Claude Desktop은 19.9903.1 이상)으로 업데이트하고, `claude -p`를 돌리는 곳의 Claude Code도 함께 올리세요. LLM 게이트웨이나 프록시를 거친다면 요청과 응답을 바꾸지 않고 그대로 전달해야 해요. `CLAUDE_CODE_AUTO_MODE_SERVER=0`처럼 서버 쪽 검사를 끄는 설정은 더 이상 적용되지 않아요. 그러지 않으면 auto 모드를 못 쓰게 되거나 스크립트·CI 작업이 실패할 수 있고, 뚜렷한 오류 없이 실패하기도 해요(2026-12-21 기준).
+   </Aside>
 
 6. **한 세션만 덮어쓰기**
 

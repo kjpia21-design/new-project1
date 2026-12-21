@@ -78,7 +78,7 @@ The two docs spell it differently. This tutorial presents each doc's example as 
 | | claude.ai (Help Center) | Claude Code |
 | --- | --- | --- |
 | `name` | Required, up to 64 characters | Optional. Defaults to the folder name |
-| `description` | Required, up to 200 characters | Recommended. Put the key use first. The combined text of `description` and `when_to_use` is truncated at 1,536 characters in the skill list (as of 2026-10-26) |
+| `description` | Required, up to 1,024 characters (per the official help, as of 2026-12-21) | Recommended. Put the key use first. The combined text of `description` and `when_to_use` is truncated at 1,536 characters in the skill list (as of 2026-10-26) |
 | Others | Optional `dependencies` (e.g., python>=3.8) | `when_to_use`, `argument-hint`, `disable-model-invocation`, `user-invocable`, `allowed-tools`, `context: fork`, `model`, `effort`, `paths`, `hooks`, and more |
 
 <Aside type="note" title="Numbers and menu names not in the official docs">
@@ -202,7 +202,7 @@ The two docs spell it differently. This tutorial presents each doc's example as 
 | Availability | Free/Pro/Max/Ultra/Team/Enterprise (code execution required) |
 | Where to turn on | Settings > Capabilities > Code execution and file creation (new layout: Create and edit files), then Customize > Skills |
 | Required structure | Folder name = skill name, with `skill.md` inside (Help Center spelling) |
-| Required frontmatter | `name` (64 characters or fewer), `description` (200 characters or fewer) |
+| Required frontmatter | `name` (64 characters or fewer), `description` (1,024 characters or fewer, as of 2026-12-21) |
 | ZIP | Skill folder at the ZIP root |
 | Team/Enterprise | Owner turns it on under Plugins & skills (Policy tab) |
 

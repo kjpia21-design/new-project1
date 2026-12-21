@@ -30,3 +30,8 @@
 - 바뀐 것: 동시 실행 '기본 20개, 21번째 실패' → '기본으로 최소 20개, 한도에서 새로 띄우면 실패'. 근거: https://code.claude.com/docs/en/sub-agents ("By default, at least 20 subagents can run at once in a session. At the limit, spawning another ... fails with Concurrent subagent limit reached").
 - 그대로: 설명 합계 15,000토큰 경고, 중첩 3단계, name 256자, `does not recognize or apply`(v2.1.296), `/agents` 마법사 v2.1.197 이하.
 - 확인 못 함: `claude plugin validate`의 v2.1.233 요건은 sub-agents 페이지에서 빠짐(plugins CLI 참조 페이지는 읽지 않음). 기존 표기 유지.
+
+## 2026-12-21 점검
+- 읽은 URL: https://code.claude.com/docs/en/sub-agents (.md 원문), https://code.claude.com/docs/en/changelog (2.1.347~2.1.353)
+- 바뀐 것: 동시 서브에이전트 행의 "문서에는 아직 '최소 20개'" 기준일을 2026-12-21로 갱신(sub-agents 문서 "Concurrent subagent limit" 절은 여전히 "at least 20", changelog 2.1.349는 기본 64/32).
+- 그대로: name 256자, 설명 합계 15,000토큰 경고, 모델 선택 순서 4단계, 중첩 3단계(`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`), 플러그인 서브에이전트의 hooks·mcpServers·permissionMode 무시, `/agents` 마법사 v2.1.197 이하, `does not recognize or apply` v2.1.296, 백그라운드 기본 실행과 작은 도구 세트.

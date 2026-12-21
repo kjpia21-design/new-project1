@@ -48,3 +48,9 @@
 - requires 없음(두 언어 같음). PromptBox 안 중괄호 없음.
 - 링크: basics/20(어르신), basics/22(요금·무료 한도).
 - 운전: 법규를 따르라는 안내 + OpenAI 인용만. 국가별 법 조항은 쓰지 않음.
+
+## 2026-12-21 점검
+
+- 읽은 곳: help.openai.com/en/articles/8400625-voice-mode, help.openai.com 20001638·6825453(12월 릴리스 노트), Claude 11101966, Gemini 15274899(Android·iOS)·16363185·14579026·13594961
+- 바뀐 것(영어·한국어 동일): ChatGPT: Advanced·Standard가 2026-12-11에 Settings > Voice에서 제거 완료(예정 → 완료), 기본은 Live(Plus·Pro Live 1.2, Free·Go Live 1.2 Quip), 맞춤형 GPT 음성 종료. Free 'Live 1.2 Quip 제한적 이용', Go 3시간. 자막 칸의 Advanced cc 버튼 삭제, 음성 파일 칸을 'Live 클립 30일'로. 영상·화면 공유는 Plus·모든 Pro, iOS·Android만, 카메라 버튼 또는 + > Share screen, 앱 1.2026.314 이상(12-18 릴리스 노트는 Live 1.2의 일부로 소개, 종료 안내는 아직 Advanced로 동작한다고 적어 두 설명을 함께 적음). Claude 음성 언어 목록에 한국어 포함 확인 → '확인 못 한 것'에서 삭제. '12-11 변경 적용 여부' 항목 삭제.
+- 확인 못 한 것: Gemini Live 지원 언어·무료 시간 한도, Go Live in Chrome 종료 방법은 여전히 없음.

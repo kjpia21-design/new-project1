@@ -12,7 +12,7 @@ duration: "30 min"
 prerequisites:
   - "A Claude account (Projects work on free plans too)"
   - "One document you write repeatedly, such as a weekly report, meeting notes or a client email"
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "What are projects? (Claude Help Center)"
     url: "https://support.claude.com/en/articles/9517075-what-are-projects"
@@ -35,7 +35,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 <Summary>
 - Write the template once (fixed sections, fill-in fields, tone, an example), then reuse it instead of rewriting the same prompt every time.
 - **Claude Projects** keep documents and instructions together. Per Anthropic, you upload files to project knowledge and set project instructions that apply to every chat in the project. Projects are available to all users, with a maximum of five on free accounts.
-- **Claude Skills** package a repeatable workflow. A skill is a folder with a skill.md file that you upload as a ZIP in Customize > Skills. Skills require code execution to be enabled.
+- **Claude Skills** package a repeatable workflow. A skill is a folder with a skill.md file that you upload as a ZIP from Plugins in the sidebar (or Customize > Skills on the older layout). Skills require code execution to be enabled.
 - **Google Docs** has its own template gallery for documents you want to fill in by hand.
 - Templates should hold structure, not people's data. Never put real personal data, passwords or confidential company forms into a template you share.
 </Summary>
@@ -110,7 +110,7 @@ Pick one document first. A template for a document you write every week pays off
 
 6. **Optional: package the template as a Skill**
 
-   Per Anthropic, a skill is a directory with at least a skill.md file. The file starts with YAML front matter containing a name (64 characters maximum) and a description (200 characters maximum), because Claude uses the description to decide when to use the skill. Put the template, rules and an example in the body. To add it, package the folder as a ZIP with the skill folder as its root, then go to **Customize > Skills**, click the **+** button, choose **+ Create skill**, and select **Upload a skill**. Skills require code execution to be enabled, and a custom skill you upload is not visible to colleagues until you share it.
+   Per Anthropic, a skill is a directory with at least a skill.md file. The file starts with YAML front matter containing a name (64 characters maximum) and a description (1,024 characters maximum, as of 2026-12-21), because Claude uses the description to decide when to use the skill. Put the template, rules and an example in the body. To add it, package the folder as a ZIP with the skill folder as its root, then click **Plugins** in the sidebar (claude.ai/plugins), click **Add**, select **Upload plugin**, and upload the ZIP; the skill appears under **Your plugins**. If you still see Customize in your sidebar, go to **Customize > Skills**, click the **+** button, choose **+ Create skill**, and select **Upload a skill** (as of 2026-12-21). Skills require code execution to be enabled, and a custom skill you upload is not visible to colleagues until you share it.
 
    <PromptBox>
    Help me write a skill.md file for my weekly status report. It should have a name, a one-sentence description saying when to use it, the fixed section headings, the fill-in fields, the rule to write NEEDS INPUT for missing information, and one short example with made-up data.

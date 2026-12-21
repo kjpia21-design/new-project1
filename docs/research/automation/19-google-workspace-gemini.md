@@ -64,3 +64,10 @@
 - 변경(en/ko): 관리 콘솔 경로가 "Generative AI > Gemini App"에서 "AI and agents > Settings > Gemini app > Service status"로 바뀜(https://knowledge.workspace.google.com/admin/gemini/turn-the-gemini-app-on-or-off) → 3단계와 관리자 제어 표 수정.
 - 그대로: Business·Enterprise 에디션 포함, Starter 제한적, Business 300명 상한, 연 약정 16% 할인, Gmail Help me write 8개 언어(한국어 포함)·개인 계정 미국만, Docs Help me write 한국어 없음, 도메인 밖 학습·사람 검토 없음.
 - 미확인: 에디션별 금액(페이지가 화면에서 계산).
+
+## 2026-12-21 점검
+- 다시 읽음: Workspace Gemini 포함 안내(Last updated 2026-12-17), workspace.google.com/pricing, turn-the-gemini-app-on-or-off(2026-12-19 갱신), docs/answer/14925782(언어 목록), docs/answer/14356410, mail/answer/14199860, a/users/answer/14506398·14590328, gemini/answer/13594961(2026-12-14 갱신), Workspace Privacy Hub, docs/answer/14207419(Slides).
+- 변경(en/ko): 공식 언어 목록에서 Gmail Proofread가 영어·독일어·스페인어로 늘어남(독일어 추가) → '자주 막히는 지점'의 "영어와 스페인어만" 수정(https://support.google.com/docs/answer/14925782).
+- 그대로: Business·Enterprise 포함, Starter 제한(Gmail만), 300명 상한, 연 약정 16% 할인, 14일 체험, Gmail Help me write 8개 언어(한국어 포함)·개인 계정 미국만, Docs Help me write 한국어 없음·Help me create 한국어 있음, 관리 콘솔 AI and agents > Settings > Gemini app > Service status.
+- 참고(미반영): 포함 안내 페이지에 "Workspace 서비스의 Gemini 접근 관리는 Enterprise 에디션에서만" 문구.
+- 미확인: 에디션별 금액(페이지가 화면에서 계산).

@@ -47,3 +47,18 @@
 - 반영: 모바일 앱 접근 제한(Team·Enterprise, 2026-12-02 GA, Organization settings > Capabilities > Claude mobile apps, 3가지 옵션, HIPAA 신규 조직 기본값), Purview 민감도 레이블 차단(**Enterprise 전용**, Owner/Primary Owner, Data and privacy > Blocked sensitivity labels, HIPAA 조직 불가, best-effort), 자동 연결(Team·Enterprise, 2026-12-01 GA, Connectors > Configuration), 보관 기간 예외 문구를 "독립형 claude.ai/design"으로 수정하고 Claude로 옮긴 Design 프로젝트는 아티팩트 보관 기간 적용 가능함을 추가. 빠른 참조 표 2행 추가, 출처 3건 추가.
 - 주의: 변경 기록 요약만 보면 Purview 차단이 Team·Enterprise처럼 보이지만, 도움말은 Enterprise 전용이라고 명시.
 - 나머지 출처(역할, SSO, JIT/SCIM, 세션, 감사 로그, 보안 센터 등)는 다시 읽지 않아 lastVerified는 유지(2026-11-16).
+
+
+## 2026-12-21 점검
+
+C29 점검.
+
+읽은 URL: support 9267276, 13133750, 13132885, 10276682, 13133195, 13163631, 10440198, 9970975, 18246629, 16059458, 18232924, 14546867, 14625619, 13200993, 9265372, 18704443, 18549037, 15537633, 17631495; https://claude.com/pricing ; changelog(https://claude.com/changelog, 12138966은 여기로 리다이렉트), security-center-is-generally-available, centralized-management-is-generally-available, new-menu-in-organization-settings.
+
+바뀐 것(두 언어):
+- Duet Team 기본값: "12-17 전에 정하세요" → "12-17부터 기본 켜짐(Keep disabled 고른 조직 제외), 언제든 변경 가능"으로 시제 정리(요약·8단계·빠른 참조·다음 글).
+- 감사 로그: "최근 180일" → 30·90·180일 또는 180일 안 사용자 지정(기본 30일). 도움말에 Duet 활동·설정은 감사 로그에서 빠진다는 문구 추가 → Duet 문단에 반영.
+- 자동 연결 경로: "> Configuration" → "> 커넥터 > Auto-connect 옆 Set up(또는 Roles > 사용자 지정 역할 Connectors 탭)".
+
+그대로 확인: Team $20/$25, Enterprise $20·20석, 초대 21일, SSO·JIT·SCIM, 세션 1/7/14/28일, 보관 최소 30일, 조직 지침 3,000자.
+참고: 추론 훅 도움말은 "generally available"이고 Claude Duet에서도 동작한다고 적음(본문에 베타 표기 없음, 수정 안 함).

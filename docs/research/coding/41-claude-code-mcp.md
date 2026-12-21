@@ -40,3 +40,8 @@
 - 다시 읽음: mcp, mcp-quickstart.
 - 바뀐 것: 우선순위 설명에 'claude -p·Agent SDK·VS Code에서는 커넥터가 플러그인 서버보다 앞섬' 추가, `claude mcp add --web`(원격 서버를 claude.ai 커넥터로 추가, Pro·Max·Ultra v2.1.330+, Team·Enterprise v2.1.332+) 한 문장 추가. 근거: https://code.claude.com/docs/en/mcp (Scope hierarchy and precedence, "run claude mcp add --web ...").
 - 그대로: 10,000토큰 경고·25,000 기본 한도, ws는 add-json/.mcp.json, HTTP→SSE 자동 전환 v2.1.265, 상태 표시 문구.
+
+## 2026-12-21 점검
+- 읽은 URL: https://code.claude.com/docs/en/mcp, https://code.claude.com/docs/en/mcp-quickstart (.md 원문), https://code.claude.com/docs/en/changelog (2.1.347~2.1.353)
+- 바뀐 것: "빠른 참조"에 "MCP 서버의 스킬과 이벤트" 소절 추가. 2.1.353(2026-12-18) "Skills from MCP servers are now generally available". mcp 문서: MCP 스킬 v2.1.331 이상(claude.ai 커넥터 스킬 v2.1.347 이상), Pro·Max·Ultra는 `/login` 시 켜짐, Team·Enterprise는 조직이 켤 때까지 꺼짐·2027-01-21부터 기본 켜짐, `claude -p`·GitHub Actions·Agent SDK 미지원. 2.1.349 MCP 이벤트 구독(공개 베타), 문서의 "Subscribe only to events from servers you trust ... Claude can act on an event with your current permissions while you're away". 출처 제목에 2.1.349·2.1.353 추가.
+- 그대로: 전송 방식 3종과 ws, 범위 3종과 저장 위치, 상태 5종, `claude mcp get`의 `[REDACTED]`, 출력 경고 10,000·한도 25,000토큰, 50,000자 파일 저장, `--env` 순서 주의, Playwright Node.js 18 이상, `.mcp.json` 승인·`reset-project-choices`, 무인 실행 시 승인 없음, remove가 토큰을 폐기하지 않음, HTTP→SSE v2.1.265.

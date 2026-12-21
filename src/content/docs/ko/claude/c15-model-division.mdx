@@ -12,7 +12,7 @@ prerequisites:
   - "Claude Code 사용 환경 (터미널 또는 클라우드 세션)"
   - "서브에이전트 기본 개념 (C14 참고)"
 requires: ["claude/c14-claude-code-features"]
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
@@ -183,7 +183,11 @@ Claude Code 비용 가이드는 이렇게 권해요. "Sonnet은 대부분의 코
 
    값 형식(별칭 또는 모델 ID)은 `CLAUDE_CODE_SUBAGENT_MODEL`과 같다고 보고 쓴 예시예요. 공식 환경변수 문서에는 아직 이 변수의 설명이 없어서, 변경 이력(CHANGELOG)의 설명만 확인했어요.
 
-5. **어려운 순간만 상위 모델에게 묻기: `/advisor` (선택)**
+5. **어려운 순간만 상위 모델에게 묻기: `/advisor` (선택, 지원 종료 예정)**
+
+   <Aside type="caution" title="advisor는 곧 꺼져요">
+   Claude Code의 advisor는 이제 **지원 중단(deprecated)** 상태예요. Claude 구독과 Anthropic Console 계정에서는 2027-01-05(UTC)에 꺼지고(AWS Marketplace로 청구되는 Enterprise 조직은 2027-01-20), Claude Platform on AWS와 Claude Models on Google Cloud(Anthropic managed)에서는 Claude Code v2.1.353 이상 기준 2027-01-20에 꺼져요. 공식 문서는 대신 `/model`로 강한 모델 하나를 고르라고 권해요. 꺼진 뒤에도 계속 쓰려면 `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1`을 설정하고 다시 시작하세요(v2.1.353 이상, 2026-12-21 기준).
+   </Aside>
 
    메인 모델은 빠른 모델로 두고, 계획을 세우기 전이나 같은 오류가 반복될 때, 끝났다고 선언하기 전에만 더 강한 모델의 조언을 받는 방법이에요. 조언은 Anthropic 서버에서 도는 advisor 도구가 해 주고, 언제 부를지는 Claude가 정해요.
 
@@ -193,7 +197,7 @@ Claude Code 비용 가이드는 이렇게 권해요. "Sonnet은 대부분의 코
 
    - `/advisor`만 입력하면 선택 창이 열리고, `/advisor off`로 꺼요. 고른 모델은 `advisorModel` 설정에 저장돼요. 이번 세션만 쓰려면 `claude --advisor opus`로 시작해요.
    - 조언 모델은 메인 모델과 같거나 더 높은 등급이어야 해요. 예를 들어 Sonnet 5.5 메인에는 Fable, Opus 5 이상, Sonnet 5.5를 쓸 수 있어요.
-   - 실험 기능이고 Anthropic API에서 되고, Claude Code v2.1.300 이상이면 Claude Platform on AWS와 Claude Models on Google Cloud(Anthropic managed)에서도 돼요(Amazon Bedrock, Google Cloud의 Agent Platform, Microsoft Foundry에서는 안 돼요, 2026-11-16 기준). 메인 모델이 Fable 5.2면 조언 모델도 Fable 5.2만 받아요. 조언 호출은 조언 모델 요금으로 계산되고 구독 플랜에서는 한도에 합산돼요. 모델을 통째로 바꾸는 `/model`이나 `opusplan`과 달리 결정 순간에만 쓰는 방식이라, 공식 문서는 강한 모델을 계속 쓰는 것보다 보통 비용이 낮다고 안내해요.
+   - Anthropic API에서 되고, Claude Code v2.1.300 이상이면 Claude Platform on AWS와 Claude Models on Google Cloud(Anthropic managed)에서도 돼요(Amazon Bedrock, Google Cloud의 Agent Platform, Microsoft Foundry에서는 안 돼요, 2026-11-16 기준). 메인 모델이 Fable 5.2면 조언 모델도 Fable 5.2만 받아요. 조언 호출은 조언 모델 요금으로 계산되고 구독 플랜에서는 한도에 합산돼요. 모델을 통째로 바꾸는 `/model`이나 `opusplan`과 달리 결정 순간에만 쓰는 방식이라, 공식 문서는 강한 모델을 계속 쓰는 것보다 보통 비용이 낮다고 안내해요.
 
 6. **사용량 점검하기**
 
@@ -288,7 +292,7 @@ Claude Code 비용 가이드는 이렇게 권해요. "Sonnet은 대부분의 코
 | 서브에이전트 하나의 모델 고정 | 정의 파일에 `model: sonnet` 등 |
 | 모든 서브에이전트를 한 모델로 | `CLAUDE_CODE_SUBAGENT_MODEL` + `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` |
 | 워크플로 에이전트만 한 모델로 | `CLAUDE_CODE_WORKFLOW_SUBAGENT_MODEL` (v2.1.296 이상) |
-| 어려운 순간만 강한 모델에게 조언받기 | `/advisor opus`, `claude --advisor opus` |
+| 어려운 순간만 강한 모델에게 조언받기 | `/advisor opus`, `claude --advisor opus` (지원 중단, 구독·Console 계정은 2027-01-05에 꺼짐) |
 | 서브에이전트가 큰 모델을 상속하지 않게 | 위임 전에 모델 전환, 또는 정의에 `model` 명시 |
 | 실행 중인 서브에이전트의 모델 확인 | `/tasks` |
 | 사용량 비중 확인 | `/usage` |

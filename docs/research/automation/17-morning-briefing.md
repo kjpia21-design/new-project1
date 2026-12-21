@@ -50,3 +50,9 @@ Anthropic 쪽 사실은 기존 조사 노트를 재사용한다(spec 규정).
 - 그대로: 예약 작업(구 routines) 리서치 프리뷰, Pro·Max·Ultra·Team·Enterprise, claude.ai/code/routines·데스크톱·/schedule, New task, 매시 정각 지연·1시간보다 잦은 cron 거부·UTC/CRON_TZ, 커넥터 기본 포함, claude mcp add 서버 사용 불가, auto mode, 저장소 미선택 시 claude.ai 채팅용 예약 작업. Gmail 보내기 전 승인(Auto mode 제외). 본문 수정 없음.
 - 참고: 예약 작업 문서에 시간당 한도(계정당 예약 실행 100회/시간 등) 표가 있음. 본문에 수치 미기재라 그대로 둠. claude.com/pricing의 "Hand off and schedule tasks"는 여전히 Pro·Max·Ultra 열에만 보임.
 - 미확인: code.claude.com/docs/en/mcp는 이번에 다시 읽지 않음.
+
+## 2026-12-21 점검
+- 다시 읽음: support.claude.com 10166901(Google Workspace 커넥터), code.claude.com/docs/en/routines(예약 작업), code.claude.com/docs/en/mcp(앞부분), claude.com/pricing.
+- 변경(en/ko): Google Workspace 커넥터 도움말이 "Gmail 첨부 파일을 하나당 약 12MB까지 열어 읽을 수 있음(채팅에서는 코드 실행·파일 생성 필요, 조직에 따라 불가)"로 안내 → 개념 표의 "첨부 내용은 볼 수 없음"과 2단계 '기억할 점'을 수정(https://support.claude.com/en/articles/10166901-use-google-workspace-connectors). C23 참조 페이지(2026-12-14 반영)와 일치시킴.
+- 그대로: 예약 작업(구 routines) 리서치 프리뷰, Pro·Max·Ultra·Team·Enterprise, claude.ai/code/routines·데스크톱·/schedule, New task, 정시 실행 지연·1시간보다 잦은 cron 거부·UTC/CRON_TZ, claude mcp add 서버는 커넥터 목록에 안 나옴, auto mode, 시간당 한도(예약 실행 계정당 100회/시간).
+- 미확인: 없음(주요 출처 모두 읽음).

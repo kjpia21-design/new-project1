@@ -25,3 +25,9 @@
 ## 재점검 2026-12-14
 - 08: 한국 App Store 인앱 가격 재확인(apps.apple.com/kr): ChatGPT Go ₩13,000·Plus ₩29,000·Pro 100/200/500 ₩159,000/₩299,000/₩790,000, Claude Pro ₩33,000/연 ₩349,000·Max ₩199,000·Ultra ₩449,000, Google AI Plus ₩7,500·Pro ₩29,000·Ultra ₩300,000 → 모두 동일. 추가 사용량 만료(2026-12-07 이후 구매분 12개월) 동일(12429409). 수정: Gemini 무료 이미지 생성 Nano Banana 2 → 3 (https://support.google.com/gemini/answer/16275805). 기준일 → 2026-12-14.
 - 07: Claude iOS 18.0+/Android 8.0+ (9266462, 9612887), ChatGPT iOS 18.0+, Gemini iOS 18.2+ (App Store), Gemini Android 9+·2GB(14579026), Claude 음성 모드 모든 플랜(11101966), Gemini Live 버튼(15274899) 그대로. 수정: 이제 열리는 OpenAI 도움말로 ChatGPT 휴대폰 음성 시작 방법(메시지 입력창 Voice 아이콘, GPT-Live, Free 제한·24시간 단위) 확인해 '확인 못 함' 문장 교체, 출처 추가 https://help.openai.com/en/articles/8400625-voice-mode
+
+## 2026-12-21 점검
+- 재열람: Claude 11101966·9266462·9612887·8114491·11647753·8325606·12429409(제목이 "Manage usage credits for paid Claude plans"로 바뀜), 한국 App Store(Claude·ChatGPT·Gemini), OpenAI 8400625(→20001274), learn.chatgpt.com voice.md·pricing, chatgpt.com/pricing, Gemini 14579026·15274899·16275805·18560919, gemini.google/subscriptions.
+- 07 수정: Claude 음성 모드 언어 목록에 Korean이 명시됨(영어 외 베타), 휴대폰 경로 "Settings > Voice and dictation > Language(Voice mode)" 추가 → '공식 문서에 한국어 여부 없음' 문장 교체. ChatGPT 열: 휴대폰 Voice 아이콘·웹 Start Voice, Free "limited access", 한국어 목소리 Haetsal·Hanul, Settings > Voice > Language로 교체(https://help.openai.com/en/articles/8400625-voice-mode).
+- 08 수정: Claude Free에 Sheets·Whiteboards 추가(claude.com/pricing), Gems 12-17 삭제 문장을 과거 예정형으로.
+- 변동 없음: App Store 원화 가격(Claude Pro ₩33,000/연 ₩349,000·Max ₩199,000·Ultra ₩449,000, ChatGPT ₩13,000/₩29,000/₩159,000·₩299,000·₩790,000, Gemini ₩7,500/₩29,000/₩300,000), iOS 요구(Claude·ChatGPT 18.0, Gemini 18.2), Android 8.0/9, usage credits 만료 규칙.

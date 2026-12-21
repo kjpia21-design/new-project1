@@ -14,7 +14,7 @@ prerequisites:
   - "3. Build Your Own Agent with the Claude Agent SDK (concepts of agents, tools, and permissions)"
   - "Python 3.10 or later and a terminal (Node.js for the TypeScript examples)"
 requires: ["claude/c16-api", "dev/03-agent-sdk"]
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Claude Managed Agents overview"
     url: "https://platform.claude.com/docs/en/managed-agents/overview"
@@ -52,6 +52,8 @@ sources:
     url: "https://platform.claude.com/docs/en/managed-agents/amazon-bedrock"
   - title: "Async tools in Claude Managed Agents"
     url: "https://platform.claude.com/docs/en/managed-agents/async-tools"
+  - title: "Claude API restrictions in limited sandboxes"
+    url: "https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls"
   - title: "Terraform provider (beta)"
     url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform"
 status: published
@@ -145,6 +147,7 @@ One exception arrived on 2026-11-12: **self-hosted Claude Managed Agents**. In a
    An environment is the sandbox configuration. The one below uses `limited` networking on a cloud sandbox and allows only package managers. For the agent, you set the model, system prompt, and the toolset bundle `agent_toolset_20260401`. We turn off web search and web fetch because this example doesn't need them.
 
    - With `limited` networking, the `allowed_hosts` list also applies to web search and fetch. If you don't list any hosts, those two tools can't retrieve results. Turn them on by listing only the sites you need.
+   - If code in a `limited` sandbox calls the Claude API itself (for example, with a key from another Claude organization, or to create agents or sessions), the API has been rejecting more of those calls since 2026-12-15, with a 400, 403 or 404 error such as "Access restricted by network policy". The docs say to move such calls out of the sandbox, and not to swap in a key from the session's own organization (as of 2026-12-21). See [Claude API restrictions in limited sandboxes](https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls).
    - This file is **for setup.** Don't call it on every run; run it once and save the IDs.
 
    Save it as `ma_setup.py`.

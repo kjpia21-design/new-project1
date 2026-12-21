@@ -42,3 +42,9 @@
 - 바뀐 것: 접근 수준 이름 Can view / Commenter / Can edit → Viewer / Commenter / Editor (본문 단계 5·참조표). 근거: https://support.claude.com/en/articles/9547008-publish-and-share-artifacts ("Choose an access level: Viewer / Commenter / Editor").
 - 바뀐 것: '링크를 받은 사람이 대개 로그인해야' → 조직 공유·이메일 초대는 로그인 필요, "Anyone with the link"는 대부분 계정 없이 열림, Docs·시트는 로그인한 사람만, 일부는 로그인 뒤에만 내용 표시. 같은 출처 "Who can open a shared artifact".
 - 그대로: 저장 100MB·25,000개, 레거시 20MB 텍스트(레거시 = 2026-09-16 이전 채팅 아티팩트), 링크 공유 불가 대상 2종, 링크 공유 표의 체크 5개(Free 제외), 이메일 초대 베타.
+
+## 2026-12-21 점검
+- 읽은 URL: https://support.claude.com/en/articles/9547008-publish-and-share-artifacts, https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them, https://claude.com/pricing, https://code.claude.com/docs/en/overview, https://raw.githubusercontent.com/github/docs/main/content/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site.md
+- 바뀐 것: "막히는 지점 > 링크를 보냈는데 상대가 못 열어요"의 "문서(Docs)와 시트는 로그인한 사람에게만 열린다"를 공식 문구대로 고침. 공유 문서: "Most docs created after 4 PM PT on December 14, 2026 do too. Older docs and all sheets open only for people signed in to Claude." 날짜 표기 2026-12-21 기준.
+- 그대로: 링크 공유(Free는 문서·슬라이드·시트만, 30일 이상 계정), 이메일 초대(베타, Pro 이상), Contributor(Team·Enterprise), 새 아티팩트 100MB·25,000개, 레거시 20MB·텍스트만, 레거시 Publish/Share & copy link, 설정 > Capabilities의 "Create and edit files", 다른 웹사이트 연결 아티팩트 링크 공유 불가.
+- 확인 못 함: 단일 HTML 파일 내려받기 메뉴 이름(도움말에 여전히 없음).

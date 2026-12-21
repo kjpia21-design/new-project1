@@ -2,7 +2,7 @@
 title: 이번 주 AI 변경점
 description: 매주 월요일에 올리는 짧은 소식지예요. Claude, ChatGPT, Gemini에서 실무자가 알아야 할 변화와 해야 할 일을 정리해요.
 seoTitle: "이번 주 AI 변경점: Claude·ChatGPT·Gemini 소식"
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 ---
 
 매주 월요일에 한 호씩 올려요. 각 항목은 무엇이 바뀌었는지, 그래서 무엇을 하면 되는지, 더 읽을 곳(사이트 튜토리얼과 공식 출처)을 알려 줘요. 최신 호가 맨 위에 있고, 지난 호는 아래에 보관해요.
@@ -13,6 +13,78 @@ lastVerified: 2026-12-14
 - [최근 업데이트](/ko/updates/)는 이 사이트의 튜토리얼이 언제 다시 확인되고 바뀌었는지 보여 줘요. 이 페이지는 도구 자체의 변화를 다뤄요.
 
 [RSS 피드](/ko/rss.xml)로도 받아볼 수 있어요.
+
+## 2026년 12월 14일~20일
+
+아래 날짜는 각 공식 페이지를 읽은 시점 기준("as of")이에요. 세부 내용은 링크한 출처를 확인한 뒤 따라 주세요.
+
+### 2027년 2월 16일 Claude Code 자동 모드 변경: 지금 업데이트하세요
+
+2027년 2월 16일부터 Claude Code의 자동 모드(auto mode)는 Anthropic 서버에서 돌리는 안전 검사를 쓰고, 내 컴퓨터에서 하던 예전 검사는 작동하지 않아요. Claude Code 2.1.345 이상, Claude Desktop 19.9903.1 이상이 필요하고, 스크립트·CI는 Agent SDK 0.3.345 이상(TypeScript)이나 0.2.192 이상(Python), GitHub Action은 `@v1`(v1.0.298 이상)이 필요해요. 게이트웨이나 프록시는 요청을 바꾸지 않고 그대로 넘겨야 하고, 자체 호스팅 러너는 `CLAUDE_CODE_AUTO_MODE_SERVER=0`을 지워야 해요.
+
+**할 일:** Claude Code와 Claude Desktop을 업데이트하고, 자동 모드로 `claude -p`를 돌리는 CI 작업을 확인하세요. [설정과 권한](/ko/coding/40-settings-permissions/), [Claude Code 핵심 기능](/ko/claude/c14-claude-code-features/)을 보세요. 출처: [Auto mode changes on February 16](https://claude.com/changelog/auto-mode-changes-february-16).
+
+### Claude Sheets·Whiteboards·Motion 정식 출시
+
+12월 17일 Claude Sheets(Claude가 만들고 함께 고치는 스프레드시트)와 Claude Whiteboards(공유 보드)가 Free를 포함한 모든 플랜에서 정식이 됐어요(순차 적용 중). Claude Motion(수정 가능한 코드로 된 애니메이션)은 Team·Enterprise에서 정식이에요. 요금 페이지에도 더 이상 베타 표시가 없어요. Enterprise에서는 설정을 고르지 않은 대상 조직이라면 1월 6일에 기본으로 켜져요.
+
+**할 일:** 아무 채팅에서나 업무 추적표나 예산을 부탁해 Sheets를 써 보세요. 켜고 싶지 않은 Enterprise 관리자는 1월 6일 전에 설정을 고르세요. [아티팩트](/ko/claude/c06-artifacts/), [요금제와 사용량 한도](/ko/claude/c02-plans-limits/)를 보세요. 출처: [Claude Sheets 정식](https://claude.com/changelog/claude-sheets-is-generally-available), [Claude Whiteboards 정식](https://claude.com/changelog/claude-whiteboards-is-now-generally-available), [Claude Motion 정식](https://claude.com/changelog/claude-motion-is-now-generally-available).
+
+### Google의 새 Gemini 에이전트 출시, 한국도 첫 출시 국가
+
+Google이 12월 14일 새 Gemini 에이전트를 내놓았어요. Agent 탭 아래 하나로 이어지는 대화에서 일을 태스크로 처리해요. 무료이고 미국·한국·캐나다·호주에 먼저 나왔으며 Windows 앱도 있어요. Google Pay 결제와 Text with Gemini는 미국 한정이에요. Gemini 태스크와 같은 연산량 기준 한도를 함께 써요.
+
+**할 일:** 작은 일부터 맡기고, 나 대신 행동하게 하기 전에 하는 일을 확인하세요. [Gemini 태스크 시작하기](/ko/agents/14-gemini-agent/), [개인 AI 에이전트 한눈에 비교](/ko/agents/01-agents-compared/), [에이전트 사용량 한도](/ko/agents/09-agent-usage-limits/)를 보세요. 출처: [Google 한국 블로그](https://blog.google/intl/ko-kr/company-news/technology/new-gemini-agent-kr/).
+
+### 마감: 이번 주에 지난 것과 다가오는 것
+
+단독 Claude Design 사이트는 12월 14일에 닫혔어요. 남은 프로젝트는 아티팩트 페이지(Your library)의 "…" 메뉴에서 옮기거나 내려받을 수 있어요. 12월 17일은 개인 Google 계정의 Gems 삭제, 대상 Team 조직의 새 Claude Projects·Claude Duet 기본 켜짐이 예정된 날이었어요. 다가오는 일정: Claude Code 어드바이저가 2027년 1월 5일(UTC) 구독·Console 계정에서 꺼지고, 1월 6일 Enterprise에서 Sheets·Whiteboards·Motion이 켜지며, 1월 15일 소유자가 사용 안 함을 고르지 않은 대부분의 기존 Enterprise 조직에서 웹 검색이 켜지고, 1월 21일 Team·Enterprise에서 MCP 서버 스킬이 켜지며, 1월 22일 Claude Opus 4.5가 종료돼요.
+
+**할 일:** [12월~1월 AI 서비스 마감 일정](/ko/basics/25-ai-deadlines-dec-jan/)에서 목록을 확인하세요. Claude Code에서 `/advisor`를 쓴다면 [모델 분담 전략](/ko/claude/c15-model-division/)를 보세요. 출처: [단독 Claude Design에서 옮기기](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude), [Claude Code advisor](https://code.claude.com/docs/en/advisor).
+
+### Claude 앱: Quick write, 여러 Google 계정, 커넥터로 파일 주고받기
+
+- **Quick write**(베타, Free·Pro·Max·Ultra): macOS·Windows·Linux(X11)의 Claude Desktop에서 다른 앱에 받아쓰기를 할 수 있어요. 설정 > Desktop app > Quick write에서 Dictate anywhere를 켜세요. [데스크톱 앱](/ko/claude/c22-desktop-app/)을 보세요. 출처: [Use quick write](https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop).
+- **Gmail·캘린더·드라이브 계정 여러 개 연결**(베타, Free·Pro·Max 개인 계정): 커넥터에서 Add another account를 고르세요. [Google Workspace](/ko/claude/c23-google-workspace/)를 보세요. 출처: [변경 이력](https://claude.com/changelog/connect-multiple-google-accounts).
+- **커넥터로 파일 주고받기**(정식): Claude가 연결된 앱으로 파일을 보내거나 가져와 저장해요. Pro·Max·Ultra는 켜져 있고 Team·Enterprise는 소유자(Owner)가 켜야 해요. Gmail 커넥터는 이제 첨부 파일도 하나에 약 12MB까지 열어 볼 수 있어요. [커넥터](/ko/claude/c07-connectors/), [아침 브리핑](/ko/automation/17-morning-briefing/)을 보세요. 출처: [변경 이력](https://claude.com/changelog/files-now-work-with-connectors), [Google Workspace 커넥터](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors).
+- **브라우저 작업:** Claude가 이메일에서 2단계 인증 코드를 찾아 내가 승인하면 입력해 줘요(Team 정식, Pro·Max·Ultra에는 이미 있음, Enterprise는 1월 19일). [Chrome과 컴퓨터 사용](/ko/claude/c11-chrome-computer-use/)을 보세요. 출처: [변경 이력](https://claude.com/changelog/claude-finds-verification-codes).
+
+**할 일:** Team·Enterprise 소유자는 파일 전송을 켤지 정하고, Organization settings에서 인증 코드 설정을 확인하세요.
+
+### Claude Duet: Link 결제 국가 확대, 한국은 아직
+
+Duet의 Link by Stripe 결제가 이제 Pro·Max·Ultra에서 미국·브라질·캐나다·일본·멕시코·싱가포르에서 돼요. Shop Pay는 여전히 미국 한정이에요. 한국은 어느 목록에도 없어서, 한국에서는 결제 기능 없이 Duet을 쓰게 돼요. 한편 Meta는 12월 15일 한국 Muse에 카카오페이 결제가 "수일 내" 적용될 예정이라고 밝혔어요.
+
+**할 일:** 한국에서는 아직 설정할 게 없어요. [Duet 구매](/ko/claude/c38-duet-purchases/), [AI 쇼핑 에이전트](/ko/agents/15-agent-shopping/), [Meta Muse](/ko/agents/02-meta-muse/)를 보세요. 출처: [Link with Claude Duet](https://support.claude.com/en/articles/17666484-how-to-use-link-by-stripe-with-claude-duet), [Meta 뉴스룸](https://about.fb.com/ko/news/2026/12/muse-partners-with-kakao-pay/).
+
+### Claude Code 2.1.347~2.1.353
+
+- 한 번에 돌아가는 서브에이전트 기본 한도가 20개에서 64개로 늘었어요(메모리 4GB 이하는 32개, 2.1.349).
+- MCP 서버가 주는 스킬이 정식 기능이 됐어요(2.1.353). Pro·Max·Ultra는 켜져 있고, Team·Enterprise는 2027년 1월 21일에 기본으로 켜져요.
+- `/code-review --stack`으로 쌓인 브랜치를 한 번에 검토할 수 있고(2.1.352), Fable과 Opus 5.5에서 max 미만 노력 수준으로 검토하면 `--include-nits`를 붙이지 않는 한 사소한 지적은 숨겨요.
+- 웹과 데스크톱 앱의 Claude Code에서 음성 대화(베타)를 쓸 수 있고, Claude Desktop의 SSH 세션은 정식이 됐어요.
+
+**할 일:** 업데이트한 뒤 [Claude Code와 MCP](/ko/coding/41-claude-code-mcp/), [AI 코드 리뷰](/ko/coding/42-code-review-ai/), [Claude 최신 소식](/ko/claude-news/)을 보세요. 출처: [Claude Code 변경 이력](https://code.claude.com/docs/en/changelog).
+
+### 다른 도구: 챗GPT Chat·Work 통합, Suno Platinum, 몰입형 오디오 개요
+
+- **Suno**에 Platinum 요금제가 생겼어요(월 $120, 연간 결제 시 월 $100, 매달 노래 크레딧 15,000). [AI 음악](/ko/media/32-ai-music/)을 보세요. 출처: [Suno 요금](https://suno.com/pricing).
+- **Gemini Notebook** 오디오 개요 형식이 Deep Dive, Brief, 새 Immersive(여러 화자에 음악·효과음, 만 18세 이상, 순차 적용)로 바뀌었어요. [오디오 개요](/ko/media/39-audio-overviews/)를 보세요. 출처: [Google 도움말](https://support.google.com/gemininotebook/answer/16212820).
+- **챗GPT**가 Chat과 Work를 합쳤어요(12월 14일). 예전 Work 탭의 도구를 아무 대화에서나 쓸 수 있고, Plus·Pro·Business에 순차 적용 중이에요(Enterprise는 베타). Deep research는 이제 채팅의 **+** 메뉴에서 시작해요. 12월 18일부터 Plus·Pro는 iOS·Android 음성 대화에서 카메라나 화면을 공유할 수 있어요. [데이터 분석](/ko/chat/03-data-analysis/), [AI 검색](/ko/chat/22-ai-search/), [AI와 음성으로 대화하기](/ko/chat/56-voice-conversations/)를 보세요. 출처: [Chat and Work](https://learn.chatgpt.com/docs/whats-new/chat-and-work), [Voice mode](https://help.openai.com/en/articles/8400625-voice-mode).
+- **챗GPT** 요금 페이지의 Plus 카드에서 맞춤형 GPT가 빠지고 GPT-6.3과 Dots가 들어갔어요. 가격은 그대로예요. [AI 요금과 무료 한도](/ko/basics/22-ai-pricing-free-limits/)를 보세요. 출처: [ChatGPT 요금](https://chatgpt.com/pricing).
+
+### 개발자용: TLS 변경, Terraform 호환성 변경, Rust SDK
+
+Claude API, Console, claude.ai의 TLS 인증서가 P-384 키로 바뀌어요. 클라이언트나 프록시가 P-384 없이 TLS 1.2를 쓴다면 지금 TLS 1.3을 켜세요. API는 나중에 TLS 1.3을 필수로 할 예정이에요. Terraform 프로바이더는 0.2.0과 0.3.0에서 호환성이 깨지는 변경이 있었어요(문자열 설정이 객체로 바뀜, 0.1.0으로 되돌리기 불가). OpenTelemetry 내보내기가 베타를 벗어났고 Rust SDK가 공개 베타로 나왔어요(12월 16일). MCP 커넥터는 이제 도구가 돌려준 이미지도 넘겨요(베타, 12월 18일).
+
+**할 일:** [오류와 재시도](/ko/dev/20-errors-retries/), [Terraform 프로바이더](/ko/dev/24-terraform-provider/), [자체 호스팅 Managed Agents](/ko/dev/23-self-hosted-managed-agents/)를 보세요. 출처: [릴리스 노트](https://platform.claude.com/docs/en/release-notes/overview), [TLS handshake errors](https://platform.claude.com/docs/en/api/errors#tls-handshake-errors).
+
+### 이번 주 사이트에 새로 올라온 것
+
+- 새 튜토리얼: [Gemini 나노 바나나 3](/ko/media/45-nano-banana-3/), [구글 시트를 Copilot에 연결하기](/ko/automation/55-google-sheets-copilot/).
+- [개인 AI 에이전트 한눈에 비교](/ko/agents/01-agents-compared/)에 Claude Duet 추가, 오래된 튜토리얼 60편 갱신(12월 14일).
+- [Claude 최신 소식](/ko/claude-news/) 평일마다 갱신.
+- 주간 점검(12월 21일): Claude 플랜 기능([요금제](/ko/claude/c02-plans-limits/), [아티팩트](/ko/claude/c06-artifacts/)), [모델 분담 전략](/ko/claude/c15-model-division/)의 Claude Code 어드바이저 지원 종료, [Gemini 태스크 시작하기](/ko/agents/14-gemini-agent/)의 새 Gemini 에이전트, Duet 결제 국가, [데스크톱 앱](/ko/claude/c22-desktop-app/)의 Quick write, [설정과 권한](/ko/coding/40-settings-permissions/)의 자동 모드, 개발 분야의 Terraform·자체 호스팅 Managed Agents, 미디어 분야의 Suno·오디오 개요, 그리고 기본기·자동화·대화형 AI 분야의 작은 수정.
 
 ## 2026년 12월 7일~13일
 

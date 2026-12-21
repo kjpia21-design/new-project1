@@ -47,3 +47,10 @@
 ## 2026-10-26 점검 반영
 - 공유 도움말(9547008)을 다시 읽음: 이메일 초대(베타)는 Pro/Max/Team/Enterprise만. Free는 링크 공유만. 본문 5단계의 "Free/Pro/Max ... 이메일 초대"를 고침. 그 외 Enterprise 2026-10-15 기본 켜짐, 20MB, 50명, 30일, Dashboards/Motion 베타 변동 없음. Docs/Slides/Design 템플릿은 도움말상 모든 플랜(릴리스 노트 문구와의 차이는 기존대로).
 - (2026-10-26) Skills 도움말 기준 설정 항목 이름: "Code execution and file creation"(새 화면 "Create and edit files"). C6·C8 본문에 병기.
+
+
+## 2026-12-21 점검
+
+- 읽은 URL: https://claude.com/changelog/claude-sheets-is-generally-available, https://claude.com/changelog/claude-whiteboards-is-now-generally-available, https://claude.com/changelog/claude-motion-is-now-generally-available, https://claude.com/pricing
+- 바꾼 것: "Sheets는 유료 플랜에서 베타" → Sheets도 2026-12-17 정식 출시, Free 포함 모든 플랜에 순차 적용. Enterprise는 설정 안 한 대상 조직에서 Sheets·Whiteboards·Motion 모두 1월 6일 기본 켜짐. 출처에 Sheets GA 변경 기록 추가.
+- lastVerified는 그대로(2026-12-18): 나머지 도움말(17153992, 9547008)은 이번에 다시 읽지 않음.

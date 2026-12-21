@@ -25,3 +25,8 @@
 - 다시 읽음: support.claude.com 9517075, 9519177, learn.chatgpt.com/docs/projects, gemini/answer/18560919.
 - 그대로: Gem 2026-11-17 읽기 전용·2026-12-17 삭제·Workspace 2027년 3월·교육 6월·자동 스킬 전환, Projects 새 버전 단계 출시. 본문 수정 없음.
 - 참고(주간 소식): Gem 삭제일 2026-12-17이 다음 주.
+
+## 2026-12-21 점검
+- 다시 읽음: support.claude.com 9517075, 9519177, learn.chatgpt.com/docs/projects, gemini/answer/18560919.
+- 변경(en/ko): Gem 삭제일(2026-12-17)이 지나 "삭제 예정"을 "도움말 기준 12월 17일 삭제됨"으로 바꾸고, "12월 17일 전에 내려받으세요" 안내를 "옮겨지지 않은 파일이 없는지 스킬에서 확인"으로 수정(https://support.google.com/gemini/answer/18560919).
+- 그대로: 11-17 읽기 전용, Workspace 2027년 3월·교육 6월, 스킬 100MB·최대 100개 활성, Projects 새 버전 단계 출시.

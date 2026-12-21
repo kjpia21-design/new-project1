@@ -101,3 +101,10 @@ Platform 릴리스 노트를 직접 열어 확인한 항목(https://platform.cla
 - 반영: API 키 생성 위치가 Console의 API keys 페이지(platform.claude.com/keys/api-keys)로 안내됨(예전 Settings > API keys, /settings/keys). 대화상자에 "Somewhere else"/"Continue with an API key" 선택이 먼저 나올 수 있고, Expires는 나중에 변경 불가, Scope(워크스페이스 또는 Organization) 선택 → 본문·FlowSteps·캡션 수정.
 - 변동 없음: anthropic-version 2026-10-21, 모델 ID·가격, 티어·월 지출 한도($500/$1,000/$200,000), Sonnet 5.5 Start 티어 한도, 크레딧 1년 만료·환불 불가.
 - 참고: quickstart는 이제 `ant auth login`(CLI 로그인)을 로컬 개발 권장 방식으로 먼저 소개함(본문 미반영, 다음 개편 시 검토).
+
+
+## 2026-12-21 점검
+
+- 읽은 URL: https://platform.claude.com/docs/en/get-started, https://platform.claude.com/docs/en/get-api-key, https://platform.claude.com/docs/en/api/rate-limits, https://support.claude.com/en/articles/8977456, /8325606, https://platform.claude.com/docs/en/about-claude/models/overview, https://platform.claude.com/docs/en/release-notes/overview, https://platform.claude.com/docs/en/about-claude/model-deprecations, https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices, https://claude.com/pricing
+- 바꾼 것: Create key 대화상자에서 "Continue with an API key" 선택지가 문서에서 사라지고 "Somewhere else"만 남음 → 갱신. Linked account에 "(you)" 표시와 "Not linked"(예전 워크스페이스 키, 새 연동에 쓰지 말 것) 추가. 크레딧 구매 위치 Settings > Billing → Billing 페이지(platform.claude.com/spending/billing). 날짜 표기 2026-12-21.
+- 변동 없음: anthropic-version 2026-10-21, 티어 상한(Start $500/Build $1,000/Scale $200,000), Start 티어 Sonnet 5.5 4,000 RPM·2M ITPM·400K OTPM, 크레딧 1년 만료·환불 불가.

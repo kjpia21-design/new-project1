@@ -2,7 +2,7 @@
 title: This week in AI
 description: A short weekly issue, posted every Monday, on what changed in Claude, ChatGPT and Gemini that practical users should know, with what to do about it.
 seoTitle: "This week in AI: Claude, ChatGPT, Gemini updates"
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 ---
 
 One short issue every Monday. Each item says what changed, what to do about it, and where to read more: the site's tutorials and the official source. The newest issue is on top, and older issues stay below as an archive.
@@ -13,6 +13,78 @@ How this page differs from the others:
 - [Recent updates](/updates/) lists which tutorials on this site were re-checked or changed. This page covers changes in the tools themselves.
 
 You can also follow along with the [RSS feed](/rss.xml).
+
+## Week of 2026-12-14 – 2026-12-20
+
+All dates below are "as of" the time each official page was read. Check the linked source before you rely on a detail.
+
+### Claude Code auto mode changes on February 16, 2027: update now
+
+From February 16, 2027, Claude Code's auto mode relies on safety checks run on Anthropic's servers, and the old checks on your computer stop working. You need Claude Code 2.1.345 or later and Claude Desktop 19.9903.1 or later; scripts and CI need Agent SDK 0.3.345+ (TypeScript) or 0.2.192+ (Python), or the GitHub Action `@v1` (v1.0.298+). A gateway or proxy must pass requests through unchanged, and self-hosted runners must remove `CLAUDE_CODE_AUTO_MODE_SERVER=0`.
+
+**What to do:** Update Claude Code and Claude Desktop, and check any CI job that runs `claude -p` in auto mode. See [Settings and permissions](/coding/40-settings-permissions/) and [Claude Code core features](/claude/c14-claude-code-features/). Source: [Auto mode changes on February 16](https://claude.com/changelog/auto-mode-changes-february-16).
+
+### Claude Sheets, Whiteboards and Motion are generally available
+
+On Dec 17, Claude Sheets (spreadsheets Claude builds and you edit together) and Claude Whiteboards (a shared board) became generally available on every plan including Free, still rolling out; Claude Motion (animations as editable code) is generally available on Team and Enterprise. The pricing page no longer marks any of them as beta. On Enterprise, they turn on by default on January 6 for eligible organizations that haven't chosen a setting.
+
+**What to do:** Ask for a tracker or budget in any chat to try Sheets. Enterprise admins who don't want these on should choose a setting before January 6. See [Artifacts](/claude/c06-artifacts/) and [Plans and usage limits](/claude/c02-plans-limits/). Sources: [Claude Sheets GA](https://claude.com/changelog/claude-sheets-is-generally-available), [Claude Whiteboards GA](https://claude.com/changelog/claude-whiteboards-is-now-generally-available), [Claude Motion GA](https://claude.com/changelog/claude-motion-is-now-generally-available).
+
+### Google's new Gemini agent launched, with Korea among the first countries
+
+On Dec 14, Google launched the new Gemini agent: one ongoing conversation under an Agent tab that runs its work as tasks. It's free, launched first in the US, Korea, Canada and Australia, and also has a Windows app; Google Pay payments and Text with Gemini are US only. It shares the compute-based limits of Gemini tasks.
+
+**What to do:** Start with a small task and review what it does before you let it act for you. See [Getting started with Gemini tasks](/agents/14-gemini-agent/), [Personal AI agents at a glance](/agents/01-agents-compared/) and [Agent usage limits](/agents/09-agent-usage-limits/). Source: [Google Korea blog](https://blog.google/intl/ko-kr/company-news/technology/new-gemini-agent-kr/).
+
+### Deadlines: what passed this week and what's next
+
+The standalone Claude Design site closed on December 14; leftover projects can still be moved or downloaded from the "…" menu on the Artifacts page (Your library). December 17 was the date set for removing Gems on personal Google accounts and for turning on the new Claude Projects and Claude Duet for eligible Team organizations. Coming up: the Claude Code advisor turns off on January 5, 2027 (UTC) for subscription and Console accounts; Claude Sheets, Whiteboards and Motion turn on for Enterprise on January 6; web search turns on for most existing Enterprise organizations on January 15 unless an owner keeps it disabled; skills from MCP servers turn on for Team and Enterprise on January 21; and Claude Opus 4.5 retires on January 22.
+
+**What to do:** Check the list in [AI service deadlines, December to January](/basics/25-ai-deadlines-dec-jan/). If you use `/advisor` in Claude Code, read [Model division strategy](/claude/c15-model-division/). Sources: [Move from standalone Claude Design](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude), [Claude Code advisor](https://code.claude.com/docs/en/advisor).
+
+### Claude app: quick write, more Google accounts, files through connectors
+
+- **Quick write** (beta, Free, Pro, Max and Ultra): dictate into other apps from Claude Desktop on macOS, Windows and Linux (X11). Turn on Dictate anywhere under Settings > Desktop app > Quick write. See [Desktop app](/claude/c22-desktop-app/). Source: [Use quick write](https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop).
+- **More than one Gmail, Calendar or Drive account** (beta, Free, Pro and Max individual accounts): choose Add another account on the connector. See [Google Workspace](/claude/c23-google-workspace/). Source: [changelog](https://claude.com/changelog/connect-multiple-google-accounts).
+- **Files through connectors** (GA): Claude can send a file to a connected app or save one from it; it's on for Pro, Max and Ultra, and Team and Enterprise Owners have to turn it on. The Gmail connector can now also open attachments up to about 12 MB each. See [Connectors](/claude/c07-connectors/) and [Morning briefing](/automation/17-morning-briefing/). Sources: [changelog](https://claude.com/changelog/files-now-work-with-connectors), [Google Workspace connectors](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors).
+- **Browser tasks:** Claude can find a two-step verification code in your email and fill it in after you approve (GA on Team, already on Pro, Max and Ultra, Enterprise on January 19). See [Chrome and computer use](/claude/c11-chrome-computer-use/). Source: [changelog](https://claude.com/changelog/claude-finds-verification-codes).
+
+**What to do:** Team and Enterprise Owners: decide whether to turn on file transfers and check the verification-code setting in Organization settings.
+
+### Claude Duet: Link payments in more countries, still not Korea
+
+Duet's purchases with Link by Stripe now work on Pro, Max and Ultra in the US, Brazil, Canada, Japan, Mexico and Singapore; Shop Pay is still US only. Korea isn't on either list, so in Korea Duet works without its payment features. Separately, Meta said on Dec 15 that Kakao Pay payments are coming to Muse in Korea "within a few days".
+
+**What to do:** Nothing to set up in Korea yet. See [Duet purchases](/claude/c38-duet-purchases/), [AI shopping agents](/agents/15-agent-shopping/) and [Meta Muse](/agents/02-meta-muse/). Sources: [Link with Claude Duet](https://support.claude.com/en/articles/17666484-how-to-use-link-by-stripe-with-claude-duet), [Meta newsroom (Korean)](https://about.fb.com/ko/news/2026/12/muse-partners-with-kakao-pay/).
+
+### Claude Code 2.1.347–2.1.353
+
+- The default limit on subagents running at once rose from 20 to 64 (32 with 4 GB of memory or less) in 2.1.349.
+- Skills from MCP servers are generally available (2.1.353): on for Pro, Max and Ultra; Team and Enterprise get them by default on January 21, 2027.
+- `/code-review --stack` reviews a branch with the branches it's stacked on (2.1.352), and below max effort on Fable and Opus 5.5, reviews hide nits unless you add `--include-nits`.
+- Voice conversations came to Claude Code on the web and in the desktop app (beta), and SSH sessions in Claude Desktop are generally available.
+
+**What to do:** Update, then see [Claude Code and MCP](/coding/41-claude-code-mcp/), [Code review with AI](/coding/42-code-review-ai/) and [Claude News](/claude-news/). Source: [Claude Code changelog](https://code.claude.com/docs/en/changelog).
+
+### Other tools: ChatGPT Chat and Work, Suno Platinum, Immersive audio overviews
+
+- **Suno** added a Platinum plan ($120 a month, or $100 a month billed yearly) with 15,000 song credits a month. See [AI music](/media/32-ai-music/). Source: [Suno pricing](https://suno.com/pricing).
+- **Gemini Notebook** audio overviews now come as Deep Dive, Brief and a new Immersive format (several speakers with music and sound effects, 18+, rolling out). See [Audio overviews](/media/39-audio-overviews/). Source: [Google help](https://support.google.com/gemininotebook/answer/16212820).
+- **ChatGPT** combined Chat and Work (Dec 14): the former Work tab tools are available in any conversation, rolling out to Plus, Pro and Business (Enterprise in beta). Deep research now starts from the **+** menu in a chat. Since Dec 18, Plus and Pro can share their camera or screen in voice chats on iOS and Android. See [Data analysis](/chat/03-data-analysis/), [AI search](/chat/22-ai-search/) and [Talk to AI by voice](/chat/56-voice-conversations/). Sources: [Chat and Work](https://learn.chatgpt.com/docs/whats-new/chat-and-work), [Voice mode](https://help.openai.com/en/articles/8400625-voice-mode).
+- **ChatGPT**'s pricing page no longer lists custom GPTs on the Plus card, which now lists GPT-6.3 and Dots. Prices didn't change. See [AI pricing and free limits](/basics/22-ai-pricing-free-limits/). Source: [ChatGPT pricing](https://chatgpt.com/pricing).
+
+### For developers: TLS change, Terraform breaking changes, Rust SDK
+
+The TLS certificates for the Claude API, Console and claude.ai are moving to P-384 keys: if your client or proxy uses TLS 1.2 without P-384, turn on TLS 1.3 now, since the API will require it later. The Terraform provider shipped breaking changes in 0.2.0 and 0.3.0 (string settings became objects; no rollback to 0.1.0). OpenTelemetry export left beta and a Rust SDK entered public beta (Dec 16), and the MCP connector can now pass images that tools return (beta, Dec 18).
+
+**What to do:** See [Errors and retries](/dev/20-errors-retries/), [Terraform provider](/dev/24-terraform-provider/) and [Self-hosted Managed Agents](/dev/23-self-hosted-managed-agents/). Sources: [Release notes](https://platform.claude.com/docs/en/release-notes/overview), [TLS handshake errors](https://platform.claude.com/docs/en/api/errors#tls-handshake-errors).
+
+### New on the site this week
+
+- New tutorials: [Nano Banana 3 in Gemini](/media/45-nano-banana-3/) and [Connecting Google Sheets to Copilot](/automation/55-google-sheets-copilot/).
+- Claude Duet added to [Personal AI agents at a glance](/agents/01-agents-compared/), and a refresh of 60 older tutorials (Dec 14).
+- [Claude News](/claude-news/) updated every weekday.
+- Weekly fact check (Dec 21): Claude plan features ([Plans](/claude/c02-plans-limits/), [Artifacts](/claude/c06-artifacts/)), the Claude Code advisor deprecation in [Model division strategy](/claude/c15-model-division/), the new Gemini agent in [Getting started with Gemini tasks](/agents/14-gemini-agent/), Duet payment countries, Quick write in [Desktop app](/claude/c22-desktop-app/), auto mode in [Settings and permissions](/coding/40-settings-permissions/), Terraform and self-hosted Managed Agents in dev, Suno and audio overviews in media, and smaller fixes across basics, automation and chat.
 
 ## Week of 2026-12-07 – 2026-12-13
 

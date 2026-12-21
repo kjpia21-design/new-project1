@@ -42,3 +42,12 @@
 - 바뀐 것: Copilot 코드 리뷰 포함 플랜 확인(미확인 해소) - Student·Pro·Pro+·Max·Business·Enterprise·Copilot access, Free는 VS Code "Review selection"만. 근거: https://docs.github.com/en/copilot/get-started/plans (기능 표)
 - 바뀐 것: Copilot 리뷰 노력 수준에 Adaptive(공개 프리뷰, Lite/Balanced/Max 중 자동 선택, 상한 준수) 추가, 기본값 Balanced 명시. 근거: https://docs.github.com/en/copilot/using-github-copilot/code-review/using-copilot-code-review
 - 그대로: Team·Enterprise, GHES·ghe.com, ZDR·HIPAA·CMEK 제외, Quick/Standard/Deep, `@claude review`, 체크 런 이름, REVIEW.md는 기준/기본 브랜치, Copilot 30초 미만·High/Medium/Low·head 브랜치 지침.
+
+## 2026-12-21 점검
+- 읽은 URL: code.claude.com/docs/en/code-review-local, code-review, github-actions, changelog(2.1.347~2.1.353), https://docs.github.com/en/copilot/using-github-copilot/code-review/using-copilot-code-review, https://docs.github.com/en/copilot/get-started/plans
+- 바뀐 것: 대상 없이 `/code-review`를 실행할 때 비교 기준을 "업스트림(없으면 main 또는 이전 커밋)" → "`origin` 기본 브랜치보다 앞선 커밋 + 추적 파일의 미커밋 변경. Graphite·git-town 스택은 v2.1.347 이상에서 부모 브랜치, Opus 5의 medium·high effort는 업스트림"으로 고침(code-review-local).
+- 바뀐 것: Fable·Opus 5.5 이상에서 effort가 max보다 낮으면 pre-existing 버그와 nit를 기본으로 숨기고(보안·REVIEW.md 위반은 표시), `--include-nits --include-pre-existing`(v2.1.339 이상)으로 보이게 한다는 문장 추가(code-review-local).
+- 바뀐 것: 관리형 Code Review가 2.1.353(2026-12-18)부터 컴파일러·타입 검사기가 잡을 오류를 찾지 않는다는 changelog 문장 추가.
+- 바뀐 것: Copilot Adaptive 리뷰 effort의 "(공개 프리뷰)" 표기 삭제 — 문서에 preview 표시가 없어짐(정식 출시 여부는 단정하지 않고 "표시가 빠졌다"로만 적음). 기준일 2026-12-21.
+- 그대로: `/review` 별칭, 대상 표, `--fix`·`--comment`, 백그라운드 리뷰의 `--fix`는 체크포인트 밖, REVIEW.md v2.1.333·v2.1.334, 관리형 Code Review(Team·Enterprise, Quick/Standard/Deep, 체크 런 "Claude Code Review", ZDR·HIPAA 불가, 읽기 전용), GitHub Actions 예시, Copilot(30초 미만, High/Medium/Low, Comment 리뷰 기본, Lite/Balanced/Max 기본 Balanced, AGENTS.md·CLAUDE.md·GEMINI.md·REVIEW.md, head 브랜치, Free는 Review selection만).
+- 참고(본문 미반영): 2.1.352 `/code-review --stack`(code-review-local 문서에는 아직 없음), 2.1.347 결과에서 "Important" 라벨 삭제(문서 심각도 표에는 아직 Important 있음) — 문서와 changelog가 엇갈려 본문에 넣지 않음.

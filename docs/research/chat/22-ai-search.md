@@ -48,3 +48,9 @@
 ## 재점검 2026-12-14
 - 다시 읽음: help.openai.com 9237897(curl), learn.chatgpt.com/docs/web-search.md, support.claude.com 10684626·11088861, claude.com/pricing. 내용 변동 없음(Claude Research 고정 모델은 Opus 5.5, 대체 Opus 4.8 — 본문은 모델명을 쓰지 않음).
 - 확인 못 함: perplexity.ai 도움말 4건(curl 403). 그래서 lastVerified는 그대로 둠(2026-12-06).
+
+## 2026-12-21 점검
+
+- 읽은 곳: learn.chatgpt.com/docs/web-search(.md), help.openai.com 9237897, Claude 10684626·11088861, Perplexity 10352895·10352901·11187416·13645819, get-started-with-chatgpt
+- 바뀐 것(영어·한국어 동일): ChatGPT Deep research 위치를 'Work의 + 메뉴'에서 '웹: 대화의 + 메뉴 > Deep research / 데스크톱 앱: Plugins > Deep research > Try now'로 고침(본문·표). Claude 웹 검색의 팀·기업 설명을 '대부분의 새 Team·Enterprise 플랜은 기본 켜짐, 예전 Team 플랜은 소유자가 켜야 함, 기존 Enterprise 대부분은 2027-01-15에 켜짐'으로 고침(10684626). 출처 use-chatgpt → get-started-with-chatgpt.
+- 확인 못 한 것: Perplexity Pro 월 요금은 여전히 도움말에 없음(무료 Pro Search 하루 3회·Research 월 1회·Education Pro $10 그대로).

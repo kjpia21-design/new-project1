@@ -93,3 +93,9 @@
 - lastVerified 2026-12-14(영/한).
 - 다시 읽지 않은 출처: quickstart, workflow-runs, budgets, reference, migration-2026-10-21, agent-sdk 쪽 문서, tools-web-restrictions, amazon-bedrock, terraform.
 - 새 소식(본문 미반영): 2026-12-08 워크로드 인가 그랜트(Claude API, 접근 신청 필요), 2026-12-09 셀프 호스팅 에이전트 일시 중지.
+
+## 2026-12-21 점검
+- 다시 읽은 URL: https://platform.claude.com/docs/en/managed-agents/overview, quickstart, multiagent-orchestration, workflow-runs, budgets, reference, tools-web-restrictions, permission-policies, amazon-bedrock, async-tools, self-hosted, https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls (새로 추가), https://platform.claude.com/docs/en/about-claude/pricing, https://platform.claude.com/docs/en/release-notes/overview, claude-in-amazon-bedrock, migration-2026-10-21, cli-sdks-libraries/sdks/terraform, agent-sdk overview·hosting
+- 바뀐 것: 2단계 `limited` 네트워킹 설명에 한 줄 추가 — 2026-12-15부터 limited 샌드박스 안의 코드가 Claude API를 직접 부르는 일부 호출(다른 조직 키, 에이전트·세션 생성 등)이 400/403/404("Access restricted by network policy")로 거부됨, 샌드박스 밖으로 옮기고 세션 조직 키로 바꿔 끼우지 말 것(영/한). 출처에 limited-sandbox-api-calls 추가.
+- 확인하고 그대로 둔 것: 베타 헤더 `managed-agents-2026-04-01`, ZDR/HIPAA 불가(셀프 호스팅 Legacy ZDR 예외), 세션 런타임 $0.08/세션-시간, 웹 검색 $10/1,000회, 권한 정책 기본값(agent toolset·custom tool `always_allow`, MCP `always_ask`), Bedrock 리전에 `ap-northeast-2` 포함, async tools 베타.
+- 확인 못 한 것: 실제 API 호출 없음.

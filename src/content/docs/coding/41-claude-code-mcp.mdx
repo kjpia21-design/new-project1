@@ -14,13 +14,13 @@ prerequisites:
   - "Node.js 18 or later if you try the local npx example"
   - "A first look at what MCP is in Automation 5"
 requires: ["coding/06-claude-code-start"]
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Connect Claude Code to tools via MCP"
     url: "https://code.claude.com/docs/en/mcp"
   - title: "Connect to MCP servers (quickstart)"
     url: "https://code.claude.com/docs/en/mcp-quickstart"
-  - title: "Claude Code changelog (2.1.346)"
+  - title: "Claude Code changelog (2.1.346, 2.1.349, 2.1.353)"
     url: "https://code.claude.com/docs/en/changelog"
 status: published
 ---
@@ -227,6 +227,10 @@ Note that "local scope" for MCP is stored in `~/.claude.json`, not in `.claude/s
 ### Output size
 
 The docs say Claude Code warns when a tool's output exceeds 10,000 tokens and limits it to 25,000 tokens by default. You can change the limit with the `MAX_MCP_OUTPUT_TOKENS` environment variable before starting Claude Code. A very large result is saved to a file instead of the conversation. Separately, a text result longer than 50,000 characters is saved to a file whatever its token count, unless the tool declares its own limit; the v2.1.346 changelog (2026-12-11) extends this to background MCP tool calls (as of 2026-12-14).
+
+### Skills and events from MCP servers
+
+A server can also provide **skills** alongside its tools. Claude Code 2.1.353 (2026-12-18) made skills from MCP servers generally available. The MCP page says they need Claude Code v2.1.331 or later (v2.1.347 or later for skills from claude.ai connectors). With `/login` on Pro, Max or Ultra they are on; on Team and Enterprise they are off until the organization turns them on, and they turn on by default for those plans on January 21, 2027. They are not supported in `claude -p`, GitHub Actions or the Agent SDK. Separately, v2.1.349 (2026-12-16) added subscribing to **events** from MCP servers, such as a finished build, as a public beta; the docs warn to subscribe only to servers you trust, because Claude can act on an event with your current permissions while you're away (as of 2026-12-21).
 
 ### Organization control
 

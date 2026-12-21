@@ -10,7 +10,7 @@ duration: "30분"
 prerequisites:
   - "Claude 계정 (프로젝트는 무료 플랜에서도 쓸 수 있어요)"
   - "자주 쓰는 문서 하나 (예: 주간 보고, 회의록, 고객 메일)"
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "What are projects? (Claude Help Center)"
     url: "https://support.claude.com/en/articles/9517075-what-are-projects"
@@ -33,7 +33,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 <Summary>
 - 템플릿을 한 번 만들어 두세요(고정 섹션, 채울 칸, 어조, 예시). 그러면 같은 프롬프트를 매번 다시 쓰지 않아도 돼요.
 - **Claude 프로젝트**는 문서와 지침을 한곳에 모아 둬요. Anthropic 설명으로는 파일을 프로젝트 지식에 올리고, 프로젝트의 모든 대화에 적용되는 프로젝트 지침을 정해요. 프로젝트는 모든 사용자가 쓸 수 있고, 무료 계정은 최대 5개예요.
-- **Claude 스킬**은 반복 작업 흐름을 묶어 둬요. skill.md 파일이 든 폴더를 ZIP으로 만들어 Customize > Skills에 올려요. 코드 실행이 켜져 있어야 해요.
+- **Claude 스킬**은 반복 작업 흐름을 묶어 둬요. skill.md 파일이 든 폴더를 ZIP으로 만들어 사이드바의 Plugins(예전 화면은 Customize > Skills)에서 올려요. 코드 실행이 켜져 있어야 해요.
 - **Google Docs**에는 직접 채워 쓰는 문서용 템플릿 갤러리가 따로 있어요.
 - 템플릿에는 사람의 데이터가 아니라 구조만 넣으세요. 실제 개인정보, 비밀번호, 회사 기밀 양식은 공유할 템플릿에 넣지 마세요.
 </Summary>
@@ -108,7 +108,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 6. **선택: 템플릿을 스킬로 묶기**
 
-   Anthropic 설명으로 스킬은 최소한 skill.md 파일이 든 디렉터리예요. 파일은 이름(최대 64자)과 설명(최대 200자)이 든 YAML 머리말로 시작해요. Claude가 설명을 보고 스킬을 쓸지 정하기 때문이에요. 본문에 템플릿, 규칙, 예시를 넣으세요. 추가하려면 스킬 폴더가 루트가 되도록 ZIP으로 묶고, **Customize > Skills**에서 **+** 버튼, **+ Create skill**, **Upload a skill** 순으로 선택해요. 스킬에는 코드 실행이 켜져 있어야 하고, 올린 사용자 지정 스킬은 공유하기 전에는 동료에게 보이지 않아요.
+   Anthropic 설명으로 스킬은 최소한 skill.md 파일이 든 디렉터리예요. 파일은 이름(최대 64자)과 설명(최대 1,024자, 2026-12-21 기준)이 든 YAML 머리말로 시작해요. Claude가 설명을 보고 스킬을 쓸지 정하기 때문이에요. 본문에 템플릿, 규칙, 예시를 넣으세요. 추가하려면 스킬 폴더가 루트가 되도록 ZIP으로 묶고, 사이드바의 **Plugins**(claude.ai/plugins)에서 **Add** > **Upload plugin**을 누르고 ZIP을 올리면 **Your plugins**에 나타나요. 사이드바에 아직 Customize가 보이면 **Customize > Skills**에서 **+** 버튼, **+ Create skill**, **Upload a skill** 순으로 선택해요(2026-12-21 기준). 스킬에는 코드 실행이 켜져 있어야 하고, 올린 사용자 지정 스킬은 공유하기 전에는 동료에게 보이지 않아요.
 
    <PromptBox>
    제 주간 업무 보고서용 skill.md 파일을 쓰도록 도와 주세요. 이름, 언제 쓰는지 알려 주는 한 문장 설명, 고정 섹션 제목, 채울 칸, 정보가 없으면 입력 필요라고 쓰는 규칙, 가짜 데이터로 만든 짧은 예시 하나를 넣어 주세요.

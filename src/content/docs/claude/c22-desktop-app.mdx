@@ -13,7 +13,7 @@ prerequisites:
   - "A Claude account (chat in the desktop app works on every plan)"
   - "A Mac or a Windows PC (Linux is in beta, see the notes below)"
   - "It helps if you've read C3 (Getting started with the Claude app)"
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Install Claude Desktop"
     url: "https://support.claude.com/en/articles/10065433-install-claude-desktop"
@@ -29,6 +29,10 @@ sources:
     url: "https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link"
   - title: "Install and use Claude Duet for Mac (Claude Help Center)"
     url: "https://support.claude.com/en/articles/18942477-install-and-use-claude-duet-for-mac"
+  - title: "Use quick write in Claude Desktop"
+    url: "https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop"
+  - title: "Dictate with quick write (Claude changelog, 2026-12-17)"
+    url: "https://claude.com/changelog/dictate-with-quick-write"
 status: published
 ---
 
@@ -41,8 +45,8 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 
 <Summary>
 - The desktop app runs **chat on every plan** (Free included). **Claude Code and Cowork need a paid plan**. It supports macOS 13 or later and Windows 10 or later; Linux is in beta (as of 2026-11-02).
-- **Quick Entry** is for Mac only. Double-tap the **Option** key from any app to type a message, attach a screenshot, or share an app window, without opening the main window. Windows doesn't have it, according to the official FAQ.
-- **Voice**: on the desktop, voice mode is the sound-wave button in the chat box (all plans; languages other than English are in beta, as of 2026-12-07). On Mac, Quick Entry also has a separate Caps Lock dictation shortcut.
+- **Quick Entry** is for Mac only. Double-tap the **Option** key from any app to type a message, attach a screenshot, or share an app window, without opening the main window. Windows doesn't have it, according to the official FAQ (the install article says it also works on the Linux beta on X11, as of 2026-12-21).
+- **Voice**: on the desktop, voice mode is the sound-wave button in the chat box (all plans; languages other than English are in beta, as of 2026-12-07). On Mac, Quick Entry also has a separate Caps Lock dictation shortcut. **Quick write** (beta, Free, Pro, Max and Ultra) types what you say at your cursor in almost any app on macOS 14+, Windows, or Linux with X11 (as of 2026-12-21).
 - **Files**: use the "+" button, drag and drop, or paste. Chats accept up to 20 files at 500 MB each.
 - **Desktop extensions** connect local files and apps, and **`claude://` links** open the app straight to a new chat, Code, or Cowork session.
 </Summary>
@@ -71,16 +75,17 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 | --- | --- |
 | Plans | Chat: all plans. Claude Code and Claude Cowork: paid plans (Pro, Max, Ultra, Team, Enterprise) |
 | Systems | macOS 13 (Ventura) or higher, Windows 10 or higher, Linux (beta) on Ubuntu 22.04 LTS+ or Debian 12+ |
-| Quick Entry | Mac only (macOS 12 or later; voice dictation needs macOS 14 or later) |
+| Quick Entry | Mac (macOS 12 or later; voice dictation needs macOS 14 or later). Not on Windows. The install article says it also works on the Linux beta on X11; on native Wayland it relies on the desktop's GlobalShortcuts portal (as of 2026-12-21) |
+| Quick write (beta) | Free, Pro, Max and Ultra. Claude Desktop 19.28495.0 or later on macOS 14+, Windows, or Linux with X11 (Wayland isn't supported). Turn on **Dictate anywhere** under Quick write in Settings > Desktop app (older layout: Settings > System, under This computer), then hold **Right Command** (macOS) or **Right Ctrl** (Windows/Linux) and speak; your words are typed at the cursor. Other keys ask Claude to write or edit in place. On a computer with a Claude device policy it stays off until an admin enables it. The help page doesn't list dictation languages (as of 2026-12-21) |
 | Extensions | Settings > Desktop app > Manage next to Extensions (older layout: Settings > Extensions) |
-| Computer use, dictation | Not available on the Linux beta |
+| Linux beta limits | Computer use isn't available. Dictation in chats works, but the "Dictate a new chat message" shortcut isn't; on X11 you can use quick write instead (as of 2026-12-21) |
 
 This tutorial covers only what the official help articles above confirm. For Cowork and computer use, see [C19. Getting started with Cowork](/claude/c19-cowork/) and [C11. Claude in Chrome and computer use](/claude/c11-chrome-computer-use/). For the app comparison and installation basics, see [C3. Getting started with the Claude app](/claude/c03-getting-started/).
 
 **Claude Duet is a different app.** Claude Duet for Mac is installed separately from Claude Desktop and opens its own window, with the same account, chats and tasks as Duet on your phone and the web. Per its help page, it needs a Mac with Apple silicon and macOS 26.5 or later (other Macs use claude.ai/duet), is on Pro, Max, Ultra and Team (Enterprise in private beta), and depends on the country your plan is billed in (as of 2026-12-14). This tutorial covers Claude Desktop only; for Duet, see [C34. Claude Duet](/claude/c34-claude-duet/).
 
 <Aside type="note" title="Not confirmed in the official help">
-We could not find an official list of keyboard shortcuts for the main desktop window, or a Windows equivalent of Quick Entry. Those aren't covered here. On updates, the install article describes release channels (as of 2026-11-18): on Claude for Mac and Windows, version 4.29.0 or later, on all plans, you can choose Stable (the default, updated less often after more testing) or Latest (a new version about once a day) in Settings > Desktop app, under Release channel. Switching back to Stable doesn't roll back your version, and the setting isn't available on Linux, Microsoft Store installs, or computers where your IT team has set a Claude policy. The Settings layout has also changed: the help articles give both the new path (Settings > Desktop app) and an older layout (Settings > System, under This computer). If your screen differs, check the official help.
+We could not find an official list of keyboard shortcuts for the main desktop window, or a Windows equivalent of Quick Entry (the Quick Entry FAQ points Windows users on Free, Pro, Max and Ultra to quick write instead, as of 2026-12-21). Those aren't covered here. On updates, the install article describes release channels (as of 2026-11-18): on Claude for Mac and Windows, version 4.29.0 or later, on all plans, you can choose Stable (the default, updated less often after more testing) or Latest (a new version about once a day) in Settings > Desktop app, under Release channel. Switching back to Stable doesn't roll back your version, and the setting isn't available on Linux, Microsoft Store installs, or computers where your IT team has set a Claude policy. The Settings layout has also changed: the help articles give both the new path (Settings > Desktop app) and an older layout (Settings > System, under This computer). If your screen differs, check the official help.
 </Aside>
 
 ## Step-by-step
@@ -177,7 +182,7 @@ We could not find an official list of keyboard shortcuts for the main desktop wi
 
 ### Double-tapping Option does nothing
 
-- **Cause**: Quick Entry may be off, Claude Desktop may not be running, or you're not on a Mac. The FAQ says it's currently Mac-only and the app must be running (it can be in the background).
+- **Cause**: Quick Entry may be off, Claude Desktop may not be running, or you're not on a Mac. The FAQ says it's currently Mac-only (the install article adds Linux on X11) and the app must be running (it can be in the background).
 - **Fix**: Open Claude Desktop, check **Settings > Desktop app**, and confirm the permissions in System Settings > Privacy & Security.
 
 ### The shortcut conflicts with another app

@@ -50,3 +50,11 @@
 
 ## 2026-10-26 점검 반영
 - Skills 도움말(12512180)·커스텀 스킬 도움말(12512198)·code.claude.com/docs/en/skills(앞 100,000자) 재확인: name 64자·description 200자(claude.ai), Settings > Capabilities / Customize > Skills / Organization settings > Plugins & skills(Policy) 변동 없음. 신규: Claude Code 문서의 description+when_to_use 목록 표시 1,536자 제한 반영. 도움말은 업로드 후 Customize > Skills에서 켜라고만 안내하고 "+ Create skill > Upload a skill" 표기는 이번에 확인하지 못함(기존 문구 유지, 화면 우선 안내 그대로).
+
+
+## 2026-12-21 점검
+
+- 읽은 URL: https://support.claude.com/en/articles/12512198-how-to-create-custom-skills, https://support.claude.com/en/articles/12512180-use-skills-in-claude
+- 바꾼 것: skill.md `description` 최대 길이 200자 → 1,024자(12512198). `name` 64자는 그대로.
+- 확인: 업로드 경로(사이드바 Plugins(claude.ai/plugins) > Add > Upload plugin, Customize가 보이면 Customize > Skills > + > Create skill > Upload a skill)는 본문에 이미 반영돼 있어 고치지 않음. 화면 녹화로 스킬 만들기(Mac Cowork, Pro/Max/Ultra/Team) 그대로.
+- lastVerified 유지: Claude Code skills 문서·changelog는 다시 읽지 않음.

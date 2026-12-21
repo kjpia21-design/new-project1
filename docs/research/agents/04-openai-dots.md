@@ -138,3 +138,11 @@
 - docs/dots/channels: @dotmail.com 주소 안내 있음(플랜·날짜는 이 페이지에 없음). Microsoft Teams 언급 없음(본문 표 유지, 출처는 이전 확인).
 - chatgpt.com/pricing: Dots Free No / Go No / Plus Yes / Pro Yes, "extended usage for a limited time" — 동일.
 - help.openai.com(지원 국가·릴리스 노트)은 자동 접근 거부로 재확인 못 함. lastVerified 2026-12-14.
+
+## 2026-12-21 점검
+- 읽은 곳: learn.chatgpt.com/docs/dots, docs/dots/channels, docs/dots/getting-started(로드·모델 문구 확인), tasks-and-memory·computers-and-apps·controls(모델 문구 검색만), chatgpt.com/pricing, learn.chatgpt.com/docs/pricing, 한국 App Store ChatGPT(curl).
+- 제공·플랜: 변동 없음. Pro 100/200/500 만 18세 이상 지원 지역(EEA·영국·스위스 포함), Plus "Rolling out gradually ... including the EEA, United Kingdom, and Switzerland. Eligible accounts may not have access yet", Business Standard 개인 dot 1개, Business Premium 지원 지역, Enterprise·Edu·Healthcare 11-18부터 기본 켜짐. 한국 언급 없음. 문자: 미국·캐나다·멕시코 Pro 베타.
+- 요금: chatgpt.com/pricing Free $0, Go $8, Plus $20, Pro "From $100", "Dots include extended usage for a limited time". 한국 App Store Pro 100 ₩159,000 / Pro 200 ₩299,000 / Pro 500 ₩790,000(Plus ₩29,000, Go ₩13,000) — 동일.
+- **변경 1(모델):** dots 페이지는 이제 "expanding the family of frontier models that power dots to include GPT-6.1 Terra", "Your dot can draw on different models for different parts of its work", GPT-6 Astra는 "uses safeguards developed for GPT-6 Astra"로만 언급. 본문의 "공식 문서상 dot은 GPT-6 Astra로 움직이고"를 고침(영/한).
+- **변경 2(이메일):** channels 문서 "On eligible ChatGPT Plus, Pro, and Business accounts, your dot can receive emails and replies from other people", 주소 설정과 따로 순차 제공, Enterprise는 내 메시지만. 빠른 참조 연락 채널 행에 반영(영/한). Microsoft Teams는 channels 페이지에 언급 없음(표 유지).
+- help.openai.com(지원 국가·릴리스 노트)은 이번에도 자동 접근 거부로 재확인 못 함. lastVerified 2026-12-21.

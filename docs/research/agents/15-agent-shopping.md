@@ -36,3 +36,8 @@
 - 한국 에이전트 결제 도입 계획
 - ChatGPT Wallet 결제 한도
 - Claude의 쇼핑·결제 전용 기능(공식 페이지 찾지 못함)
+
+## 2026-12-21 점검
+- 읽은 곳: support.claude.com Link by Stripe with Claude Duet(17666484), Shop Pay with Claude Duet, Get started with Claude Duet(17631495).
+- **변경(영/한):** Link는 "available in Claude Duet on Pro, Max, and Ultra plans in the US, Brazil, Canada, Japan, Mexico, and Singapore", Shop Pay는 "on Pro, Max, and Ultra plans in the US". 요약·표 2행·본문·지역 제한 문단의 "미국 전용, 미국 결제 수단 필요"를 고침. 두 도움말 모두 "US payment method" 요건 문구가 없어 뺌. 한국은 여전히 제외.
+- Gemini·ChatGPT 쇼핑 출처는 다시 읽지 않아 lastVerified 유지.

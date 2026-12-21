@@ -41,3 +41,11 @@ curl로 한 페이지씩 열었다 (platform.claude.com/docs/en/... 의 `.md` �
 - 미확인 해소: Analytics APIs 페이지의 "Working with the API"에 Claude Enterprise Analytics API 조직 단위 기본 **분당 60회** 제한이 있고, Usage and Cost Analytics API 페이지(Enterprise 마이그레이션 절)가 그 조직 단위 제한이 이어진다고 적음. Console 조직 수치는 여전히 미확인. 본문 문단 수정(영/한).
 - 변경: Admin keys 페이지 경로가 `platform.claude.com/keys/admin-keys`로 바뀜(링크 수정).
 - 참고: 2026-11-30 `GET /v1/organizations/analytics/projects`(새 프로젝트 경험, Enterprise Analytics API)는 이 편 범위(토큰·비용) 밖이라 본문에 넣지 않음. lastVerified 2026-12-07.
+
+## 2026-12-21 점검
+- 다시 읽은 URL: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api, https://platform.claude.com/docs/en/manage-claude/usage-cost-api, https://platform.claude.com/docs/en/manage-claude/admin-api-keys, https://platform.claude.com/docs/en/release-notes/overview, https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags (새로 추가)
+- 바뀐 것 1: 레거시 API 데이터 지연을 "보통 5분 안" → "사용량은 보통 30분 안(더 걸릴 수 있음), 비용은 하루 단위"로 수정(분석 API 페이지의 마이그레이션 표와 레거시 FAQ 기준, 영/한).
+- 바뀐 것 2: "어느 API를 쓸까" 표 아래에 Enterprise 전용 베타 안내 추가 — 2026-12-10 claude.ai 프로젝트·프로젝트 태그별, 2026-12-16 채팅·세션 태그별 분류. 다른 조직은 `claude_project_id`/프로젝트 태그로 묶으면 400. 출처 추가.
+- 확인하고 그대로 둔 것: 베타 헤더 `analytics-usage-cost-2026-08-24`, 데이터 4시간/최대 24시간, 2026-01-01 이후·365일·31일, `1m`은 24시간, `limit` 1~1,000(기본 20), 레거시 분당 1회 폴링.
+- 참고: 공식 예시는 `anthropic-version: 2026-10-21`을 쓰지만 본문 예시의 `2023-06-01`도 유효한 버전이라 그대로 둠.
+- 확인 못 한 것: 실제 Admin 키 호출 없음. Console 조직의 요청 한도 수치는 여전히 문서에 없음.

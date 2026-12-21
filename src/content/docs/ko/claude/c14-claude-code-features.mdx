@@ -37,6 +37,8 @@ sources:
     url: "https://code.claude.com/docs/en/plugins/cli-reference"
   - title: "Claude Code changelog (2.1.340)"
     url: "https://code.claude.com/docs/en/changelog"
+  - title: "Auto mode changes on February 16, 2027 (Claude changelog, 2026-12-18)"
+    url: "https://claude.com/changelog/auto-mode-changes-february-16"
   - title: "Claude Code CHANGELOG (v2.1.246, 2.1.288, 2.1.292, 2.1.295, 2.1.296)"
     url: "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
 status: published
@@ -282,6 +284,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 
 - **시작 조건**: v2.1.283 이상에서는 터미널과 VS Code 세션이 모드를 따로 정하지 않으면 auto로 시작해요. `--permission-mode`나 `permissions.defaultMode`가 우선하고, 조직이 `disableAutoMode`로 끄면 Manual로 시작해요. 모델이 auto를 지원하지 않는 경우에도 Manual로 시작해요. `claude -p`와 Agent SDK 실행은 v2.1.302 이상에서 Manual로 시작하니 auto를 쓰려면 `--permission-mode auto`를 주세요(2026-10-26 기준). `.claude/settings.json`에 `defaultMode: "auto"`를 적어도 효과가 없고 `~/.claude/settings.json`에 적어야 해요.
 - **분류기**: 직접 Anthropic API 연결에서는 서버가 검사하는 방식이 기본이고, 서버가 검사하지 않는 환경(게이트웨이가 요청을 막는 경우 등)에서는 Claude Code가 자체 분류기 요청으로 대신해요. `CLAUDE_CODE_AUTO_MODE_SERVER=0`이면 항상 자체 분류기를 써요. 이 경우 분류기 호출이 토큰 사용량에 잡힐 수 있어요.
+- **2027-02-16 변경**: 2027년 2월 16일부터 auto 모드는 서버 측 안전 검사가 필수가 되고, 클라이언트 측 검사는 더 이상 동작하지 않아요. auto 모드를 계속 쓰려면 Claude Code 2.1.345 이상, Claude Desktop 19.9903.1 이상으로 업데이트하고, LLM 게이트웨이를 쓴다면 요청·응답을 바꾸지 않고 그대로 넘기는지 확인하세요. 그날부터 2.1.345 이상에서는 `CLAUDE_CODE_AUTO_MODE_SERVER=0` 같은 서버 측 검사 끄기 설정이 적용되지 않아요(Claude 변경 기록, 2026-12-21 기준).
 - **규칙 보기**: `/permissions`의 **Auto mode** 탭에서 분류기 규칙을 보고 고칠 수 있어요(v2.1.246 이상). 막힌 동작은 **Recently denied** 탭에서 `r`로 수동 승인 재시도를 할 수 있어요.
 
 ### 훅 요약

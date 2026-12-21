@@ -30,3 +30,9 @@
 
 ## 2026-12-07 재확인
 - 다시 읽은 페이지: structured-outputs, strict-tool-use. `output_config.format`, `messages.parse`/`parsed_output`, refusal·max_tokens 주의, 스키마 제한, strict 도구 20개/선택 매개변수 24개, citations·prefill 비호환, ZDR(스키마 24시간 캐시) 모두 일치. 변경 없음. lastVerified 2026-12-07.
+
+## 2026-12-21 점검
+- 다시 읽은 URL: https://platform.claude.com/docs/en/build-with-claude/structured-outputs, https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use, https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules (새로 추가)
+- 바뀐 것: 공식 문서가 하위 페이지로 나뉘어 스키마 제한·복잡도 제한이 schema-rules 페이지로 옮겨짐 → 출처 추가. 미지원 목록에 `oneOf`(`anyOf` 사용)와 `not` 추가, `$def` 오타를 `$defs`로 수정(영/한).
+- 확인하고 그대로 둔 것: strict 도구 20개, 선택 파라미터 24개, 유니언 16개, 컴파일 제한 180초, 문법 캐시 24시간, 인용·프리필 비호환, 배치 50%, Python `parse(output_format=Model)`/`parsed_output`.
+- 확인 못 한 것: 실제 API 호출 없음.

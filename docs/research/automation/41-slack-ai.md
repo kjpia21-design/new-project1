@@ -34,3 +34,10 @@
 - 변경(en/ko): (1) Claude Tag 표의 플랜 칸과 비교표에 남아 있던 "베타"를 "2026-12-08부터 정식 제공"으로 수정(요약은 이미 GA 반영). (2) 데이터 보관: 문서에서 "베타 기간에는 자동 보관 기간 없음" 표현이 사라지고 data-lifecycle 페이지가 "세션 기록·메모리는 삭제 조치 전까지 보관, 워크스페이스 연결 해제·앱 삭제 시 즉시 삭제 시작, Enterprise는 Retention period for Claude Tag sessions(활동 없는 세션 30~36,500일) 설정 가능"으로 안내 → 본문 수정, sources에 https://claude.com/docs/claude-tag/concepts/data-lifecycle 추가. 도움말의 "연결 해제·삭제 시 30일 안에 삭제" 문구는 그대로 확인되어 미확인 표기 제거.
 - 그대로: Slack AI 플랜표(Pro/Business+/Enterprise+), 메뉴 이름, Business+ 주 15개 Slackbot 메시지·Enterprise+ 무제한(사용 지침 적용), 검색 답변은 한도 미포함. Claude Tag Team·Enterprise, 사용량 과금, Owner 설정(Admin 불가), 2026-08-03 전환.
 - 미확인: Slackbot Tasks 하루 3회(이번에 읽은 Slackbot 페이지엔 없음, 별도 글 미확인), Slack 보안·관리 도움말 2건과 플랜 변경 안내는 이번에 다시 읽지 않음.
+
+## 2026-12-21 점검
+- 다시 읽음: claude.com/changelog Claude Tag GA(2026-12-08), support.claude.com 15594475, claude.com/docs/claude-tag/overview, concepts/data-lifecycle, admins/set-spend-limit(새 출처), Slack AI 기능 안내(25076892548883), slack.com/pricing, Slackbot 재소개(48167543695379), 보안(28310650165907), 접근 관리(28244420881555), 플랜 변경 안내(39264531104275).
+- 변경(en/ko): 지출 한도 경고 기준이 도움말(이전 75%·95%)과 문서(75%·90%)에서 엇갈린다고 적었던 부분 → 도움말도 이제 "조직 전체·채널별 한도의 75%와 90%에서 Slack에 경고, 결제 담당자는 75%·90%·도달 시 이메일"로 안내해 두 출처가 일치 → 본문 수정, sources에 https://claude.com/docs/claude-tag/admins/set-spend-limit 추가.
+- 그대로: Claude Tag Team·Enterprise, 사용량 과금, Owner 설정(Admin 불가), Enterprise 위임, 2026-08-03 전환, 연결 해제 시 30일 내 삭제(도움말)·Enterprise 보관 기간 30~36,500일. Slack Pro $8.75/$7.25, Business+ $18/$15, Business+ 주 15개 Slackbot 메시지, Enterprise+ 무제한(사용 지침), 검색 답변은 한도 미포함.
+- 참고(미반영): Team 플랜은 사용 잔액을 먼저 충전해야 채널에서 응답(set-spend-limit).
+- 미확인: Slackbot Tasks 하루 3회(이번에 읽은 페이지엔 수치 없음).

@@ -14,12 +14,14 @@ prerequisites:
   - "Access to the self-hosted release, which you request from your Anthropic account team"
   - "Comfort with Docker and YAML settings files (for the quickstart sketch)"
 requires: ["dev/04-managed-agents"]
-lastVerified: 2026-12-14
+lastVerified: 2026-12-21
 sources:
   - title: "Self-hosted Claude Managed Agents"
     url: "https://platform.claude.com/docs/en/managed-agents/self-hosted"
   - title: "Differences from the hosted service"
     url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/differences"
+  - title: "Upgrade self-hosted Claude Managed Agents"
+    url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade"
   - title: "Inference provider"
     url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider"
   - title: "Get started with self-hosted Claude Managed Agents"
@@ -41,7 +43,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 - The docs describe three options: cloud sandboxes (Anthropic hosts everything, the default), self-hosted sandboxes (you host only the sandboxes) and self-hosted Managed Agents (you host the service and the sandboxes).
 - Choose it when you must **store agents, sessions and session history on your own infrastructure**, or when model calls must go to **Amazon Bedrock, Claude Models on Google Cloud (Google managed), Microsoft Foundry or your own model gateway**.
 - It is **not self-service**: the docs say to contact your Anthropic account team to request access to the download. You also run and secure the server, its PostgreSQL database and the sandboxes, and install every release yourself.
-- Some hosted features are missing (cloud environments, the Files API, scheduled deployments, webhooks and more), and a few features are off until you change a server setting. Check the differences page before you move an app.
+- Some hosted features are missing (cloud environments, webhooks, session outcomes, dreams and more), and a few features, including the Files API, are off until you change a server setting (as of 2026-12-21). Check the differences page before you move an app.
 - On 2026-11-22 I read five official pages. **I did not run anything**: I have no release archive and no server, so every command and setting below is copied in shape from the docs and shown with placeholder values only.
 </Summary>
 
@@ -211,16 +213,20 @@ The server has the same API apart from the exceptions on the differences page. *
 | Area | What the docs say |
 | --- | --- |
 | Only on your server | Choice of inference provider, single sign-on, your own secret manager, agent identity (short-lived signed tokens sent to MCP servers). |
-| Not available | Cloud environments (only `self_hosted` environments exist; a cloud request returns `400`); the rest of the Claude API such as Messages and Models (`404`); file session resources and the Files API; `mcp_oauth` vault credentials (use `static_bearer`); the prebuilt `docx`, `pdf`, `pptx` and `xlsx` skills; scheduled deployments and dreams; webhooks. |
-| Behaves differently | The Claude Console at platform.claude.com does not show your server (use the console on your server). A tool call waits, with no error, until a worker polls the environment. Memory stores are copied by the worker. Custom skill zip uploads are not unpacked. Multiagent orchestration accepts only a `coordinator` block with 1 to 20 listed subagents. MCP tool results are cut at `mcp.max_result_bytes` (100 KiB by default). Images and documents sent by URL are accepted but the model never sees them, with no error. |
-| Needs a server setting | MCP servers (`mcp.allowed_hostnames`, exact hosts, empty by default), Git repositories (`git.allowed_hostnames` and `git.allowed_push_refs`), web tools (`web_tools.enabled: true`), and `environment_variable` vault credentials (need the egress gateway). |
+| Not available (as of 2026-12-21) | Cloud environments (only `self_hosted` environments exist; a cloud request returns `400`); the Messages API and other APIs outside Managed Agents (`404`; use a second client for the Claude API or your provider); webhooks; session outcomes (`400`); the prebuilt `docx`, `pdf`, `pptx` and `xlsx` skills (upload their source as a custom skill); workload authorization grants signed by Anthropic (your server is its own token issuer); dreams (`404`). |
+| Behaves differently (as of 2026-12-21) | The Claude Console at platform.claude.com does not show your server (use the console on your server). A session starts without a worker but stalls, with no error, at the first call that needs one. Each tool confirmation needs its own request (except with async tools). `rescheduling` never appears; retries show up as `session.error` events. A paused agent's sessions have an object `status`. List requests can time out with a `529` after 60 seconds. Images and documents sent by URL load only if your server calls the Claude API with no model gateway; otherwise the model gets only the URL. Long custom tool text is cut without warning, and MCP results over 8 MiB are refused. Workers sync memory stores. Dynamic workflows (beta) are on by default and run agents' scripts inside your server. Scheduled deployments work with extra limits. |
+| Needs a server setting | MCP servers (`mcp.allowed_hostnames`, exact hosts, empty by default), Git repositories (`git.allowed_hostnames` and `git.allowed_push_refs`), web tools (`web_tools.enabled: true`), `environment_variable` vault credentials (need the egress gateway), and the Files API (even after setup, clients can't download uploads, and workers you start yourself don't get files). |
 | Depends on provider | `web_search` works under `anthropic`, `vertex` and `foundry`; `web_fetch` under `anthropic` and `foundry`; `inference_geo` only under `anthropic`; fast mode depends on provider and model. |
 
 Two details that are easy to miss: an agent with web tools listed in its toolset while the tools are off may run with no error and no tools, and under the `anthropic` provider the server asks the Claude API for server-side fallback by default, so a different Claude model can answer a request a safety classifier declined. Set `inference.model_fallback: false` to turn that off. The differences page also says git force pushes are not refused by the server, so protect branches on your Git host.
 
 Fast mode, re-checked on 2026-12-07: by default the server's model catalog lists Claude Opus 5.5, Opus 5 and Opus 4.6 as accepting fast mode (`foundry` lists only Opus 5.5; `vertex` and the `vertex-raw-predict` gateway list none). The Claude API no longer accepts fast mode on Claude Opus 4.8 (removed 2026-11-30), and on server release 0.16.0 or earlier every turn of an agent saved with fast mode on Opus 4.8 ends with an error, so upgrade the server or remove `speed` from that agent. The page also now notes that an oversized custom tool result ends the session with `session.error` even though the request returned `200`, and that the `rescheduling` status is never shown (retries appear in the event stream instead).
 
-Re-checked on 2026-12-14, after the 2026-12-09 releases: **async tools** are not available on your server (it rejects the `async_tools` field as unknown, and reading it throws an error in the Java, C# and PHP SDKs). Anthropic's issuer does not sign **workload authorization grants** for your server (release 0.17.0 or earlier rejects the `wag` credential type); instead your server can get an agent's OAuth access token itself (self-hosted workload authorization grants, beta), which the differences page now also lists as an alternative to `mcp_oauth` credentials. An administrator or the agent's creator can now **pause an agent**: during the pause, each unfinished session's `status` is an object rather than a string, and new sessions, messages and tool confirmations get a `400` error, so handle both forms of the status.
+Re-checked on 2026-12-14, after the 2026-12-09 releases, and updated on 2026-12-21: **async tools** now work on your server, where the agent makes each call itself instead of writing a script. With a model gateway or Amazon Bedrock in AWS GovCloud, create sessions without async tools (differences page, as of 2026-12-21; on 2026-12-14 the server still rejected the `async_tools` field). Anthropic's issuer does not sign **workload authorization grants** for your server (release 0.17.0 or earlier rejects the `wag` credential type); instead your server can get an agent's OAuth access token itself (self-hosted workload authorization grants, beta), which the differences page now also lists as an alternative to `mcp_oauth` credentials. An administrator or the agent's creator can now **pause an agent**: during the pause, each unfinished session's `status` is an object rather than a string, and new sessions, messages and tool confirmations get a `400` error, so handle both forms of the status.
+
+<Aside type="caution" title="Upgrading to release 0.20.0 (as of 2026-12-21)">
+The upgrade page says to upgrade any release earlier than 0.20.0, and you don't need the releases in between. Things to check before you upgrade from 0.18.0: **dynamic workflows are on by default** in 0.20.0 and, after the first workflow run, you can roll back only by restoring a backup, so set `workflows.enabled` to `false` until you're sure you'll keep 0.20.0. A workflow run can start up to 1,000 agents, and a turn that calls sandbox or custom tools no longer stops at 500 model replies, so give every unattended session a [session budget](https://platform.claude.com/docs/en/managed-agents/budgets). Some requests that worked in 0.18.0 fail (for example, more than 50 events in one request). Coming from 0.17.0 or earlier, read the page's sections for those releases too.
+</Aside>
 
 ## A first local session (sketch, not run)
 
@@ -295,7 +301,7 @@ To stop the stack, `docker compose down --remove-orphans` deletes the containers
 
 ### An app that worked on the hosted service fails
 
-- **Cause:** It used a feature listed as unavailable, such as the Files API or `mcp_oauth` credentials, or a feature that needs a server setting.
+- **Cause:** It used a feature listed as unavailable, such as webhooks or session outcomes, or a feature that needs a server setting, such as the Files API (as of 2026-12-21).
 - **Fix:** Go through the differences page row by row and apply the suggested alternative.
 
 ## Practical tips

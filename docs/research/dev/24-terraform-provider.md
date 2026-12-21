@@ -16,3 +16,12 @@
 - Registry에는 문서에 없는 리소스(beta_rbac_group, beta_spend_limit, beta_tunnel, beta_claude_tag_* 등)가 더 있으나 공식 문서 본문에 설명이 없어 글에서 다루지 않음.
 - 명세의 "API 키"는 provider가 관리하지 않음(behavior 페이지: Developer API 키는 Admin API 직접). 글에 그렇게 명시.
 - 가격·요금 정보 없음(provider 자체 요금 언급 없음).
+
+## 2026-12-21 점검
+- 다시 읽은 URL: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform, .../terraform/authentication, .../terraform/operations, .../terraform/behavior, https://platform.claude.com/docs/en/release-notes/overview, https://raw.githubusercontent.com/anthropics/terraform-provider-anthropic/main/CHANGELOG.md (github.com blob 페이지는 403이라 raw로 읽음, 출처에는 github.com CHANGELOG 주소 추가)
+- 바뀐 것 1: 요약의 "Registry에 0.1.0 하나" → 2026-12-21 기준 changelog에 0.4.0(2026-12-18)까지, 0.2.0(2026-12-15)·0.3.0(2026-12-16)에 호환되지 않는 변경(영/한).
+- 바뀐 것 2: 리소스 표의 `anthropic_beta_telemetry_destination` → `anthropic_telemetry_destination`(0.3.0부터 정식, behavior 페이지 표 기준; 베타 타입도 계속 사용 가능).
+- 바뀐 것 3: 5단계에 "0.1.0에서 올릴 때" 주의 상자 추가 — 0.2.0 문자열 설정이 객체로(`effort = { high = {} }`, `permission_policy = { always_ask = {} }`), 문자열 비교는 오류 없이 항상 거짓, 0.1.0으로 되돌릴 수 없음; 0.3.0 `anthropic_telemetry_destination`과 `moved` 블록(Terraform 1.8 이상), `delivery_health.traces`; 0.4.0 스킬·RBAC 그룹 베타 탈출.
+- 바뀐 것 4: "Terraform이냐 Admin API냐" 표 기준일에 "2026-12-21에는 다시 확인 못 함" 표시 — "Developer API 키·초대·사용량 보고서는 provider가 관리하지 않는다"는 문장을 현재 provider 페이지에서 찾지 못함(반박하는 내용도 없음).
+- 확인하고 그대로 둔 것: 요구 사항 Terraform 1.11 이상·ant CLI, 공식 소스 `anthropics/anthropic`, 자격 증명 조회 순서 6단계, 리소스별 자격 증명 표, 삭제 보호 기본 켜짐, 워크스페이스 destroy 시 Developer API 키까지 보관 처리, 상태 파일 평문, import·`-generate-config-out`, `TF_LOG_PROVIDER=DEBUG`.
+- 확인 못 한 것: Terraform Registry 페이지는 자바스크립트 앱이라 curl로 내용을 읽지 못함(`anthropic_workspace` 인자 목록 등 Registry 기반 문장은 재확인 못 함). Terraform 실행 안 함.
