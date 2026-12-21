@@ -12,7 +12,7 @@ prerequisites:
   - "Python 3.10 이상, pip install anthropic"
   - "개발 2(비용 기초)와 개발 15(스트리밍)를 읽은 상태"
 requires: ["claude/c16-api", "dev/02-cost-optimization", "dev/15-streaming"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-22
 sources:
   - title: "Model deprecations (Claude API docs)"
     url: "https://platform.claude.com/docs/en/about-claude/model-deprecations"
@@ -26,6 +26,14 @@ sources:
     url: "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
   - title: "Models overview (Using the Models API)"
     url: "https://platform.claude.com/docs/en/models/overview"
+  - title: "Thinking configuration (reference)"
+    url: "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration"
+  - title: "Thinking titles (beta)"
+    url: "https://platform.claude.com/docs/en/build-with-claude/thinking/titles"
+  - title: "Changelog: Thinking is always on in Claude Sonnet 5.6 (2026-12-21)"
+    url: "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on"
+  - title: "Changelog: Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6 (2026-12-21)"
+    url: "https://claude.com/changelog/thinking-summaries-no-longer-stream"
 status: published
 ---
 
@@ -38,9 +46,10 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - "확장 사고(extended thinking)"는 Claude가 답하기 전에 먼저 추론하게 하는 기능의 예전 이름이에요. 지금 공식 문서는 현재 방식을 <strong>적응형 사고(adaptive thinking)</strong>라고 불러요. `thinking: {"type": "adaptive"}`를 쓰면 Claude가 요청마다 생각할지, 얼마나 생각할지 스스로 정해요.
 - 예전 수동 방식 `thinking: {"type": "enabled", "budget_tokens": N}`은 <strong>레거시이며 지원 중단(deprecated)</strong>으로 표시돼 있어요. 문서에 따르면 Claude 4.7 이후 모델은 이 방식을 **400 오류**로 거부해요. Opus 5.5, Sonnet 5.5, Haiku 5.5도 포함돼요.
 - Claude 5 계열(Opus 5.5, Sonnet 5.5, Haiku 5.5 포함)은 thinking이 **기본으로 켜져** 있어요. 생각 텍스트는 `display: "summarized"`로 설정하지 않으면 숨겨져요. 숨기면 스트리밍이 빨라질 뿐 **요금은 줄지 않아요**.
-- 생각의 깊이는 토큰 예산이 아니라 `output_config.effort`(`low`, `medium`, `high`, `xhigh`, `max`)로 조절해요. 기본값은 Opus 5.5·Haiku 5.5가 `medium`, 대부분의 다른 모델은 `high`예요. effort는 부드러운 안내이고, 확실한 상한은 `max_tokens`예요.
+- 생각의 깊이는 토큰 예산이 아니라 `output_config.effort`(`low`, `medium`, `high`, `xhigh`, `max`)로 조절해요. 기본값은 Opus 5.6, Opus 5.5, Sonnet 5.6, Haiku 5.5가 `medium`, 대부분의 다른 모델은 `high`예요(Effort 페이지, 2026-12-22 기준). effort는 부드러운 안내이고, 확실한 상한은 `max_tokens`예요.
 - 생각 토큰은 **출력 토큰으로 과금**되고 `max_tokens`에 포함돼요. 응답의 `usage.output_tokens_details.thinking_tokens`로 생각에 쓴 토큰 수를 볼 수 있어요.
 - thinking 모드, `budget_tokens`, 최상위 effort를 바꾸면 **프롬프트 캐시 지점이 무효화**돼요. Opus 5.5는 thinking을 끌 수 없고, Sonnet 5.5와 Haiku 5.5는 각자 규칙이 있어요(표 참고).
+- **2026-12-21 새 모델 Opus 5.6·Sonnet 5.6.** **Sonnet 5.6**은 thinking이 항상 켜져 있어요(`"between_tools"`는 이제 400 오류라서 `"adaptive"`와 낮은 effort를 쓰세요). 두 5.6 모델 모두 생각 **요약이 스트리밍되지 않고 생각이 끝난 뒤 한 번에 와요**. 실시간 상태 표시가 필요하면 베타인 **thinking titles**(`display: "titles"`)를 쓸 수 있어요.
 - 2026-11-02에 공식 페이지 4개를 읽었고, 스크립트의 출력 로직을 로컬 스텁으로 실행했어요. 하지만 **실제 API 호출은 하지 못했어요**(API 키와 `anthropic` 패키지가 없었어요). SDK 코드는 문서 기준이고 끝까지 테스트하지 않았어요.
 </Summary>
 
@@ -91,13 +100,14 @@ thinking 블록에서 읽는 내용은 **날것의 사고 과정이 아니에요
    | 모델 | `thinking` 필드 없음 | `"adaptive"` | `"enabled"` + `budget_tokens` | `"disabled"` |
    | --- | --- | --- | --- | --- |
    | Opus 5.5 | 적응형 사고 | 적응형 사고 | 400 오류 | 400 오류 |
+   | Opus 5.6 / Sonnet 5.6 | 적응형 사고 | 적응형 사고 | 400 오류 | 400 오류 |
    | Sonnet 5.5 | 적응형 사고 | 적응형 사고 | 400 오류 | 400 오류 (`"between_tools"` 사용) |
    | Haiku 5.5 | 적응형 사고 | 적응형 사고 | 400 오류 | `high` effort 이하에서 thinking 꺼짐 |
    | Opus 4.8 / 4.7 | thinking 꺼짐 | 적응형 사고 | 400 오류 | thinking 꺼짐 |
    | Opus 4.6 / Sonnet 4.6 | thinking 꺼짐 | 적응형 사고 | 확장 사고(지원 중단) | thinking 꺼짐 |
    | Opus 4.5 / Sonnet 4.5 (2026-11-30 API 퇴역) / Haiku 4.5 | thinking 꺼짐 | 400 오류 | 확장 사고 | thinking 꺼짐 |
 
-   읽는 법: Claude 5.5 모델은 아무 설정 없이도 thinking이 켜지고, 예전 예산 문법은 거부돼요. 지원 중단 표시 없이 `budget_tokens`를 받는 쪽은 4.5 세대뿐이고, 그 모델들에서는 거꾸로 `"adaptive"`가 오류예요. Sonnet 5.5의 가장 낮은 설정은 `thinking: {"type": "between_tools"}`로, 요청 앞부분의 생각을 끄는 설정이에요(`high` effort 이하에서 가능). 보내기 전에 지원 여부를 확인하려면 Models API의 `capabilities.thinking.types.disabled.supported`나 `capabilities.thinking.types.between_tools.supported` 값을 읽으면 돼요. Sonnet 5.5는 `between_tools`는 지원, `disabled`는 미지원으로 나와요. 지원으로 나와도 그 설정에서 허용하지 않는 effort 수준처럼 다른 이유로 요청이 거부될 수 있어요(모델 개요 문서, 2026-12-14 기준).
+   읽는 법: Claude 5.5 모델은 아무 설정 없이도 thinking이 켜지고, 예전 예산 문법은 거부돼요. 지원 중단 표시 없이 `budget_tokens`를 받는 쪽은 4.5 세대뿐이고, 그 모델들에서는 거꾸로 `"adaptive"`가 오류예요. Sonnet 5.5의 가장 낮은 설정은 `thinking: {"type": "between_tools"}`로, 요청 앞부분의 생각을 끄는 설정이에요(`high` effort 이하에서 가능). 이 값을 받는 모델은 Sonnet 5.5뿐이에요. **Sonnet 5.6은 항상 생각하고** `"between_tools"`에 400 오류를 내요. 문서는 `"adaptive"`로 바꾸고 `low` effort부터 시작하라고 안내해요(Thinking configuration·Turn off thinking 페이지, 2026-12-22 기준). 보내기 전에 지원 여부를 확인하려면 Models API의 `capabilities.thinking.types.disabled.supported`나 `capabilities.thinking.types.between_tools.supported` 값을 읽으면 돼요. Sonnet 5.5는 `between_tools`는 지원, `disabled`는 미지원으로 나와요. 지원으로 나와도 그 설정에서 허용하지 않는 effort 수준처럼 다른 이유로 요청이 거부될 수 있어요(모델 개요 문서, 2026-12-14 기준).
 
 2. **요청을 보내고 블록 읽기**
 
@@ -153,6 +163,8 @@ thinking 블록에서 읽는 내용은 **날것의 사고 과정이 아니에요
    - `"summarized"`: `thinking` 필드에 읽을 수 있는 요약이 들어가요. Opus 4.6, Sonnet 4.6과 그 이전 모델의 기본값이에요.
    - `"omitted"`: `thinking` 필드는 비어 있지만 암호화된 `signature`는 그대로 와요. Claude 5.5 모델, Opus 4.8, Opus 4.7의 기본값이에요. 문서가 말하는 장점은 스트리밍 때 첫 텍스트 토큰이 빨리 나온다는 거예요. 생각 텍스트를 스트리밍하지 않기 때문이에요.
 
+   **Opus 5.6·Sonnet 5.6**에서는 요약이 더 이상 스트리밍되지 않아요. 생각 블록이 끝날 때 요약이 한 번에 오니 잠깐 멈춘 듯 보일 수 있어요(응답 텍스트는 그대로 스트리밍되고, 이전 모델은 바뀌지 않아요). 스트리밍되는 생각을 진행 표시로 쓰고 있었다면 다른 표시를 마련하세요. 한 가지 방법이 베타인 **thinking titles**예요. 스트리밍 요청에 `display: "titles"`와 베타 헤더 `thinking-display-titles-2026-12-01`을 넣으면 요약 대신 짧은 상태 문장이 와요(요약과 제목 중 하나만 받아요). Claude 4 이후 모델, Messages API에서만 되고 HIPAA 대상이 아니에요. 스트리밍하지 않으면 `"titles"`는 `"omitted"`로 처리돼요(2026-12-22 기준).
+
    과금은 어느 쪽이든 같아요. 전체 생각 토큰 값을 내요. 문서의 표현으로 "생략은 지연을 줄일 뿐 비용을 줄이지 않아요." 세 번째 값 `"updates"`는 베타이고 베타 헤더가 필요해서 다루지 않아요. 쉬운 요청에서 Claude가 생각을 건너뛰면 `display`와 상관없이 thinking 블록이 아예 없어요. 모든 답이 thinking 블록으로 시작한다고 가정하는 코드는 쓰지 마세요.
 
 4. **예산 말고 `effort`로 깊이 조절하기**
@@ -164,7 +176,7 @@ thinking 블록에서 읽는 내용은 **날것의 사고 과정이 아니에요
    | `output_config.effort` | 생각의 빈도와 깊이(그리고 응답 전체의 분량)에 대한 **부드러운** 안내 |
    | `max_tokens` | 생각과 답을 합친 총 출력의 **확실한 상한** |
 
-   문서의 단계 설명: `low`는 생각을 최소화하고 단순한 작업에서는 건너뛸 수 있어요. `medium`은 보통 수준이고 단순한 질문에서는 건너뛸 수 있어요. `high`는 도움이 되는 대부분의 요청에서 생각해요. `xhigh`와 `max`는 더 깊어요(모델마다 지원이 달라요). 기본값은 Opus 5.5와 Haiku 5.5가 `medium`, 다른 모델이 `high`이고, 기본값을 직접 적어도 생략한 것과 같게 동작해요. 문서는 effort를 직접 지정하고 내 작업에서 테스트하라고 권해요. 생각 비용이 부담될 때는 effort를 먼저 낮추라고 해요. `adaptive`는 생각 모드이지 effort 값이 아니에요. effort에 넣지 마세요.
+   문서의 단계 설명: `low`는 생각을 최소화하고 단순한 작업에서는 건너뛸 수 있어요. `medium`은 보통 수준이고 단순한 질문에서는 건너뛸 수 있어요. `high`는 도움이 되는 대부분의 요청에서 생각해요. `xhigh`와 `max`는 더 깊어요(모델마다 지원이 달라요). 기본값은 Opus 5.6, Opus 5.5, Sonnet 5.6, Haiku 5.5가 `medium`, 다른 모델이 `high`이고, 기본값을 직접 적어도 생략한 것과 같게 동작해요. 문서는 effort를 직접 지정하고 내 작업에서 테스트하라고 권해요. 생각 비용이 부담될 때는 effort를 먼저 낮추라고 해요. `adaptive`는 생각 모드이지 effort 값이 아니에요. effort에 넣지 마세요.
 
    프롬프트 문구로도 조절할 수 있어요(예: 시스템 프롬프트에 "애매하면 바로 답하세요"). 하지만 문서는 문구에 민감하고 effort를 낮추는 쪽이 보통 더 나은 첫 수단이라고 해요. Sonnet 5.5와 Haiku 5.5는 프롬프트로 "덜 생각해"라고 해도 믿을 만하게 줄지 않는다고도 적혀 있어요.
 
@@ -204,7 +216,8 @@ thinking 블록에서 읽는 내용은 **날것의 사고 과정이 아니에요
 | 레거시 | `thinking: {"type": "enabled", "budget_tokens": N}`, 지원 중단. Claude 4.7 이후는 400 오류 |
 | 텍스트 보기 | `thinking: {"type": "adaptive", "display": "summarized"}` |
 | Effort | `output_config: {"effort": "low" \| "medium" \| "high" \| "xhigh" \| "max"}` |
-| 기본값 | Opus 5.5·Haiku 5.5는 `medium`, 나머지는 `high` |
+| 기본값 | Opus 5.6·Opus 5.5·Sonnet 5.6·Haiku 5.5는 `medium`, 나머지는 `high` |
+| 생각하는 동안 상태 표시 | `display: "titles"` + 베타 헤더 `thinking-display-titles-2026-12-01`, 스트리밍 전용(베타) |
 | 확실한 상한 | `max_tokens` (생각 + 답) |
 | 과금 | 생각은 출력 토큰으로 전체 과금. `display`와 무관 |
 | 토큰 구분 | `usage.output_tokens_details.thinking_tokens` |

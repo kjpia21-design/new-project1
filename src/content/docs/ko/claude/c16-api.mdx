@@ -11,7 +11,7 @@ prerequisites:
   - "Claude Console 계정 (platform.claude.com)"
   - "API 사용을 위한 결제 설정 (Pro/Max/Ultra 구독과 별개예요)"
   - "터미널, Python 3.10 이상 (Python 예제용)"
-lastVerified: 2026-12-21
+lastVerified: 2026-12-22
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
@@ -31,6 +31,10 @@ sources:
     url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
   - title: "Claude Platform release notes"
     url: "https://platform.claude.com/docs/en/release-notes/overview"
+  - title: "What's new in Claude Opus 5.6"
+    url: "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6"
+  - title: "What's new in Claude Sonnet 5.6"
+    url: "https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6"
   - title: "Model deprecations"
     url: "https://platform.claude.com/docs/en/about-claude/model-deprecations"
 status: published
@@ -47,9 +51,9 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 - Claude API는 **Claude Console(platform.claude.com)** 계정과 **API 키**로 써요. Claude Pro/Max/Ultra 구독에는 API 사용이 포함되지 않고 **별도로 청구**돼요.
 - 키는 Console의 API keys 페이지(platform.claude.com/keys/api-keys)에서 만들어요. `sk-ant-`로 시작하고, **만들 때 한 번만** 전체가 보여요.
 - 키를 환경변수 `ANTHROPIC_API_KEY`에 넣으면 SDK가 자동으로 읽어요. **키를 코드에 직접 적지 마세요.**
-- 모델 ID는 `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-fable-5-2`예요(Fable 5.1 `claude-fable-5-1`은 이전 버전이에요).
-- 가격은 100만 토큰당 입력/출력 기준으로 Opus 5.5 $4/$20, Sonnet 5.5 $2/$10이에요 (2026-12-21 기준).
-- 예제의 모델 ID만 바꿔 돌릴 때 **모델마다 막히는 파라미터가 달라요.** Opus 5.5는 thinking을 끌 수 없고, Haiku 5.5는 `budget_tokens`와 샘플링 파라미터가 400 오류예요. 자세한 표는 빠른 참조표에 있어요.
+- 최신 모델 ID는 `claude-opus-5-6`, `claude-sonnet-5-6`(둘 다 2026-12-21 출시), `claude-haiku-5-5`, `claude-fable-5-2`예요. 이전 `claude-opus-5-5`, `claude-sonnet-5-5`도 계속 쓸 수 있어요.
+- 가격은 100만 토큰당 입력/출력 기준으로 Opus 5.6 $4/$20, Sonnet 5.6 $2/$10으로 5.5 모델과 같아요 (2026-12-22 기준).
+- 예제의 모델 ID만 바꿔 돌릴 때 **모델마다 막히는 파라미터가 달라요.** Opus 5.6과 Opus 5.5는 thinking을 끌 수 없고, Haiku 5.5는 `budget_tokens`와 샘플링 파라미터가 400 오류예요. 자세한 표는 빠른 참조표에 있어요.
 </Summary>
 
 ## 이 튜토리얼로 할 수 있게 되는 것
@@ -136,7 +140,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
      -H "x-api-key: $ANTHROPIC_API_KEY" \
      -H "anthropic-version: 2026-10-21" \
      -d '{
-       "model": "claude-opus-5-5",
+       "model": "claude-opus-5-6",
        "max_tokens": 1000,
        "messages": [
          {
@@ -169,7 +173,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
    client = anthropic.Anthropic()
 
    message = client.messages.create(
-       model="claude-opus-5-5",
+       model="claude-opus-5-6",
        max_tokens=1000,
        messages=[
            {
@@ -190,11 +194,11 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 
 5. **시스템 프롬프트와 모델 바꿔 보기**
 
-   시스템 프롬프트는 최상위 `system` 필드로 전달해요. 비용을 줄이고 싶으면 `model`을 `claude-sonnet-5-5`나 `claude-haiku-5-5`로 바꿔 보세요. 아래는 위 예제를 바꾼 예시예요.
+   시스템 프롬프트는 최상위 `system` 필드로 전달해요. 비용을 줄이고 싶으면 `model`을 `claude-sonnet-5-6`이나 `claude-haiku-5-5`로 바꿔 보세요. 아래는 위 예제를 바꾼 예시예요.
 
    ```python
    message = client.messages.create(
-       model="claude-sonnet-5-5",
+       model="claude-sonnet-5-6",
        max_tokens=1000,
        system="You are a helpful assistant. Answer in Korean.",
        messages=[
@@ -211,7 +215,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 
 ## 빠른 참조표
 
-### 모델 ID와 가격 (100만 토큰당 입력/출력, 2026-12-21 기준)
+### 모델 ID와 가격 (100만 토큰당 입력/출력, 2026-12-22 기준)
 
 가격은 미국 달러 기준이에요. 자세한 내용은 [공식 pricing 페이지](https://platform.claude.com/docs/en/about-claude/pricing)를 확인하세요.
 
@@ -219,12 +223,14 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 | --- | --- | --- |
 | Fable 5.2 | `claude-fable-5-2` | $8 / $40 |
 | Fable 5.1 (이전) | `claude-fable-5-1` | $10 / $50 |
-| Opus 5.5 | `claude-opus-5-5` | $4 / $20 |
-| Sonnet 5.5 | `claude-sonnet-5-5` | $2 / $10 |
+| Opus 5.6 | `claude-opus-5-6` | $4 / $20 |
+| Sonnet 5.6 | `claude-sonnet-5-6` | $2 / $10 |
+| Opus 5.5 (이전) | `claude-opus-5-5` | $4 / $20 |
+| Sonnet 5.5 (이전) | `claude-sonnet-5-5` | $2 / $10 |
 | Haiku 5.5 | `claude-haiku-5-5` | $0.10부터 / $0.50부터 |
 
 - **Batch API**는 50% 할인이에요.
-- **프롬프트 캐시 읽기**는 기본 입력가의 10%예요. 단 Fable 5.2와 Fable 5.1은 2.5%, Opus 5.5와 Sonnet 5.5는 5%예요.
+- **프롬프트 캐시 읽기**는 기본 입력가의 10%예요. 단 Fable 5.2와 Fable 5.1은 2.5%, Opus 5.6·Sonnet 5.6·Opus 5.5·Sonnet 5.5는 5%예요.
 - 모델 선택 기준은 [C1](/ko/claude/c01-overview/), 모델을 나눠 써서 비용을 줄이는 방법은 [C15](/ko/claude/c15-model-division/)를 보세요.
 
 ### 요청 필수 요소 (직접 HTTP 호출)
@@ -235,7 +241,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 | 헤더 | `content-type: application/json`, `x-api-key: $ANTHROPIC_API_KEY`, `anthropic-version: 2026-10-21` (2026-12-21 기준 공식 quickstart 기준. 예전 값 `2023-06-01`도 계속 쓸 수 있고 이전 동작으로 처리돼요. 새 API 버전은 아래 설명 참고. 2026-10-26 기준 마이그레이션 문서는 API가 키를 `X-Api-Key`와 `Authorization: Bearer <키>` 두 헤더 모두로 받는다고 안내해요) |
 | 본문 | `model`, `max_tokens`, `messages` (시스템 프롬프트는 `system`) |
 
-### 모델별 요청 제한 (400 오류 주의, 2026-11-02 기준)
+### 모델별 요청 제한 (400 오류 주의, 2026-12-22 기준)
 
 예제의 `model`만 바꿔 쓰면 아래 이유로 400 오류가 날 수 있어요. 공식 릴리스 노트 기준이에요.
 
@@ -243,6 +249,8 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 | --- | --- |
 | Opus 5.5 | 샘플링 파라미터(`temperature`, `top_p`, `top_k`)와 어시스턴트 메시지 prefill도 400 오류예요. thinking을 끌 수 없어요. `thinking: {"type": "disabled"}`와 `{"type": "enabled", ...}`는 400 오류예요. `thinking` 필드를 빼고 `effort`로 깊이를 조절하세요. `tool_choice`의 `any`, `tool`도 400 오류라서 `auto`와 strict tool use를 쓰세요. |
 | Sonnet 5.5 | 다섯 가지 설정이 400 오류예요: thinking 예산(`budget_tokens`), 샘플링 파라미터(`temperature`, `top_p`, `top_k`), 어시스턴트 메시지 prefill, `tool_choice`의 `any`/`tool`(`auto`와 strict tool use를 쓰세요), `thinking: {"type": "disabled"}`(처음부터 생각하는 단계를 끄려면 `thinking: {"type": "between_tools"}`를 쓰세요). |
+| Opus 5.6 (2026-12-22 추가) | thinking·effort·tool choice 설정은 Opus 5.5와 같아요(위 Opus 5.5 규칙이 그대로 적용돼요). 새로 생긴 점: 30일 데이터 보존을 맞추지 않으면(데이터 무보존(ZDR) 대상 조직은 예외) 요청이 400 오류예요. thinking 블록을 돌려보내면서 앞선 턴의 시스템 프롬프트·도구·메시지를 고치면 기본으로 "bound to a different conversation" 400 오류가 나요. `nullable` 같은 비표준 JSON Schema 키워드는 대부분 400 오류이고, 구조화된 출력은 스키마 일치를 보장하지 않고 `schema_enforcement_failed` 중단 이유로 끝날 수 있어요. |
+| Sonnet 5.6 (2026-12-22 추가) | 공식 "What's new"에 나온 Sonnet 5.5 대비 변경점: thinking을 끌 수 없어요(`thinking: {"type": "between_tools"}`가 이제 400 오류라서 `low` effort의 적응형 사고를 쓰세요). 기본 effort는 `medium`(Sonnet 5.5는 `high`)이고, 앞선 턴을 고치면 기본으로 400 오류, 구조화된 출력이 `schema_enforcement_failed`로 끝날 수 있음, 비표준 스키마 키워드 대부분 400 오류, 베타 advisor 도구에서 Sonnet 5.5를 조언 모델로 쓰면 400 오류예요. |
 | Fable 5.2, Fable 5.1, Mythos 5.2, Mythos 5.1 (5.2는 2026-11-16 확인) | `tool_choice`의 `any`, `tool`은 지원되지 않고 400 오류예요(`auto`, `none`은 그대로). 스키마에 맞는 도구 입력이 필요하면 strict tool use를 쓰세요. |
 | Haiku 5.5 | Haiku 4.5 방식 코드가 깨질 수 있어요. `budget_tokens`(수동 확장 사고), `temperature`·`top_p`·`top_k`, assistant 메시지 prefill이 각각 400 오류를 낼 수 있어요. 적응형 사고가 기본이라 응답이 `thinking` 블록으로 시작할 수 있고, 그 텍스트는 `thinking.display`를 `"summarized"`로 정하지 않으면 생략돼요. |
 
@@ -280,10 +288,10 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 - **원인**: 필수 헤더가 빠졌을 수 있어요.
 - **해결**: `x-api-key`와 `anthropic-version: 2026-10-21` 헤더, `max_tokens` 값을 확인하세요.
 
-### Opus 5.5나 Haiku 5.5로 바꿨더니 400 오류가 나요
+### Opus 5.6, Opus 5.5나 Haiku 5.5로 바꿨더니 400 오류가 나요
 
-- **원인**: Opus 5.5는 thinking 끄기·고정, `tool_choice`의 `any`/`tool`, 샘플링 파라미터, prefill이, Haiku 5.5는 `budget_tokens`·샘플링 파라미터·prefill이 허용되지 않아요.
-- **해결**: 빠른 참조표의 "모델별 요청 제한"을 보고 해당 파라미터를 빼세요. 오류 메시지의 파라미터 이름이 단서예요.
+- **원인**: Opus 5.6과 Opus 5.5는 thinking 끄기·고정, `tool_choice`의 `any`/`tool`, 샘플링 파라미터, prefill이, Haiku 5.5는 `budget_tokens`·샘플링 파라미터·prefill이 허용되지 않아요.
+- **해결**: 빠른 참조표의 "모델별 요청 제한"을 보고 해당 파라미터를 빼세요. 오류 메시지의 파라미터 이름이 단서예요. Opus 5.6에서는 조직이 30일 데이터 보존 요구를 맞추지 않아도 400 오류가 날 수 있으니 공식 Opus 5.6 마이그레이션 가이드를 따라 주세요.
 
 ### Python SDK를 올렸더니 `temperature`가 오류예요 (SDK 1.0)
 
@@ -302,7 +310,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
 
 ## 실전 팁
 
-- **비용이 걱정되면 작은 모델부터.** 예제는 공식 quickstart대로 `claude-opus-5-5`를 쓰지만, `claude-sonnet-5-5`나 `claude-haiku-5-5`로 바꿔도 돼요. 공식 가이드는 effort 조정도 좋은 수단이라고 해요.
+- **비용이 걱정되면 작은 모델부터.** 예제는 공식 quickstart대로 `claude-opus-5-6`을 쓰지만(2026-12-22 기준), `claude-sonnet-5-6`이나 `claude-haiku-5-5`로 바꿔도 돼요. 공식 가이드는 effort 조정도 좋은 수단이라고 해요.
 - **`max_tokens`를 작게.** 짧게 답해도 되는 호출에서는 출력 상한을 낮춰 의도치 않은 긴 출력을 막을 수 있어요.
 - **`usage`를 로그로.** 호출마다 입력·출력 토큰 수를 남기면 비용을 추정하기 쉬워요.
 - **실시간이 필요 없으면 Batch API.** 50% 할인이에요.

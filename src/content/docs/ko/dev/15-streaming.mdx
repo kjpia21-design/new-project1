@@ -12,10 +12,16 @@ prerequisites:
   - "Python 3.10 이상, pip install anthropic"
   - "tool_use / tool_result 루프를 아는 상태(개발 1)"
 requires: ["claude/c16-api", "dev/01-tool-use"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-22
 sources:
   - title: "Streaming messages"
     url: "https://platform.claude.com/docs/en/build-with-claude/streaming"
+  - title: "Changelog: Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6 (2026-12-21)"
+    url: "https://claude.com/changelog/thinking-summaries-no-longer-stream"
+  - title: "Thinking titles (beta)"
+    url: "https://platform.claude.com/docs/en/build-with-claude/thinking/titles"
+  - title: "Structured outputs on later models"
+    url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models"
 status: published
 ---
 
@@ -29,6 +35,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - 공식 문서는 **SDK** 사용을 권해요. Python에서는 `client.messages.stream(...)`과 `stream.text_stream`으로 글자가 도착하는 대로 출력하고, 조각이 필요 없으면 `stream.get_final_message()`로 완성된 `Message`를 받아요.
 - 이벤트 흐름: `message_start`, 그다음 콘텐츠 블록마다 `content_block_start`, 하나 이상의 `content_block_delta`, `content_block_stop`, 이어서 하나 이상의 `message_delta`, 마지막에 `message_stop`이에요. `ping`은 어디서든 나올 수 있어요. `message_delta`의 `usage` 토큰 수는 **누적값**이에요.
 - 델타 종류: `text_delta`, `input_json_delta`(도구 입력을 **부분 JSON 문자열**로 전달), `thinking_delta`, `signature_delta`예요. 새 이벤트 종류가 나중에 추가될 수 있으니 모르는 이벤트는 무시하세요.
+- **Opus 5.6·Sonnet 5.6(2026-12-21):** 생각 요약이 더 이상 스트리밍되지 않고 생각이 끝난 뒤 한 번에 와요. 다른 진행 표시를 마련하세요. strict 도구 입력과 구조화 출력도 더 큰 덩어리로, 또는 한 번에 올 수 있어요(5·6단계 참고).
 - 도구를 쓰면 입력이 부분 JSON으로 와요. 문자열을 모았다가 `content_block_stop` 뒤에 파싱하세요. 모델이 작업하는 동안 이벤트 사이에 지연이 있을 수 있다고 공식 문서가 알려줘요.
 - 오류가 스트림 **안에서** 올 수 있어요(예: `overloaded_error`). 끊긴 스트림의 복구 방법도 문서에 있고, Claude 4.5 이하와 4.6 이상이 서로 달라요.
 - 2026-11-02에 공식 스트리밍 페이지를 읽었고, 문서의 예시 이벤트로 작은 SSE 파서를 로컬에서 실행했어요. 하지만 **실제 API 호출은 하지 못했어요**(API 키와 `anthropic` 패키지가 없었어요). SDK 코드는 "문서대로"이지 끝까지 실행해 본 것이 아니에요.
@@ -216,6 +223,8 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
    문서에 따르면 `display: "summarized"`는 전체 사고 과정 대신 추론의 요약본을 스트리밍해요. `display: "omitted"`이면 생각 텍스트는 스트리밍되지 않아요. 블록이 열리고, 빈 `thinking_delta`와 `signature_delta` 하나를 받고, 닫혀요. 베타인 `display: "updates"` 설정도 문서에 언급돼요. 나머지 thinking 설정은 스트리밍 페이지가 링크한 공식 Thinking 페이지를 보세요. 내 화면에서는 생각과 답변을 다른 곳에 출력해야 읽는 사람이 헷갈리지 않아요.
 
+   **Opus 5.6·Sonnet 5.6**에서는 생각이 끝난 뒤 요약이 한 번에 오니 그 전에 잠깐 멈춘 듯 보여요. 그동안 오는 `thinking_delta`는 비어 있어요. 응답 텍스트는 그대로 스트리밍되고 이전 모델은 바뀌지 않아요. 스트리밍되는 생각을 진행 표시로 썼다면 스피너나 베타인 **thinking titles**(`display: "titles"` + 베타 헤더 `thinking-display-titles-2026-12-01`)처럼 다른 표시를 쓰세요. thinking titles는 요약 대신 짧은 상태 문장을 스트리밍해요. 자세한 내용은 [개발 17](/ko/dev/17-extended-thinking/)을 보세요(2026-12-22 기준).
+
 6. **오류와 끊긴 스트림에 대비하기**
 
    이미 시작된 스트림 안에서도 오류가 이벤트로 올 수 있어요. 문서의 예시는 사용량이 많을 때의 `overloaded_error`이고, 스트리밍이 아닐 때라면 보통 HTTP 529에 해당한다고 해요.
@@ -232,7 +241,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
    - **Claude 4.5 이하**: 부분 응답을 새 요청의 시작으로 assistant 메시지에 넣어요.
    - **Claude 4.6 이상**: 대신 부분 응답과 "이어서 써 달라"는 지시를 담은 **user** 메시지를 추가해요. 문서의 예시 프롬프트는 "Your previous response was interrupted and ended with [previous_response]. Continue from where you left off."예요.
 
-   문서의 모범 사례: SDK의 내장 누적·오류 처리 기능을 쓰고, 메시지에 콘텐츠 블록이 여러 개일 수 있음을 기억하세요. **tool use와 thinking 블록은 부분 복구가 안 돼요.** 가장 최근 텍스트 블록에서부터 스트리밍을 이어갈 수 있어요.
+   문서의 모범 사례: SDK의 내장 누적·오류 처리 기능을 쓰고, 메시지에 콘텐츠 블록이 여러 개일 수 있음을 기억하세요. **tool use와 thinking 블록은 부분 복구가 안 돼요.** 가장 최근 텍스트 블록에서부터 스트리밍을 이어갈 수 있어요. Claude 5.5보다 나중 모델(Opus 5.6, Sonnet 5.6)에서 구조화 출력이나 strict 도구를 쓴 스트림이 끊기면 부분 출력에서 이어가지 말고 버린 뒤 요청을 다시 보내세요. 이 모델들에서는 strict 도구 호출 입력이 끝에 한 번에 올 수 있고 `tool_use` 블록이 `content_block_stop` 없이 열린 채로 남을 수 있으니, 중단 이유가 `tool_use`일 때만 도구를 실행하세요([개발 13](/ko/dev/13-structured-outputs/) 참고).
 
    <PromptBox>
    [언어/프레임워크]로 만든 내 Claude API 앱에 스트리밍을 붙이려고 해요. 지금의 비스트리밍 코드는 이거예요: [붙여넣기]. 공식 SDK의 스트리밍 도우미를 쓰도록 바꿔서, 텍스트가 도착하는 대로 출력하고 error 이벤트나 끊긴 연결도 처리해 주세요. 공식 스트리밍 페이지에 있는 기능만 쓰고, 배포 전에 실제 API 키로 시험해 봐야 할 부분을 알려 주세요.

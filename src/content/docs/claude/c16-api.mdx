@@ -13,7 +13,7 @@ prerequisites:
   - "A Claude Console account (platform.claude.com)"
   - "Billing set up for API use (separate from a Pro/Max/Ultra subscription)"
   - "A terminal, and Python 3.10 or later (for the Python examples)"
-lastVerified: 2026-12-21
+lastVerified: 2026-12-22
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
@@ -33,6 +33,10 @@ sources:
     url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
   - title: "Claude Platform release notes"
     url: "https://platform.claude.com/docs/en/release-notes/overview"
+  - title: "What's new in Claude Opus 5.6"
+    url: "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6"
+  - title: "What's new in Claude Sonnet 5.6"
+    url: "https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6"
   - title: "Model deprecations"
     url: "https://platform.claude.com/docs/en/about-claude/model-deprecations"
 status: published
@@ -49,9 +53,9 @@ import FlowSteps from '../../../components/FlowSteps.astro';
 - The Claude API runs on a **Claude Console (platform.claude.com)** account and an **API key**. Claude Pro/Max/Ultra subscriptions don't include API usage, which is **billed separately**.
 - You create keys on the Console's API keys page (platform.claude.com/keys/api-keys). They start with `sk-ant-`, and the full key is shown **only once, when you create it**.
 - If you put the key in the `ANTHROPIC_API_KEY` environment variable, the SDK reads it automatically. **Never write the key directly in your code.**
-- The model IDs are `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, and `claude-fable-5-2` (Fable 5.1, `claude-fable-5-1`, is the previous version).
-- Prices per 1M tokens (input/output) are $4/$20 for Opus 5.5 and $2/$10 for Sonnet 5.5 (as of 2026-12-21).
-- If you only swap the model ID in an example, **each model blocks different parameters.** Opus 5.5 can't turn thinking off, and Haiku 5.5 returns a 400 error for `budget_tokens` and sampling parameters. See the quick reference tables for details.
+- The latest model IDs are `claude-opus-5-6`, `claude-sonnet-5-6` (both released 2026-12-21), `claude-haiku-5-5`, and `claude-fable-5-2`. The previous `claude-opus-5-5` and `claude-sonnet-5-5` still work.
+- Prices per 1M tokens (input/output) are $4/$20 for Opus 5.6 and $2/$10 for Sonnet 5.6, the same as the 5.5 models (as of 2026-12-22).
+- If you only swap the model ID in an example, **each model blocks different parameters.** Opus 5.6 and Opus 5.5 can't turn thinking off, and Haiku 5.5 returns a 400 error for `budget_tokens` and sampling parameters. See the quick reference tables for details.
 </Summary>
 
 ## What you'll be able to do after this tutorial
@@ -138,7 +142,7 @@ Rate limits are set by usage tier (Start, Build, Scale, Custom), and your organi
      -H "x-api-key: $ANTHROPIC_API_KEY" \
      -H "anthropic-version: 2026-10-21" \
      -d '{
-       "model": "claude-opus-5-5",
+       "model": "claude-opus-5-6",
        "max_tokens": 1000,
        "messages": [
          {
@@ -171,7 +175,7 @@ Rate limits are set by usage tier (Start, Build, Scale, Custom), and your organi
    client = anthropic.Anthropic()
 
    message = client.messages.create(
-       model="claude-opus-5-5",
+       model="claude-opus-5-6",
        max_tokens=1000,
        messages=[
            {
@@ -192,11 +196,11 @@ Rate limits are set by usage tier (Start, Build, Scale, Custom), and your organi
 
 5. **Try a system prompt and a different model**
 
-   You pass the system prompt in the top-level `system` field. If you want to cut costs, try changing `model` to `claude-sonnet-5-5` or `claude-haiku-5-5`. Below is a modified version of the example above.
+   You pass the system prompt in the top-level `system` field. If you want to cut costs, try changing `model` to `claude-sonnet-5-6` or `claude-haiku-5-5`. Below is a modified version of the example above.
 
    ```python
    message = client.messages.create(
-       model="claude-sonnet-5-5",
+       model="claude-sonnet-5-6",
        max_tokens=1000,
        system="You are a helpful assistant. Keep your answers brief.",
        messages=[
@@ -213,7 +217,7 @@ Rate limits are set by usage tier (Start, Build, Scale, Custom), and your organi
 
 ## Quick reference
 
-### Model IDs and prices (per 1M tokens, input/output, as of 2026-12-21)
+### Model IDs and prices (per 1M tokens, input/output, as of 2026-12-22)
 
 Prices are in US dollars. For details, check the [official pricing page](https://platform.claude.com/docs/en/about-claude/pricing).
 
@@ -221,12 +225,14 @@ Prices are in US dollars. For details, check the [official pricing page](https:/
 | --- | --- | --- |
 | Fable 5.2 | `claude-fable-5-2` | $8 / $40 |
 | Fable 5.1 (previous) | `claude-fable-5-1` | $10 / $50 |
-| Opus 5.5 | `claude-opus-5-5` | $4 / $20 |
-| Sonnet 5.5 | `claude-sonnet-5-5` | $2 / $10 |
+| Opus 5.6 | `claude-opus-5-6` | $4 / $20 |
+| Sonnet 5.6 | `claude-sonnet-5-6` | $2 / $10 |
+| Opus 5.5 (previous) | `claude-opus-5-5` | $4 / $20 |
+| Sonnet 5.5 (previous) | `claude-sonnet-5-5` | $2 / $10 |
 | Haiku 5.5 | `claude-haiku-5-5` | from $0.10 / from $0.50 |
 
 - The **Batch API** is a 50% discount.
-- **Prompt cache reads** cost 10% of the base input price. The exceptions are Fable 5.2 and Fable 5.1 at 2.5%, and Opus 5.5 and Sonnet 5.5 at 5%.
+- **Prompt cache reads** cost 10% of the base input price. The exceptions are Fable 5.2 and Fable 5.1 at 2.5%, and Opus 5.6, Sonnet 5.6, Opus 5.5 and Sonnet 5.5 at 5%.
 - For how to choose a model, see [C1](/claude/c01-overview/); for how to cut costs by splitting work across models, see [C15](/claude/c15-model-division/).
 
 ### Required parts of a request (direct HTTP calls)
@@ -237,7 +243,7 @@ Prices are in US dollars. For details, check the [official pricing page](https:/
 | Headers | `content-type: application/json`, `x-api-key: $ANTHROPIC_API_KEY`, `anthropic-version: 2026-10-21` (per the official quickstart as of 2026-12-21; the older `2023-06-01` still works and gives the old behavior. See below for the new API version. As of 2026-10-26, the migration docs say the API accepts the key through both the `X-Api-Key` and `Authorization: Bearer <key>` headers) |
 | Body | `model`, `max_tokens`, `messages` (the system prompt goes in `system`) |
 
-### Per-model request restrictions (watch for 400 errors, as of 2026-11-02)
+### Per-model request restrictions (watch for 400 errors, as of 2026-12-22)
 
 If you only change `model` in an example, you can hit a 400 error for the reasons below. This follows the official release notes.
 
@@ -245,6 +251,8 @@ If you only change `model` in an example, you can hit a 400 error for the reason
 | --- | --- |
 | Opus 5.5 | Sampling parameters (`temperature`, `top_p`, `top_k`) and assistant message prefill also return a 400 error. You can't turn thinking off. `thinking: {"type": "disabled"}` and `{"type": "enabled", ...}` return a 400 error. Leave out the `thinking` field and control depth with `effort`. `tool_choice` of `any` or `tool` also returns a 400 error, so use `auto` and strict tool use. |
 | Sonnet 5.5 | Five settings return a 400 error: thinking budgets (`budget_tokens`), sampling parameters (`temperature`, `top_p`, `top_k`), assistant message prefill, `tool_choice` of `any` or `tool` (use `auto` and strict tool use), and `thinking: {"type": "disabled"}` (to turn off up-front thinking, use `thinking: {"type": "between_tools"}`). |
+| Opus 5.6 (added 2026-12-22) | Accepts the same thinking, effort and tool choice settings as Opus 5.5 (so the Opus 5.5 rules above apply). New: without 30-day data retention (unless your organization is eligible for zero data retention) requests return a 400 error; editing an earlier turn's system prompt, tools or messages while sending thinking blocks back returns a "bound to a different conversation" 400 error by default; most non-standard JSON Schema keywords such as `nullable` return a 400 error; and structured outputs can end with the `schema_enforcement_failed` stop reason instead of guaranteeing a schema match. |
+| Sonnet 5.6 (added 2026-12-22) | Changes from Sonnet 5.5 listed in the official "What's new": thinking can't be turned off (`thinking: {"type": "between_tools"}` now returns a 400 error; use adaptive thinking at `low` effort), default effort is `medium` (Sonnet 5.5: `high`), editing earlier turns returns a 400 error by default, structured outputs can end with `schema_enforcement_failed`, most non-standard schema keywords return a 400 error, and the beta advisor tool rejects Sonnet 5.5 as the advisor. |
 | Fable 5.2, Fable 5.1, Mythos 5.2, Mythos 5.1 (5.2 confirmed 2026-11-16) | `tool_choice` of `any` or `tool` is not supported and returns a 400 error (`auto` and `none` still work). If you need tool input that matches a schema, use strict tool use. |
 | Haiku 5.5 | Code written the Haiku 4.5 way may break. `budget_tokens` (manual extended thinking), `temperature`, `top_p`, `top_k`, and assistant message prefill can each cause a 400 error. Adaptive thinking is the default, so the response may start with a `thinking` block, and that text is omitted unless you set `thinking.display` to `"summarized"`. |
 
@@ -282,10 +290,10 @@ If you only change `model` in an example, you can hit a 400 error for the reason
 - **Cause**: A required header may be missing.
 - **Fix**: Check the `x-api-key` and `anthropic-version: 2026-10-21` headers and the `max_tokens` value.
 
-### I switched to Opus 5.5 or Haiku 5.5 and got a 400 error
+### I switched to Opus 5.6, Opus 5.5 or Haiku 5.5 and got a 400 error
 
-- **Cause**: Opus 5.5 doesn't allow turning off or fixing thinking, `tool_choice` of `any`/`tool`, sampling parameters, or prefill, and Haiku 5.5 doesn't allow `budget_tokens`, sampling parameters, or prefill.
-- **Fix**: Look at "Per-model request restrictions" in the quick reference and remove the parameter in question. The parameter name in the error message is your clue.
+- **Cause**: Opus 5.6 and Opus 5.5 don't allow turning off or fixing thinking, `tool_choice` of `any`/`tool`, sampling parameters, or prefill, and Haiku 5.5 doesn't allow `budget_tokens`, sampling parameters, or prefill.
+- **Fix**: Look at "Per-model request restrictions" in the quick reference and remove the parameter in question. The parameter name in the error message is your clue. On Opus 5.6, a 400 error can also mean your organization doesn't meet the 30-day data retention requirement; follow the official Opus 5.6 migration guide.
 
 ### After upgrading the Python SDK, `temperature` gives an error (SDK 1.0)
 
@@ -304,7 +312,7 @@ If you only change `model` in an example, you can hit a 400 error for the reason
 
 ## Practical tips
 
-- **If cost worries you, start with a smaller model.** The examples use `claude-opus-5-5` as in the official quickstart, but you can switch to `claude-sonnet-5-5` or `claude-haiku-5-5`. The official guide says adjusting effort is also a good lever.
+- **If cost worries you, start with a smaller model.** The examples use `claude-opus-5-6` as in the official quickstart (as of 2026-12-22), but you can switch to `claude-sonnet-5-6` or `claude-haiku-5-5`. The official guide says adjusting effort is also a good lever.
 - **Keep `max_tokens` small.** For calls where a short answer is fine, lowering the output cap prevents unintended long outputs.
 - **Log `usage`.** Recording input and output token counts per call makes it easy to estimate cost.
 - **Use the Batch API when you don't need real time.** It's a 50% discount.

@@ -14,10 +14,16 @@ prerequisites:
   - "Python 3.10 or later, pip install anthropic"
   - "You know the tool_use / tool_result loop (Dev 1)"
 requires: ["claude/c16-api", "dev/01-tool-use"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-22
 sources:
   - title: "Streaming messages"
     url: "https://platform.claude.com/docs/en/build-with-claude/streaming"
+  - title: "Changelog: Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6 (2026-12-21)"
+    url: "https://claude.com/changelog/thinking-summaries-no-longer-stream"
+  - title: "Thinking titles (beta)"
+    url: "https://platform.claude.com/docs/en/build-with-claude/thinking/titles"
+  - title: "Structured outputs on later models"
+    url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models"
 status: published
 ---
 
@@ -31,6 +37,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 - The official docs recommend the **SDKs**. In Python, `client.messages.stream(...)` with `stream.text_stream` prints text as it arrives; `stream.get_final_message()` gives you the complete `Message` when you don't need the pieces.
 - Event flow: `message_start`, then for each content block a `content_block_start`, one or more `content_block_delta`, and a `content_block_stop`, then one or more `message_delta`, then `message_stop`. `ping` events can appear anywhere. The `usage` token counts in `message_delta` are **cumulative**.
 - Delta types: `text_delta`, `input_json_delta` (tool input as **partial JSON strings**), `thinking_delta`, and `signature_delta`. New event types can be added later, so your code should ignore unknown ones.
+- **Opus 5.6 and Sonnet 5.6 (2026-12-21):** thinking summaries no longer stream; each arrives after its reasoning ends, so add another progress indicator. Strict tool inputs and structured outputs can also arrive in larger pieces or all at once (see steps 5 and 6).
 - With tools, the input arrives as partial JSON. Collect the strings and parse them after `content_block_stop`. The docs add that there can be delays between events while the model works.
 - Errors can arrive **inside** the stream (for example `overloaded_error`). The docs describe a recovery method for interrupted streams, and it differs between Claude 4.5 and earlier versus 4.6 and later.
 - We read the official streaming page on 2026-11-02 and ran a small SSE parser locally on the docs' own sample events. We **made no real API call** (no API key and no `anthropic` package here), so the SDK code is documented, not tested end to end.
@@ -218,6 +225,8 @@ The docs say to use the client SDKs when streaming. You only need to handle raw 
 
    The docs say `display: "summarized"` streams a condensed summary of the reasoning rather than the full chain of thought. With `display: "omitted"`, no thinking text is streamed: the block opens, gets an empty `thinking_delta` and a single `signature_delta`, and closes. The docs also mention a beta `display: "updates"` setting. For the rest of the thinking settings, see the official Thinking page that the streaming page links to. In your own UI, print thinking and answer in different places so readers don't mix them up.
 
+   **On Opus 5.6 and Sonnet 5.6** the summary arrives all at once after the reasoning ends, so expect a pause before it; any `thinking_delta` events during the pause are empty. Response text still streams, and earlier models don't change. If streamed thinking was your progress sign, show something else, such as a spinner or the beta **thinking titles** (`display: "titles"` with the beta header `thinking-display-titles-2026-12-01`), which stream short status lines in place of the summary. Details are in [Dev 17](/dev/17-extended-thinking/) (as of 2026-12-22).
+
 6. **Plan for errors and interrupted streams**
 
    Errors can arrive as events inside a stream that already started. The docs' example is an `overloaded_error` during high usage, which "would normally correspond to an HTTP 529 in a non-streaming context":
@@ -234,7 +243,7 @@ The docs say to use the client SDKs when streaming. You only need to handle raw 
    - **Claude 4.5 and earlier**: put the partial response in an assistant message as the start of the new request.
    - **Claude 4.6 and later**: instead, add a **user** message with the partial response and an instruction to continue. The docs' example prompt is: "Your previous response was interrupted and ended with [previous_response]. Continue from where you left off."
 
-   Best practices from the docs: use the SDK's built-in accumulation and error handling, and remember that messages can have several content blocks. **Tool use and thinking blocks cannot be partially recovered**; you can resume streaming from the most recent text block.
+   Best practices from the docs: use the SDK's built-in accumulation and error handling, and remember that messages can have several content blocks. **Tool use and thinking blocks cannot be partially recovered**; you can resume streaming from the most recent text block. On models later than Claude 5.5 (Opus 5.6, Sonnet 5.6), if a stream with structured outputs or strict tools is interrupted, don't continue from the partial output: discard it and send the request again. On those models a strict tool call's input might arrive all at once at the end, and the `tool_use` block can stay open with no `content_block_stop`, so run tools only when the stop reason is `tool_use` (see [Dev 13](/dev/13-structured-outputs/)).
 
    <PromptBox>
    I'm adding streaming to my Claude API app, written in [language/framework]. Here is my current non-streaming code: [paste]. Rewrite it to use the official SDK's streaming helper, print text as it arrives, and handle an error event or a dropped connection. Use only features documented on the official streaming page, and tell me which parts I should test with a real API key before shipping.

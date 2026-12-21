@@ -7,7 +7,7 @@ import NewsItem from '../../../components/NewsItem.astro';
 
 Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 모았어요. 모델 출시, 가격, Claude Code와 앱의 새 기능처럼 실제로 쓰는 분에게 의미 있는 것만 골랐고, 사소한 버그 수정은 뺐어요. 공식 채널을 점검해 계속 갱신해요.
 
-**마지막 업데이트: 2026-12-21**
+**마지막 업데이트: 2026-12-22**
 
 함께 보기: [이번 주 AI 변경점](/ko/weekly/), 모든 도구의 변화를 매주 정리하고 할 일을 알려 줘요.
 
@@ -20,6 +20,22 @@ Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 �
 - [Anthropic 뉴스](https://www.anthropic.com/news): 정책, 파트너십, 모델 발표
 
 ## 2026년 12월
+
+<NewsItem date="12월 21일" channel="뉴스" href="https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6" tutorial="/ko/claude/c01-overview/" tutorialLabel="C1 한눈에 보기">
+**Claude Opus 5.6과 Claude Sonnet 5.6이 나왔어요.** Opus 5.6은 큰 코드베이스 점검처럼 복잡한 일을 몇 시간씩 이어서 하도록 만들어졌고, 차트·도표·3D 디자인을 더 잘 읽어요. Sonnet 5.6은 버그 수정, 보고서, 양식 작성 같은 일상적인 코딩·업무용이에요. 둘 다 유료 플랜의 Claude 앱과 Claude Code에서 쓸 수 있고, Free 플랜 앱에서는 Sonnet 5.6을 쓸 수 있어요. Enterprise에서는 소유자가 Organization settings > Models에서 켜기 전까지 꺼져 있고, 1월 5일에 현재 설정에 맞춰 Enterprise 이용 범위와 기본값이 바뀌어요(소유자가 미리 거부하면 제외). API 가격은 5.5와 같아요. Opus 5.6은 입력/출력 100만 토큰당 $4/$20, Sonnet 5.6은 $2/$10이에요(2026-12-22 기준). AWS, Google Cloud, Microsoft Foundry에서도 쓸 수 있어요([발표](https://www.anthropic.com/news)).
+</NewsItem>
+
+<NewsItem date="12월 21일" channel="API" href="https://platform.claude.com/docs/en/release-notes/overview" tutorial="/ko/dev/13-structured-outputs/" tutorialLabel="13. 구조화 출력">
+`claude-opus-5-6`이나 `claude-sonnet-5-6`으로 옮기는 개발자분께: 5.5용으로 짠 코드가 깨질 수 있으니 모델별 마이그레이션 체크리스트부터 확인하세요. 5.5보다 새 모델에서는 **구조화된 출력과 strict 도구 호출이 스키마 일치를 더 이상 보장하지 않아요.** 이런 응답은 새 중단 이유 `schema_enforcement_failed`로 끝날 수 있으니 처리 코드를 넣고 SDK를 업데이트하세요. **생각 요약은 이제 실시간으로 흘러나오지 않고 추론이 끝난 뒤 한꺼번에 와요.** 화면에 실시간으로 보여 주고 있었다면 다른 진행 표시를 더하세요. Sonnet 5.6은 **생각(thinking)이 항상 켜져 있고** 기본 effort가 `medium`이에요(Sonnet 5.5는 `high`). Opus 5.6은 조직이 데이터 무보존(ZDR) 대상이 아니면 **30일 데이터 보존이 필요해요.** 새 베타로 요약 대신 짧은 상태 줄을 보여 주는 <strong>생각 제목(thinking titles)</strong>도 나왔어요(스트리밍 요청에 `thinking.display: "titles"`와 `thinking-display-titles-2026-12-01` 헤더).
+</NewsItem>
+
+<NewsItem date="12월 21일" channel="Claude Code" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" sourceLabel="CHANGELOG.md" tutorial="/ko/claude/c15-model-division/" tutorialLabel="C15 모델 분담 전략">
+Claude Code 2.1.354(CHANGELOG.md에 올라옴, 2026-12-22 기준 변경 이력 페이지에는 날짜가 아직 없음)에서 대부분의 플랜·제공처의 기본 Opus·Sonnet이 Opus 5.6·Sonnet 5.6(1M 컨텍스트)으로 바뀌었어요. 계정에 저장한 Opus 5.5·Sonnet 5.5 선택은 5.6으로 옮겨지고(되돌리려면 `/model claude-opus-5-5`), 새 모델은 effort가 `medium`에서 시작하니 바꿔 썼다면 `/effort`로 다시 정하세요. Enterprise의 기본값은 당분간 Opus 5.5예요. 그 밖에 **내 컴퓨터 파일을 커넥터로 보내고 커넥터가 주는 파일을 저장**할 수 있게 됐고(터미널, VS Code, 데스크톱 앱. Team·Enterprise는 소유자가 File transfers를 켜야 함), `Shift+Up/Down`으로 effort를 바꿀 수 있으며, 자동 메모리의 `MEMORY.md`가 200줄 또는 25KB 불러오기 한도를 넘으면 경고가 떠요.
+</NewsItem>
+
+<NewsItem date="12월 21일" channel="Claude 앱" href="https://claude.com/changelog/design-3d-parts-in-claude" tutorial="/ko/claude/c06-artifacts/" tutorialLabel="C6 아티팩트">
+**Claude 3D Builds**(베타, Pro·Max·Ultra, 웹·데스크톱·iOS·Android): 만들고 싶은 물건을 설명하거나 사진·스케치·CAD 파일에서 시작하면 Claude가 3D 모델을 설계해요. 고쳐 가며 시뮬레이션이나 간단한 강도 시험을 해 보고, 3D 프린팅용 STL·3MF나 다른 CAD 프로그램용 STEP 파일로 내보낼 수 있어요. 채팅에서 3D Builds를 써 달라고 하거나 사이드바의 Your library 또는 Artifacts에서 +를 눌러 고르세요. 강도 시험은 추정치일 뿐이니 무게를 받거나 안전에 관련된 물건은 실제로도 시험하세요. 따로, **Claude Duet에서 모델과 effort 수준을 고를 수 있게** 됐어요. Settings에서 고르며 Pro·Max·Ultra, 그리고 조직이 허용한 Team에서 돼요([변경 이력](https://claude.com/changelog/choose-claude-duet-model-on-more-plans)).
+</NewsItem>
 
 <NewsItem date="12월 18일" channel="Claude Code" href="https://claude.com/changelog/auto-mode-changes-february-16" tutorial="/ko/coding/40-settings-permissions/" tutorialLabel="40. 설정과 권한">
 **2027년 2월 16일부터 자동 모드(auto mode)가 바뀌어요.** 이날부터 Claude Code의 자동 모드는 Anthropic 서버에서 돌리는 안전 검사를 쓰고, 내 컴퓨터에서 하던 예전 검사는 더 이상 작동하지 않아요. 자동 모드를 계속 쓰려면 Claude Code 2.1.345 이상, Claude Desktop 19.9903.1 이상으로 업데이트하세요. 스크립트·CI는 Agent SDK 0.3.345 이상(TypeScript)이나 0.2.192 이상(Python), GitHub Action은 `@v1`(v1.0.298 이상)이 필요해요. LLM 게이트웨이나 프록시를 거친다면 요청과 응답을 바꾸지 않고 Claude 모델로 그대로 넘겨야 해요. 자체 호스팅 러너는 `CLAUDE_CODE_AUTO_MODE_SERVER=0` 설정도 지워야 해요. 그러지 않으면 자동 모드를 못 쓰게 되거나 스크립트·러너가 뚜렷한 오류 없이 실패할 수 있어요.
