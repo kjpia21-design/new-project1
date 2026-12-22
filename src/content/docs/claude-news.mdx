@@ -7,7 +7,7 @@ import NewsItem from '../../components/NewsItem.astro';
 
 This collects Claude updates from Anthropic's official channels, newest first. We picked only what matters to people who actually use Claude, such as model releases, pricing, and new features in Claude Code and the app, and left out minor bug fixes. We keep checking the official channels and updating this page.
 
-**Last updated: 2026-12-22**
+**Last updated: 2026-12-23**
 
 See also: [This week in AI](/weekly/), a weekly summary across all tools with what to do about each change.
 
@@ -21,6 +21,14 @@ See also: [This week in AI](/weekly/), a weekly summary across all tools with wh
 
 ## December 2026
 
+<NewsItem date="Dec 22" channel="Claude Code" href="https://claude.com/changelog/projects-can-message-each-other" tutorial="/claude/c13-cloud-sessions/" tutorialLabel="C13 Cloud sessions">
+**Claude Code projects can now message each other** (beta, Pro, Max and Ultra). In a project conversation, say what to send and name the other project, for example "Tell my Payments API project that the v2 endpoint is live"; replies come back to the conversation you sent from. The first message to a project asks you to **Allow once**, **Always allow** or **Deny**. To stop it, open **Project settings > General** at claude.ai/code or in the desktop app and turn off **Let this project and other projects message each other** ([docs](https://code.claude.com/docs/en/claude-projects#message-another-project), as of 2026-12-23). It may change during the beta.
+</NewsItem>
+
+<NewsItem date="Dec 21" channel="Claude Code" href="https://claude.com/changelog/claude-code-advisor-turns-off-by-default" tutorial="/claude/c15-model-division/" tutorialLabel="C15 Model division strategy">
+**The experimental advisor in Claude Code turns off on January 5, 2027** in the CLI, Claude Desktop and VS Code when you use Claude Code through Anthropic's own API and apps (except Claude Enterprise in AWS Marketplace). Anthropic says most tasks no longer need a second model; if you want a second opinion from a stronger model, ask Claude to use a subagent with that model. For now you can turn the advisor back on with an environment variable, and its calls count toward your usage limits or are billed. Separately, Claude Code 2.1.355 (Dec 22) is bug fixes only.
+</NewsItem>
+
 <NewsItem date="Dec 21" channel="News" href="https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6" tutorial="/claude/c01-overview/" tutorialLabel="C1 Claude at a glance">
 **Claude Opus 5.6 and Claude Sonnet 5.6 are out.** Opus 5.6 is built to work for hours on complex jobs such as auditing a large codebase, and is better at reading charts, diagrams and 3D designs; Sonnet 5.6 is for everyday coding and professional work such as bug fixes, reports and forms. Both are in the Claude apps and Claude Code on paid plans, and Sonnet 5.6 is in the apps on Free. On Enterprise they're off until an owner turns them on in Organization settings > Models, and on January 5 Enterprise access and defaults update based on current settings unless an owner opts out first. API prices are unchanged from 5.5: Opus 5.6 $4/$20 and Sonnet 5.6 $2/$10 per million input/output tokens (as of 2026-12-22). Also on AWS, Google Cloud and Microsoft Foundry ([announcement](https://www.anthropic.com/news)).
 </NewsItem>
@@ -30,7 +38,7 @@ For developers moving to `claude-opus-5-6` or `claude-sonnet-5-6`: code written 
 </NewsItem>
 
 <NewsItem date="Dec 21" channel="Claude Code" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" sourceLabel="CHANGELOG.md" tutorial="/claude/c15-model-division/" tutorialLabel="C15 Model division strategy">
-Claude Code 2.1.354 (in CHANGELOG.md; the changelog page didn't show its date yet as of 2026-12-22) adds Opus 5.6 and Sonnet 5.6 as the default Opus and Sonnet on most plans and providers, with 1M context. Opus 5.5 and Sonnet 5.5 picks saved to your account move to 5.6 (go back with `/model claude-opus-5-5`), and effort starts at `medium` on the new models, so set it again with `/effort` if you had changed it. On Enterprise the default stays Opus 5.5 for now. Also new: **send local files to connectors and save files they offer** (terminal, VS Code, desktop app; on Team and Enterprise an owner turns on File transfers), `Shift+Up/Down` to change effort, and a warning when auto memory's `MEMORY.md` is over its 200-line or 25KB load limit.
+Claude Code 2.1.354 (Dec 21 on the changelog page) adds Opus 5.6 and Sonnet 5.6 as the default Opus and Sonnet on most plans and providers, with 1M context. Opus 5.5 and Sonnet 5.5 picks saved to your account move to 5.6 (go back with `/model claude-opus-5-5`), and effort starts at `medium` on the new models, so set it again with `/effort` if you had changed it. On Enterprise the default stays Opus 5.5 for now. Also new: **send local files to connectors and save files they offer** (terminal, VS Code, desktop app; on Team and Enterprise an owner turns on File transfers), `Shift+Up/Down` to change effort, and a warning when auto memory's `MEMORY.md` is over its 200-line or 25KB load limit.
 </NewsItem>
 
 <NewsItem date="Dec 21" channel="Claude app" href="https://claude.com/changelog/design-3d-parts-in-claude" tutorial="/claude/c06-artifacts/" tutorialLabel="C6 Artifacts">
