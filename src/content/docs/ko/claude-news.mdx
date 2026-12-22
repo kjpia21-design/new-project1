@@ -7,7 +7,7 @@ import NewsItem from '../../../components/NewsItem.astro';
 
 Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 모았어요. 모델 출시, 가격, Claude Code와 앱의 새 기능처럼 실제로 쓰는 분에게 의미 있는 것만 골랐고, 사소한 버그 수정은 뺐어요. 공식 채널을 점검해 계속 갱신해요.
 
-**마지막 업데이트: 2026-12-22**
+**마지막 업데이트: 2026-12-23**
 
 함께 보기: [이번 주 AI 변경점](/ko/weekly/), 모든 도구의 변화를 매주 정리하고 할 일을 알려 줘요.
 
@@ -21,6 +21,14 @@ Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 �
 
 ## 2026년 12월
 
+<NewsItem date="12월 22일" channel="Claude Code" href="https://claude.com/changelog/projects-can-message-each-other" tutorial="/ko/claude/c13-cloud-sessions/" tutorialLabel="C13 클라우드 세션">
+**Claude Code 프로젝트끼리 메시지를 주고받을 수 있어요**(베타, Pro·Max·Ultra). 프로젝트 대화에서 보낼 내용과 받을 프로젝트 이름을 말하면 돼요. 예를 들어 "내 Payments API 프로젝트에 v2 엔드포인트가 열렸다고 알려 줘"처럼요. 답장은 보낸 대화로 돌아와요. 어떤 프로젝트에 처음 보낼 때는 **Allow once**(이번만 허용), **Always allow**(항상 허용), **Deny**(거부) 중에서 고르게 돼요. 끄려면 claude.ai/code나 데스크톱 앱에서 **Project settings > General**을 열고 **Let this project and other projects message each other**를 끄세요([문서](https://code.claude.com/docs/en/claude-projects#message-another-project), 2026-12-23 기준). 베타 기간에 바뀔 수 있어요.
+</NewsItem>
+
+<NewsItem date="12월 21일" channel="Claude Code" href="https://claude.com/changelog/claude-code-advisor-turns-off-by-default" tutorial="/ko/claude/c15-model-division/" tutorialLabel="C15 모델 분담 전략">
+**Claude Code의 실험 기능인 advisor가 2027년 1월 5일에 꺼져요.** Anthropic의 자체 API와 앱으로 Claude Code를 쓸 때 CLI, Claude Desktop, VS Code 모두 해당돼요(AWS Marketplace의 Claude Enterprise는 제외). Anthropic은 이제 대부분의 작업에 두 번째 모델이 필요 없다고 설명해요. 더 강한 모델의 의견이 필요하면 그 모델을 쓰는 서브에이전트를 쓰라고 Claude에게 요청하세요. 당분간은 환경 변수로 advisor를 다시 켤 수 있고, 이때 advisor 호출은 사용 한도에 포함되거나 요금이 청구돼요. 이와 별도로 Claude Code 2.1.355(12월 22일)는 버그 수정만 담고 있어요.
+</NewsItem>
+
 <NewsItem date="12월 21일" channel="뉴스" href="https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6" tutorial="/ko/claude/c01-overview/" tutorialLabel="C1 한눈에 보기">
 **Claude Opus 5.6과 Claude Sonnet 5.6이 나왔어요.** Opus 5.6은 큰 코드베이스 점검처럼 복잡한 일을 몇 시간씩 이어서 하도록 만들어졌고, 차트·도표·3D 디자인을 더 잘 읽어요. Sonnet 5.6은 버그 수정, 보고서, 양식 작성 같은 일상적인 코딩·업무용이에요. 둘 다 유료 플랜의 Claude 앱과 Claude Code에서 쓸 수 있고, Free 플랜 앱에서는 Sonnet 5.6을 쓸 수 있어요. Enterprise에서는 소유자가 Organization settings > Models에서 켜기 전까지 꺼져 있고, 1월 5일에 현재 설정에 맞춰 Enterprise 이용 범위와 기본값이 바뀌어요(소유자가 미리 거부하면 제외). API 가격은 5.5와 같아요. Opus 5.6은 입력/출력 100만 토큰당 $4/$20, Sonnet 5.6은 $2/$10이에요(2026-12-22 기준). AWS, Google Cloud, Microsoft Foundry에서도 쓸 수 있어요([발표](https://www.anthropic.com/news)).
 </NewsItem>
@@ -30,7 +38,7 @@ Anthropic의 공식 채널에서 나온 Claude 업데이트를 최신순으로 �
 </NewsItem>
 
 <NewsItem date="12월 21일" channel="Claude Code" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" sourceLabel="CHANGELOG.md" tutorial="/ko/claude/c15-model-division/" tutorialLabel="C15 모델 분담 전략">
-Claude Code 2.1.354(CHANGELOG.md에 올라옴, 2026-12-22 기준 변경 이력 페이지에는 날짜가 아직 없음)에서 대부분의 플랜·제공처의 기본 Opus·Sonnet이 Opus 5.6·Sonnet 5.6(1M 컨텍스트)으로 바뀌었어요. 계정에 저장한 Opus 5.5·Sonnet 5.5 선택은 5.6으로 옮겨지고(되돌리려면 `/model claude-opus-5-5`), 새 모델은 effort가 `medium`에서 시작하니 바꿔 썼다면 `/effort`로 다시 정하세요. Enterprise의 기본값은 당분간 Opus 5.5예요. 그 밖에 **내 컴퓨터 파일을 커넥터로 보내고 커넥터가 주는 파일을 저장**할 수 있게 됐고(터미널, VS Code, 데스크톱 앱. Team·Enterprise는 소유자가 File transfers를 켜야 함), `Shift+Up/Down`으로 effort를 바꿀 수 있으며, 자동 메모리의 `MEMORY.md`가 200줄 또는 25KB 불러오기 한도를 넘으면 경고가 떠요.
+Claude Code 2.1.354(변경 이력 페이지 기준 12월 21일)에서 대부분의 플랜·제공처의 기본 Opus·Sonnet이 Opus 5.6·Sonnet 5.6(1M 컨텍스트)으로 바뀌었어요. 계정에 저장한 Opus 5.5·Sonnet 5.5 선택은 5.6으로 옮겨지고(되돌리려면 `/model claude-opus-5-5`), 새 모델은 effort가 `medium`에서 시작하니 바꿔 썼다면 `/effort`로 다시 정하세요. Enterprise의 기본값은 당분간 Opus 5.5예요. 그 밖에 **내 컴퓨터 파일을 커넥터로 보내고 커넥터가 주는 파일을 저장**할 수 있게 됐고(터미널, VS Code, 데스크톱 앱. Team·Enterprise는 소유자가 File transfers를 켜야 함), `Shift+Up/Down`으로 effort를 바꿀 수 있으며, 자동 메모리의 `MEMORY.md`가 200줄 또는 25KB 불러오기 한도를 넘으면 경고가 떠요.
 </NewsItem>
 
 <NewsItem date="12월 21일" channel="Claude 앱" href="https://claude.com/changelog/design-3d-parts-in-claude" tutorial="/ko/claude/c06-artifacts/" tutorialLabel="C6 아티팩트">
