@@ -14,7 +14,7 @@ prerequisites:
   - "고정된 모델 ID로 Claude API를 부르는 코드나 서비스가 있는 상태"
   - "개발 8(평가)과 개발 20(오류와 재시도)을 읽었으면 좋아요"
 requires: ["claude/c16-api", "dev/20-errors-retries"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-22
 sources:
   - title: "Model deprecations"
     url: "https://platform.claude.com/docs/en/about-claude/model-deprecations"
@@ -24,6 +24,10 @@ sources:
     url: "https://platform.claude.com/docs/en/about-claude/models/overview"
   - title: "Migration guides"
     url: "https://platform.claude.com/docs/en/about-claude/models/migration-guide"
+  - title: "Claude Sonnet 5.6 migration guide"
+    url: "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide"
+  - title: "Claude Opus 5.6 migration guide"
+    url: "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide"
   - title: "Claude Sonnet 5.5 migration guide"
     url: "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide"
 status: published
@@ -36,7 +40,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 <Summary>
 - 공식 문서의 모델 수명 단계는 **Active**(사용 권장), **Legacy**(더 이상 업데이트 없음), **Deprecated**(아직 동작하지만 종료일이 정해짐), **Retired**(요청이 실패함) 네 가지예요. Claude API에서 종료된 모델을 부르면 **404 `not_found_error`** 오류가 와요.
-- 2026-12-07 기준: **Sonnet 4.5(`claude-sonnet-4-5-20250929`)는 2026-11-30에 종료됐어요**(Anthropic이 운영하는 플랫폼 기준, 대체 모델 `claude-sonnet-5-5`). **Opus 4.5(`claude-opus-4-5-20251101`)는 2027-01-22에 종료돼요**(대체 모델 `claude-opus-5-5`). 두 종료 모두 날짜 없는 별칭(`claude-sonnet-4-5`, `claude-opus-4-5`)도 포함해요.
+- 2026-12-07 기준: **Sonnet 4.5(`claude-sonnet-4-5-20250929`)는 2026-11-30에 종료됐어요**(Anthropic이 운영하는 플랫폼 기준, 대체 모델은 이제 `claude-sonnet-5-6`, 2026-12-22 기준). **Opus 4.5(`claude-opus-4-5-20251101`)는 2027-01-22에 종료돼요**(대체 모델 `claude-opus-5-6`, 조직이 Opus 5.6의 30일 데이터 보존 요구를 맞출 수 없다면 `claude-opus-5-5`). 두 종료 모두 날짜 없는 별칭(`claude-sonnet-4-5`, `claude-opus-4-5`)도 포함해요.
 - 일정은 **Model deprecations** 페이지에서 확인하세요. Claude API에서 해당 모델을 쓰는 고객에게는 이메일이 가고, 공개 모델은 종료 최소 60일 전에 알려 줘요. Amazon Bedrock과 Google Cloud(Google managed)는 일정을 따로 정해요.
 - 옛 모델이 어디에 남았는지 찾으세요: 코드·설정 파일에서 모델 ID를 검색하고, Console의 **Usage** 페이지에서 CSV를 내보내면 API 키별·모델별 사용량이 나와요.
 - 4.6 세대부터 `claude-sonnet-4-6` 같은 날짜 없는 ID는 최신 모델을 가리키는 포인터가 아니라 **고정된 스냅숏**이에요. ID마다 종료 일정이 따로 있어요.
@@ -89,12 +93,12 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
    | 모델 ID | 상태 | Deprecated | 종료일 | 대체 모델 |
    | --- | --- | --- | --- | --- |
-   | `claude-sonnet-4-5-20250929` | Retired | 2026-09-30 | 2026-11-30 | `claude-sonnet-5-5` |
-   | `claude-opus-4-5-20251101` | Deprecated | 2026-11-23 | 2027-01-22 | `claude-opus-5-5` |
+   | `claude-sonnet-4-5-20250929` | Retired | 2026-09-30 | 2026-11-30 | `claude-sonnet-5-6` (2026-12-21 전에는 `claude-sonnet-5-5`) |
+   | `claude-opus-4-5-20251101` | Deprecated | 2026-11-23 | 2027-01-22 | `claude-opus-5-6` 또는 `claude-opus-5-5` |
    | `claude-opus-4-1-20250805` | Retired | 2026-06-05 | 2026-08-05 | `claude-opus-4-8` |
    | `claude-sonnet-4-20250514`, `claude-opus-4-20250514` | Retired | 2026-04-14 | 2026-06-15 | `claude-sonnet-5-5`, `claude-opus-4-8` |
 
-   현재 모델은 종료일 대신 "이 날짜보다 빠르지 않음"이 적혀 있어요. Opus 5.5는 2027-09-22, Sonnet 5.5는 2027-09-28, Haiku 5.5는 2027-10-07, Fable 5.2는 2027-11-09 이후예요. 이건 약속된 최소 기간이지 종료일이 아니에요.
+   현재 모델은 종료일 대신 "이 날짜보다 빠르지 않음"이 적혀 있어요(2026-12-22 기준). Opus 5.6과 Sonnet 5.6은 2027-12-21, Opus 5.5는 2027-09-22, Sonnet 5.5는 2027-09-28, Haiku 5.5는 2027-10-07, Fable 5.2는 2027-11-09 이후예요. 이건 약속된 최소 기간이지 종료일이 아니에요.
 
    페이지에는 Sonnet 4.5가 Amazon Bedrock(`bedrock-runtime`)에서는 아직 deprecated 모델로 남아 있다고도 적혀 있어요. Bedrock이나 Google Cloud(Google managed)로 Claude를 부른다면 그 플랫폼의 모델 표를 확인하세요. 날짜가 다를 수 있어요.
 
@@ -138,7 +142,9 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 5. **지금 모델에 맞는 마이그레이션 가이드 읽기**
 
-   **Migration guides** 페이지에는 현재 모델별 가이드(Fable 5.2와 Mythos 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5)가 연결돼 있어요. 가이드마다 **시작 모델별 체크리스트**가 있어요. 위에서부터 내려가다가 내 모델 이름이 나온 묶음에서 멈추면 돼요.
+   **Migration guides** 페이지에는 현재 모델별 가이드(Fable 5.2와 Mythos 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5)가 연결돼 있어요(Opus 5.6·Sonnet 5.6이 나온 2026-12-21에 바뀌었어요). 가이드마다 **시작 모델별 체크리스트**가 있어요. 위에서부터 내려가다가 내 모델 이름이 나온 묶음에서 멈추면 돼요.
+
+   아래 예시는 2026-12-07에 Sonnet 5.5 가이드(지금도 공개돼 있어요)를 보고 정리했어요. 2026-12-21부터 지원 중단 페이지는 Sonnet 4.5의 대체로 Sonnet 5.6을 권하니, 지금 옮긴다면 Sonnet 5.6 마이그레이션 가이드도 꼭 읽으세요. Sonnet 5.6에서는 사고를 끌 수 없고(`between_tools`가 400 오류), 구조화된 출력이 `schema_enforcement_failed`로 끝날 수 있어요.
 
    예를 들어 Sonnet 4.5에서 Sonnet 5.5로 옮길 때 가이드에 나오는 항목은 이래요(일부).
 
@@ -194,8 +200,8 @@ import PromptBox from '../../../../components/PromptBox.astro';
 | 일정 확인하는 곳 | Model deprecations 페이지 (Model status 표, Deprecation history) |
 | 사전 공지 | 공개 모델은 최소 60일 전, Claude API에서 쓰는 고객에게 이메일 |
 | 종료 뒤 오류 | Messages API가 404 `not_found_error` |
-| Sonnet 4.5 | 2026-11-30 종료, 대체 `claude-sonnet-5-5` |
-| Opus 4.5 | 2027-01-22 종료, 대체 `claude-opus-5-5` |
+| Sonnet 4.5 | 2026-11-30 종료, 대체 `claude-sonnet-5-6` (2026-12-22 기준) |
+| Opus 4.5 | 2027-01-22 종료, 대체 `claude-opus-5-6` 또는 `claude-opus-5-5` |
 | 사용량 찾기 | Console Usage 페이지, Export, API 키·모델별 CSV |
 | ID 형식(4.6 이후) | 날짜 없음, 고정. 예: `claude-sonnet-5-5` |
 | ID 형식(4.6 이전) | 날짜 있음. 예: `claude-haiku-4-5-20251001`. 4.5 모델은 별칭도 있음 |

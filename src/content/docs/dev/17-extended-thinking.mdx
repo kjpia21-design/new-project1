@@ -14,7 +14,7 @@ prerequisites:
   - "Python 3.10 or later, pip install anthropic"
   - "You've read Dev 2 (cost basics) and Dev 15 (streaming)"
 requires: ["claude/c16-api", "dev/02-cost-optimization", "dev/15-streaming"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-22
 sources:
   - title: "Model deprecations (Claude API docs)"
     url: "https://platform.claude.com/docs/en/about-claude/model-deprecations"
@@ -28,6 +28,14 @@ sources:
     url: "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
   - title: "Models overview (Using the Models API)"
     url: "https://platform.claude.com/docs/en/models/overview"
+  - title: "Thinking configuration (reference)"
+    url: "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration"
+  - title: "Thinking titles (beta)"
+    url: "https://platform.claude.com/docs/en/build-with-claude/thinking/titles"
+  - title: "Changelog: Thinking is always on in Claude Sonnet 5.6 (2026-12-21)"
+    url: "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on"
+  - title: "Changelog: Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6 (2026-12-21)"
+    url: "https://claude.com/changelog/thinking-summaries-no-longer-stream"
 status: published
 ---
 
@@ -40,9 +48,10 @@ import PromptBox from '../../../components/PromptBox.astro';
 - "Extended thinking" is the older name for letting Claude reason before it answers. The docs now call the current approach **adaptive thinking**: `thinking: {"type": "adaptive"}`, and Claude decides per request whether and how much to think.
 - The old manual form, `thinking: {"type": "enabled", "budget_tokens": N}`, is labeled **legacy and deprecated**. The docs say Claude 4.7 and later models reject it with a **400 error**, including Opus 5.5, Sonnet 5.5, and Haiku 5.5.
 - On Claude 5 models (including Opus 5.5, Sonnet 5.5, Haiku 5.5) thinking is **on by default**. Their thinking text is hidden unless you set `display: "summarized"`. Hiding it speeds up streaming but does **not** lower the bill.
-- Depth is controlled with `output_config.effort` (`low`, `medium`, `high`, `xhigh`, `max`), not with a token budget. Opus 5.5 and Haiku 5.5 default to `medium`; most other models default to `high`. Effort is soft guidance; `max_tokens` is the hard cap.
+- Depth is controlled with `output_config.effort` (`low`, `medium`, `high`, `xhigh`, `max`), not with a token budget. Opus 5.6, Opus 5.5, Sonnet 5.6, and Haiku 5.5 default to `medium`; most other models default to `high` (Effort page, as of 2026-12-22). Effort is soft guidance; `max_tokens` is the hard cap.
 - Thinking tokens are **billed as output tokens** and count toward `max_tokens`. The response's `usage.output_tokens_details.thinking_tokens` tells you how many were spent thinking.
 - Changing the thinking mode, `budget_tokens`, or the top-level effort **invalidates prompt-cache breakpoints**. Opus 5.5 cannot turn thinking off; Sonnet 5.5 and Haiku 5.5 have their own rules (see the table).
+- **New on 2026-12-21: Opus 5.6 and Sonnet 5.6.** Thinking is always on in **Sonnet 5.6** (`"between_tools"` now returns a 400 error; use `"adaptive"` and a lower effort). On both 5.6 models a thinking **summary arrives all at once after the reasoning ends** instead of streaming. For a live status line, **thinking titles** are in beta (`display: "titles"`).
 - We read four official pages on 2026-11-02 and ran our script's printing logic against a local stub. We **made no real API call** (no API key, no `anthropic` package here), so the SDK code follows the docs but is not tested end to end.
 </Summary>
 
@@ -93,13 +102,14 @@ Older articles, blog posts, and sample code use `budget_tokens`. The current doc
    | Model | No `thinking` field | `"adaptive"` | `"enabled"` + `budget_tokens` | `"disabled"` |
    | --- | --- | --- | --- | --- |
    | Opus 5.5 | Adaptive thinking | Adaptive thinking | 400 error | 400 error |
+   | Opus 5.6 / Sonnet 5.6 | Adaptive thinking | Adaptive thinking | 400 error | 400 error |
    | Sonnet 5.5 | Adaptive thinking | Adaptive thinking | 400 error | 400 error (use `"between_tools"`) |
    | Haiku 5.5 | Adaptive thinking | Adaptive thinking | 400 error | Thinking off at `high` effort or below |
    | Opus 4.8 / 4.7 | Thinking off | Adaptive thinking | 400 error | Thinking off |
    | Opus 4.6 / Sonnet 4.6 | Thinking off | Adaptive thinking | Extended thinking (deprecated) | Thinking off |
    | Opus 4.5 / Sonnet 4.5 (retired on the API 2026-11-30) / Haiku 4.5 | Thinking off | 400 error | Extended thinking | Thinking off |
 
-   Read it as: on the Claude 5.5 models you do not need to configure anything to get thinking, and the old budget syntax is rejected. Only the 4.5 generation still takes `budget_tokens` without a deprecation note, and on those models `"adaptive"` is the one that errors. Sonnet 5.5's lowest setting is `thinking: {"type": "between_tools"}`, which turns off up-front thinking (accepted at `high` effort or below). To check support before sending, read `capabilities.thinking.types.disabled.supported` or `capabilities.thinking.types.between_tools.supported` from the Models API. For Sonnet 5.5 it reports `between_tools` as supported and `disabled` as not supported; even when a value is supported, a request can still be rejected for another reason, such as an effort level the model doesn't allow with that setting (models overview, as of 2026-12-14).
+   Read it as: on the Claude 5.5 models you do not need to configure anything to get thinking, and the old budget syntax is rejected. Only the 4.5 generation still takes `budget_tokens` without a deprecation note, and on those models `"adaptive"` is the one that errors. Sonnet 5.5's lowest setting is `thinking: {"type": "between_tools"}`, which turns off up-front thinking (accepted at `high` effort or below). Only Sonnet 5.5 accepts it; **Sonnet 5.6 always thinks** and returns a 400 error for `"between_tools"`, so the docs suggest moving to it with `"adaptive"` and starting at `low` effort (Thinking configuration and Turn off thinking pages, 2026-12-22). To check support before sending, read `capabilities.thinking.types.disabled.supported` or `capabilities.thinking.types.between_tools.supported` from the Models API. For Sonnet 5.5 it reports `between_tools` as supported and `disabled` as not supported; even when a value is supported, a request can still be rejected for another reason, such as an effort level the model doesn't allow with that setting (models overview, as of 2026-12-14).
 
 2. **Make a request and read the blocks**
 
@@ -155,6 +165,8 @@ Older articles, blog posts, and sample code use `budget_tokens`. The current doc
    - `"summarized"`: the `thinking` field holds a readable summary. This is the default on Opus 4.6, Sonnet 4.6, and earlier models.
    - `"omitted"`: the `thinking` field is empty, but the encrypted `signature` is still there. This is the default on the Claude 5.5 models, Opus 4.8, and Opus 4.7. The docs say its benefit is a faster time to the first text token when streaming, because no thinking text is streamed.
 
+   On **Opus 5.6 and Sonnet 5.6**, the summary is no longer streamed: each one arrives when its thinking block finishes, so expect a pause (response text still streams; earlier models don't change). If you showed streamed thinking as a progress sign, use another indicator. One option is **thinking titles** (beta): on a streaming request, set `display: "titles"` and send the beta header `thinking-display-titles-2026-12-01`. You then get short status lines in place of the summary (titles or summaries, not both). They work on Claude 4 and later models, only on the Messages API, and aren't HIPAA eligible. Without streaming, `"titles"` is treated as `"omitted"` (as of 2026-12-22).
+
    Billing is identical either way: you pay for the full thinking tokens, and "omitting reduces latency, not cost." A third value, `"updates"`, is marked beta and needs a beta header; we do not cover it. If Claude skips thinking on an easy request, there is simply no thinking block, whatever `display` says. Never write code that assumes every answer starts with one.
 
 4. **Tune depth with `effort`, not a budget**
@@ -166,7 +178,7 @@ Older articles, blog posts, and sample code use `budget_tokens`. The current doc
    | `output_config.effort` | **Soft** guidance on how often and how deeply Claude thinks (and how verbose the whole response is). |
    | `max_tokens` | A **hard cap** on total output, thinking plus answer. |
 
-   The levels, from the docs: `low` minimizes thinking and may skip it on simple tasks; `medium` is moderate and may skip thinking on simple queries; `high` thinks on most requests that benefit; `xhigh` and `max` go deeper (availability varies by model). Opus 5.5 and Haiku 5.5 default to `medium`, other models to `high`, and setting the default explicitly behaves the same as leaving it out. The docs advise setting effort explicitly and testing on your own task, and say lowering effort is the first lever to try when thinking costs too much. `adaptive` is a thinking mode, not an effort value; never pass it as `effort`.
+   The levels, from the docs: `low` minimizes thinking and may skip it on simple tasks; `medium` is moderate and may skip thinking on simple queries; `high` thinks on most requests that benefit; `xhigh` and `max` go deeper (availability varies by model). Opus 5.6, Opus 5.5, Sonnet 5.6, and Haiku 5.5 default to `medium`, other models to `high`, and setting the default explicitly behaves the same as leaving it out. The docs advise setting effort explicitly and testing on your own task, and say lowering effort is the first lever to try when thinking costs too much. `adaptive` is a thinking mode, not an effort value; never pass it as `effort`.
 
    Prompt wording can steer too (for example "respond directly when in doubt" in the system prompt), but the docs call it wording-sensitive and say lowering effort is usually the better first lever. They also note that on Sonnet 5.5 and Haiku 5.5, telling the model in the prompt to think less is not reliable.
 
@@ -206,7 +218,8 @@ Older articles, blog posts, and sample code use `budget_tokens`. The current doc
 | Legacy | `thinking: {"type": "enabled", "budget_tokens": N}`, deprecated; 400 error on Claude 4.7 and later |
 | Show text | `thinking: {"type": "adaptive", "display": "summarized"}` |
 | Effort | `output_config: {"effort": "low" \| "medium" \| "high" \| "xhigh" \| "max"}` |
-| Defaults | `medium` on Opus 5.5 and Haiku 5.5; `high` on other models |
+| Defaults | `medium` on Opus 5.6, Opus 5.5, Sonnet 5.6, and Haiku 5.5; `high` on other models |
+| Status line while thinking | `display: "titles"` + beta header `thinking-display-titles-2026-12-01`, streaming only (beta) |
 | Hard cap | `max_tokens` (thinking plus answer) |
 | Billing | Thinking is billed as output tokens, full amount, whatever `display` is |
 | Token split | `usage.output_tokens_details.thinking_tokens` |

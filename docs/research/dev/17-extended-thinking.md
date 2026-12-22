@@ -31,3 +31,9 @@ Each page opened one at a time with plain `curl -sS -o <file> <url>.md` (default
 - 확인하고 그대로 둔 것: 모델별 thinking 설정 표(Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 4.8/4.7, 4.6, 4.5 행), `display` summarized/omitted, `updates`는 베타(`thinking-display-updates-2026-08-18`), Sonnet 4.5는 2026-11-30 은퇴.
 - lastVerified 2026-12-14(영/한).
 - 다시 읽지 않은 출처: thinking-steering-and-cost, extended-thinking.
+
+## 2026-12-22 점검 (Opus 5.6·Sonnet 5.6 출시)
+
+- 읽은 문서: https://platform.claude.com/docs/en/build-with-claude/thinking , https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration , https://platform.claude.com/docs/en/build-with-claude/thinking/titles , https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off , https://platform.claude.com/docs/en/build-with-claude/effort , https://platform.claude.com/docs/en/build-with-claude/extended-thinking , https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on , https://claude.com/changelog/thinking-summaries-no-longer-stream .
+- 바뀐 것(영/한): effort 기본값 `medium` 모델에 Opus 5.6·Sonnet 5.6 추가(요약·4단계·빠른 참조). 모델별 표에 "Opus 5.6 / Sonnet 5.6" 행(필드 없음·adaptive=적응형, enabled·disabled=400). Sonnet 5.6은 항상 생각, `between_tools`는 Sonnet 5.5만 허용(5.6은 400), adaptive + low effort부터. 3단계에 5.6 요약 비스트리밍과 thinking titles 베타(`display: "titles"`, `thinking-display-titles-2026-12-01`, 스트리밍 전용, Claude 4 이후, Messages API만, HIPAA 불가, 비스트리밍이면 omitted 처리) 추가. 빠른 참조에 상태 표시 행 추가. 출처 4개 추가, lastVerified 2026-12-22.
+- 확인 못 한 것: 5.6 모델의 `tool_choice` any/tool 허용 여부(본문 강제 도구 사용 목록은 그대로 둠), thinking-steering-and-cost 페이지는 다시 읽지 않음.

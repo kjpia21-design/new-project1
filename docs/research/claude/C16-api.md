@@ -108,3 +108,9 @@ Platform 릴리스 노트를 직접 열어 확인한 항목(https://platform.cla
 - 읽은 URL: https://platform.claude.com/docs/en/get-started, https://platform.claude.com/docs/en/get-api-key, https://platform.claude.com/docs/en/api/rate-limits, https://support.claude.com/en/articles/8977456, /8325606, https://platform.claude.com/docs/en/about-claude/models/overview, https://platform.claude.com/docs/en/release-notes/overview, https://platform.claude.com/docs/en/about-claude/model-deprecations, https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices, https://claude.com/pricing
 - 바꾼 것: Create key 대화상자에서 "Continue with an API key" 선택지가 문서에서 사라지고 "Somewhere else"만 남음 → 갱신. Linked account에 "(you)" 표시와 "Not linked"(예전 워크스페이스 키, 새 연동에 쓰지 말 것) 추가. 크레딧 구매 위치 Settings > Billing → Billing 페이지(platform.claude.com/spending/billing). 날짜 표기 2026-12-21.
 - 변동 없음: anthropic-version 2026-10-21, 티어 상한(Start $500/Build $1,000/Scale $200,000), Start 티어 Sonnet 5.5 4,000 RPM·2M ITPM·400K OTPM, 크레딧 1년 만료·환불 불가.
+
+## 2026-12-22 점검 (Opus 5.6·Sonnet 5.6)
+
+- 읽은 URL: https://platform.claude.com/docs/en/get-started (예제 모델이 `claude-opus-5-6`로 바뀜), https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6, https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6, https://platform.claude.com/docs/en/about-claude/models/overview, https://claude.com/pricing
+- 바꾼 것: 예제 모델 ID를 `claude-opus-5-6`·`claude-sonnet-5-6`로, 가격 표에 5.6 추가(5.5는 "이전"), 캐시 읽기 5% 대상에 5.6 추가, 요청 제한 표에 Opus 5.6(Opus 5.5와 같은 thinking·effort·tool choice 설정 + 30일 보존 400, 이전 턴 수정 400, 비표준 스키마 키워드 400, `schema_enforcement_failed`)과 Sonnet 5.6(`between_tools` 400, 기본 effort medium 등) 행 추가.
+- 확인 못 한 것: Sonnet 5.6의 샘플링·prefill·tool_choice 제한 여부(What's new에 변경으로 나오지 않음).

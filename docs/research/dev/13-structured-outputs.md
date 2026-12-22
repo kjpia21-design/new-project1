@@ -36,3 +36,9 @@
 - 바뀐 것: 공식 문서가 하위 페이지로 나뉘어 스키마 제한·복잡도 제한이 schema-rules 페이지로 옮겨짐 → 출처 추가. 미지원 목록에 `oneOf`(`anyOf` 사용)와 `not` 추가, `$def` 오타를 `$defs`로 수정(영/한).
 - 확인하고 그대로 둔 것: strict 도구 20개, 선택 파라미터 24개, 유니언 16개, 컴파일 제한 180초, 문법 캐시 24시간, 인용·프리필 비호환, 배치 50%, Python `parse(output_format=Model)`/`parsed_output`.
 - 확인 못 한 것: 실제 API 호출 없음.
+
+## 2026-12-22 점검 (Opus 5.6·Sonnet 5.6 출시)
+
+- 읽은 문서: https://platform.claude.com/docs/en/build-with-claude/structured-outputs , https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models , https://claude.com/changelog/structured-outputs-v2 , https://platform.claude.com/docs/en/release-notes/overview (2026-12-21 항목).
+- 바뀐 것(영/한): 요약에 "5.5보다 나중 모델은 스키마 일치를 보장하지 않음, `schema_enforcement_failed`(Bedrock은 당분간 400)" 추가. 새 절 "On Opus 5.6 and Sonnet 5.6"(값 지어냄→required+null, 서버 도구는 마지막 text 블록·parse 도우미는 첫 블록, max_tokens 약 2배, ping 30초, 비표준 키워드 400, 스키마 컴파일 429/529, 실패 응답도 과금). 문서 예시 모델이 `claude-opus-5-6`으로 바뀐 점 반영, 튜토리얼 코드는 `claude-sonnet-5-5` 유지. "JSON이 스키마와 안 맞아요"에 새 중단 이유 추가. 출처 2개 추가, lastVerified 2026-12-22.
+- 확인 못 한 것: strict tool use 페이지(https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use)와 schema-rules 페이지는 이번에 다시 읽지 않음.

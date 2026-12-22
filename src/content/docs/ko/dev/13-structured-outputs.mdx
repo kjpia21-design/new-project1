@@ -12,7 +12,7 @@ prerequisites:
   - "Python 3.10 이상, pip install anthropic pydantic"
   - "tool_use 루프(개발 1)에 대한 감"
 requires: ["claude/c16-api", "dev/01-tool-use"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-22
 sources:
   - title: "Structured outputs"
     url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
@@ -20,6 +20,10 @@ sources:
     url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use"
   - title: "Structured outputs: schema rules and limits"
     url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules"
+  - title: "Structured outputs on later models"
+    url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models"
+  - title: "Changelog: Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6 (2026-12-21)"
+    url: "https://claude.com/changelog/structured-outputs-v2"
 status: published
 ---
 
@@ -32,7 +36,8 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - <strong>구조화 출력(Structured outputs)</strong>은 Claude의 답이 내가 준 JSON 스키마를 따르게 하는 기능이에요(제약된 디코딩 방식). 텍스트 블록의 답이 올바른 타입과 필수 필드를 갖춘 파싱 가능한 JSON이라서, 스키마 오류 때문에 "파싱 실패 → 재시도"를 돌릴 필요가 없어요.
 - 기능은 두 가지이고 따로 또는 함께 써요. **JSON 출력**(`output_config.format`, Claude가 *무엇을 말하는지*)과 **strict tool use**(도구 정의에 `strict: true`, Claude가 *내 함수를 어떻게 부르는지*)예요.
 - Python에서는 Pydantic 모델을 `client.messages.parse(..., output_format=Model)`에 넘기고 `response.parsed_output`을 읽어요. 아니면 `output_config={"format": {"type": "json_schema", "schema": ...}}`에 원본 스키마를 보내고 텍스트를 `json.loads`로 읽어요.
-- 절대 보장은 아니에요. **거부**(`stop_reason: "refusal"`)나 **중간 끊김**(`stop_reason: "max_tokens"`)이면 출력이 스키마와 안 맞을 수 있고, `enum` 값의 대소문자도 보장되지 않아요.
+- **Opus 5.6·Sonnet 5.6부터 달라졌어요(2026-12-21).** Claude 5.5보다 나중 모델에서는 JSON 출력과 strict tool use 모두 **스키마 일치를 더 이상 보장하지 않아요**. 맞출 수 없는 응답은 새 중단 이유 `stop_reason: "schema_enforcement_failed"`로 끝나요(Amazon Bedrock에서는 당분간 400 오류). 아래에서 설명하는 보장은 Claude 5.5 이하 모델 기준이에요. [Opus 5.6과 Sonnet 5.6에서는](#opus-56과-sonnet-56에서는-55보다-나중-모델) 절을 보세요.
+- 5.5 이하에서도 절대 보장은 아니에요. **거부**(`stop_reason: "refusal"`)나 **중간 끊김**(`stop_reason: "max_tokens"`)이면 출력이 스키마와 안 맞을 수 있고, `enum` 값의 대소문자도 보장되지 않아요.
 - 알아둘 제한: 재귀 스키마 불가, API 자체는 `minimum`·`maxLength` 같은 제약 불가, 객체에 `additionalProperties: false` 필요, 인용(citations)·프리필(prefill)과 함께 쓸 수 없어요.
 - 공식 페이지 두 곳을 2026-11-01에 읽었고 Pydantic·문법 검사는 로컬에서 했지만 **실제 API 호출은 하지 못했어요**(테스트 환경에 `anthropic` 패키지와 API 키가 없었어요). 코드는 "문서대로"이지 끝까지 실행해 본 것이 아니에요.
 </Summary>
@@ -62,7 +67,18 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - Structured outputs 페이지는 이 기능이 모든 모델, Messages API, 나열된 모든 클라우드 플랫폼(Claude API, Amazon Bedrock, Microsoft Foundry 등)에서 쓸 수 있고 HIPAA 준비 대상이라고 설명해요.
 - 같은 페이지의 제공 범위 절에 따르면 Managed Agents에서는 **쓸 수 없어요**.
 - 데이터 보존 제로(ZDR): 가능하지만 Covered Models는 제외돼요. 프롬프트와 출력은 저장되지 않고, JSON 스키마만 마지막 사용 후 최대 24시간 캐시돼요.
-- 문서 예시는 `claude-opus-5-5`를 쓰고, 이 튜토리얼은 지원 모델 목록에 있는 `claude-sonnet-5-5`를 써요. 모델 이름은 바뀌니 복사하기 전에 페이지를 확인하세요.
+- 문서 예시는 이제 `claude-opus-5-6`을 써요(2026-12-22 기준). 이 튜토리얼은 스키마 보장이 그대로인 5.5 모델 `claude-sonnet-5-5`를 계속 써요. 5.6 모델로 바꾸려면 다음 절부터 읽으세요.
+
+### Opus 5.6과 Sonnet 5.6에서는 (5.5보다 나중 모델)
+
+공식 "Structured outputs on later models" 페이지와 변경 이력(2026-12-22 확인) 기준이에요. 요청은 `model`(또는 `fallbacks` 항목)에 나중 모델을 직접 적었을 때만 그 모델에서 돌고, 별칭으로는 옮겨 가지 않아요.
+
+- **끝내 안 맞을 수 있어요.** 응답이 `stop_reason: "schema_enforcement_failed"`로 멈출 수 있고, 이 응답도 요금이 나가요. Amazon Bedrock에서는 당분간 400 오류가 나니 둘 다 처리하세요. 모델을 바꾸기 전에 SDK도 업데이트하세요.
+- **값.** 입력에 없는 값을 Claude가 지어낼 수 있어요. 속성은 필수로 두고 `null`을 허용하세요(`"type": ["string", "null"]`). 선택 속성은 빠질 수 있어요. `enum`·`const` 값은 정확히 맞아요. 값은 위치가 아니라 키로 읽으세요.
+- **서버 도구.** JSON은 **마지막** `text` 블록에서 읽으세요. Python·TypeScript 파싱 도우미는 첫 블록을 읽으니 이런 요청은 `client.messages.create()`를 쓰세요.
+- **조기 종료와 스트리밍.** `max_tokens`는 예상 출력의 약 두 배로 잡으세요. 출력이 더 큰 덩어리로 오고 ping 간격이 30초까지 벌어질 수 있으니 유휴 타임아웃을 그보다 길게 두세요. 도구는 중단 이유가 `tool_use`일 때만 실행하세요.
+- **스키마 키워드.** JSON Schema에 없는 키워드(OpenAPI의 `nullable`, 직접 만든 `x-order` 등)는 대부분 400 오류가 나요. `nullable` 대신 `null`을 넣은 타입 목록을 쓰세요.
+- **스키마 컴파일** 단계에서 Claude가 돌기 전에 429 `schema_compilation_rate_limit_exceeded`나 529 `overloaded_error`가 날 수 있어요. 나중에 다시 시도하거나 서로 다른 스키마 수를 줄이세요.
 
 <Aside type="caution" title="스키마에 민감한 정보를 넣지 마세요">
 문서에 따르면 컴파일된 스키마는 메시지 내용과 따로 캐시돼요. HIPAA 대상이라면 **속성 이름, `enum` 값, `const` 값, `pattern` 정규식에 PHI를 넣으면 안 돼요**. 개인정보는 메시지에만 넣으세요.
@@ -270,7 +286,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 ### JSON이 스키마와 안 맞아요
 
-- **원인**: `stop_reason`이 `refusal`이거나 `max_tokens`였어요.
+- **원인**: `stop_reason`이 `refusal`이거나 `max_tokens`였어요. Opus 5.6·Sonnet 5.6에서는 `schema_enforcement_failed`일 수도 있어요([위 절](#opus-56과-sonnet-56에서는-55보다-나중-모델) 참고).
 - **해결**: `stop_reason`을 먼저 확인하고, `max_tokens`를 올리고, 필드 안에 추론을 요구하는 요청은 바꿔 쓰세요.
 
 ### 출력의 속성 순서가 달라요

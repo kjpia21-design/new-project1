@@ -14,7 +14,7 @@ prerequisites:
   - "You have code or a service that calls the Claude API with a fixed model ID"
   - "It helps to have read Dev 8 (evals) and Dev 20 (errors and retries)"
 requires: ["claude/c16-api", "dev/20-errors-retries"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-22
 sources:
   - title: "Model deprecations"
     url: "https://platform.claude.com/docs/en/about-claude/model-deprecations"
@@ -24,6 +24,10 @@ sources:
     url: "https://platform.claude.com/docs/en/about-claude/models/overview"
   - title: "Migration guides"
     url: "https://platform.claude.com/docs/en/about-claude/models/migration-guide"
+  - title: "Claude Sonnet 5.6 migration guide"
+    url: "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide"
+  - title: "Claude Opus 5.6 migration guide"
+    url: "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide"
   - title: "Claude Sonnet 5.5 migration guide"
     url: "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide"
 status: published
@@ -36,7 +40,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 
 <Summary>
 - The official lifecycle has four states: **Active**, **Legacy**, **Deprecated** (still works, has a retirement date) and **Retired** (requests fail). On the Claude API, a request to a retired model returns a **404 `not_found_error`**.
-- As of 2026-12-07: **Sonnet 4.5 (`claude-sonnet-4-5-20250929`) retired on 2026-11-30** on Anthropic-operated platforms (replacement `claude-sonnet-5-5`). **Opus 4.5 (`claude-opus-4-5-20251101`) retires on 2027-01-22** (replacement `claude-opus-5-5`). Both retirements include the dateless alias (`claude-sonnet-4-5`, `claude-opus-4-5`).
+- As of 2026-12-07: **Sonnet 4.5 (`claude-sonnet-4-5-20250929`) retired on 2026-11-30** on Anthropic-operated platforms (replacement now listed as `claude-sonnet-5-6`, as of 2026-12-22). **Opus 4.5 (`claude-opus-4-5-20251101`) retires on 2027-01-22** (replacement `claude-opus-5-6`, or `claude-opus-5-5` if your organization can't meet Opus 5.6's 30-day data retention requirement). Both retirements include the dateless alias (`claude-sonnet-4-5`, `claude-opus-4-5`).
 - Check dates on the **Model deprecations** page. Anthropic emails customers with active deployments on the Claude API and gives at least 60 days' notice for publicly released models. Amazon Bedrock and Google Cloud (Google managed) set their own schedules.
 - Find where an old model is still used: search your code and config for model IDs, and export the CSV from the **Usage** page in the Console (broken down by API key and model).
 - From the 4.6 generation on, a dateless ID such as `claude-sonnet-4-6` is a **pinned snapshot**, not a pointer to the latest model. Every ID has its own retirement schedule.
@@ -89,12 +93,12 @@ Model IDs and dates come from the five official pages in the front matter, read 
 
    | Model ID | State | Deprecated | Retirement | Replacement |
    | --- | --- | --- | --- | --- |
-   | `claude-sonnet-4-5-20250929` | Retired | 2026-09-30 | 2026-11-30 | `claude-sonnet-5-5` |
-   | `claude-opus-4-5-20251101` | Deprecated | 2026-11-23 | 2027-01-22 | `claude-opus-5-5` |
+   | `claude-sonnet-4-5-20250929` | Retired | 2026-09-30 | 2026-11-30 | `claude-sonnet-5-6` (was `claude-sonnet-5-5` until 2026-12-21) |
+   | `claude-opus-4-5-20251101` | Deprecated | 2026-11-23 | 2027-01-22 | `claude-opus-5-6` or `claude-opus-5-5` |
    | `claude-opus-4-1-20250805` | Retired | 2026-06-05 | 2026-08-05 | `claude-opus-4-8` |
    | `claude-sonnet-4-20250514`, `claude-opus-4-20250514` | Retired | 2026-04-14 | 2026-06-15 | `claude-sonnet-5-5`, `claude-opus-4-8` |
 
-   For current models the table gives a "not sooner than" date instead: Opus 5.5 not sooner than 2027-09-22, Sonnet 5.5 not sooner than 2027-09-28, Haiku 5.5 not sooner than 2027-10-07, Fable 5.2 not sooner than 2027-11-09. These are commitments, not retirement dates.
+   For current models the table gives a "not sooner than" date instead (as of 2026-12-22): Opus 5.6 and Sonnet 5.6 not sooner than 2027-12-21, Opus 5.5 not sooner than 2027-09-22, Sonnet 5.5 not sooner than 2027-09-28, Haiku 5.5 not sooner than 2027-10-07, Fable 5.2 not sooner than 2027-11-09. These are commitments, not retirement dates.
 
    The page also notes that Sonnet 4.5 is still available as a deprecated model on Amazon Bedrock (`bedrock-runtime`). If you call Claude through Bedrock or Google Cloud (Google managed), check that platform's model table; its dates can differ.
 
@@ -138,7 +142,9 @@ Model IDs and dates come from the five official pages in the front matter, read 
 
 5. **Read the migration guide for your starting model**
 
-   The **Migration guides** page links one guide per current model (Fable 5.2 and Mythos 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5). Each guide has a **checklist by starting model**. Work down the groups and stop after the one that names your model.
+   The **Migration guides** page links one guide per current model (Fable 5.2 and Mythos 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5; updated 2026-12-21 when Opus 5.6 and Sonnet 5.6 launched). Each guide has a **checklist by starting model**. Work down the groups and stop after the one that names your model.
+
+   The example below was written on 2026-12-07 from the Sonnet 5.5 guide, which is still online. Since 2026-12-21 the deprecations page recommends Sonnet 5.6 for Sonnet 4.5, so if you migrate now, read the Sonnet 5.6 migration guide too: on Sonnet 5.6 thinking can't be turned off (`between_tools` returns a 400) and structured outputs can end with `schema_enforcement_failed`.
 
    For example, moving from Sonnet 4.5 to Sonnet 5.5, the guide lists these, among others:
 
@@ -194,8 +200,8 @@ Model IDs and dates come from the five official pages in the front matter, read 
 | Where to check dates | Model deprecations page (Model status table, Deprecation history) |
 | Notice | At least 60 days for publicly released models; email to customers with active deployments on the Claude API |
 | Error after retirement | Messages API returns 404 `not_found_error` |
-| Sonnet 4.5 | Retired 2026-11-30, replacement `claude-sonnet-5-5` |
-| Opus 4.5 | Retires 2027-01-22, replacement `claude-opus-5-5` |
+| Sonnet 4.5 | Retired 2026-11-30, replacement `claude-sonnet-5-6` (as of 2026-12-22) |
+| Opus 4.5 | Retires 2027-01-22, replacement `claude-opus-5-6` or `claude-opus-5-5` |
 | Find usage | Console Usage page, Export, CSV by API key and model |
 | ID format (4.6 and later) | Dateless and pinned, e.g. `claude-sonnet-5-5` |
 | ID format (before 4.6) | Dated, e.g. `claude-haiku-4-5-20251001`; 4.5 models also have aliases |

@@ -86,3 +86,7 @@
 - 확인하고 그대로 둔 것: PDF 128MB(1st-party)·600쪽(1M 미만 컨텍스트는 100쪽), 인용 위치 유형과 끝 번호 exclusive, 구조화 출력과 인용 동시 사용 400, Covered Models(Fable 5.2/5.1/5, Mythos 5.2/5.1/5) 30일 보관, 컨텍스트 1M(공식 '약 555k 단어', 본문 '약 550,000 단어'는 근사치라 유지).
 - lastVerified 2026-12-14(영/한).
 - 다시 읽지 않은 출처: search-results, migration-2026-10-21, prompting best practices.
+
+## 2026-12-22 부분 수정
+
+- https://platform.claude.com/docs/en/models/overview 에서 Opus 5.6·Sonnet 5.6도 컨텍스트 1M 확인 → "현재 모델" 목록을 Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5(+이전 Opus 5.5·Sonnet 5.5)로 교체(영/한). 다른 출처는 다시 읽지 않아 lastVerified는 그대로 둠.

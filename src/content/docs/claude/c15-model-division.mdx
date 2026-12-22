@@ -13,8 +13,10 @@ prerequisites:
   - "A Claude Code environment (terminal or cloud session)"
   - "Basic subagent concepts (see C14)"
 requires: ["claude/c14-claude-code-features"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-22
 sources:
+  - title: "Claude Opus 5.6 and Claude Sonnet 5.6 (Claude changelog, 2026-12-21)"
+    url: "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
   - title: "Model configuration (Claude Code)"
@@ -51,7 +53,7 @@ import C15ModelSplit from '../../../components/diagrams/C15ModelSplit.astro';
 - You don't need the biggest model for every job. If you split the work, **Opus for the hard judgment calls (planning and review) and Sonnet for the bulk of the work (implementation)**, you save cost and usage.
 - The easiest way is `/model opusplan`. It switches automatically: Opus in plan mode, Sonnet during execution.
 - A subagent's model is decided by a fixed **four-step order**. If you switch to Opus with `/model`, subagents that inherit the model also become Opus.
-- On the API, Sonnet 5.5 costs half as much as Opus 5.5 (as of 2026-11-16, see the table below).
+- On the API, Sonnet 5.6 costs half as much as Opus 5.6 (as of 2026-12-22, see the table below).
 - This site was built exactly this way. Check the case study below and the spec template you can follow along with.
 </Summary>
 
@@ -74,24 +76,24 @@ import C15ModelSplit from '../../../components/diagrams/C15ModelSplit.astro';
 | **effort** | The level that sets how deeply the model thinks (low, medium, high, xhigh, max). |
 | **orchestrator / worker** | A model-combination pattern from the official docs. It refers to a structure that delegates bulk work to a lower-cost model (the worker). |
 
-### Model choice according to the official guide (as of 2026-11-16)
+### Model choice according to the official guide (as of 2026-12-22)
 
 | What you need | Recommended model |
 | --- | --- |
 | Top performance (agent sessions that run for hours, multi-step deep research) | Fable 5.2 |
-| Complex agentic coding, enterprise work | Opus 5.5 |
-| Speed and performance for everyday coding and agent work | Sonnet 5.5 |
+| Complex agentic coding, enterprise work | Opus 5.6 |
+| Speed and performance for everyday coding and agent work | Sonnet 5.6 |
 | Lowest latency and lowest price (real time, high volume, subagent tasks) | Haiku 5.5 |
 
-The official docs say to "start with Opus 5.5 for most workloads." They also say that adjusting effort is often a better lever than switching models. There are two starting strategies. If you prioritize efficiency, start with Haiku 5.5 and move up when it falls short. If you prioritize performance, start with Opus 5.5 and optimize by lowering effort or dropping to a smaller model.
+The official docs say to "start with Opus 5.6 for most workloads." They also say that adjusting effort is often a better lever than switching models. There are two starting strategies. If you prioritize efficiency, start with Haiku 5.5 and move up when it falls short. If you prioritize performance, start with Opus 5.6 and optimize by lowering effort or dropping to a smaller model.
 
-### Price differences (API, per 1M tokens, input/output, as of 2026-11-16)
+### Price differences (API, per 1M tokens, input/output, as of 2026-12-22)
 
 | Model | Input / Output |
 | --- | --- |
 | Fable 5.2 | $8 / $40 |
-| Opus 5.5 | $4 / $20 |
-| Sonnet 5.5 | $2 / $10 |
+| Opus 5.6 (same as Opus 5.5) | $4 / $20 |
+| Sonnet 5.6 (same as Sonnet 5.5) | $2 / $10 |
 | Haiku 5.5 | from $0.10 / from $0.50 |
 
 Sonnet costs half as much as Opus, and Fable costs twice as much as Opus. Subscription usage also varies with conversation length, features, model, and effort. See [C2. Plans and usage limits](/claude/c02-plans-limits/) for how limits are structured, [C1](/claude/c01-overview/) for model comparisons, and [C16](/claude/c16-api/) for API prices.
@@ -99,7 +101,7 @@ Sonnet costs half as much as Opus, and Fable costs twice as much as Opus. Subscr
 The Claude Code cost guide recommends: "Sonnet handles most coding tasks well and costs less than Opus. Save Opus for complex architectural decisions or multi-step reasoning." For simple subagents, it suggests `model: haiku`.
 
 <Aside type="note" title="Aliases can change">
-`opusplan` uses the `opus` alias in plan mode and the `sonnet` alias during execution. According to the table in the Claude Code model configuration docs (2026-11-16), on the Anthropic API `opus` resolves to Opus 5.5 and `sonnet` resolves to Sonnet 5.5. On other providers such as Bedrock or Foundry the versions may differ, and aliases change over time. To pin a version, use the full model name or the `ANTHROPIC_DEFAULT_OPUS_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL` environment variables.
+`opusplan` uses the `opus` alias in plan mode and the `sonnet` alias during execution. According to the table in the Claude Code model configuration docs (2026-12-22), on the Anthropic API `opus` resolves to Opus 5.6 and `sonnet` resolves to Sonnet 5.6 (since Claude Code v2.1.354; on Enterprise, only once your organization allows the 5.6 models). On other providers such as Bedrock or Foundry the versions may differ, and aliases change over time. To pin a version, use the full model name or the `ANTHROPIC_DEFAULT_OPUS_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL` environment variables.
 </Aside>
 
 ## Step by step

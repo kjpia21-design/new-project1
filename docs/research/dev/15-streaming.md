@@ -26,3 +26,9 @@ Opened one page with `curl -sL -m 60 <url>.md` (the first request also fetched t
 
 ## 2026-12-07 재확인
 - 다시 읽은 페이지: streaming. 이벤트 순서, 델타 종류, message_delta usage 누적, 4.5 이하/4.6 이상 복구 방식, bedrock-runtime 일반 SSE 미지원 모두 일치. 변경 없음. lastVerified 2026-12-07.
+
+## 2026-12-22 점검 (Opus 5.6·Sonnet 5.6 출시)
+
+- 읽은 문서: https://platform.claude.com/docs/en/build-with-claude/streaming , https://claude.com/changelog/thinking-summaries-no-longer-stream , https://platform.claude.com/docs/en/build-with-claude/thinking/titles , https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models .
+- 바뀐 것(영/한): 요약에 5.6 모델의 생각 요약 비스트리밍 추가. 5단계에 "생각이 끝난 뒤 요약이 한 번에 옴, 그 사이 thinking_delta는 빈 값, 다른 진행 표시(thinking titles 베타 등)" 추가. 6단계에 "5.5보다 나중 모델에서 구조화 출력·strict 도구 스트림이 끊기면 부분 출력 버리고 재요청, strict 도구 입력이 끝에 한 번에 오거나 tool_use 블록이 열린 채 남을 수 있음" 추가. 출처 3개 추가, lastVerified 2026-12-22.
+- 확인 못 한 것: 변경 이력이 말하는 "streamed token count (beta)"의 구체적 사용법 — 문서 위치를 이번에 찾지 못해 본문에 넣지 않음.
