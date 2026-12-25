@@ -13,7 +13,7 @@ prerequisites:
   - "C16. API 시작하기 (API 키, 비용 개념)"
   - "GitHub 저장소 한 개와 그 저장소의 관리자(admin) 권한"
 requires: ["claude/c12-claude-code-overview", "claude/c14-claude-code-features", "claude/c16-api"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Run Claude Code programmatically (headless)"
     url: "https://code.claude.com/docs/en/headless"
@@ -27,6 +27,8 @@ sources:
     url: "https://github.com/anthropics/claude-code-action/blob/main/examples/pr-review-comprehensive.yml"
   - title: "CLI reference"
     url: "https://code.claude.com/docs/en/cli-reference"
+  - title: "Claude Code changelog (2.1.354: Opus 5.6 and Sonnet 5.6)"
+    url: "https://code.claude.com/docs/en/changelog"
 status: published
 ---
 
@@ -243,7 +245,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
                이 PR을 리뷰해 줘. 버그 가능성, 보안 문제, 빠진 테스트 위주로 보고,
                문제가 있는 줄에는 인라인 댓글을 달아 줘. 사소한 스타일 지적은 생략해 줘.
              claude_args: |
-               --model claude-sonnet-5-5
+               --model claude-sonnet-5-6
                --max-turns 8
                --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"
    ```
@@ -253,7 +255,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
    - `id-token: write`: 액션의 기본 인증(GitHub App 방식)에 필요해요.
    - `pull-requests: write`: 댓글을 달려면 쓰기 권한이 필요해요. 공식 문서의 코드 리뷰 예제는 `read`로 두고 `--comment` 방식의 플러그인을 써요. 이 글의 예제는 `gh pr comment`로 직접 달기 때문에 `write`예요.
    - `claude_args`의 `--allowedTools`: 인라인 댓글용 MCP 서버는 이 목록에 이름이 있을 때만 시작돼요.
-   - `--model`을 안 쓰면 Claude Code의 기본 모델이 쓰여요. 리뷰는 Sonnet 5.5로 충분한 경우가 많아요(모델 선택은 C15).
+   - `--model`을 안 쓰면 Claude Code의 기본 모델이 쓰여요. 리뷰는 Sonnet 5.6으로 충분한 경우가 많아요(모델 선택은 C15). Claude Code는 2.1.354(2026-12-21)에서 Sonnet 5.6을 추가했고, 이전 모델을 계속 쓰려면 `claude-sonnet-5-5`도 돼요. Sonnet 5.6은 thinking을 끌 수 없어서, `CLAUDE_CODE_EXTRA_BODY`로 thinking을 `disabled`나 `between_tools`로 정해 두었다면 그 설정을 지워야 해요(공식 변경 기록).
    - `if`와 `concurrency`: 포크 PR을 건너뛰고, 같은 PR에 새 커밋이 오면 이전 실행을 취소해 비용을 아껴요.
 
    <Aside type="note" title="공식 대안">

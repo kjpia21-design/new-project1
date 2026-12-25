@@ -15,7 +15,7 @@ prerequisites:
   - "1. Build a work bot with tool use (helpful if your bot uses tools)"
   - "Python 3.10 or later, pip install anthropic"
 requires: ["claude/c16-api", "dev/01-tool-use"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Pricing"
     url: "https://platform.claude.com/docs/en/about-claude/pricing"
@@ -31,6 +31,10 @@ sources:
     url: "https://platform.claude.com/docs/en/build-with-claude/effort"
   - title: "Usage and Cost Admin API"
     url: "https://platform.claude.com/docs/en/manage-claude/usage-cost-api"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
+  - title: "Per-message effort"
+    url: "https://platform.claude.com/docs/en/build-with-claude/effort-per-message"
 status: published
 ---
 
@@ -43,9 +47,9 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 <Summary>
 - Look at cost as **"the total it takes to finish one task," not the price of a single call.** If you run the same job several times, or retry after failures, even a cheap model gets expensive.
 - The official order is **caching and trimming input -> auditing prompts -> tuning effort -> comparing models -> output and budget caps.** Start with the things that don't touch quality.
-- **Prompt caching**: if you cache the part at the front that repeats identically, the read price is 10% of the base input price. For Opus 5.5 and Sonnet 5.5 it's 5%, and for Fable 5.2 (and the previous Fable 5.1) it's 2.5%.
+- **Prompt caching**: if you cache the part at the front that repeats identically, the read price is 10% of the base input price. For Opus 5.6, Opus 5.5, Sonnet 5.6, and Sonnet 5.5 it's 5%, and for Fable 5.2 (and the previous Fable 5.1) it's 2.5%.
 - **Message Batches API**: for work that isn't urgent, both input and output get a **50% discount**. The tradeoff is that results can take up to 24 hours.
-- In the example calculation below (1,000 requests), Opus 5.5 costs $88.00 at baseline, $12.10 with caching, $44.00 with batches, and $6.05 in theory with caching plus batches.
+- In the example calculation below (1,000 requests), Opus 5.6 (same prices as Opus 5.5) costs $88.00 at baseline, $12.10 with caching, $44.00 with batches, and $6.05 in theory with caching plus batches.
 - Log `usage` on every call, and measure input size with `count_tokens` before making real calls.
 </Summary>
 
@@ -62,7 +66,7 @@ The examples follow the official documentation, and on 2026-10-11 only the Pytho
 
 ## Concepts to know first
 
-### Prices by model (USD per 1 million tokens, as of 2026-11-16)
+### Prices by model (USD per 1 million tokens, as of 2026-12-25)
 
 Prices are in US dollars and can change. Always check the [official pricing page](https://platform.claude.com/docs/en/about-claude/pricing). Model IDs and input/output prices match [C16](/claude/c16-api/).
 
@@ -70,7 +74,9 @@ Prices are in US dollars and can change. Always check the [official pricing page
 | --- | --- | --- | --- | --- | --- |
 | Fable 5.2 (`claude-fable-5-2`, released 2026-11-09) | $8 | $10 | $16 | $0.20 | $40 |
 | Fable 5.1 (`claude-fable-5-1`, previous version) | $10 | $12.50 | $20 | $0.25 | $50 |
+| Opus 5.6 (`claude-opus-5-6`, released 2026-12-21) | $4 | $5 | $8 | $0.20 | $20 |
 | Opus 5.5 (`claude-opus-5-5`) | $4 | $5 | $8 | $0.20 | $20 |
+| Sonnet 5.6 (`claude-sonnet-5-6`, released 2026-12-21) | $2 | $2.50 | $4 | $0.10 | $10 |
 | Sonnet 5.5 (`claude-sonnet-5-5`) | $2 | $2.50 | $4 | $0.10 | $10 |
 | Haiku 5.5 (`claude-haiku-5-5`), prompts of 100K tokens or less | $0.10 | $0.125 | $0.20 | $0.01 | $0.50 |
 | Haiku 5.5, prompts over 100K tokens | $0.50 | $0.625 | $1 | $0.05 | $2.50 |
@@ -113,7 +119,7 @@ The official guide cites a case where internal measurements showed caching cutti
 
    The cache applies **only when the front part is identical down to the byte.** Requests are compared as `tools` -> `system` -> `messages` concatenated in that order, so put the things that don't change (the policy manual, tool definitions) first and the things that do change (the question, the date) last.
 
-   Save a long text like an internal policy manual in `company_manual.txt` and create `cache_demo.py`. To be cached, the prefix must be at least 512 tokens (for Opus 5.5, Sonnet 5.5, and Haiku 5.5). If it's shorter, it silently isn't cached, with no error.
+   Save a long text like an internal policy manual in `company_manual.txt` and create `cache_demo.py`. To be cached, the prefix must be at least 512 tokens (for Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5, and Haiku 5.5). If it's shorter, it silently isn't cached, with no error.
 
    ```python
    import anthropic
@@ -126,7 +132,7 @@ The official guide cites a case where internal measurements showed caching cutti
 
    def ask(question: str):
        response = client.messages.create(
-           model="claude-sonnet-5-5",
+           model="claude-sonnet-5-6",
            max_tokens=1024,
            system=[
                {"type": "text", "text": "You are an internal policy assistant. Answer in English, based only on the manual."},
@@ -152,7 +158,7 @@ The official guide cites a case where internal measurements showed caching cutti
    ask("What about leave for family events?")  # Second call: you should see a cache read (if it's 0, look for what invalidated the cache)
    ```
 
-   The first call should show `cache write`, and the second call should show `cache read`. A write costs 1.25x the base input price, and a read costs 0.05x for Opus 5.5 and Sonnet 5.5. A 5-minute cache recovers its write premium **with just one reuse.**
+   The first call should show `cache write`, and the second call should show `cache read`. A write costs 1.25x the base input price, and a read costs 0.05x for Opus 5.6, Opus 5.5, Sonnet 5.6, and Sonnet 5.5. A 5-minute cache recovers its write premium **with just one reuse.**
 
    | Item | Value |
    | --- | --- |
@@ -248,7 +254,7 @@ The official guide cites a case where internal measurements showed caching cutti
 
 3. **Tune depth and cost with effort**
 
-   When you set effort, as in `output_config={"effort": "low"}`, the depth of thinking and the total token usage change. The levels are `low`, `medium`, `high`, `xhigh`, and `max`. The default differs by model: it's `medium` for Opus 5.5 and Haiku 5.5, and `high` for Sonnet 5.5. That's why we recommend **setting it explicitly.**
+   When you set effort, as in `output_config={"effort": "low"}`, the depth of thinking and the total token usage change. The levels are `low`, `medium`, `high`, `xhigh`, and `max`. The default differs by model: it's `medium` for Opus 5.6, Opus 5.5, Sonnet 5.6, and Haiku 5.5, and `high` for Sonnet 5.5 (so moving from Sonnet 5.5 to 5.6 lowers the default). That's why we recommend **setting it explicitly.**
 
    The measurements in the official cost guide (internal, directional figures) are as follows.
 
@@ -260,17 +266,17 @@ The official guide cites a case where internal measurements showed caching cutti
    There's no guarantee it's the same for your task. Chat, classification, and bulk processing are often fine at `low`, while coding and long agent tasks are sensitive to effort. **Measure it yourself with a representative sample.**
 
    <Aside type="caution" title="Changing effort mid-conversation breaks the cache">
-   The official cost guide says changing effort invalidates the message cache, so test each effort level in a separate session. Avoid designs that move the top-level effort value up and down within one conversation. That said, according to the official effort docs (as of 2026-11-16), Fable 5.2, Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5, and others support changing effort per message (beta, with the beta header `mid-conversation-output-config-2026-07-01`), and this approach keeps the prompt cache.
+   The official cost guide says changing effort invalidates the message cache, so test each effort level in a separate session. Avoid designs that move the top-level effort value up and down within one conversation. That said, according to the official per-message effort docs (as of 2026-12-25), Fable 5.2, Fable 5.1, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5, Haiku 5.5, and others support changing effort per message (beta, with the beta header `mid-conversation-output-config-2026-07-01`), and this approach keeps the prompt cache.
    </Aside>
 
-   Look at `max_tokens` too. If it's too low, responses get cut off and you pay for retries; for agent work, about 64,000 is recommended (per the official cost guide). On the other hand, for short classification, a small value like 256 works as a safeguard. Opus 5.5 can't turn thinking off, so effort is the only dial you have.
+   Look at `max_tokens` too. If it's too low, responses get cut off and you pay for retries; for agent work, about 64,000 is recommended (per the official cost guide). On the other hand, for short classification, a small value like 256 works as a safeguard. Opus 5.6, Opus 5.5, and Sonnet 5.6 can't turn thinking off, so effort is the only dial you have.
 
 4. **Lower cost per task by dividing work among models**
 
    The biggest model doesn't always give the most expensive results. In a measured case in the official cost guide, Haiku 5.5 scored 85% on one science reasoning benchmark (GPQA Diamond) at about one twentieth the cost of Opus 5.5 (which scored 91%). If small models do the easy work and you escalate only the hard work to larger models, the average cost drops a lot.
 
-   - Start bulk work like classification, extraction, and summarization on Haiku 5.5 or Sonnet 5.5.
-   - Escalate only the hard judgment calls to Opus 5.5, and if needed use Fable 5.2 only for the hardest work.
+   - Start bulk work like classification, extraction, and summarization on Haiku 5.5 or Sonnet 5.6.
+   - Escalate only the hard judgment calls to Opus 5.6, and if needed use Fable 5.2 only for the hardest work.
    - Compare by **cost per task**, not by price. If a cheap model fails more often and you retry, it ends up costing more. The official guide also says to look separately at "the cost of the hardest 10% of tasks."
    - When you switch models, check [C16's request limits by model](/claude/c16-api/) first (for example, Haiku 5.5 returns a 400 error for `budget_tokens` and sampling parameters).
    - If the model changes, the cache is separate too. Caches are separated by model.
@@ -290,7 +296,7 @@ The official guide cites a case where internal measurements showed caching cutti
    question = [{"role": "user", "content": "How many days of annual leave do I get?"}]
 
    # Counting tokens is free, but there's a per-minute request limit. Token counts differ by model, so count with the model you'll use.
-   for model in ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"]:
+   for model in ["claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"]:
        count = client.messages.count_tokens(model=model, system=system_prompt, messages=question)
        print(model, count.input_tokens)
    ```
@@ -309,7 +315,9 @@ The official guide cites a case where internal measurements showed caching cutti
    import time
 
    PRICES = {  # input, cache_write_5m, cache_read, output  (USD / MTok)
+       "claude-opus-5-6": (4.00, 5.00, 0.20, 20.00),
        "claude-opus-5-5": (4.00, 5.00, 0.20, 20.00),
+       "claude-sonnet-5-6": (2.00, 2.50, 0.10, 10.00),
        "claude-sonnet-5-5": (2.00, 2.50, 0.10, 10.00),
    }
 
@@ -352,11 +360,11 @@ The official guide cites a case where internal measurements showed caching cutti
    Compare with numbers before you switch. `cost_calc.py` calculates cost by model and by method from the number of requests, the fixed prefix, new input, and output tokens. It assumes the first request is a write and all the rest are reads (the cache stays alive).
 
    ```python
-   """Price comparison calculator. Prices are USD per 1 million tokens (MTok), per the official pricing page of 2026-10-11."""
+   """Price comparison calculator. Prices are USD per 1 million tokens (MTok), per the official pricing page of 2026-12-25 (5.6 and 5.5 cost the same)."""
 
    PRICES = {  # input, cache_write_5m, cache_read, output
-       "claude-opus-5-5": (4.00, 5.00, 0.20, 20.00),
-       "claude-sonnet-5-5": (2.00, 2.50, 0.10, 10.00),
+       "claude-opus-5-6": (4.00, 5.00, 0.20, 20.00),
+       "claude-sonnet-5-6": (2.00, 2.50, 0.10, 10.00),
        "claude-haiku-5-5": (0.10, 0.125, 0.01, 0.50),  # For prompts of 100,000 tokens or less
    }
 
@@ -389,20 +397,20 @@ The official guide cites a case where internal measurements showed caching cutti
 
    | Model | Baseline | Cached | Batch | Cached + batch |
    | --- | --- | --- | --- | --- |
-   | Opus 5.5 | $88.00 | $12.10 | $44.00 | $6.05 |
-   | Sonnet 5.5 | $44.00 | $6.05 | $22.00 | $3.02 |
+   | Opus 5.6 (same for 5.5) | $88.00 | $12.10 | $44.00 | $6.05 |
+   | Sonnet 5.6 (same for 5.5) | $44.00 | $6.05 | $22.00 | $3.02 |
    | Haiku 5.5 | $2.20 | $0.40 | $1.10 | $0.20 |
 
    Here's how to read it.
 
-   - For the same Opus 5.5, **caching alone saves about 86%** (88.00 -> 12.10). The bigger the prefix, the bigger the effect.
-   - Switching from Opus 5.5 to Sonnet 5.5 halves the base rate, and Haiku 5.5 is about one fortieth. But you have to measure separately whether the quality is good enough for that task.
+   - For the same Opus 5.6, **caching alone saves about 86%** (88.00 -> 12.10). The bigger the prefix, the bigger the effect.
+   - Switching from Opus 5.6 to Sonnet 5.6 halves the base rate, and Haiku 5.5 is about one fortieth. But you have to measure separately whether the quality is good enough for that task.
    - Cached + batch is the **theoretical minimum.** In batches, cache hits are best-effort, and the real figure is likely somewhere in the middle.
    - This calculation doesn't include thinking tokens. Thinking is billed as output, so actual output costs may be higher. Correct it with real `usage`.
    - If the gap between requests is over 5 minutes and the cache often expires, write costs repeat and the benefit of caching shrinks.
 
    <PromptBox>
-   My service gets ( ) requests per day, the fixed prompt is about ( ) tokens, questions average ( ) tokens, and answers average ( ) tokens. Update cost_calc.py with these values and run it, then put the daily cost in a table for Sonnet 5.5 with caching and with batches applied separately. Also separate the requests that users are waiting on from the ones they aren't, and suggest where I should use batches.
+   My service gets ( ) requests per day, the fixed prompt is about ( ) tokens, questions average ( ) tokens, and answers average ( ) tokens. Update cost_calc.py with these values and run it, then put the daily cost in a table for Sonnet 5.6 with caching and with batches applied separately. Also separate the requests that users are waiting on from the ones they aren't, and suggest where I should use batches.
    </PromptBox>
 
 </Steps>
@@ -424,9 +432,9 @@ The official guide cites a case where internal measurements showed caching cutti
 
 | Item | Value |
 | --- | --- |
-| Minimum length | 512 tokens for Opus 5.5, Sonnet 5.5, and Haiku 5.5 (official caching page) |
+| Minimum length | 512 tokens for Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5, and Haiku 5.5 (official caching page) |
 | Write cost | 1.25x for 5 minutes, 2x for 1 hour |
-| Read cost | 0.1x of base input. 0.05x for Opus 5.5 and Sonnet 5.5, 0.025x for Fable 5.2 and Fable 5.1 |
+| Read cost | 0.1x of base input. 0.05x for Opus 5.6/5.5 and Sonnet 5.6/5.5, 0.025x for Fable 5.2 and Fable 5.1 |
 | Lifetime | 5 minutes (default) or 1 hour. Refreshed on a hit |
 | Order | tools -> system -> messages |
 | If you mix TTLs in one request | 1-hour entries must come before 5-minute entries |

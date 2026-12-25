@@ -13,7 +13,7 @@ prerequisites:
   - "A Claude Code environment (terminal or cloud session)"
   - "Basic subagent concepts (see C14)"
 requires: ["claude/c14-claude-code-features"]
-lastVerified: 2026-12-22
+lastVerified: 2026-12-25
 sources:
   - title: "Claude Opus 5.6 and Claude Sonnet 5.6 (Claude changelog, 2026-12-21)"
     url: "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
@@ -29,6 +29,8 @@ sources:
     url: "https://code.claude.com/docs/en/sub-agents"
   - title: "Models overview"
     url: "https://platform.claude.com/docs/en/about-claude/models/overview"
+  - title: "Claude Code advisor turns off by default (Claude changelog, 2026-12-21)"
+    url: "https://claude.com/changelog/claude-code-advisor-turns-off-by-default"
   - title: "Escalate hard decisions with the advisor tool (Claude Code)"
     url: "https://code.claude.com/docs/en/advisor"
   - title: "Commands (Claude Code)"
@@ -53,7 +55,8 @@ import C15ModelSplit from '../../../components/diagrams/C15ModelSplit.astro';
 - You don't need the biggest model for every job. If you split the work, **Opus for the hard judgment calls (planning and review) and Sonnet for the bulk of the work (implementation)**, you save cost and usage.
 - The easiest way is `/model opusplan`. It switches automatically: Opus in plan mode, Sonnet during execution.
 - A subagent's model is decided by a fixed **four-step order**. If you switch to Opus with `/model`, subagents that inherit the model also become Opus.
-- On the API, Sonnet 5.6 costs half as much as Opus 5.6 (as of 2026-12-22, see the table below).
+- On the API, Sonnet 5.6 costs half as much as Opus 5.6 (as of 2026-12-25, see the table below).
+- The `/advisor` feature turns off on **2027-01-05** for Claude subscriptions and Console accounts. For a stronger model's second opinion, ask Claude to use a **subagent running that model** instead.
 - This site was built exactly this way. Check the case study below and the spec template you can follow along with.
 </Summary>
 
@@ -189,7 +192,7 @@ The Claude Code cost guide recommends: "Sonnet handles most coding tasks well an
 5. **Ask a higher model only at the hard moments: `/advisor` (optional, deprecated)**
 
    <Aside type="caution" title="The advisor is being turned off">
-   The advisor in Claude Code is now **deprecated**. It turns off on 2027-01-05 (UTC) for Claude subscriptions and Anthropic Console accounts (2027-01-20 for Enterprise organizations billed through AWS Marketplace), and on 2027-01-20 on Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed) with Claude Code v2.1.353 or later. The official docs recommend choosing a single strong model with `/model` instead. To keep using it after the shutoff, set `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1` and restart (v2.1.353 or later) (as of 2026-12-21).
+   The advisor in Claude Code is now **deprecated**. It turns off on 2027-01-05 (UTC) for Claude subscriptions and Anthropic Console accounts (2027-01-20 for Enterprise organizations billed through AWS Marketplace), and on 2027-01-20 on Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed) with Claude Code v2.1.353 or later. The official docs recommend choosing a single strong model with `/model` instead. To keep using it after the shutoff, set `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1` and restart (v2.1.353 or later); while it's back on, advisor calls still count toward your limits or are billed. The Claude changelog explains that models are now capable enough that most tasks no longer need a second model, and that for a stronger model's opinion you should **ask Claude to use a subagent with that model** (see step 2 on subagent models) (as of 2026-12-25).
    </Aside>
 
    You keep the main model fast, and only get advice from a stronger model before planning, when the same error keeps repeating, or before declaring the work done. The advice comes from an advisor tool running on Anthropic's servers, and Claude decides when to call it.
@@ -199,7 +202,7 @@ The Claude Code cost guide recommends: "Sonnet handles most coding tasks well an
    ```
 
    - Typing just `/advisor` opens a picker, and `/advisor off` turns it off. The model you pick is saved in the `advisorModel` setting. To use it for this session only, start with `claude --advisor opus`.
-   - The advisor model must be the same tier as the main model or higher. For example, with a Sonnet 5.5 main model you can use Fable, Opus 5 or later, or Sonnet 5.5.
+   - The advisor model must be the same tier as the main model or higher. For example, with a Sonnet 5.5 main model you can use Fable, Opus 5 or later, or Sonnet 5.5 or later, and with a Sonnet 5.6 main model, Fable, Opus 5 or later, or Sonnet 5.6.
    - It works on the Anthropic API, and also on Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed) with Claude Code v2.1.300 or later (not on Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry; as of 2026-11-16). A Fable 5.2 main model accepts only Fable 5.2 as its advisor. Advisor calls are billed at the advisor model's rate and count toward your limits on subscription plans. Unlike `/model` or `opusplan`, which swap the whole model, this is used only at decision moments, so the official docs say it usually costs less than running a strong model throughout.
 
 6. **Check your usage**

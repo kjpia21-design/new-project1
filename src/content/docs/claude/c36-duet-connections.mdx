@@ -11,7 +11,7 @@ tools: ["Claude Duet", "Claude", "Claude Code", "Claude Cowork"]
 duration: "25 min"
 prerequisites:
   - "Claude Duet set up as in C34 (a paid plan billed in a supported country)"
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Get started with Claude Duet (Claude Help Center)"
     url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
@@ -25,6 +25,8 @@ sources:
     url: "https://claude.com/product/claude-duet"
   - title: "Install and use Claude Duet for Mac (Claude Help Center)"
     url: "https://support.claude.com/en/articles/18942477-install-and-use-claude-duet-for-mac"
+  - title: "Claude Opus 5.6 and Claude Sonnet 5.6 (Claude changelog, 2026-12-21)"
+    url: "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
 status: published
 ---
 
@@ -39,7 +41,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 - **Partner services**: Stripe (a connector, for invoices), and **Link** and **Shop Pay** for purchases you approve. Link and Shop Pay are for now only in Duet, on **Pro, Max and Ultra**, and you connect them inside Duet. Link works in the **US, Brazil, Canada, Japan, Mexico and Singapore**; Shop Pay is **US only** (as of 2026-12-21).
 - Duet **searches your past chats** in Duet and Claude using the **Search and reference chats** setting.
 - It can work with your **projects, Claude Code sessions and Cowork tasks**. Choose what it may read and act on in **Change Claude's access**. It cannot message classic projects.
-- **Limitations** include checking at set intervals, no access to files on your computer unless you share them (or allow it in the Mac app), and limited features for some connectors such as Slack. All as of 2026-12-13.
+- **Limitations** include checking at set intervals, no access to files on your computer unless you share them (or allow it in the Mac app), and limited features for some connectors such as Slack. All as of 2026-12-25.
 </Summary>
 
 Duet is only as useful as what it can reach, and only as safe as what you let it reach. This guide covers what Duet connects to, how it coordinates with the rest of your Claude work, and what it cannot do yet. Approvals and safety are in [C35. Duet approvals and safety](/claude/c35-duet-approvals-safety/); setup basics are in [C34. Claude Duet](/claude/c34-claude-duet/). Everything here comes from the official pages listed in the sources, and we say where they are silent.
@@ -133,13 +135,13 @@ Look at my open projects and Claude Code sessions and tell me which ones have ha
 
 Because accepting a suggested task starts it right away, read the suggestion before accepting.
 
-## 6. Limitations (as of 2026-12-13)
+## 6. Limitations (as of 2026-12-25)
 
 From the help center's Limitations section:
 
 | Limitation | What it means for you |
 | --- | --- |
-| On Pro and Team Standard seats you can't choose a model | Duet runs on Opus 5.5 and decides the effort. On Max, Ultra and most Team Premium seats you can switch to Fable 5.2 or choose an effort level; these use limits faster. |
+| Model and effort choice depends on your plan | On Pro, Max and Ultra you can choose a model and an effort level in Duet's Settings; on Team and Enterprise only if your organization's settings allow it. Your choice applies to chats and tasks you start, while briefs, check-ins and scheduled tasks use Duet's defaults. Fable is on Max, Ultra and most Team Premium seats, and Fable or higher effort uses limits faster. The help center doesn't name Duet's default model, and doesn't say whether Opus 5.6 (released 2026-12-21) is offered; the 2026-12-10 blog says Duet was designed around Opus 5.5. |
 | It checks your accounts at set intervals | It might not see something urgent right away. Don't rely on it as an alarm. |
 | It can't see files on your computer | Except files you attach, drop in or open with the Mac app. The Mac app can also use apps and read folders you allow; on Team and Enterprise an owner must turn this on first. You can choose which projects it sees. |
 | No phone calls or texts to other people | With your approval, it can send emails from the accounts you've connected. |
@@ -203,7 +205,7 @@ For my Google Calendar connection, tell me what you have used it for in the last
 </PromptBox>
 
 <Aside type="note" title="What we could not confirm">
-We read the pages in the sources on 2026-12-13 (re-read on 2026-12-21) and did not run Claude Duet, so screen names come from the official pages and yours may differ. The official pages do not state: the full list of connectors with limited features or exactly what Slack lacks, where the Chrome browser option is set and on which plans, the exact interval for "every few hours", whether Link and Shop Pay will come to South Korea, or Korean-language support. The help center and the 2026-12-10 blog describe messaging Claude Code sessions and projects slightly differently; we followed the help center.
+We read the pages in the sources on 2026-12-13 (re-read on 2026-12-21 and 2026-12-25) and did not run Claude Duet, so screen names come from the official pages and yours may differ. The official pages do not state: Duet's default model or whether Opus 5.6 appears in its model list, the full list of connectors with limited features or exactly what Slack lacks, where the Chrome browser option is set and on which plans, the exact interval for "every few hours", whether Link and Shop Pay will come to South Korea, or Korean-language support. The help center and the 2026-12-10 blog describe messaging Claude Code sessions and projects slightly differently; we followed the help center.
 </Aside>
 
 ## Quick reference

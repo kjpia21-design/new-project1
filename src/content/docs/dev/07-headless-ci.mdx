@@ -15,7 +15,7 @@ prerequisites:
   - "C16. Getting started with the API (API keys, cost basics)"
   - "One GitHub repository and admin permissions on it"
 requires: ["claude/c12-claude-code-overview", "claude/c14-claude-code-features", "claude/c16-api"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Run Claude Code programmatically (headless)"
     url: "https://code.claude.com/docs/en/headless"
@@ -29,6 +29,8 @@ sources:
     url: "https://github.com/anthropics/claude-code-action/blob/main/examples/pr-review-comprehensive.yml"
   - title: "CLI reference"
     url: "https://code.claude.com/docs/en/cli-reference"
+  - title: "Claude Code changelog (2.1.354: Opus 5.6 and Sonnet 5.6)"
+    url: "https://code.claude.com/docs/en/changelog"
 status: published
 ---
 
@@ -245,7 +247,7 @@ Event (PR opened, issue created, schedule)
                Review this PR. Focus on possible bugs, security problems, and missing tests,
                and leave inline comments on the lines that have problems. Skip minor style nitpicks.
              claude_args: |
-               --model claude-sonnet-5-5
+               --model claude-sonnet-5-6
                --max-turns 8
                --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"
    ```
@@ -255,7 +257,7 @@ Event (PR opened, issue created, schedule)
    - `id-token: write`: Needed for the action's default authentication (the GitHub App method).
    - `pull-requests: write`: You need write permission to post comments. The code review example in the official docs keeps this at `read` and uses a plugin that works through `--comment`. The example in this article posts directly with `gh pr comment`, so it's `write`.
    - `--allowedTools` in `claude_args`: The MCP server for inline comments starts only if its name is in this list.
-   - If you don't pass `--model`, Claude Code's default model is used. For reviews, Sonnet 5.5 is often enough (model selection is covered in C15).
+   - If you don't pass `--model`, Claude Code's default model is used. For reviews, Sonnet 5.6 is often enough (model selection is covered in C15). Claude Code added Sonnet 5.6 in 2.1.354 (2026-12-21); `claude-sonnet-5-5` still works if you want to keep the previous model. Sonnet 5.6 can't turn thinking off, so remove any `CLAUDE_CODE_EXTRA_BODY` setting that sets thinking to `disabled` or `between_tools` (official changelog).
    - `if` and `concurrency`: Skip fork PRs, and cancel the earlier run when a new commit lands on the same PR to save cost.
 
    <Aside type="note" title="The official alternative">

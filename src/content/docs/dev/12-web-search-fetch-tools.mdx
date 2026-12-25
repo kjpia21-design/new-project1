@@ -14,7 +14,7 @@ prerequisites:
   - "Python 3.10 or later, pip install anthropic"
   - "A feel for the tool_use loop (Dev 1) and for citations (Dev 9)"
 requires: ["claude/c16-api", "dev/01-tool-use", "dev/09-rag-files-citations"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Web search tool"
     url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool"
@@ -24,6 +24,8 @@ sources:
     url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools"
   - title: "Claude Platform release notes (October 20, 2026)"
     url: "https://platform.claude.com/docs/en/release-notes/overview"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
 status: published
 ---
 
@@ -99,7 +101,7 @@ The official docs warn that enabling web fetch where Claude handles untrusted in
    pip install anthropic
    ```
 
-   Set `ANTHROPIC_API_KEY` as in C16. Web search is on for your organization unless an administrator turned it off in the Claude Console; if it's off, a request that includes the tool fails with a 400 `invalid_request_error`. Use a model that supports it. The docs list, among others, `claude-opus-5-5`, `claude-sonnet-5-5`, and `claude-haiku-5-5`. You can check a model's `capabilities.server_tools.web_search.supported` in the Models API.
+   Set `ANTHROPIC_API_KEY` as in C16. Web search is on for your organization unless an administrator turned it off in the Claude Console; if it's off, a request that includes the tool fails with a 400 `invalid_request_error`. Use a model that supports it. The docs list, among others, `claude-opus-5-6`, `claude-opus-5-5`, `claude-sonnet-5-6`, `claude-sonnet-5-5`, and `claude-haiku-5-5` (as of 2026-12-25). The examples use `claude-opus-5-6`, the latest Opus; `claude-opus-5-5` works with the same code. You can check a model's `capabilities.server_tools.web_search.supported` in the Models API.
 
 2. **Add web search**
 
@@ -111,7 +113,7 @@ The official docs warn that enabling web fetch where Claude handles untrusted in
    client = anthropic.Anthropic()
 
    response = client.messages.create(
-       model="claude-opus-5-5",
+       model="claude-opus-5-6",
        max_tokens=2048,
        messages=[{
            "role": "user",
@@ -151,7 +153,7 @@ The official docs warn that enabling web fetch where Claude handles untrusted in
 
    ```python
    response = client.messages.create(
-       model="claude-opus-5-5",
+       model="claude-opus-5-6",
        max_tokens=2048,
        messages=[{
            "role": "user",
