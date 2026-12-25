@@ -297,7 +297,7 @@ C16의 "모델별 요청 제한" 표에 있듯이 Opus 5.6, Opus 5.5, Sonnet 5.6
 
    Opus 5.6은(Opus 5.5와 마찬가지로) thinking을 끌 수 없어서 `thinking` 필드를 아예 쓰지 않았고, 기본 effort가 `medium`이라 단순 조회에는 `low`를 명시했어요. 더 어려운 업무에는 effort를 올리세요.
 
-   Opus 5.6에서 알아 둘 점이 두 가지 있어요(공식 "What's new in Claude Opus 5.6", 2026-12-25 기준). 첫째, strict 도구를 쓰면 드물게 5.5에는 없던 새 stop reason `schema_enforcement_failed`로 응답이 멈출 수 있어요. 위 코드는 그 응답을 버리고 다시 시도해요. 먼저 SDK를 업데이트하세요(`pip install -U anthropic`). 둘째, Opus 5.6은 조직이 데이터 무보존(ZDR)으로 쓸 자격이 없으면 30일 데이터 보존이 필요하고, 그렇지 않으면 요청이 400 오류가 나요. 여기에 해당하면 `claude-opus-5-5`를 그대로 쓰세요.
+   Opus 5.6에서 알아 둘 점이 두 가지 있어요(공식 "What's new in Claude Opus 5.6", 2026-12-25 기준). 첫째, strict 도구를 쓰면 드물게 5.5에는 없던 새 stop reason `schema_enforcement_failed`로 응답이 멈출 수 있어요. 위 코드는 그 응답을 버리고 다시 시도해요. 먼저 SDK를 업데이트하세요(`pip install -U anthropic`). 둘째, Opus 5.6은 조직이 데이터 무보존(ZDR)으로 쓸 자격이 없으면 30일 데이터 보존이 필요하고, 이 요건에 맞지 않으면 요청이 400 오류가 나요. 여기에 해당하면 `claude-opus-5-5`를 그대로 쓰세요.
 
    실행하면 이런 형태로 출력돼요(내용은 예시예요).
 

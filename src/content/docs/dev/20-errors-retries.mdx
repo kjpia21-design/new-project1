@@ -14,7 +14,7 @@ prerequisites:
   - "Python 3.10 or later, pip install anthropic"
   - "You've made at least one Messages API call (Dev 1 or Dev 15 is a good place)"
 requires: ["claude/c16-api", "dev/01-tool-use"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Claude API errors"
     url: "https://platform.claude.com/docs/en/api/errors"
@@ -24,6 +24,8 @@ sources:
     url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python"
   - title: "Claude Platform release notes"
     url: "https://platform.claude.com/docs/en/release-notes/overview"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
 status: published
 ---
 
@@ -60,7 +62,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 | **Request ID** | The `request-id` header, also the `request_id` field in error bodies. Include it when you contact support. |
 
 <Aside type="note" title="What this lesson did and did not verify">
-Facts come from the three official pages in the front matter, read on 2026-11-04. I compiled the demo script and ran only its `decide` function against made-up inputs. I did **not** send any real request and did not provoke a real 429 or 529. Treat your first real run as a test. The docs' example snippets use several model IDs; this lesson uses `claude-opus-5-5`, which also appears in the Python SDK page examples.
+Facts come from the three official pages in the front matter, read on 2026-11-04. I compiled the demo script and ran only its `decide` function against made-up inputs. I did **not** send any real request and did not provoke a real 429 or 529. Treat your first real run as a test. The docs' example snippets use several model IDs; this lesson uses `claude-opus-5-6`, which the Python SDK page examples use (as of 2026-12-25). The previous `claude-opus-5-5` still works with the same code.
 </Aside>
 
 ## Step-by-step guide
@@ -123,7 +125,7 @@ Facts come from the three official pages in the front matter, read on 2026-11-04
    client.with_options(max_retries=5).messages.create(
        max_tokens=1024,
        messages=[{"role": "user", "content": "Hello, Claude"}],
-       model="claude-opus-5-5",
+       model="claude-opus-5-6",
    )
    ```
 
@@ -182,7 +184,7 @@ Facts come from the three official pages in the front matter, read on 2026-11-04
 
    import anthropic
 
-   MODEL = "claude-opus-5-5"
+   MODEL = "claude-opus-5-6"
 
    # The SDK already retries connection errors, 408, 409, 429 and >=500
    # 2 times by default (honoring retry-after). Here we turn that off.

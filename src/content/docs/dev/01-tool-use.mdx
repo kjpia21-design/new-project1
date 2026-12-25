@@ -298,7 +298,7 @@ The bot we'll build is a read-only bot that looks up internal **inventory** and 
 
    Opus 5.6 (like Opus 5.5) can't turn thinking off, so we left out the `thinking` field entirely, and the default effort is `medium`, so we set `low` explicitly for simple lookups. Raise the effort for harder work.
 
-   Two things to know about Opus 5.6 (official "What's new in Claude Opus 5.6", as of 2026-12-25). First, with strict tools, a response can rarely stop with the new stop reason `schema_enforcement_failed`, which 5.5 doesn't return; the code above discards that response and retries. Update the SDK first (`pip install -U anthropic`). Second, Opus 5.6 requires 30-day data retention unless your organization is eligible to use it with zero data retention (ZDR); otherwise requests return a 400 error. If that applies to you, keep `claude-opus-5-5`.
+   Two things to know about Opus 5.6 (official "What's new in Claude Opus 5.6", as of 2026-12-25). First, with strict tools, a response can rarely stop with the new stop reason `schema_enforcement_failed`, which 5.5 doesn't return; the code above discards that response and retries. Update the SDK first (`pip install -U anthropic`). Second, Opus 5.6 requires 30-day data retention unless your organization is eligible to use it with zero data retention (ZDR); requests that don't meet this requirement return a 400 error. If that applies to you, keep `claude-opus-5-5`.
 
    When you run it, the output looks like this (the content is just an example).
 

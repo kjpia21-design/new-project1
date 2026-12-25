@@ -14,7 +14,7 @@ prerequisites:
   - "You have code or a service that calls the Claude API with a fixed model ID"
   - "It helps to have read Dev 8 (evals) and Dev 20 (errors and retries)"
 requires: ["claude/c16-api", "dev/20-errors-retries"]
-lastVerified: 2026-12-22
+lastVerified: 2026-12-25
 sources:
   - title: "Model deprecations"
     url: "https://platform.claude.com/docs/en/about-claude/model-deprecations"
@@ -30,6 +30,10 @@ sources:
     url: "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide"
   - title: "Claude Sonnet 5.5 migration guide"
     url: "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide"
+  - title: "What's new in Claude Opus 5.6"
+    url: "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6"
+  - title: "What's new in Claude Sonnet 5.6"
+    url: "https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6"
 status: published
 ---
 
@@ -44,7 +48,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 - Check dates on the **Model deprecations** page. Anthropic emails customers with active deployments on the Claude API and gives at least 60 days' notice for publicly released models. Amazon Bedrock and Google Cloud (Google managed) set their own schedules.
 - Find where an old model is still used: search your code and config for model IDs, and export the CSV from the **Usage** page in the Console (broken down by API key and model).
 - From the 4.6 generation on, a dateless ID such as `claude-sonnet-4-6` is a **pinned snapshot**, not a pointer to the latest model. Every ID has its own retirement schedule.
-- Changing the model ID is not the whole job. The Sonnet 5.5 migration guide lists breaking changes such as thinking on by default, no assistant prefill, no forced tool choice, removed sampling parameters, and about 30 percent more tokens than Sonnet 4.5. Test with evals and recount cost before you switch.
+- Changing the model ID is not the whole job. The Sonnet 5.5 migration guide lists breaking changes such as thinking on by default, no assistant prefill, no forced tool choice, removed sampling parameters, and about 30 percent more tokens than Sonnet 4.5. Test with evals and recount cost before you switch. Moving from the 5.5 models to Opus 5.6 or Sonnet 5.6 (released 2026-12-21) has its own breaking changes (step 5).
 - I read the official pages on 2026-12-07. **I did not call the API**, so the commands and code here are untested against a real account.
 </Summary>
 
@@ -146,6 +150,15 @@ Model IDs and dates come from the five official pages in the front matter, read 
 
    The example below was written on 2026-12-07 from the Sonnet 5.5 guide, which is still online. Since 2026-12-21 the deprecations page recommends Sonnet 5.6 for Sonnet 4.5, so if you migrate now, read the Sonnet 5.6 migration guide too: on Sonnet 5.6 thinking can't be turned off (`between_tools` returns a 400) and structured outputs can end with `schema_enforcement_failed`.
 
+   If you are moving from Opus 5.5 or Sonnet 5.5 to 5.6, there is no deadline: both 5.5 models are still Active, with retirement not sooner than 2027-09-22 (Opus 5.5) and 2027-09-28 (Sonnet 5.5). The What's new pages list these breaking changes (as of 2026-12-25):
+
+   - **Data retention**: Opus 5.6 requires 30-day retention unless your organization qualifies to use it with zero data retention. A request that doesn't meet this returns a 400 on the Claude API (403 on Google Cloud, Google managed, until data sharing is on). Sonnet 5.6 is not on that list.
+   - **Editing earlier turns**: when you send thinking blocks back, a changed system prompt, tool list or earlier message returns a 400 "bound to a different conversation" error by default.
+   - **Structured outputs and strict tools**: a rare `schema_enforcement_failed` stop reason, and most nonstandard schema keywords such as `nullable` return a 400 ([Dev 13](/dev/13-structured-outputs/)).
+   - **Thinking**: Sonnet 5.6 can't turn thinking off (`between_tools` returns a 400) and defaults to `medium` effort instead of `high`. On both 5.6 models a thinking summary arrives only after the reasoning ends ([Dev 17](/dev/17-extended-thinking/)).
+   - **Other**: the `output-300k-2026-03-24` batch beta has no effect, the old `computer_20251124` tool returns a 400 on Amazon Bedrock, and some MCP connector server names (such as `localhost:8080`) return a 400.
+   - **Prices** are unchanged: $4 / $20 for Opus and $2 / $10 for Sonnet per million input / output tokens.
+
    For example, moving from Sonnet 4.5 to Sonnet 5.5, the guide lists these, among others:
 
    | Change | What the guide says |
@@ -174,7 +187,7 @@ Model IDs and dates come from the five official pages in the front matter, read 
 
    If the old model is already retired, you cannot run it any more. Compare the new model against saved outputs from your logs instead, or against your eval's expected answers.
 
-   The Sonnet 5.5 guide also recommends re-running your effort sweep: levels are recalibrated, and the default on the Claude API is `high`.
+   The Sonnet 5.5 guide also recommends re-running your effort sweep: levels are recalibrated, and the default on the Claude API is `high`. On Sonnet 5.6 the default is `medium`, so set the level explicitly if you relied on `high`.
 
 7. **Re-check cost**
 
@@ -182,7 +195,7 @@ Model IDs and dates come from the five official pages in the front matter, read 
 
    - Count tokens for real requests on both models with the token counting API in [Dev 14](/dev/14-token-counting/).
    - Look up prices on the official Pricing page and in [C16](/claude/c16-api/). Do not reuse old numbers.
-   - Re-baseline caching: on Sonnet 5.5 the minimum cacheable prompt is 512 tokens (1,024 on Sonnet 4.5). Cost levers are in [Dev 2](/dev/02-cost-optimization/).
+   - Re-baseline caching: on Sonnet 5.5 and Sonnet 5.6 the minimum cacheable prompt is 512 tokens (1,024 on Sonnet 4.5). Cost levers are in [Dev 2](/dev/02-cost-optimization/).
    - After switching, watch the real numbers with [Dev 11](/dev/11-usage-cost-api/).
 
 8. **Know what failure looks like**

@@ -14,7 +14,7 @@ prerequisites:
   - "Python 3.10 or later, pip install anthropic"
   - "You've made at least one Messages API call (Dev 1 or Dev 15 is a good place)"
 requires: ["claude/c16-api", "dev/01-tool-use"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Prompting best practices"
     url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
@@ -22,6 +22,8 @@ sources:
     url: "https://platform.claude.com/docs/en/api/messages"
   - title: "Mid-conversation system messages and tool changes"
     url: "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
 status: published
 ---
 
@@ -31,7 +33,7 @@ import Checklist from '../../../components/Checklist.astro';
 import PromptBox from '../../../components/PromptBox.astro';
 
 <Summary>
-- In the Messages API the system prompt is the top-level `system` parameter: a string, or an array of text blocks (which can carry `cache_control`). Put the main system prompt there. Since our 2026-12-07 re-check, the docs also describe **mid-conversation `{"role": "system"}` messages** in `messages` for instructions that only apply from a later turn: they keep the prompt cache intact and override the top-level `system` for the turns after them. Supported on Claude Fable 5.2/5.1/5, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.5 and Haiku 5.5 (Mythos too), not on Sonnet 5 ([docs](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages)).
+- In the Messages API the system prompt is the top-level `system` parameter: a string, or an array of text blocks (which can carry `cache_control`). Put the main system prompt there. Since our 2026-12-07 re-check, the docs also describe **mid-conversation `{"role": "system"}` messages** in `messages` for instructions that only apply from a later turn: they keep the prompt cache intact and override the top-level `system` for the turns after them. Supported on Claude Fable 5.2/5.1/5, Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.6, Sonnet 5.5 and Haiku 5.5 (Mythos too; rechecked 2026-12-25), not on Sonnet 5 ([docs](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages)).
 - The official guide's core advice: be clear and direct, add the reason behind a rule, show a few examples, separate parts with XML tags, and give Claude a role (even one sentence helps).
 - Test from the docs: show the prompt to a colleague with no context. If they would be confused, Claude will be too.
 - For formatting, say what to do instead of what not to do, and match your prompt's own style to the output you want.
@@ -57,7 +59,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 | **XML tags** | Descriptive tags such as `<rules>` or `<example>` that separate kinds of content. The docs name `<instructions>`, `<context>` and `<input>` as examples. |
 
 <Aside type="note" title="What this lesson did and did not verify">
-Facts come from the two official pages in the front matter, read on 2026-11-04. The old dedicated "system prompts" docs URL now leads to the Prompting best practices page, so that one page is the source for the advice. The sample script passed a Python compile check only. I sent **no** request, so I cannot show what Claude answers; run it yourself and judge the result. Claims such as "tags reduce misinterpretation" are the docs' statements, not something I measured. The model ID `claude-opus-5-5` appears in the docs' own system prompt examples; check the models overview for the model you actually want.
+Facts come from the two official pages in the front matter, read on 2026-11-04. The old dedicated "system prompts" docs URL now leads to the Prompting best practices page, so that one page is the source for the advice. The sample script passed a Python compile check only. I sent **no** request, so I cannot show what Claude answers; run it yourself and judge the result. Claims such as "tags reduce misinterpretation" are the docs' statements, not something I measured. The model ID `claude-opus-5-6` appears in the docs' own system prompt examples (as of 2026-12-25; `claude-opus-5-5` is still available); check the models overview for the model you actually want.
 </Aside>
 
 ## Step-by-step guide
@@ -79,7 +81,7 @@ Facts come from the two official pages in the front matter, read on 2026-11-04. 
 
    ```python
    message = client.messages.create(
-       model="claude-opus-5-5",
+       model="claude-opus-5-6",
        max_tokens=1024,
        system="You are a helpful coding assistant specializing in Python.",
        messages=[
@@ -133,7 +135,7 @@ Facts come from the two official pages in the front matter, read on 2026-11-04. 
    </examples>"""
 
    reply = client.messages.create(
-       model="claude-opus-5-5",
+       model="claude-opus-5-6",
        max_tokens=300,
        system=SYSTEM,
        messages=[{"role": "user", "content": "Do you fix flat tires on weekends?"}],
