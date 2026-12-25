@@ -12,10 +12,14 @@ prerequisites:
   - "Python 3.10 이상, pip install anthropic"
   - "개발 2(비용 기초)와 개발 14(토큰 세기)를 읽은 상태"
 requires: ["claude/c16-api", "dev/02-cost-optimization", "dev/14-token-counting"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Batch processing"
     url: "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  - title: "Pricing"
+    url: "https://platform.claude.com/docs/en/about-claude/pricing"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
 status: published
 ---
 
@@ -107,7 +111,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
            Request(
                custom_id=cid,
                params=MessageCreateParamsNonStreaming(
-                   model="claude-opus-5-5",
+                   model="claude-opus-5-6",
                    max_tokens=200,
                    messages=[{
                        "role": "user",
@@ -171,23 +175,25 @@ import PromptBox from '../../../../components/PromptBox.astro';
    프롬프트 캐싱은 배치에서도 되고 할인이 겹칠 수 있어요. 다만 요청이 동시에, 순서 없이 처리되므로 캐시 적중은 **최선 노력** 수준이고, 문서는 적중률이 보통 30~98% 범위라고 해요. 모든 요청에 같은 `cache_control` 블록을 넣고, 배치는 5분보다 오래 걸릴 수 있으니 1시간 캐시를 쓰라고 권해요. 캐싱 기초는 [개발 2](/ko/dev/02-cost-optimization/)를 보세요.
 
    <PromptBox>
-   [CSV/JSON/데이터베이스]에 항목이 [N]개 있고, 항목마다 Claude가 [작업]을 하게 하고 싶어요. anthropic SDK로 항목마다 고유한 custom_id를 붙인 Message Batch 하나를 만들고, 끝날 때까지 폴링한 뒤, 결과를 custom_id별로 파일에 저장하고 오류 또는 만료된 항목을 모두 나열하는 Python 스크립트를 써 주세요. 공식 배치 처리 페이지에 문서화된 기능만 쓰고 모델은 claude-opus-5-5를 쓰세요.
+   [CSV/JSON/데이터베이스]에 항목이 [N]개 있고, 항목마다 Claude가 [작업]을 하게 하고 싶어요. anthropic SDK로 항목마다 고유한 custom_id를 붙인 Message Batch 하나를 만들고, 끝날 때까지 폴링한 뒤, 결과를 custom_id별로 파일에 저장하고 오류 또는 만료된 항목을 모두 나열하는 Python 스크립트를 써 주세요. 공식 배치 처리 페이지에 문서화된 기능만 쓰고 모델은 claude-opus-5-6을 쓰세요.
    </PromptBox>
 
 </Steps>
 
-## 배치로 얼마나 아끼나 (2026-11-02 기준)
+## 배치로 얼마나 아끼나 (2026-12-25 기준)
 
 문서는 배치 사용량을 입력 토큰, 출력 토큰, 특수 토큰 모두 <strong>표준 가격의 50%</strong>로 청구한다고 해요. 문서 표의 배치 가격은 100만 토큰당 다음과 같아요.
 
 | 모델 | 표준 입력 / 출력 (개발 2) | 배치 입력 / 출력 |
 | --- | --- | --- |
-| Opus 5.5 (`claude-opus-5-5`) | $4 / $20 | $2 / $10 |
-| Sonnet 5.5 (`claude-sonnet-5-5`) | $2 / $10 | $1 / $5 |
+| Opus 5.6 (`claude-opus-5-6`) 또는 Opus 5.5 (`claude-opus-5-5`) | $4 / $20 | $2 / $10 |
+| Sonnet 5.6 (`claude-sonnet-5-6`) 또는 Sonnet 5.5 (`claude-sonnet-5-5`) | $2 / $10 | $1 / $5 |
 | Haiku 5.5, 프롬프트 100,000토큰 이하 | $0.10 / $0.50 | $0.05 / $0.25 |
 | Haiku 5.5, 프롬프트 100,000토큰 초과 | $0.50 / $2.50 | $0.25 / $1.25 |
 
-**계산 예시(API 결과가 아니라 우리가 직접 계산한 값):** 요청 10,000건, 각각 입력 약 1,000토큰·출력 약 200토큰, Sonnet 5.5. 입력 1,000만, 출력 200만 토큰이에요. 표준: 10 x $2 + 2 x $10 = **$40**. 배치: 10 x $1 + 2 x $5 = **$20**. 실제 토큰 수는 [개발 14](/ko/dev/14-token-counting/)로 세세요. 가격은 바뀔 수 있으니 의존하기 전에 공식 가격 페이지를 확인하세요(배치 페이지도 claude.com/pricing을 안내해요). 별도의 가격 페이지는 열어보지 못했어요.
+**계산 예시(API 결과가 아니라 우리가 직접 계산한 값):** 요청 10,000건, 각각 입력 약 1,000토큰·출력 약 200토큰, Sonnet 5.6(Sonnet 5.5도 같아요). 입력 1,000만, 출력 200만 토큰이에요. 표준: 10 x $2 + 2 x $10 = **$40**. 배치: 10 x $1 + 2 x $5 = **$20**. 실제 토큰 수는 [개발 14](/ko/dev/14-token-counting/)로 세세요. 가격은 바뀔 수 있으니 의존하기 전에 공식 가격 페이지를 확인하세요(배치 페이지도 claude.com/pricing을 안내해요). 2026-12-25에 공식 가격 페이지를 다시 확인했어요.
+
+확장 출력 베타(`output-300k-2026-03-24`, 배치 요청 하나에 출력 최대 300,000토큰)는 Opus 5.5 같은 모델에서 쓸 수 있지만, Opus 5.6과 Sonnet 5.6에서는 헤더를 보내도 출력 128,000토큰을 넘는 요청이 실패하고, 그 오류는 배치가 끝날 때까지 안 보일 수도 있어요(공식 배치 처리 페이지, 2026-12-25 기준).
 
 ## 빠른 참고
 

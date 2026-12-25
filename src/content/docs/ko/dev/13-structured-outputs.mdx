@@ -12,7 +12,7 @@ prerequisites:
   - "Python 3.10 이상, pip install anthropic pydantic"
   - "tool_use 루프(개발 1)에 대한 감"
 requires: ["claude/c16-api", "dev/01-tool-use"]
-lastVerified: 2026-12-22
+lastVerified: 2026-12-25
 sources:
   - title: "Structured outputs"
     url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
@@ -24,6 +24,10 @@ sources:
     url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models"
   - title: "Changelog: Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6 (2026-12-21)"
     url: "https://claude.com/changelog/structured-outputs-v2"
+  - title: "Troubleshooting structured outputs"
+    url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting"
+  - title: "What's new in Claude Sonnet 5.6"
+    url: "https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6"
 status: published
 ---
 
@@ -67,11 +71,11 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - Structured outputs 페이지는 이 기능이 모든 모델, Messages API, 나열된 모든 클라우드 플랫폼(Claude API, Amazon Bedrock, Microsoft Foundry 등)에서 쓸 수 있고 HIPAA 준비 대상이라고 설명해요.
 - 같은 페이지의 제공 범위 절에 따르면 Managed Agents에서는 **쓸 수 없어요**.
 - 데이터 보존 제로(ZDR): 가능하지만 Covered Models는 제외돼요. 프롬프트와 출력은 저장되지 않고, JSON 스키마만 마지막 사용 후 최대 24시간 캐시돼요.
-- 문서 예시는 이제 `claude-opus-5-6`을 써요(2026-12-22 기준). 이 튜토리얼은 스키마 보장이 그대로인 5.5 모델 `claude-sonnet-5-5`를 계속 써요. 5.6 모델로 바꾸려면 다음 절부터 읽으세요.
+- 문서 예시는 이제 `claude-opus-5-6`을 써요(2026-12-22 기준, 2026-12-25 재확인). 이 튜토리얼은 스키마 보장이 그대로인 5.5 모델 `claude-sonnet-5-5`를 계속 써요. 5.6 모델로 바꾸려면 다음 절부터 읽으세요.
 
 ### Opus 5.6과 Sonnet 5.6에서는 (5.5보다 나중 모델)
 
-공식 "Structured outputs on later models" 페이지와 변경 이력(2026-12-22 확인) 기준이에요. 요청은 `model`(또는 `fallbacks` 항목)에 나중 모델을 직접 적었을 때만 그 모델에서 돌고, 별칭으로는 옮겨 가지 않아요.
+공식 "Structured outputs on later models" 페이지와 변경 이력(2026-12-22 확인) 기준이에요. 2026-12-25 기준 그 페이지는 구조화 출력 기본 페이지로 넘어가고, 자세한 내용은 기본 페이지와 문제 해결 페이지에 있어요. 요청은 `model`(또는 `fallbacks` 항목)에 나중 모델을 직접 적었을 때만 그 모델에서 돌고, 별칭으로는 옮겨 가지 않아요.
 
 - **끝내 안 맞을 수 있어요.** 응답이 `stop_reason: "schema_enforcement_failed"`로 멈출 수 있고, 이 응답도 요금이 나가요. Amazon Bedrock에서는 당분간 400 오류가 나니 둘 다 처리하세요. 모델을 바꾸기 전에 SDK도 업데이트하세요.
 - **값.** 입력에 없는 값을 Claude가 지어낼 수 있어요. 속성은 필수로 두고 `null`을 허용하세요(`"type": ["string", "null"]`). 선택 속성은 빠질 수 있어요. `enum`·`const` 값은 정확히 맞아요. 값은 위치가 아니라 키로 읽으세요.

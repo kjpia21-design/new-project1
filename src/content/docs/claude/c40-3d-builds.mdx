@@ -1,0 +1,207 @@
+---
+title: "Getting started with Claude 3D Builds: design, test and export physical objects"
+description: "An official-pages-only guide to Claude 3D Builds (beta, 2026-12-21): who can use it and on which devices, starting from a description, photo, sketch or CAD file, simulations and stress tests, exporting STL, 3MF or STEP, checks before you 3D print, and what Claude declines to design"
+seoTitle: "Claude 3D Builds: How to Use It, Plans, Export and Limits"
+seoDescription: "Start with Claude 3D Builds (beta): Pro, Max and Ultra plans, devices, editing and stress tests, STL/3MF/STEP export, 3D printing checks and current limits."
+sidebar:
+  label: "C40. Claude 3D Builds"
+level: practical
+category: claude
+tools: ["Claude 3D Builds", "Claude"]
+duration: "30 min"
+prerequisites:
+  - "A Pro, Max or Ultra plan (3D Builds is in beta on these plans)"
+  - "Cloud code execution and file creation (Create and edit files) turned on in Settings > Capabilities"
+lastVerified: 2026-12-25
+sources:
+  - title: "Introducing Claude 3D Builds, now in beta (Claude changelog, 2026-12-21)"
+    url: "https://claude.com/changelog/design-3d-parts-in-claude"
+  - title: "Turn ideas into physical objects with Claude 3D Builds (Claude blog, 2026-12-21)"
+    url: "https://claude.com/resources/articles/claude-3d-builds"
+  - title: "Get started with Claude 3D Builds (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds"
+  - title: "How do usage and length limits work? (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../components/Summary.astro';
+import Checklist from '../../../components/Checklist.astro';
+import PromptBox from '../../../components/PromptBox.astro';
+
+<Summary>
+- **Claude 3D Builds** is a type of [artifact](/claude/c06-artifacts/) for designing **physical objects**. You describe what you want to make, and Claude creates a 3D model you can change, test and export. It launched **in beta on 2026-12-21**, and the blog says you don't need any CAD experience.
+- It is available on **Pro, Max and Ultra** plans. It works best on the **web or in Claude Desktop**, and also works in Claude for iOS and Android (iPhone, iPad and Safari need iOS or Safari 26.2 or later). Claude needs **Cloud code execution and file creation** turned on.
+- Start from a **description, photo, sketch or CAD file**. **Try it** shows the design in simulated physics, and a **stress test** estimates where a part might bend or break. Both are **estimates**: test anything that holds weight or affects safety in real life too.
+- Export **STL, 3MF or STEP** (Share > Export). For printing, **Build it > Download 3MF** and open the file in your slicer.
+- A design **uses more of your plan's limits than a typical chat**. Claude is designed to decline **weapons** (including replicas, props and scale models) and **copyrighted characters**. Buttons and menus are in English, but you can chat in other languages.
+</Summary>
+
+3D Builds turns a chat into a small design studio: you say what you need, Claude models it, and you end up with files and steps you can actually build from, whether with a 3D printer or with cardboard and scissors. This guide follows the official changelog, blog post and help center article, and says plainly where they are silent. For artifacts in general, see [C6. Artifacts](/claude/c06-artifacts/).
+
+## What you'll be able to do
+
+- Check whether your plan and device can use 3D Builds.
+- Start a design from a chat or from the sidebar, with a request that gives Claude what it needs.
+- Change a design with the artifact's tools and go back to an earlier version.
+- Run Try it and stress tests, and know what they do not cover.
+- Export STL, 3MF or STEP, and prepare a 3MF file for your printer.
+- Know what Claude declines to design and how to share a design safely.
+
+## Concepts to know first
+
+| Term | Meaning |
+| --- | --- |
+| **3D Builds** | A type of artifact for designing physical objects. It opens in your conversation, and you can keep refining it. |
+| **Try it** | A view where you interact with the design in a scene with simulated physics. New designs include it. |
+| **Stress test** | An estimate of whether a part might bend or break under a load. You add one by asking in the chat. |
+| **Build it** | A view on every design that lists the parts you need and can include files for making them. |
+| **STL / 3MF / STEP** | Export formats. STL is shape only for most 3D programs, 3MF is for 3D printing with colors and print settings, STEP is for opening the design in other CAD programs. |
+| **Slicer** | Your printer's software that prepares a model for printing. You open the 3MF file there. |
+| **Infill** | How solid the inside of a print is. Stress tests may not fully account for it. |
+
+## Who can use it (as of 2026-12-25)
+
+| Item | What the official pages say |
+| --- | --- |
+| Status | Beta, launched 2026-12-21. |
+| Plans | Pro, Max and Ultra. The pages do not list Free, Team or Enterprise. |
+| Devices | Web, Claude Desktop, Claude for iOS and Android. It works best on the web or in Claude Desktop. On iPhone, iPad and Safari you need iOS or Safari 26.2 or later. |
+| Setting | Cloud code execution and file creation (called **Create and edit files** in the updated Settings layout) must be on in Settings > Capabilities. See [C25. Create and edit files](/claude/c25-file-creation/). |
+| Language | Buttons and menus are in English; you can chat with Claude in other languages. |
+| Usage | Counts toward your plan's usage limits, and a design uses more than a typical chat. |
+
+The blog says 3D Builds reflects improvements in visual reasoning and spatial awareness in Claude Opus 5.6 and Sonnet 5.6. The pages do not say which model a design uses or whether you can pick one.
+
+## Step-by-step
+
+<Checklist items={[
+  'I am on Pro, Max or Ultra, and Create and edit files is on in Settings > Capabilities',
+  'I wrote down what the object is for, the sizes it must fit, and how I plan to make it',
+  'I started a design from a chat or from Your library / Artifacts > + > 3D Builds',
+  'I checked the key sizes with Measure and Parts before exporting',
+  'I treated Try it and stress tests as estimates and planned a real-world test',
+  'I exported the right format (3MF for printing, STL for shape only, STEP for CAD) and checked it in my slicer',
+]} />
+
+<Steps>
+
+1. **Check access and the setting**
+
+   Make sure you are on Pro, Max or Ultra, then open Settings > Capabilities and turn on **Cloud code execution and file creation** (shown as **Create and edit files** in the updated layout). Without it, Claude cannot make a design.
+
+2. **Start a design**
+
+   **From a chat:** ask Claude to use 3D Builds and describe what you want to make. Claude opens the artifact right in the conversation. **From the sidebar** (web or Claude Desktop): hover over **Your library** or **Artifacts**, click **+**, and choose **3D Builds** (it may be under **More**). Then describe the object.
+
+   Tell Claude what the object is for, any sizes it has to fit, and how you plan to make it. You can attach a photo or sketch. Claude may ask a few questions, such as which printer or tools you have. A first design usually takes several minutes, and complex designs take longer.
+
+   <PromptBox label="A first design with the details Claude needs">
+   Use 3D Builds to design a headphone hook that clips onto a desk 25 mm thick. I will print it in PLA on a home 3D printer. Keep it under 120 mm tall, and make the hook wide enough for a headband about 40 mm wide. Ask me if you need anything else first.
+   </PromptBox>
+
+3. **Bring in an existing file (optional)**
+
+   Drag a **STEP, STL, 3MF or OBJ** file onto an open design. You can also attach one of these, or a **DXF or SVG** file, in a chat and say "Open this in a 3D Builds artifact." STEP files can be up to 400 MB, but large files are slow. 3D Builds cannot open other CAD formats, so export a STEP file from your CAD program first.
+
+4. **Change the design**
+
+   Ask for changes in the chat, or use the tools in the artifact:
+
+   | To do this | Use this |
+   | --- | --- |
+   | Show Claude what to change | **Change**, then click or circle the spot and describe the change |
+   | Set an exact size | Open **Parts**, choose a part, type a new value |
+   | Draw a shape yourself | **Edit by hand** |
+   | Check a distance | **Measure** |
+   | See inside the design | **Section** or **Explode** |
+   | Go back to an earlier version | Click the version number at the top (such as v3), choose a version, then **Restore this version** |
+
+5. **Test it, and remember these are estimates**
+
+   **Try it** lets you interact with the design in simulated physics. To add a **stress test**, ask in the chat. The help center says simulations and stress tests are estimates and a design that passes can still fail. Stress tests check one part at a time, don't account for joints, tipping or sudden impacts, and may not fully account for infill. Have a qualified person review anything that could hurt someone if it fails.
+
+   <PromptBox label="Ask for a stress test and its limits">
+   Add a stress test for the hook arm with a 500 g load hanging from the tip. Tell me where it is most likely to bend or break, and list what this test does not account for so I know what to check on a real print.
+   </PromptBox>
+
+6. **Get the parts and steps (Build it)**
+
+   Open **Build it** to see the parts you need. If you don't see assembly steps, ask for them in the chat. If you edited the design by hand, the steps may be out of date: click **Update** to have Claude update them. Not 3D printing? Claude can also help you build with other materials, including printable templates.
+
+7. **Export or print**
+
+   - **To 3D print:** open **Build it** (if you don't see the print bed, click **Parts**, then **View bed**), choose your printer, click **Download 3MF**, and open the file in your slicer. Check the settings, and turn on supports if the design needs them.
+   - **To export:** click **Share**, then **Export**, and choose STL, 3MF or STEP. STEP files include the shapes but not the feature history, and meshes (such as scans and sculpted figures) can't be exported as STEP.
+
+</Steps>
+
+## Before you print: a short check
+
+- **Measure the fit.** Use **Measure** on the sizes that matter (the desk thickness, a screw hole) and compare them with the real object.
+- **Read the slicer, not just the preview.** Check orientation, supports and infill in your slicer; the help center tells you to check the settings and turn on supports if needed.
+- **Test load-bearing parts for real.** The changelog says to test anything that holds weight or affects safety in real life too. Start with a small, low-risk test.
+- **Keep confidential parts out of STEP.** A STEP export can keep a little data from a part you deleted. If that part is confidential, share an STL or 3MF file instead.
+
+## What Claude declines, and copyright
+
+- **Weapons:** Claude is designed to decline weapons or weapon parts, including **replicas, props and scale models**. The blog says the usage policy doesn't allow weapons.
+- **Copyrighted characters:** Claude is designed to decline recreating them, and may suggest an original idea instead. Describe an original design in your own words rather than asking for a named character.
+- **Your own uploads:** the pages do not discuss rights in files you import. Only import models you made yourself or have permission to use and change.
+
+## Sharing a design
+
+Click **Share** to share a design the way you share any artifact (see [C6. Artifacts](/claude/c06-artifacts/)). People with view-only access or a public link can't export your design directly, but if they have 3D Builds they may be able to duplicate it, then change or export their copy. Treat sharing as handing over the design.
+
+<Aside type="note" title="What we could not confirm">
+We read the pages in the sources on 2026-12-25 and did not try 3D Builds ourselves, so button names follow the help center and the screen may differ. The pages do not say (not confirmed): whether 3D Builds is available on Team or Enterprise, which countries it is available in, how much usage one design takes, which model is used, or whether DXF can be exported (the help center lists DXF only as a file you can attach in a chat; the export formats it lists are STL, 3MF and STEP). Beta features can change.
+</Aside>
+
+## Quick reference
+
+| I want to... | Where / how |
+| --- | --- |
+| Start a design | Ask "Use 3D Builds to..." in a chat, or Your library / Artifacts > + > 3D Builds |
+| Set an exact size | Parts > choose a part > type a value |
+| Undo several changes | Version number at the top > choose a version > Restore this version |
+| Check strength | Ask for a stress test in the chat (an estimate) |
+| Print it | Build it > choose printer > Download 3MF > open in slicer |
+| Open it in other CAD software | Share > Export > STEP |
+| Bring in my CAD design | Export STEP from your CAD program, then drag it onto an open design |
+
+## Common sticking points
+
+### Claude doesn't make a design
+
+- **Cause**: You are not on Pro, Max or Ultra, or Cloud code execution and file creation (Create and edit files) is off.
+- **Fix**: Check your plan and turn the setting on in Settings > Capabilities.
+
+### My CAD file won't open
+
+- **Cause**: 3D Builds opens STEP, STL, 3MF and OBJ (plus DXF and SVG attached in a chat), not other CAD formats.
+- **Fix**: Export a STEP file from your CAD program first. Very large STEP files are slow; the limit is 400 MB.
+
+### The assembly steps don't match the model
+
+- **Cause**: You edited the design by hand after the steps were made.
+- **Fix**: In Build it, click **Update**.
+
+### It's slow or won't open on my phone
+
+- **Cause**: Large designs can be slow or fail to open, especially on phones.
+- **Fix**: Use the web or Claude Desktop, where 3D Builds works best.
+
+## Practical tips
+
+- Give sizes in one unit and say what the object attaches to; it saves a round of questions.
+- Name your printer and material early so Build it and the 3MF fit your setup.
+- Before a big change, note the version number so you can restore it.
+- Because a design uses more than a typical chat, plan your changes and ask for several in one message. See [C2. Plans and usage limits](/claude/c02-plans-limits/).
+
+## What to read next
+
+- [C41. Claude Sheets and Whiteboards](/claude/c41-sheets-whiteboards/) — Two more artifact types, now generally available
+- [C6. Artifacts](/claude/c06-artifacts/) — How artifacts work, and how sharing works
+- [C25. Create and edit files](/claude/c25-file-creation/) — The setting 3D Builds needs
+- [C2. Plans and usage limits](/claude/c02-plans-limits/) — How usage limits work on your plan

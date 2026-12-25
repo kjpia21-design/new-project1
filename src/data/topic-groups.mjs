@@ -11,7 +11,7 @@ export const claudeGroups = [
   },
   {
     id: 'workspace', en: 'Workspace', ko: '작업 공간',
-    slugs: ['c05-projects', 'c06-artifacts', 'c08-skills', 'c10-research', 'c20-claude-design', 'c25-file-creation'],
+    slugs: ['c05-projects', 'c06-artifacts', 'c08-skills', 'c10-research', 'c20-claude-design', 'c25-file-creation', 'c40-3d-builds', 'c41-sheets-whiteboards'],
   },
   {
     id: 'apps', en: 'Apps & integrations', ko: '앱·연동',

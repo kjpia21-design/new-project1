@@ -12,7 +12,7 @@ prerequisites:
   - "C15. 모델 분담 전략 (모델 선택 감각)"
   - "Python 3.10 이상, pip install anthropic"
 requires: ["claude/c16-api", "claude/c15-model-division"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Structured outputs"
     url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
@@ -30,6 +30,10 @@ sources:
     url: "https://platform.claude.com/docs/en/release-notes/overview"
   - title: "Pricing"
     url: "https://platform.claude.com/docs/en/about-claude/pricing"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
+  - title: "What's new in Claude Opus 5.6"
+    url: "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6"
 status: published
 ---
 
@@ -45,7 +49,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 - 도구가 여러 개 불리면 `tool_result`를 **한 user 메시지에 전부** 담고, 실패는 `is_error: true`로 알려요.
 - 반복 횟수 상한과 출력 토큰 상한을 꼭 거세요. 상한이 없으면 루프가 비용을 계속 쓸 수 있어요.
 - 직접 루프 대신 SDK의 **tool runner**(베타)로 같은 봇을 훨씬 짧게 만들 수 있어요.
-- Opus 5.5 예제에서는 `tool_choice`의 `any`/`tool`을 쓰지 않아요(400 오류). `auto`와 프롬프트 지시, `strict: true`를 써요.
+- 예제는 Opus 5.6을 써요(2026-12-25 기준 최신, Opus 5.5도 계속 쓸 수 있어요). Opus 5.6과 5.5에서는 `tool_choice`의 `any`/`tool`을 쓰지 않아요(400 오류). `auto`와 프롬프트 지시, `strict: true`를 써요.
 </Summary>
 
 ## 이 튜토리얼로 할 수 있게 되는 것
@@ -84,11 +88,11 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
   -> 응답 stop_reason == "end_turn"  -> 최종 텍스트
 ```
 
-도구 정의, `tool_use` 블록, `tool_result` 블록, 그리고 도구 사용을 켜면 자동으로 붙는 시스템 프롬프트(Opus 5.5·Sonnet 5.5·Haiku 5.5는 `auto`일 때 286토큰)가 모두 입력 토큰으로 과금돼요. 도구가 많을수록 매 요청의 입력이 커져요. 줄이는 방법은 [2. 프롬프트 캐싱·배치·effort로 API 비용 줄이기](/ko/dev/02-cost-optimization/)에서 다뤄요.
+도구 정의, `tool_use` 블록, `tool_result` 블록, 그리고 도구 사용을 켜면 자동으로 붙는 시스템 프롬프트(`auto`일 때 Opus 5.6·Sonnet 5.6은 285토큰, Opus 5.5·Sonnet 5.5·Haiku 5.5는 286토큰, 2026-12-25 요금 페이지 기준)가 모두 입력 토큰으로 과금돼요. 도구가 많을수록 매 요청의 입력이 커져요. 줄이는 방법은 [2. 프롬프트 캐싱·배치·effort로 API 비용 줄이기](/ko/dev/02-cost-optimization/)에서 다뤄요.
 
 ### 모델별 제한: tool_choice
 
-C16의 "모델별 요청 제한" 표에 있듯이 Opus 5.5, Sonnet 5.5, Fable 5.2, Fable 5.1은(공식 도구 문서, 2026-11-16 기준) `tool_choice`의 `{"type": "any"}`와 `{"type": "tool", "name": ...}`가 **400 오류**예요. "반드시 도구를 쓰게 강제"하고 싶다면 이렇게 해요.
+C16의 "모델별 요청 제한" 표에 있듯이 Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5, Fable 5.2, Fable 5.1은(공식 도구 문서, 2026-12-25 기준) `tool_choice`의 `{"type": "any"}`와 `{"type": "tool", "name": ...}`가 **400 오류**예요. "반드시 도구를 쓰게 강제"하고 싶다면 이렇게 해요.
 
 - `tool_choice`는 기본값 `auto`로 두고, 프롬프트에 "재고는 반드시 get_stock 도구로 조회해"처럼 적어요.
 - `auto`는 호출을 보장하지 않으니, 응답에 `tool_use`가 없으면 한 번 되묻거나 재시도하는 코드를 두세요.
@@ -180,7 +184,7 @@ C16의 "모델별 요청 제한" 표에 있듯이 Opus 5.5, Sonnet 5.5, Fable 5.
 
    client = anthropic.Anthropic()  # ANTHROPIC_API_KEY 환경변수를 자동으로 읽어요
 
-   MODEL = "claude-opus-5-5"
+   MODEL = "claude-opus-5-6"  # 이전 모델을 계속 쓰려면 "claude-opus-5-5"
    MAX_TURNS = 8  # 무한 루프 방지: 도구를 오가는 횟수 상한
    MAX_OUTPUT_TOKENS_TOTAL = 20_000  # 한 질문당 출력 토큰 상한(비용 안전장치)
 
@@ -257,6 +261,8 @@ C16의 "모델별 요청 제한" 표에 있듯이 Opus 5.5, Sonnet 5.5, Fable 5.
                return "요청이 안전 정책으로 거절됐어요."
            if response.stop_reason == "max_tokens":
                return "응답이 길이 제한에 걸렸어요. max_tokens를 늘려 보세요."
+           if response.stop_reason == "schema_enforcement_failed":
+               continue  # 5.6에서 드물게: 도구 입력이 스키마와 맞지 않음. 버리고 다시 시도(MAX_TURNS로 횟수 제한)
            if response.stop_reason != "tool_use":
                return "".join(b.text for b in response.content if b.type == "text")
            if output_tokens_used > MAX_OUTPUT_TOKENS_TOTAL:
@@ -289,7 +295,9 @@ C16의 "모델별 요청 제한" 표에 있듯이 Opus 5.5, Sonnet 5.5, Fable 5.
        print(ask("A-100 재고랑 2026-10-12 일정 알려줘. 그리고 Z-999 재고도 확인해 줘."))
    ```
 
-   Opus 5.5는 thinking을 끌 수 없어서 `thinking` 필드를 아예 쓰지 않았고, 기본 effort가 `medium`이라 단순 조회에는 `low`를 명시했어요. 더 어려운 업무에는 effort를 올리세요.
+   Opus 5.6은(Opus 5.5와 마찬가지로) thinking을 끌 수 없어서 `thinking` 필드를 아예 쓰지 않았고, 기본 effort가 `medium`이라 단순 조회에는 `low`를 명시했어요. 더 어려운 업무에는 effort를 올리세요.
+
+   Opus 5.6에서 알아 둘 점이 두 가지 있어요(공식 "What's new in Claude Opus 5.6", 2026-12-25 기준). 첫째, strict 도구를 쓰면 드물게 5.5에는 없던 새 stop reason `schema_enforcement_failed`로 응답이 멈출 수 있어요. 위 코드는 그 응답을 버리고 다시 시도해요. 먼저 SDK를 업데이트하세요(`pip install -U anthropic`). 둘째, Opus 5.6은 조직이 데이터 무보존(ZDR)으로 쓸 자격이 없으면 30일 데이터 보존이 필요하고, 이 요건에 맞지 않으면 요청이 400 오류가 나요. 여기에 해당하면 `claude-opus-5-5`를 그대로 쓰세요.
 
    실행하면 이런 형태로 출력돼요(내용은 예시예요).
 
@@ -319,8 +327,8 @@ C16의 "모델별 요청 제한" 표에 있듯이 Opus 5.5, Sonnet 5.5, Fable 5.
 
    입력은 항상 `block.input`(이미 파싱된 딕셔너리)으로 쓰세요. 직렬화된 JSON 문자열을 문자열 매칭으로 읽으면 이스케이프 차이로 깨질 수 있어요.
 
-   <Aside type="note" title="Opus 5.5의 refusal">
-   Opus 5.5는 안전 분류기가 요청을 거절하면 오류가 아니라 HTTP 200과 `stop_reason: "refusal"`로 알려요. 운영 코드에서는 거절 시 다른 모델로 넘기는 서버 측 fallback 기능(베타)도 있어요. 설정 방법은 공식 문서의 refusals and fallback 페이지를 보세요.
+   <Aside type="note" title="Opus 5.6·5.5의 refusal">
+   Opus 5.6과 Opus 5.5는 안전 분류기가 요청을 거절하면 오류가 아니라 HTTP 200과 `stop_reason: "refusal"`로 알려요. 운영 코드에서는 거절 시 다른 모델로 넘기는 서버 측 fallback 기능(베타)도 있어요. 설정 방법은 공식 문서의 refusals and fallback 페이지를 보세요.
    </Aside>
 
 5. **tool runner로 줄이기**
@@ -363,7 +371,7 @@ C16의 "모델별 요청 제한" 표에 있듯이 Opus 5.5, Sonnet 5.5, Fable 5.
 
 
    runner = client.beta.messages.tool_runner(
-       model="claude-opus-5-5",
+       model="claude-opus-5-6",
        max_tokens=4096,
        max_iterations=8,  # 무한 루프 방지
        tools=[get_stock, get_schedule],
@@ -419,8 +427,8 @@ C16의 "모델별 요청 제한" 표에 있듯이 Opus 5.5, Sonnet 5.5, Fable 5.
 
 | 모델 | `auto` | `none` | `any` / `tool` (강제) |
 | --- | --- | --- | --- |
-| Opus 5.5 | 가능 | 가능 | **400 오류** |
-| Sonnet 5.5 | 가능 | 가능 | **400 오류** |
+| Opus 5.6 / Opus 5.5 | 가능 | 가능 | **400 오류** |
+| Sonnet 5.6 / Sonnet 5.5 | 가능 | 가능 | **400 오류** |
 | Fable 5.2 | 가능 | 가능 | **400 오류** |
 | Fable 5.1(이전 버전) | 가능 | 가능 | **400 오류** |
 
@@ -441,9 +449,9 @@ C16의 "모델별 요청 제한" 표에 있듯이 Opus 5.5, Sonnet 5.5, Fable 5.
 - **원인**: `tool_use`가 있는데 짝이 되는 `tool_result`가 다음 user 메시지에 없어요. 일부 결과만 보냈거나 assistant 메시지에서 `tool_use` 블록을 빼먹은 경우가 많아요.
 - **해결**: 모든 `tool_use`의 `id`마다 `tool_result`를 하나씩 보내고, assistant 메시지는 응답 `content`를 그대로 넣으세요.
 
-### Opus 5.5에서 tool_choice 오류
+### Opus 5.6·5.5에서 tool_choice 오류
 
-- **원인**: `tool_choice`의 `any`나 `tool`은 Opus 5.5에서 지원되지 않아요.
+- **원인**: `tool_choice`의 `any`나 `tool`은 Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5에서 지원되지 않아요.
 - **해결**: `auto`로 바꾸고 프롬프트에 어떤 도구를 쓸지 적으세요. 입력 형식은 `strict: true`로 지켜요.
 
 ### 모델이 도구를 안 불러요
@@ -471,7 +479,7 @@ C16의 "모델별 요청 제한" 표에 있듯이 Opus 5.5, Sonnet 5.5, Fable 5.
 - 도구는 적고 분명하게 만드세요. 비슷한 도구가 많으면 모델이 헷갈리고 매 요청의 입력 토큰도 늘어요.
 - 도구 결과는 짧게 돌려주세요. 큰 JSON을 통째로 주면 다음 턴마다 그 입력이 다시 과금돼요. 필요한 필드만 추리세요.
 - 고정된 도구 정의와 시스템 프롬프트는 프롬프트 캐싱의 좋은 대상이에요. [02편](/ko/dev/02-cost-optimization/)을 보세요.
-- 단순 조회 봇은 Sonnet 5.5나 Haiku 5.5로 바꿔 보세요. 모델을 바꿀 때는 [C16의 모델별 요청 제한](/ko/claude/c16-api/)을 먼저 확인하고, 분담 전략은 [C15](/ko/claude/c15-model-division/)를 보세요.
+- 단순 조회 봇은 Sonnet 5.6이나 Haiku 5.5로 바꿔 보세요. 모델을 바꿀 때는 [C16의 모델별 요청 제한](/ko/claude/c16-api/)을 먼저 확인하고, 분담 전략은 [C15](/ko/claude/c15-model-division/)를 보세요.
 - 도구가 한 번에 수십 개를 넘으면 공식 문서의 tool search(서버 도구)로 필요한 도구만 불러오는 방법이 있어요. 이 튜토리얼에서는 다루지 않았어요.
 - 외부 도구 서버를 표준 방식으로 붙이고 싶다면 MCP를 보세요. 직접 서버를 만드는 방법은 05편(MCP 서버)에서 다뤄요.
 

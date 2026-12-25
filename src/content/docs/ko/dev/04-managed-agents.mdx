@@ -12,7 +12,7 @@ prerequisites:
   - "3. Claude Agent SDK로 나만의 에이전트 만들기 (에이전트·도구·권한 개념)"
   - "Python 3.10 이상과 터미널 (TypeScript 예제는 Node.js)"
 requires: ["claude/c16-api", "dev/03-agent-sdk"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Claude Managed Agents overview"
     url: "https://platform.claude.com/docs/en/managed-agents/overview"
@@ -54,6 +54,8 @@ sources:
     url: "https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls"
   - title: "Terraform provider (beta)"
     url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform"
+  - title: "Moving an agent to a new model (Managed Agents)"
+    url: "https://platform.claude.com/docs/en/managed-agents/migration"
 status: published
 ---
 
@@ -168,7 +170,7 @@ Managed Agents는 세션이 길게 이어지고 대화 기록, 샌드박스 상�
 
    agent = client.beta.agents.create(
        name="Report Writer",
-       model="claude-sonnet-5-5",
+       model="claude-sonnet-5-6",
        system="당신은 데이터 분석가입니다. 결과는 /mnt/session/outputs/ 에 마크다운 파일로 저장하세요.",
        tools=[
            {
@@ -191,7 +193,7 @@ Managed Agents는 세션이 길게 이어지고 대화 기록, 샌드박스 상�
    ```
 
    <Aside type="note" title="모델 선택">
-   공식 퀵스타트의 에이전트 예제는 `claude-opus-5-5`예요. 이 예제는 비용을 줄이려고 `claude-sonnet-5-5`를 썼는데, 퀵스타트에 이 모델을 쓰는 예시는 없어서 실행으로 확인하지는 못했어요. 막히면 `claude-opus-5-5`로 바꿔 보세요. 모델 고르는 법은 [C15](/ko/claude/c15-model-division/)에 있어요.
+   공식 퀵스타트의 에이전트 예제는 `claude-opus-5-6`이에요(2026-12-25 기준). 이 예제는 비용을 줄이려고 `claude-sonnet-5-6`을 썼는데, 퀵스타트에 이 모델을 쓰는 예시는 없어서 실행으로 확인하지는 못했어요. 막히면 `claude-opus-5-6`으로 바꿔 보세요. 5.5 모델(`claude-opus-5-5`, `claude-sonnet-5-5`)도 계속 쓸 수 있어요. Opus 5.6은 조직이 데이터 무보존(ZDR) 자격이 없으면 30일 데이터 보존이 필요해요. 공식 이전 안내에 따르면 보존 설정 없이 바꾸면 에이전트 업데이트는 성공해도 세션에서 `session.error` 이벤트가 나요. 모델 고르는 법은 [C15](/ko/claude/c15-model-division/)에 있어요.
    </Aside>
 
 3. **세션을 만들고, 스트림을 먼저 열고, 메시지 보내기**
@@ -350,7 +352,7 @@ Managed Agents는 세션이 길게 이어지고 대화 기록, 샌드박스 상�
 
    agent = client.beta.agents.create(
        name="Contract Reviewer",
-       model="claude-opus-5-5",
+       model="claude-opus-5-6",
        system=(
            "당신은 계약서 검토자입니다. 계약서가 몇 건을 넘으면 워크플로 실행(run)을 시작해 "
            "병렬로 읽고 결과를 합치세요. 한두 건은 직접 검토하세요."
@@ -412,7 +414,7 @@ Managed Agents는 세션이 길게 이어지고 대화 기록, 샌드박스 상�
 
 ### 비용 계산 예시
 
-Opus 5.5(입력 $4, 출력 $20, 캐시 읽기 $0.20 / 100만 토큰)로 1시간 동안 `running`이었고 입력 50,000토큰, 출력 15,000토큰을 쓴 세션이에요. 공식 문서의 계산 예시와 같은 방식에 이 사이트의 모델 가격([C16](/ko/claude/c16-api/))을 넣어 다시 계산했어요.
+Opus 5.6(Opus 5.5와 같은 가격: 입력 $4, 출력 $20, 캐시 읽기 $0.20 / 100만 토큰)으로 1시간 동안 `running`이었고 입력 50,000토큰, 출력 15,000토큰을 쓴 세션이에요. 공식 문서의 계산 예시와 같은 방식에 이 사이트의 모델 가격([C16](/ko/claude/c16-api/))을 넣어 다시 계산했어요.
 
 | 항목 | 계산 | 비용 |
 | --- | --- | --- |

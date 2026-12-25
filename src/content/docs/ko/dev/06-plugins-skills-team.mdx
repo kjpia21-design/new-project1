@@ -13,7 +13,7 @@ prerequisites:
   - "Claude Code 2.1.269 이상 (claude plugin eval 사용 시), git, GitHub 저장소 하나"
   - "(조직 설정을 한다면) 조직 관리자 권한"
 requires: ["claude/c08-skills", "claude/c14-claude-code-features"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Extend Claude with skills (Claude Code)"
     url: "https://code.claude.com/docs/en/skills"
@@ -35,6 +35,8 @@ sources:
     url: "https://code.claude.com/docs/en/mcp"
   - title: "Claude Code changelog"
     url: "https://code.claude.com/docs/en/changelog"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
 status: published
 ---
 
@@ -286,14 +288,14 @@ Claude Code(터미널) 기준이에요. 같은 플러그인 폴더가 claude.ai�
 
    결과 표에서 `WITH`(플러그인 사용 점수), `W/OUT`(플러그인 없는 점수), `Δ`(차이)를 봐요. 문서가 알려 주는 가장 흔한 첫 발견은 "Δ가 0에 가깝고 `tool_used: Skill` 채점이 실패"예요. Claude가 자연스러운 말에서 스킬을 고르지 않는다는 뜻이니 `description`을 고쳐 다시 돌려 보세요. 한 번 실행은 편차가 크니, 바꾼 효과는 기본 횟수(3회)로 다시 확인하세요.
 
-   CI에서는 첫 신뢰 확인을 건너뛰고(`--trust-plugin`) 결과를 JSON으로 저장하며 점수 미달이면 실패시켜요. 모델은 고정해서 점수를 비교 가능하게 해요.
+   CI에서는 첫 신뢰 확인을 건너뛰고(`--trust-plugin`) 결과를 JSON으로 저장하며 점수 미달이면 실패시켜요. 모델은 고정해서 점수를 비교 가능하게 해요. 예시는 2026-12-25 기준 최신 Sonnet인 Sonnet 5.6으로 고정했어요. 이전 점수를 `claude-sonnet-5-5`로 쟀다면 새 기준 점수를 잴 때까지 그 고정을 유지하세요.
 
    ```bash
    claude plugin eval . \
      --trust-plugin \
      --json results.json \
      --threshold 0.8 \
-     --model claude-sonnet-5-5 \
+     --model claude-sonnet-5-6 \
      --judge-model claude-haiku-5-5 \
      --no-publish \
      --max-cost-usd 20

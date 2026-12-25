@@ -14,7 +14,7 @@ prerequisites:
   - "Python 3.10 or later, pip, and a terminal"
   - "A few practice documents you're allowed to ask questions about (PDF, .txt, or .md)"
 requires: ["claude/c16-api"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Files API"
     url: "https://platform.claude.com/docs/en/build-with-claude/files"
@@ -32,6 +32,8 @@ sources:
     url: "https://platform.claude.com/docs/en/api/migration-2026-10-21"
   - title: "Prompting best practices (Long context prompting)"
     url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
 status: published
 ---
 
@@ -177,7 +179,7 @@ The location format of a citation depends on the document type.
    - Add `cache_control` to the last document block to reduce cost when you repeatedly ask about the same set of documents (the official docs say to put `cache_control` on the document block when using citations together with caching).
    - Read `citations` from each `text` block in the response and number them. Citations are displayed with pages (`page_location`) and character positions (`char_location`) told apart.
 
-   The model is `claude-opus-5-5`, the same as in C16. This example doesn't touch `thinking` or `tool_choice`, so it doesn't run into Opus 5.5's request restrictions (the "per-model request restrictions" in C16).
+   The model is `claude-opus-5-6`, the latest Opus as of 2026-12-25. This example doesn't touch `thinking` or `tool_choice`, so it doesn't run into the request restrictions of Opus 5.6 or Opus 5.5 (the "per-model request restrictions" in C16). Opus 5.6 is a Covered Model that requires 30-day data retention unless your organization qualifies for zero data retention use; requests that don't meet this requirement return a 400 error. In that case use `claude-opus-5-5` (see "Privacy and retention" below).
 
    ```python
    """Ask questions about the documents in registry.json and print answers with citations (sources)."""
@@ -186,10 +188,10 @@ The location format of a citation depends on the document type.
 
    import anthropic
 
-   MODEL = "claude-opus-5-5"
+   MODEL = "claude-opus-5-6"
    MAX_OUTPUT_TOKENS = 2000
    BUDGET_USD = 2.0  # Estimated cost cap for this run
-   # Opus 5.5 as of 2026-10-11 (dollars per 1M tokens). Cache writes are an estimate assuming about 1.25x the input price.
+   # Opus 5.6 (same as Opus 5.5) as of 2026-12-25 (dollars per 1M tokens). Cache writes are an estimate assuming about 1.25x the input price.
    PRICE = {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write": 5.0}
 
    SYSTEM = (
@@ -374,7 +376,7 @@ The location format of a citation depends on the document type.
 
    def ask_rag(question: str) -> None:
        response = client.messages.create(
-           model="claude-opus-5-5",
+           model="claude-opus-5-6",
            max_tokens=1000,
            messages=[
                {
@@ -442,7 +444,7 @@ The context window of current models (Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5
 | --- | --- | --- |
 | Total documents are half the context or less and rarely change | **Put it all in + prompt caching** | You don't need to build a retriever, and answering with the whole document in view is good for connecting scattered information |
 | Documents exceed the context or keep growing | **RAG** | Only the relevant pieces go in for each question, so the input is small |
-| Lots of questions and the documents stay the same | Caching first, then RAG | A cache read is 5% of the base input price (Opus 5.5) |
+| Lots of questions and the documents stay the same | Caching first, then RAG | A cache read is 5% of the base input price (Opus 5.6 and Opus 5.5) |
 | Different people can see different documents | **RAG + permission filtering at the search step** | Files in the Files API are open to the whole workspace, so you can't separate them per user |
 | Deep analysis of a single document | Put it all in | Cutting it into pieces breaks the context |
 | Citation locations need to be PDF page numbers | Put it all in (PDF) | PDF page-number citations come out when you pass the PDF as a `document` |
@@ -455,7 +457,7 @@ When working with long documents, also use the tips from the official prompting 
 
 ### Cost comparison example
 
-Assumptions: a 200,000-token document set, 100 questions, with questions and answers short enough to ignore. This is an **estimate** calculated with Opus 5.5 (input $4 per 1M tokens), cache read at 5% ($0.20), and cache write at 1.25x ($5) (as of 2026-10-11).
+Assumptions: a 200,000-token document set, 100 questions, with questions and answers short enough to ignore. This is an **estimate** calculated with Opus 5.6 (input $4 per 1M tokens, the same as Opus 5.5), cache read at 5% ($0.20), and cache write at 1.25x ($5) (as of 2026-12-25).
 
 | Method | Calculation | Input cost |
 | --- | --- | --- |
@@ -470,7 +472,7 @@ The cache lasts 5 minutes by default, so if the gap between questions exceeds 5 
 From the moment you send a document through the API, the data leaves your computer. Decide the following before you start.
 
 - **The Files API is not eligible for ZDR.** In the feature table of the data retention docs, the Files API is "No" for both ZDR and HIPAA. Files are kept until you delete them or they expire. By contrast, citations, search results, and putting a PDF directly into the request are ZDR-eligible (except for Covered Models). If you have a ZDR contract, consider putting documents directly into the request instead of using the Files API, and check the scope of your contract with Anthropic and your internal security and legal teams.
-- **Covered Models require 30-day retention.** As you saw in C16, Fable 5.2 (like Fable 5.1 before it) requires 30-day data retention and can't be used in ZDR organizations. This article's default model, Opus 5.5, isn't on that list (as of 2026-11-16). Before you change models, re-check the [per-model request restrictions and data retention in C16](/claude/c16-api/) section.
+- **Covered Models require 30-day retention.** As you saw in C16, Fable 5.2 (like Fable 5.1 before it) requires 30-day data retention unless your organization qualifies to use it with zero data retention. As of 2026-12-25 the list also includes Opus 5.6, this article's default model; Opus 5.5 and Sonnet 5.6 are not on it. In a ZDR organization that doesn't qualify, switch the example to `claude-opus-5-5`. Before you change models, re-check the [per-model request restrictions and data retention in C16](/claude/c16-api/) section.
 - **The whole workspace can access files.** Every key in the same workspace can use every file. Split documents that must stay separate (departments, client companies) into different workspaces and use only the matching keys. For a multi-tenant service, the official recommendation is to create a workspace per tenant (up to 100 per organization).
 - **Don't accept a `file_id` sent by users.** If a user enters someone else's `file_id`, they can read that document. Handle `file_id`s only on the server, and have your app manage "who can see which documents" (the `registry.json` in this article is the minimal form of that role).
 - **Cut it down before uploading.** Remove or mask personal information such as national ID numbers and bank account numbers, and any parts not needed for this question, before you upload.
@@ -546,7 +548,7 @@ From the moment you send a document through the API, the data leaves your comput
 - **Upload once, ask many times.** Don't re-upload the same file for every question. Upload calls are free, but they use time and call limits.
 - **Show source numbers to users.** Showing `cited_text` alongside lets users check the original text right away.
 - **"If you don't know, say so."** Have the system prompt make the model say it couldn't find the answer when it isn't in the documents. We built this into the code.
-- **Cut costs with a smaller model.** For simple lookup questions, try switching to `claude-sonnet-5-5` ($2 / $10) or `claude-haiku-5-5` and compare quality. Do the comparison with the methods in [8. Evals](/dev/08-evals/). When you change models, check the per-model request restrictions in C16 first.
+- **Cut costs with a smaller model.** For simple lookup questions, try switching to `claude-sonnet-5-6` ($2 / $10) or `claude-haiku-5-5` and compare quality. Do the comparison with the methods in [8. Evals](/dev/08-evals/). When you change models, check the per-model request restrictions in C16 first.
 - **Put the document name and version in `title` and `context`.** The source display becomes much easier to read. In `context`, you can put metadata like date or department as a string.
 - **Run a small trial before real documents.** Use 10 to 20 questions whose answers you know and first check that citations point to the right locations.
 - **This is different from Projects in the Claude app.** This article is about building directly with the API, and the app's knowledge features and data handling are not the same.

@@ -13,7 +13,7 @@ prerequisites:
   - "Claude Code installed and signed in for the /code-review part (see Getting started with Claude Code)"
   - "A GitHub account; Copilot code review needs Copilot access"
 requires: ["coding/06-claude-code-start"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Review code locally (/code-review)"
     url: "https://code.claude.com/docs/en/code-review-local"
@@ -97,7 +97,7 @@ The managed Code Review posts comments and a check run, and the docs say a revie
 
    With no target, the docs (checked 2026-12-21) say it reviews your branch's commits ahead of your `origin` remote's default branch, plus your uncommitted changes to tracked files. On a branch stacked with Graphite or git-town, v2.1.347 or later compares against the parent branch instead, and on Claude Opus 5 at `medium` or `high` effort it compares against your branch's upstream. The review runs as a background subagent with its own context window, and the findings arrive in your conversation when it finishes. `/review` is an alias.
 
-   Below `max` effort on Fable models and Claude Opus 5.5 or later, the review hides pre-existing bugs and minor issues (nits) by default, unless Claude marks them as a security problem or a `REVIEW.md` violation. To see them, run `/code-review --include-nits --include-pre-existing` (v2.1.339 or later).
+   Below `max` effort on Fable models and Claude Opus 5.5 or later (including Opus 5.6), the review hides pre-existing bugs and minor issues (nits) by default, unless Claude marks them as a security problem or a `REVIEW.md` violation. To see them, run `/code-review --include-nits --include-pre-existing` (v2.1.339 or later).
 
    To review something else, add a target:
 

@@ -12,7 +12,7 @@ prerequisites:
   - "Python 3.10 이상, pip install anthropic"
   - "개발 2(비용 기초)와 개발 15(스트리밍)를 읽은 상태"
 requires: ["claude/c16-api", "dev/02-cost-optimization", "dev/15-streaming"]
-lastVerified: 2026-12-22
+lastVerified: 2026-12-25
 sources:
   - title: "Model deprecations (Claude API docs)"
     url: "https://platform.claude.com/docs/en/about-claude/model-deprecations"
@@ -34,6 +34,8 @@ sources:
     url: "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on"
   - title: "Changelog: Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6 (2026-12-21)"
     url: "https://claude.com/changelog/thinking-summaries-no-longer-stream"
+  - title: "What's new in Claude Opus 5.6"
+    url: "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6"
 status: published
 ---
 
@@ -48,7 +50,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - Claude 5 계열(Opus 5.5, Sonnet 5.5, Haiku 5.5 포함)은 thinking이 **기본으로 켜져** 있어요. 생각 텍스트는 `display: "summarized"`로 설정하지 않으면 숨겨져요. 숨기면 스트리밍이 빨라질 뿐 **요금은 줄지 않아요**.
 - 생각의 깊이는 토큰 예산이 아니라 `output_config.effort`(`low`, `medium`, `high`, `xhigh`, `max`)로 조절해요. 기본값은 Opus 5.6, Opus 5.5, Sonnet 5.6, Haiku 5.5가 `medium`, 대부분의 다른 모델은 `high`예요(Effort 페이지, 2026-12-22 기준). effort는 부드러운 안내이고, 확실한 상한은 `max_tokens`예요.
 - 생각 토큰은 **출력 토큰으로 과금**되고 `max_tokens`에 포함돼요. 응답의 `usage.output_tokens_details.thinking_tokens`로 생각에 쓴 토큰 수를 볼 수 있어요.
-- thinking 모드, `budget_tokens`, 최상위 effort를 바꾸면 **프롬프트 캐시 지점이 무효화**돼요. Opus 5.5는 thinking을 끌 수 없고, Sonnet 5.5와 Haiku 5.5는 각자 규칙이 있어요(표 참고).
+- thinking 모드, `budget_tokens`, 최상위 effort를 바꾸면 **프롬프트 캐시 지점이 무효화**돼요. Opus 5.6, Opus 5.5, Sonnet 5.6은 thinking을 끌 수 없고, Sonnet 5.5와 Haiku 5.5는 각자 규칙이 있어요(표 참고).
 - **2026-12-21 새 모델 Opus 5.6·Sonnet 5.6.** **Sonnet 5.6**은 thinking이 항상 켜져 있어요(`"between_tools"`는 이제 400 오류라서 `"adaptive"`와 낮은 effort를 쓰세요). 두 5.6 모델 모두 생각 **요약이 스트리밍되지 않고 생각이 끝난 뒤 한 번에 와요**. 실시간 상태 표시가 필요하면 베타인 **thinking titles**(`display: "titles"`)를 쓸 수 있어요.
 - 2026-11-02에 공식 페이지 4개를 읽었고, 스크립트의 출력 로직을 로컬 스텁으로 실행했어요. 하지만 **실제 API 호출은 하지 못했어요**(API 키와 `anthropic` 패키지가 없었어요). SDK 코드는 문서 기준이고 끝까지 테스트하지 않았어요.
 </Summary>
@@ -119,7 +121,7 @@ thinking 블록에서 읽는 내용은 **날것의 사고 과정이 아니에요
    client = anthropic.Anthropic()
 
    response = client.messages.create(
-       model="claude-opus-5-5",
+       model="claude-opus-5-6",
        max_tokens=16000,  # thinking tokens count toward this limit
        thinking={"type": "adaptive", "display": "summarized"},
        output_config={"effort": "medium"},
@@ -154,14 +156,14 @@ thinking 블록에서 읽는 내용은 **날것의 사고 과정이 아니에요
    show(response)
    ```
 
-   요청 형태(`type`과 `display`가 든 `thinking`, `max_tokens: 16000`, 모델 `claude-opus-5-5`)는 문서의 예제 그대로예요. 문서는 요약이 유클리드 호제법 단계 같은 짧은 글이고 그 뒤에 답이 온다고 보여 주지만, 정확한 문구는 실행할 때마다 달라요. `thinking`과 함께 `output_config`에 `effort`를 두는 것은 effort 페이지에 있는 방식이에요. 다만 둘을 한 요청에 합친 문서 예제는 찾지 못했어요. 문서화된 두 매개변수를 우리가 조합한 것으로 보세요.
+   요청 형태(`type`과 `display`가 든 `thinking`, `max_tokens: 16000`, 2026-12-25 기준 모델 `claude-opus-5-6`)는 문서의 예제 그대로예요. `claude-opus-5-5`도 같은 요청을 받아요. 문서는 요약이 유클리드 호제법 단계 같은 짧은 글이고 그 뒤에 답이 온다고 보여 주지만, 정확한 문구는 실행할 때마다 달라요. `thinking`과 함께 `output_config`에 `effort`를 두는 것은 effort 페이지에 있는 방식이에요. 다만 둘을 한 요청에 합친 문서 예제는 찾지 못했어요. 문서화된 두 매개변수를 우리가 조합한 것으로 보세요.
 
 3. **`display`를 의도해서 고르기**
 
    `display`의 안정 값은 두 개예요.
 
    - `"summarized"`: `thinking` 필드에 읽을 수 있는 요약이 들어가요. Opus 4.6, Sonnet 4.6과 그 이전 모델의 기본값이에요.
-   - `"omitted"`: `thinking` 필드는 비어 있지만 암호화된 `signature`는 그대로 와요. Claude 5.5 모델, Opus 4.8, Opus 4.7의 기본값이에요. 문서가 말하는 장점은 스트리밍 때 첫 텍스트 토큰이 빨리 나온다는 거예요. 생각 텍스트를 스트리밍하지 않기 때문이에요.
+   - `"omitted"`: `thinking` 필드는 비어 있지만 암호화된 `signature`는 그대로 와요. Claude 5.6·5.5 모델, Opus 4.8, Opus 4.7의 기본값이에요. 문서가 말하는 장점은 스트리밍 때 첫 텍스트 토큰이 빨리 나온다는 거예요. 생각 텍스트를 스트리밍하지 않기 때문이에요.
 
    **Opus 5.6·Sonnet 5.6**에서는 요약이 더 이상 스트리밍되지 않아요. 생각 블록이 끝날 때 요약이 한 번에 오니 잠깐 멈춘 듯 보일 수 있어요(응답 텍스트는 그대로 스트리밍되고, 이전 모델은 바뀌지 않아요). 스트리밍되는 생각을 진행 표시로 쓰고 있었다면 다른 표시를 마련하세요. 한 가지 방법이 베타인 **thinking titles**예요. 스트리밍 요청에 `display: "titles"`와 베타 헤더 `thinking-display-titles-2026-12-01`을 넣으면 요약 대신 짧은 상태 문장이 와요(요약과 제목 중 하나만 받아요). Claude 4 이후 모델, Messages API에서만 되고 HIPAA 대상이 아니에요. 스트리밍하지 않으면 `"titles"`는 `"omitted"`로 처리돼요(2026-12-22 기준).
 
@@ -189,22 +191,22 @@ thinking 블록에서 읽는 내용은 **날것의 사고 과정이 아니에요
 6. **스트리밍·도구·캐싱과 함께 쓰기**
 
    - **스트리밍**([개발 15](/ko/dev/15-streaming/)): thinking 블록은 `thinking_delta` 이벤트로 오고, 블록이 끝나기 직전에 `signature_delta` 하나가 와요. `display: "omitted"`이면 각 thinking 블록이 빈 문자열의 `thinking_delta`를 보낸 뒤 서명을 보내요. 문서는 `max_tokens`가 21,333보다 크면 SDK가 스트리밍을 요구한다고도 해요. HTTP 타임아웃을 피하려는 클라이언트 쪽 검사예요. 이벤트가 필요 없으면 SDK의 `.stream()`으로 받고 최종 메시지만 가져오면 돼요.
-   - **도구**: 도구 사용 턴 안에서는 어시스턴트의 thinking 블록을 `tool_use` 블록과 함께 **완전하고 수정하지 않은 채** 되돌려 보내야 해요. 수정된 블록은 400 오류로 거부돼요. 블록을 type으로 거를 때는 `redacted_thinking` 블록도 남기세요. 이전 턴의 thinking이 문맥에 남는지는 모델마다 달라요. API가 알아서 걸러 주므로 전부 되돌려 보내라는 것이 문서의 권장이에요. 도구 사용 턴 중간에 thinking을 켜고 끄지 마세요. 문서에 따르면 API가 그 요청에서 thinking을 조용히 꺼요.
-   - **강제 도구 사용**: 적응형 사고에서는 `tool_choice`의 `any`나 이름 지정이 가능해요. 단 Opus 5.5, Sonnet 5.5, Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1은 400 오류로 거부해요. 그 모델들은 `auto`와 엄격한 도구 사용 또는 구조화 출력을 쓰세요.
+   - **도구**: 도구 사용 턴 안에서는 어시스턴트의 thinking 블록을 `tool_use` 블록과 함께 **완전하고 수정하지 않은 채** 되돌려 보내야 해요. 수정된 블록은 400 오류로 거부돼요. 블록을 type으로 거를 때는 `redacted_thinking` 블록도 남기세요. 이전 턴의 thinking이 문맥에 남는지는 모델마다 달라요. API가 알아서 걸러 주므로 전부 되돌려 보내라는 것이 문서의 권장이에요. 도구 사용 턴 중간에 thinking을 켜고 끄지 마세요. 문서에 따르면 API가 그 요청에서 thinking을 조용히 꺼요. Opus 5.6과 Sonnet 5.6에서는 thinking 블록을 되돌려 보낼 때 API가 시스템 프롬프트, 도구, 앞선 메시지가 바뀌지 않았는지도 확인해요. 확인에 실패한 요청은 기본으로 400 "bound to a different conversation" 오류가 나요(What's new 페이지, 2026-12-25 기준).
+   - **강제 도구 사용**: 적응형 사고에서는 `tool_choice`의 `any`나 이름 지정이 가능해요. 단 Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5, Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1은 400 오류로 거부해요. 그 모델들은 `auto`와 엄격한 도구 사용 또는 구조화 출력을 쓰세요.
    - **캐싱**([개발 2](/ko/dev/02-cost-optimization/)): thinking 모드 전환, `budget_tokens` 변경, 최상위 effort 변경은 새 캐시 접두사를 시작해요. 메시지 단위 지점은 항상 놓쳐요. 캐시를 쓰는 대화 하나에는 설정 하나만 쓰세요. 생각이 많은 작업에는 1시간 캐시 지속 시간도 문서가 권해요.
    - **배치**([개발 16](/ko/dev/16-batch-api/)): 개발 16은 공식 배치 페이지가 확장 사고를 배치 가능 기능으로 든다고 적었어요. 이번에는 그 페이지를 다시 열지 않았어요. Thinking 페이지 자체는 레거시 예산이 32k를 넘을 때만 배치를 권해요.
 
    <PromptBox>
-   Python anthropic SDK로 claude-opus-5-5 모델을 호출하고 있어요. 어려운 추론 질문 하나를 thinking type을 adaptive, display를 summarized로 하고 output_config effort를 low로 보내고, 같은 질문을 high로도 보내는 짧은 스크립트를 써 주세요. 각 답, thinking 블록이 나왔는지, output_tokens, usage.output_tokens_details.thinking_tokens를 출력하고 두 실행을 비교하는 짧은 표도 만들어 주세요. 공식 thinking·effort 페이지에 있는 매개변수만 쓰세요.
+   Python anthropic SDK로 claude-opus-5-6 모델을 호출하고 있어요. 어려운 추론 질문 하나를 thinking type을 adaptive, display를 summarized로 하고 output_config effort를 low로 보내고, 같은 질문을 high로도 보내는 짧은 스크립트를 써 주세요. 각 답, thinking 블록이 나왔는지, output_tokens, usage.output_tokens_details.thinking_tokens를 출력하고 두 실행을 비교하는 짧은 표도 만들어 주세요. 공식 thinking·effort 페이지에 있는 매개변수만 쓰세요.
    </PromptBox>
 
 </Steps>
 
 ## 그 밖에 알아둘 한계 (Thinking 페이지 기준)
 
-- **샘플링 매개변수**: Opus 5.5, Sonnet 5.5, Haiku 5.5를 포함한 최신 모델들에서 기본값이 아닌 `temperature`, `top_p`, `top_k`는 thinking 사용 여부와 상관없이 400 오류예요. 문서는 API 버전 `2026-10-21`부터는 모든 모델에서 이 매개변수들이 400 오류라고도 해요. 그 마이그레이션 페이지는 열어 보지 않았어요.
+- **샘플링 매개변수**: Opus 5.6, Sonnet 5.6, Opus 5.5, Sonnet 5.5, Haiku 5.5를 포함한 최신 모델들에서 기본값이 아닌 `temperature`, `top_p`, `top_k`는 thinking 사용 여부와 상관없이 400 오류예요. 문서는 API 버전 `2026-10-21`부터는 모든 모델에서 이 매개변수들이 400 오류라고도 해요. 그 마이그레이션 페이지는 열어 보지 않았어요.
 - **프리필**: Claude 4.6 이후 모델은 thinking 여부와 상관없이 미리 채운 마지막 어시스턴트 턴을 400 오류로 거부해요.
-- **최대 출력**: 표에 Opus 5.5, Sonnet 5.5, Haiku 5.5는 128K, 4.5 모델은 64K로 나와요.
+- **최대 출력**: 표에 Opus 5.6, Sonnet 5.6, Opus 5.5, Sonnet 5.5, Haiku 5.5는 128K, 4.5 모델은 64K로 나와요. 배치의 300K 상한(확장 출력 베타)은 5.5 모델에는 있지만 Opus 5.6과 Sonnet 5.6에는 없어요(2026-12-25 기준).
 - **레거시 방식 규칙**(4.5 세대 모델에 머무를 때만): `budget_tokens`는 1,024 이상이고 `max_tokens`보다 작아야 해요. 엄격한 상한이 아니라 목표치예요. 문서는 단순한 작업은 1,024 근처에서, 복잡한 작업은 16,000 이상에서 시작하고, 예산이 32k를 넘으면 배치를 쓰라고 해요.
 - **이전**: `budget_tokens`를 빼고 `thinking: {"type": "adaptive"}`를 설정한 뒤 `output_config: {"effort": ...}`로 깊이를 조절하세요. 문서는 문법만이 아니라 동작이 바뀐다고 경고해요. 고정 예산은 모든 요청에서 생각하지만, 적응형은 쉬운 요청에서 건너뛸 수 있어요.
 
@@ -233,7 +235,7 @@ thinking 블록에서 읽는 내용은 **날것의 사고 과정이 아니에요
 
 ### `thinking` 필드가 비어 있어요
 
-- **원인**: `display`가 `"omitted"`예요. Claude 5.5 모델의 기본값이에요.
+- **원인**: `display`가 `"omitted"`예요. Claude 5.6·5.5 모델의 기본값이에요.
 - **해결**: 읽고 싶으면 `display: "summarized"`로 설정하세요. 어느 쪽이든 생각은 과금돼요.
 
 ### thinking 블록이 아예 없어요

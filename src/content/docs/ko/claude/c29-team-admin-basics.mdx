@@ -72,7 +72,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - Claude 관리 작업은 대부분 **Organization settings**(조직 설정)에서 해요. 보이는 것과 바꿀 수 있는 것은 **역할**(User, Admin, Owner, Primary Owner)에 따라 다르고, 일부 기능은 **Enterprise에만** 있어요(2026-11-06 기준 공식 페이지).
 - 안전한 순서: Owner 역할 확인, **도메인 확인**, **SSO** 설정 후 필수 적용 전에 테스트, 구성원 **프로비저닝** 방식 선택, 그다음 데이터 보관·감사 로그·새 보안 센터 확인.
 - 되돌리기 어려운 설정이 있어요. SSO 필수 적용은 접속을 막을 수 있고, 보관 기간을 줄이면 데이터가 영구 삭제되며, 도메인 캡처는 되돌릴 수 없어요. 저장 전에 경고를 꼭 읽으세요.
-- **2026-12-17부터 지원 국가의 Team 조직은 Claude Duet이 기본으로 켜져 있어요.** Owner가 "Keep disabled"를 고른 경우는 예외예요. Owner는 Organization settings > Products > Claude Duet에서 언제든 바꿀 수 있어요(2026-12-21 기준).
+- **2026-12-17부터 지원 국가의 Team 조직 대부분은 Claude Duet이 기본으로 켜져 있어요.** Owner는 Organization settings > Products > Claude Duet의 **Enable for your organization**으로 언제든 켜고 끌 수 있어요(2026-12-25 기준).
 - Enterprise **보안 센터**(2026-12-09 정식 출시)는 내 설정을 Anthropic 권장 구성과 비교해 보여 주는 읽기 전용 페이지예요. 참고용 안내이지 보안 인증이 아니에요.
 - 이 글은 기본 지도일 뿐 법률·컴플라이언스 조언이 아니에요. 설정을 바꾸기 전에 링크한 공식 페이지와 보안 담당자와 확인하세요.
 </Summary>
@@ -156,7 +156,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
    Team·Enterprise Owner는 모든 대화에 적용되는 조직 지침을 설정할 수 있어요(최대 3,000자, 반영까지 최대 1시간). 구성원의 개인 지침과 충돌하면 Claude는 조직 지침을 우선해요. 짧게 쓰고 테스트하세요. 큰 규모의 Enterprise 설정에는 추론 훅(모든 프롬프트와 도구 호출을 직접 운영하는 서버가 확인한 뒤에 Claude가 진행하며 Owner·Primary Owner가 관리)과 중앙 관리(2026-12-08 정식 출시, admin.claude.com의 상위 조직 콘솔)도 있어요. 계획하기 전에 보안팀과 함께 해당 페이지를 읽으세요. 커넥터를 관리한다면 Team·Enterprise 관리자는 Organization settings > Connectors > 커넥터 선택 > Auto-connect 옆 **Set up**(또는 Organization settings > Roles > 사용자 지정 역할의 Connectors 탭)에서 **자동 연결(auto-connect)** 기능도 켤 수 있어요(2026-12-01 정식 출시). 계정이 일치하는 구성원은 처음 쓸 때 로그인 화면 없이 바로 연결돼요(커넥터 전반은 [C7](/ko/claude/c07-connectors/) 참고).
 
-   **Team의 Claude Duet**(2026-12-21 기준): 도움말에 따르면 지원 국가의 Team 플랜은 2026-12-17에 Duet이 켜졌어요. Owner가 Organization settings > Products > Claude Duet에서 "Keep disabled"(계속 끄기)를 골라 둔 조직은 예외이고, 네트워크 송신(egress)을 끄거나 신뢰할 수 있는 기기(trusted devices)를 켠 조직 등 일부는 자동으로 켜지지 않았어요. Owner는 같은 곳에서 언제든 "Enable now"(지금 켜기)나 "Keep disabled"로 바꿀 수 있고, Duet이 각 사용자의 대화·프로젝트·Claude Code 세션·Cowork 작업과 함께 일할 수 있는지도 정할 수 있어요. Enterprise는 비공개 베타를 신청할 수 있어요. EEA·영국·스위스에서 결제하는 플랜은 아직 지원하지 않아요. Duet 활동과 설정은 감사 로그 내보내기에 들어가지 않아요. Duet이 하는 일과 안전 규칙은 [C34. Claude Duet](/ko/claude/c34-claude-duet/)을 보세요.
+   **Team의 Claude Duet**(2026-12-25 기준): 지원 국가의 Team 플랜은 2026-12-17에 Duet이 켜졌어요. Owner가 미리 끄기로 고른 조직은 예외이고, 네트워크 송신(egress)을 끄거나 신뢰할 수 있는 기기(trusted devices)를 켠 조직 등 일부는 자동으로 켜지지 않았어요. 지금 도움말은 지원 국가의 Team 플랜 대부분에서 기본으로 켜져 있다고 적고 있어요. Owner는 Organization settings > Products > Claude Duet의 <strong>Enable for your organization</strong>으로 언제든 켜고 끌 수 있고, Duet이 각 사용자의 대화·프로젝트·Claude Code 세션·Cowork 작업과 함께 일할 수 있는지도 정할 수 있어요. Enterprise는 비공개 베타를 신청할 수 있어요. EEA·영국·스위스에서 결제하는 플랜은 아직 지원하지 않아요. Duet 활동과 설정은 감사 로그 내보내기에 들어가지 않아요. Duet이 하는 일과 안전 규칙은 [C34. Claude Duet](/ko/claude/c34-claude-duet/)을 보세요.
 
 </Steps>
 

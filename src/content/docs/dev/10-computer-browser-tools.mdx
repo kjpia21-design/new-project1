@@ -14,7 +14,7 @@ prerequisites:
   - "C11. Chrome and computer use (get a feel for it with the app features first)"
   - "Python 3.10 or later, and an environment where you can use an isolated VM or container"
 requires: ["claude/c16-api", "claude/c11-chrome-computer-use"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Computer use tool (computer_toolset_20260801)"
     url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
@@ -28,6 +28,12 @@ sources:
     url: "https://platform.claude.com/docs/en/models/overview"
   - title: "Claude Platform release notes"
     url: "https://platform.claude.com/docs/en/release-notes/overview"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
+  - title: "What's new in Claude Opus 5.6"
+    url: "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6"
+  - title: "What's new in Claude Sonnet 5.6"
+    url: "https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6"
 status: published
 ---
 
@@ -89,9 +95,9 @@ The key point is that Claude doesn't touch the screen directly. Claude only make
 The official docs recommend the browser toolset for work that stays inside a web page and the computer toolset for work that needs the whole desktop. For light reading or finding sources, they say the web fetch and web search tools are better. You can also use both in one request.
 
 <Aside type="note" title="Compatibility (as of 2026-11-16)">
-- On the Claude API and Google Cloud, Fable 5.2 (released 2026-11-09), Opus 5.5, Sonnet 5.5, and Haiku 5.5 accept **only the computer toolset**. Sending the older `computer_20251124` (which needed a beta header) returns a 400 error. On Amazon Bedrock, these models still accept `computer_20251124`.
+- On the Claude API and Google Cloud, Fable 5.2 (released 2026-11-09), Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5, and Haiku 5.5 accept **only the computer toolset**. Sending the older `computer_20251124` (which needed a beta header) returns a 400 error. On Amazon Bedrock, the 5.5 models still accept `computer_20251124`, but Opus 5.6 and Sonnet 5.6 (released 2026-12-21) return a 400 error for it there too (official What's new pages, as of 2026-12-25).
 - Neither toolset can currently be used in **Claude Managed Agents.**
-- Models that support the browser toolset are `claude-fable-5-2`, `claude-mythos-5-2`, `claude-fable-5-1`, `claude-mythos-5-1`, `claude-fable-5`, `claude-mythos-5`, `claude-opus-5-5`, `claude-opus-5`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-opus-4-8`, and `claude-haiku-5-5`.
+- Models that support the browser toolset are `claude-fable-5-2`, `claude-mythos-5-2`, `claude-fable-5-1`, `claude-mythos-5-1`, `claude-fable-5`, `claude-mythos-5`, `claude-opus-5-6`, `claude-opus-5-5`, `claude-opus-5`, `claude-sonnet-5-6`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-opus-4-8`, and `claude-haiku-5-5`.
 - Data retention: both toolsets are ZDR-eligible (except for Covered Models). Screenshots and inputs are stored in your environment, and Anthropic processes them in real time during the call. However, Fable 5.2 (like Fable 5.1) is a Covered Model, so it requires 30-day retention (see [C16](/claude/c16-api/)).
 </Aside>
 
@@ -142,7 +148,7 @@ Anthropic's classifier checks screenshots for prompt injection and nudges the mo
 
 2. **Check the toolset request**
 
-   Put one entry in `tools` that has only `type`. Don't send a beta header, `name`, or screen size (they'll be rejected if you do). This article uses `claude-opus-5-5`, the same as in C16. Settings that turn off `thinking` or force `tool_choice` to `any`/`tool` return a 400 error on Opus 5.5, so we don't use them.
+   Put one entry in `tools` that has only `type`. Don't send a beta header, `name`, or screen size (they'll be rejected if you do). This article uses `claude-opus-5-6`, the latest Opus as of 2026-12-25 (`claude-opus-5-5` works with the same code). Settings that turn off `thinking` or force `tool_choice` to `any`/`tool` return a 400 error on Opus 5.6 and Opus 5.5, so we don't use them.
 
    ```python
    import anthropic
@@ -151,7 +157,7 @@ Anthropic's classifier checks screenshots for prompt injection and nudges the mo
 
    # The computer toolset needs no beta header, no name, and no screen size.
    response = client.messages.create(
-       model="claude-opus-5-5",
+       model="claude-opus-5-6",
        max_tokens=2048,
        tools=[{"type": "computer_toolset_20260801"}],
        messages=[{"role": "user", "content": "Take a screenshot and tell me which windows are open."}],
@@ -184,7 +190,7 @@ Anthropic's classifier checks screenshots for prompt injection and nudges the mo
 
    import anthropic
 
-   MODEL = "claude-opus-5-5"
+   MODEL = "claude-opus-5-6"
    MAX_ITERATIONS = 15            # Loop cap: prevents runaway runs
    MAX_OUTPUT_TOKENS = 2048
    INPUT_TOKEN_BUDGET = 400_000   # Cumulative input token cap (grows fast as screenshots pile up)
@@ -365,7 +371,7 @@ Anthropic's classifier checks screenshots for prompt injection and nudges the mo
    client = anthropic.Anthropic()
 
    response = client.messages.create(
-       model="claude-opus-5-5",
+       model="claude-opus-5-6",
        max_tokens=2048,
        tools=[{"type": "browser_toolset_20260801"}],  # type only, no name
        messages=[{"role": "user", "content": "Open example.com/docs and tell me how to get started."}],
@@ -474,7 +480,7 @@ Anthropic's classifier checks screenshots for prompt injection and nudges the mo
        # Members you haven't implemented are passed to the API as "disabled".
        with MyBrowser(backend, url_policy=url_policy, confirm=confirm) as browser:
            runner = client.beta.messages.tool_runner(
-               model="claude-opus-5-5",
+               model="claude-opus-5-6",
                max_tokens=2048,
                tools=[browser],
                messages=[{"role": "user", "content": task}],
@@ -548,18 +554,18 @@ Anthropic's classifier checks screenshots for prompt injection and nudges the mo
 
 Assumptions: 4,500 tokens of definition overhead, one screenshot (about 1,800 tokens) piling up each turn, no caching or screenshot cleanup, and text, output, and thinking tokens ignored. The input for turn n is about 4,500 + 1,800 × n.
 
-| Iterations | Cumulative input tokens | Opus 5.5 ($4 / 1M) | Sonnet 5.5 ($2 / 1M) |
+| Iterations | Cumulative input tokens | Opus 5.6 or 5.5 ($4 / 1M) | Sonnet 5.6 or 5.5 ($2 / 1M) |
 | --- | --- | --- | --- |
 | 15 turns | About 280,000 | About $1.1 | About $0.6 |
 | 30 turns | About 970,000 | About $3.9 | About $1.9 |
 
-Actual costs may be higher or lower. Check with the response's `usage`, and you can estimate ahead of time with the token counting endpoint. Ways to reduce them include an iteration cap, cleaning up old screenshots, and using a smaller model. The official docs say not to clear old screenshots every turn but to clean them up in batches (for example, keep the last three and clean every 25 turns), and for the latest models they recommend server-side tool result clearing, because clearing on the client side can invalidate thinking blocks. For costs in general, see [2. Cost optimization](/dev/02-cost-optimization/).
+Actual costs may be higher or lower. Check with the response's `usage`, and you can estimate ahead of time with the token counting endpoint. Ways to reduce them include an iteration cap, cleaning up old screenshots, and using a smaller model. The official docs say not to clear old screenshots every turn but to clean them up in batches (for example, keep the last three and clean every 25 turns), and for the latest models they recommend server-side tool result clearing, because clearing on the client side can invalidate thinking blocks. On Opus 5.6 and Sonnet 5.6, a request that edits earlier turns while sending thinking blocks back returns a 400 error by default. For costs in general, see [2. Cost optimization](/dev/02-cost-optimization/).
 
 ## Common sticking points
 
 ### 400 error: does not support tool types: computer_20251124
 
-- **Cause**: On the Claude API and Google Cloud, Opus 5.5, Sonnet 5.5, and Haiku 5.5 don't accept the old computer tool.
+- **Cause**: On the Claude API and Google Cloud, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5, and Haiku 5.5 don't accept the old computer tool (Opus 5.6 and Sonnet 5.6 don't accept it on Amazon Bedrock either).
 - **Fix**: Change `tools` to `{"type": "computer_toolset_20260801"}` and drop the beta header and beta namespace. You also need to change your loop to branch on the block's `name` and `toolset_name` instead of `input.action`.
 
 ### invalid_request_error: a tool_use has no result, or toolset_name is wrong
@@ -597,8 +603,8 @@ Actual costs may be higher or lower. Check with the response's `usage`, and you 
 - **Go in the order dry run → isolated VM → expand.** First check only the loop without touching the screen, then try one real app in a disposable VM.
 - **Give short, specific instructions.** The official docs advise giving simple, explicit steps and checking the result with a screenshot at each step. Keyboard shortcuts are more reliable for dropdowns and scrollbars. Put instructions before the screenshot image.
 - **For the web, start with the browser toolset.** Reading through the accessibility tree often uses fewer input tokens than screenshots, and it's easier to apply a URL policy and domain allow list.
-- **If you want to see the reasoning.** These models omit thinking text by default. When debugging, set `thinking`'s `display` to `"summarized"` to see a summary.
-- **Compare smaller models first.** Run the same task with `claude-sonnet-5-5` and compare success rate and cost. For how to compare, see [8. Evals](/dev/08-evals/).
+- **If you want to see the reasoning.** These models omit thinking text by default. When debugging, set `thinking`'s `display` to `"summarized"` to see a summary. On Opus 5.6 and Sonnet 5.6 each summary arrives only after the reasoning ends; for a live status line, the official docs offer thinking titles (beta).
+- **Compare smaller models first.** Run the same task with `claude-sonnet-5-6` and compare success rate and cost. For how to compare, see [8. Evals](/dev/08-evals/).
 - **Know the limits when you use it.** The official docs note that latency is slower than a person, that it can make mistakes with coordinates and tool choice, that scrolling and spreadsheet manipulation can be unreliable, and that work that needs perfect precision or involves sensitive information needs human supervision. Tasks where speed doesn't matter (gathering background information, automated testing) are a good fit.
 - **Follow the terms.** Don't use it for anything illegal or against the Acceptable Use Policy (AUP).
 - **If the app features are enough, use the app.** For personal tasks, Claude in Chrome or computer use in [C11](/claude/c11-chrome-computer-use/) is much simpler.

@@ -15,7 +15,7 @@ prerequisites:
   - "Claude Code 2.1.269 or later (to use claude plugin eval), git, and one GitHub repository"
   - "(If you configure org settings) organization admin permissions"
 requires: ["claude/c08-skills", "claude/c14-claude-code-features"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Extend Claude with skills (Claude Code)"
     url: "https://code.claude.com/docs/en/skills"
@@ -37,6 +37,8 @@ sources:
     url: "https://code.claude.com/docs/en/mcp"
   - title: "Claude Code changelog"
     url: "https://code.claude.com/docs/en/changelog"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
 status: published
 ---
 
@@ -288,14 +290,14 @@ For every enabled plugin, the skill names and descriptions are loaded into conte
 
    In the results table, look at `WITH` (score with the plugin), `W/OUT` (score without it), and `Δ` (the difference). The most common first finding the docs describe is "Δ near 0 and the `tool_used: Skill` grader fails." That means Claude doesn't pick the skill from natural phrasing, so fix the `description` and run again. A single run varies a lot, so confirm the effect of a change with the default count (3 runs).
 
-   In CI, skip the first-time trust prompt (`--trust-plugin`), save the results as JSON, and fail the job when the score is below a threshold. Pin the model so scores stay comparable.
+   In CI, skip the first-time trust prompt (`--trust-plugin`), save the results as JSON, and fail the job when the score is below a threshold. Pin the model so scores stay comparable. The example pins Sonnet 5.6, the latest Sonnet as of 2026-12-25; if your earlier scores were measured on `claude-sonnet-5-5`, keep that pin until you record a new baseline.
 
    ```bash
    claude plugin eval . \
      --trust-plugin \
      --json results.json \
      --threshold 0.8 \
-     --model claude-sonnet-5-5 \
+     --model claude-sonnet-5-6 \
      --judge-model claude-haiku-5-5 \
      --no-publish \
      --max-cost-usd 20

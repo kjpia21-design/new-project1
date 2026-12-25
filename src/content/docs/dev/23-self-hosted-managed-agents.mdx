@@ -14,7 +14,7 @@ prerequisites:
   - "Access to the self-hosted release, which you request from your Anthropic account team"
   - "Comfort with Docker and YAML settings files (for the quickstart sketch)"
 requires: ["dev/04-managed-agents"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Self-hosted Claude Managed Agents"
     url: "https://platform.claude.com/docs/en/managed-agents/self-hosted"
@@ -30,6 +30,10 @@ sources:
     url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access"
   - title: "Claude Platform release notes"
     url: "https://platform.claude.com/docs/en/release-notes/overview"
+  - title: "Self-hosted inference provider feature support"
+    url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
 status: published
 ---
 
@@ -127,7 +131,7 @@ By default the server sends model calls to the Claude API. The `inference.provid
 | `foundry` | Microsoft Foundry | A Foundry API key, or Microsoft Entra ID |
 | `gateway` | A model gateway that you run | A key or token your gateway accepts |
 
-Agents keep naming models by Claude API IDs such as `claude-opus-5-5`; the server translates the ID, so an agent definition works unchanged under any provider that serves that model. To change provider: put the provider's sample in the server's settings file, give the server the provider's credential, restart the server, then check the log.
+Agents keep naming models by Claude API IDs such as `claude-opus-5-6`; the server translates the ID, so an agent definition works unchanged under any provider that serves that model. For a model newer than your server's release, such as Opus 5.6 or Sonnet 5.6 (released 2026-12-21), the provider page says `anthropic` and `bedrock` usually need nothing, `vertex` and `foundry` need the model in `model_id_overrides`, and a gateway needs it in `model_map`; if you add a model entry, set its `effort_default` (as of 2026-12-25). To change provider: put the provider's sample in the server's settings file, give the server the provider's credential, restart the server, then check the log.
 
 ### Examples from the docs (placeholders)
 
@@ -167,7 +171,7 @@ inference:
     format: bedrock-invoke
     # Quote every model_map value.
     model_map:
-      claude-opus-5-5: "us.anthropic.claude-opus-5-5"
+      claude-opus-5-6: "us.anthropic.claude-opus-5-6"
   credentials:
     supplier: env
     env: { var: LLM_GATEWAY_KEY }
@@ -220,7 +224,7 @@ The server has the same API apart from the exceptions on the differences page. *
 
 Two details that are easy to miss: an agent with web tools listed in its toolset while the tools are off may run with no error and no tools, and under the `anthropic` provider the server asks the Claude API for server-side fallback by default, so a different Claude model can answer a request a safety classifier declined. Set `inference.model_fallback: false` to turn that off. The differences page also says git force pushes are not refused by the server, so protect branches on your Git host.
 
-Fast mode, re-checked on 2026-12-07: by default the server's model catalog lists Claude Opus 5.5, Opus 5 and Opus 4.6 as accepting fast mode (`foundry` lists only Opus 5.5; `vertex` and the `vertex-raw-predict` gateway list none). The Claude API no longer accepts fast mode on Claude Opus 4.8 (removed 2026-11-30), and on server release 0.16.0 or earlier every turn of an agent saved with fast mode on Opus 4.8 ends with an error, so upgrade the server or remove `speed` from that agent. The page also now notes that an oversized custom tool result ends the session with `session.error` even though the request returned `200`, and that the `rescheduling` status is never shown (retries appear in the event stream instead).
+Fast mode, re-checked on 2026-12-07: by default the server's model catalog lists Claude Opus 5.5, Opus 5 and Opus 4.6 as accepting fast mode (`foundry` lists only Opus 5.5; `vertex` and the `vertex-raw-predict` gateway list none). The Claude API no longer accepts fast mode on Claude Opus 4.8 (removed 2026-11-30), and on server release 0.16.0 or earlier every turn of an agent saved with fast mode on Opus 4.8 ends with an error, so upgrade the server or remove `speed` from that agent. As of 2026-12-25 the feature-support page lists Fable 5.2, Opus 5.5 and Opus 5 as accepting fast mode by default under `anthropic`; Opus 5.6 is not on that list, so keep fast-mode agents on `claude-opus-5-5` unless you confirm otherwise. The page also now notes that an oversized custom tool result ends the session with `session.error` even though the request returned `200`, and that the `rescheduling` status is never shown (retries appear in the event stream instead).
 
 Re-checked on 2026-12-14, after the 2026-12-09 releases, and updated on 2026-12-21: **async tools** now work on your server, where the agent makes each call itself instead of writing a script. With a model gateway or Amazon Bedrock in AWS GovCloud, create sessions without async tools (differences page, as of 2026-12-21; on 2026-12-14 the server still rejected the `async_tools` field). Anthropic's issuer does not sign **workload authorization grants** for your server (release 0.17.0 or earlier rejects the `wag` credential type); instead your server can get an agent's OAuth access token itself (self-hosted workload authorization grants, beta), which the differences page now also lists as an alternative to `mcp_oauth` credentials. An administrator or the agent's creator can now **pause an agent**: during the pause, each unfinished session's `status` is an object rather than a string, and new sessions, messages and tool confirmations get a `400` error, so handle both forms of the status.
 
@@ -265,7 +269,7 @@ The official quickstart uses Docker Compose on one machine. The docs call that s
 
    Keep `docker compose` commands in the first terminal. If you run `docker compose up` where these variables are set, the server calls itself instead of the Claude API.
 
-5. **Create an agent, then a session.** The docs save an agent definition as `quickstart-agent.md` (name, `model: claude-opus-5-5`, the `agent_toolset_20260401` tool type, a short system prompt) and run `ant apply --yes quickstart-agent.md`. They then create a session with `ant beta:sessions create --agent <agent id> --environment-id <environment id>` and open it with `ant beta:sessions connect <session id>`. The stack's environment is named `compose-sandbox`.
+5. **Create an agent, then a session.** The docs save an agent definition as `quickstart-agent.md` (name, `model: claude-opus-5-6` as of 2026-12-25, the `agent_toolset_20260401` tool type, a short system prompt) and run `ant apply --yes quickstart-agent.md`. They then create a session with `ant beta:sessions create --agent <agent id> --environment-id <environment id>` and open it with `ant beta:sessions connect <session id>`. The stack's environment is named `compose-sandbox`.
 
 6. **Confirm the tool ran in a sandbox.** Ask the agent to run `hostname` with the bash tool. The docs say the reply should start with `cma-sandbox-`, the name of the sandbox container.
 

@@ -14,7 +14,7 @@ prerequisites:
   - "C16. Getting started with the Claude API (getting an API key, setting ANTHROPIC_API_KEY)"
   - "Python 3.10 or later (or Node.js 18.14 or later) and a terminal"
 requires: ["claude/c14-claude-code-features", "claude/c16-api"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Agent SDK overview"
     url: "https://code.claude.com/docs/en/agent-sdk/overview"
@@ -42,6 +42,8 @@ sources:
     url: "https://pypi.org/project/claude-agent-sdk/"
   - title: "@anthropic-ai/claude-agent-sdk (npm)"
     url: "https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk"
+  - title: "Claude Code changelog (2.1.354: Opus 5.6 and Sonnet 5.6)"
+    url: "https://code.claude.com/docs/en/changelog"
 status: published
 ---
 
@@ -154,7 +156,7 @@ According to the official docs, third-party developers who haven't been approved
 
    async def main() -> None:
        options = ClaudeAgentOptions(
-           model="claude-sonnet-5-5",
+           model="claude-sonnet-5-6",
            allowed_tools=["Read", "Glob", "Grep"],  # Tools to auto-approve without asking
            permission_mode="dontAsk",  # Deny every other call that needs approval
            max_turns=15,  # Cap on round trips that use tools
@@ -207,7 +209,7 @@ According to the official docs, third-party developers who haven't been approved
      prompt:
        "Skim the code in this folder and list up to 3 bugs that could cause a crash. Don't modify any files.",
      options: {
-       model: "claude-sonnet-5-5",
+       model: "claude-sonnet-5-6",
        allowedTools: ["Read", "Glob", "Grep"], // Tools to auto-approve without asking
        permissionMode: "dontAsk", // Deny every other call that needs approval
        maxTurns: 15, // Cap on round trips that use tools
@@ -430,7 +432,7 @@ According to the official docs, third-party developers who haven't been approved
 
    async def main() -> None:
        options = ClaudeAgentOptions(
-           model="claude-opus-5-5",
+           model="claude-opus-5-6",
            allowed_tools=["Read", "Grep", "Glob", "Agent"],  # "Agent" must be present to call subagents
            permission_mode="dontAsk",
            agents={
@@ -586,7 +588,7 @@ According to the official docs, third-party developers who haven't been approved
 | TypeScript package | `@anthropic-ai/claude-agent-sdk` (Node.js 18.14 or later) |
 | Starting point for hosting | The guidance is to start at about 1 GiB RAM, 5 GiB disk, and 1 CPU per agent. Memory grows with longer sessions. |
 | Network | Outbound HTTPS to `api.anthropic.com` (the corresponding endpoints for Bedrock and Vertex) |
-| Models and pricing | Same as [C16](/claude/c16-api/). Opus 5.5 `claude-opus-5-5` $4/$20, Sonnet 5.5 `claude-sonnet-5-5` $2/$10 (per 1 million tokens, as of 2026-10-11) |
+| Models and pricing | Same as [C16](/claude/c16-api/). Opus 5.6 `claude-opus-5-6` $4/$20, Sonnet 5.6 `claude-sonnet-5-6` $2/$10 (per 1 million tokens, as of 2026-12-25). The previous Opus 5.5 `claude-opus-5-5` and Sonnet 5.5 `claude-sonnet-5-5` cost the same and are still available. Claude Code added the 5.6 models in 2.1.354, so update the SDK before you switch |
 
 ## Common sticking points
 

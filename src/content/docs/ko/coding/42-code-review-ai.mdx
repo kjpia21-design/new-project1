@@ -12,7 +12,7 @@ prerequisites:
   - "/code-review 부분은 Claude Code가 설치되고 로그인된 상태 (Claude Code 시작하기 참고)"
   - "GitHub 계정. Copilot 코드 리뷰는 Copilot 이용 권한이 필요해요"
 requires: ["coding/06-claude-code-start"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Review code locally (/code-review)"
     url: "https://code.claude.com/docs/en/code-review-local"
@@ -96,7 +96,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
    대상을 안 적으면, 문서(2026-12-21 확인)에 따라 `origin` 원격 저장소의 기본 브랜치보다 앞선 브랜치의 커밋과, 추적 중인 파일의 아직 커밋하지 않은 변경을 리뷰해요. Graphite나 git-town으로 쌓은 브랜치에서는 v2.1.347 이상이 대신 부모 브랜치와 비교하고, Claude Opus 5를 `medium`이나 `high` effort로 쓰면 브랜치의 업스트림과 비교해요. 리뷰는 자기 컨텍스트 창을 가진 백그라운드 서브에이전트로 돌고, 끝나면 결과가 대화에 도착해요. `/review`는 별칭이에요.
 
-   Fable 모델과 Claude Opus 5.5 이상에서 effort가 `max`보다 낮으면, 리뷰는 원래 있던 버그(pre-existing)와 사소한 문제(nit)를 기본으로 숨겨요. 단, Claude가 보안 문제나 `REVIEW.md` 위반으로 표시한 것은 보여요. 모두 보려면 `/code-review --include-nits --include-pre-existing`을 실행하세요(v2.1.339 이상).
+   Fable 모델과 Claude Opus 5.5 이상(Opus 5.6 포함)에서 effort가 `max`보다 낮으면, 리뷰는 원래 있던 버그(pre-existing)와 사소한 문제(nit)를 기본으로 숨겨요. 단, Claude가 보안 문제나 `REVIEW.md` 위반으로 표시한 것은 보여요. 모두 보려면 `/code-review --include-nits --include-pre-existing`을 실행하세요(v2.1.339 이상).
 
    다른 것을 리뷰하려면 대상을 붙여요.
 

@@ -1,0 +1,207 @@
+---
+title: "Claude 3D Builds 시작하기: 실제 물건을 설계하고, 시험하고, 내보내기"
+description: "2026-12-21 베타로 나온 Claude 3D Builds를 공식 페이지만 근거로 안내해요. 쓸 수 있는 플랜과 기기, 설명·사진·스케치·CAD 파일에서 시작하기, 시뮬레이션과 응력 테스트, STL·3MF·STEP 내보내기, 3D 프린팅 전 확인, Claude가 거절하는 디자인을 다뤄요"
+seoTitle: "Claude 3D Builds(3D 빌드) 사용법: 플랜·내보내기·제한"
+seoDescription: "클로드 3D Builds(베타) 시작하기. Pro·Max·Ultra 플랜, 기기, 수정과 응력 테스트, STL·3MF·STEP 내보내기, 3D 프린팅 전 확인, 현재 제한을 정리했어요."
+sidebar:
+  label: "C40. Claude 3D Builds"
+level: practical
+category: claude
+tools: ["Claude 3D Builds", "Claude"]
+duration: "30분"
+prerequisites:
+  - "Pro, Max 또는 Ultra 플랜(이 플랜들에서 베타로 제공돼요)"
+  - "Settings > Capabilities에서 Cloud code execution and file creation(Create and edit files)이 켜져 있어야 해요"
+lastVerified: 2026-12-25
+sources:
+  - title: "Introducing Claude 3D Builds, now in beta (Claude changelog, 2026-12-21)"
+    url: "https://claude.com/changelog/design-3d-parts-in-claude"
+  - title: "Turn ideas into physical objects with Claude 3D Builds (Claude blog, 2026-12-21)"
+    url: "https://claude.com/resources/articles/claude-3d-builds"
+  - title: "Get started with Claude 3D Builds (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds"
+  - title: "How do usage and length limits work? (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../../components/Summary.astro';
+import Checklist from '../../../../components/Checklist.astro';
+import PromptBox from '../../../../components/PromptBox.astro';
+
+<Summary>
+- **Claude 3D Builds**는 **실제 물건**을 설계하는 [아티팩트](/ko/claude/c06-artifacts/) 종류예요. 만들고 싶은 것을 설명하면 Claude가 3D 모델을 만들고, 그 모델을 고치고 시험하고 내보낼 수 있어요. **2026-12-21에 베타**로 나왔고, 블로그는 CAD 경험이 없어도 된다고 해요.
+- **Pro, Max, Ultra** 플랜에서 쓸 수 있어요. **웹이나 Claude Desktop**에서 가장 잘 동작하고, iOS·Android용 Claude에서도 돼요(iPhone, iPad, Safari는 iOS 또는 Safari 26.2 이상). **Cloud code execution and file creation**이 켜져 있어야 해요.
+- **설명, 사진, 스케치, CAD 파일**에서 시작해요. **Try it**은 물리 시뮬레이션 속에서 디자인을 움직여 보게 하고, <strong>응력 테스트(stress test)</strong>는 부품이 어디서 휘거나 부러질지 추정해요. 둘 다 **추정치**라서, 무게를 받치거나 안전에 관련된 물건은 실제로도 시험해야 해요.
+- **STL, 3MF, STEP**으로 내보내요(Share > Export). 프린팅하려면 **Build it > Download 3MF**로 받아 슬라이서에서 열어요.
+- 디자인 하나는 **일반 채팅보다 플랜 사용량을 더 많이 써요.** Claude는 **무기**(복제품, 소품, 축소 모형 포함)와 **저작권 있는 캐릭터**를 거절하도록 설계됐어요. 버튼과 메뉴는 영어지만, 대화는 다른 언어로 해도 돼요.
+</Summary>
+
+3D Builds는 채팅을 작은 설계실로 바꿔 줘요. 필요한 걸 말하면 Claude가 모델을 만들고, 3D 프린터로든 골판지와 가위로든 실제로 만들 수 있는 파일과 단계를 받게 돼요. 이 글은 공식 변경 기록, 블로그, 도움말을 따라가고, 공식 페이지가 말하지 않는 부분은 분명히 밝혀요. 아티팩트 전반은 [C6. 아티팩트](/ko/claude/c06-artifacts/)를 보세요.
+
+## 이 글을 마치면 할 수 있는 것
+
+- 내 플랜과 기기에서 3D Builds를 쓸 수 있는지 확인해요.
+- 채팅이나 사이드바에서 디자인을 시작하고, Claude에게 필요한 정보를 담아 요청해요.
+- 아티팩트 도구로 디자인을 고치고, 이전 버전으로 되돌려요.
+- Try it과 응력 테스트를 돌리고, 이것들이 놓치는 부분을 알아요.
+- STL, 3MF, STEP으로 내보내고, 프린터용 3MF 파일을 준비해요.
+- Claude가 거절하는 디자인과, 디자인을 안전하게 공유하는 법을 알아요.
+
+## 먼저 알아둘 개념
+
+| 용어 | 뜻 |
+| --- | --- |
+| **3D Builds** | 실제 물건을 설계하는 아티팩트 종류예요. 대화 안에서 열리고, 계속 다듬을 수 있어요. |
+| **Try it** | 물리 법칙을 흉내 낸 장면에서 디자인을 직접 움직여 보는 화면이에요. 새 디자인에는 기본으로 들어 있어요. |
+| **응력 테스트(stress test)** | 하중을 받을 때 부품이 휘거나 부러질지를 추정해요. 채팅에서 요청해서 추가해요. |
+| **Build it** | 모든 디자인에 있는 화면이에요. 필요한 부품을 보여 주고, 부품을 만드는 파일이 들어 있을 수 있어요. |
+| **STL / 3MF / STEP** | 내보내기 형식이에요. STL은 대부분의 3D 프로그램용(모양만), 3MF는 색상과 프린트 설정이 담긴 3D 프린팅용, STEP은 다른 CAD 프로그램에서 열 때 써요. |
+| **슬라이서(slicer)** | 모델을 프린트할 수 있게 준비하는 프린터 소프트웨어예요. 3MF 파일을 여기서 열어요. |
+| **채움(infill)** | 프린트 내부가 얼마나 꽉 차 있는지예요. 응력 테스트는 이를 완전히 반영하지 못할 수 있어요. |
+
+## 누가 쓸 수 있나요 (2026-12-25 기준)
+
+| 항목 | 공식 페이지 내용 |
+| --- | --- |
+| 상태 | 베타. 2026-12-21 출시. |
+| 플랜 | Pro, Max, Ultra. Free, Team, Enterprise는 페이지에 나오지 않아요. |
+| 기기 | 웹, Claude Desktop, iOS·Android용 Claude. 웹이나 Claude Desktop에서 가장 잘 동작해요. iPhone, iPad, Safari에서는 iOS 또는 Safari 26.2 이상이 필요해요. |
+| 설정 | Settings > Capabilities에서 Cloud code execution and file creation(새 설정 화면에서는 **Create and edit files**)이 켜져 있어야 해요. [C25. 파일 만들고 고치기](/ko/claude/c25-file-creation/)를 보세요. |
+| 언어 | 버튼과 메뉴는 영어예요. Claude와의 대화는 다른 언어로 할 수 있어요. |
+| 사용량 | 플랜 사용량 한도에 포함되고, 디자인 하나가 일반 채팅보다 더 많이 써요. |
+
+블로그는 3D Builds가 Claude Opus 5.6과 Sonnet 5.6의 시각적 추론과 공간 인식 향상을 반영한다고 해요. 디자인에 어떤 모델이 쓰이는지, 모델을 고를 수 있는지는 페이지에 적혀 있지 않아요.
+
+## 단계별 따라하기
+
+<Checklist items={[
+  'Pro, Max, Ultra 중 하나이고, Settings > Capabilities에서 Create and edit files를 켰어요',
+  '물건의 용도, 맞아야 하는 크기, 만드는 방법을 적어 뒀어요',
+  '채팅이나 Your library / Artifacts > + > 3D Builds에서 디자인을 시작했어요',
+  '내보내기 전에 Measure와 Parts로 중요한 크기를 확인했어요',
+  'Try it과 응력 테스트를 추정치로 보고, 실제 시험 계획을 세웠어요',
+  '알맞은 형식(프린팅은 3MF, 모양만은 STL, CAD는 STEP)으로 내보내고 슬라이서에서 확인했어요',
+]} />
+
+<Steps>
+
+1. **이용 조건과 설정 확인하기**
+
+   Pro, Max, Ultra 플랜인지 확인하고, Settings > Capabilities에서 **Cloud code execution and file creation**(새 화면에서는 **Create and edit files**)을 켜요. 이 설정이 꺼져 있으면 Claude가 디자인을 만들 수 없어요.
+
+2. **디자인 시작하기**
+
+   **채팅에서:** Claude에게 3D Builds를 써 달라고 하고, 만들고 싶은 것을 설명해요. Claude가 대화 안에서 아티팩트를 열어요. **사이드바에서**(웹 또는 Claude Desktop): **Your library**나 **Artifacts**에 마우스를 올리고 <strong>+</strong>를 누른 뒤 **3D Builds**를 골라요(**More** 안에 있을 수 있어요). 그다음 물건을 설명해요.
+
+   물건의 용도, 맞아야 하는 크기, 어떻게 만들 계획인지 알려 주세요. 사진이나 스케치를 첨부해도 돼요. Claude가 어떤 프린터나 공구가 있는지 같은 질문을 할 수 있어요. 첫 디자인은 보통 몇 분 걸리고, 복잡하면 더 걸려요.
+
+   <PromptBox label="Claude에게 필요한 정보를 담은 첫 디자인">
+   3D Builds로 두께 25mm 책상에 끼우는 헤드폰 걸이를 디자인해 줘. 집에 있는 3D 프린터로 PLA로 출력할 거야. 높이는 120mm 이하로 하고, 폭이 40mm쯤인 헤드밴드가 걸릴 만큼 넓게 해 줘. 더 필요한 정보가 있으면 먼저 물어봐 줘.
+   </PromptBox>
+
+3. **기존 파일 가져오기(선택)**
+
+   열려 있는 디자인 위로 **STEP, STL, 3MF, OBJ** 파일을 끌어다 놓아요. 채팅에 이 파일들이나 **DXF, SVG** 파일을 첨부하고 "Open this in a 3D Builds artifact"라고 말해도 돼요. STEP 파일은 400MB까지 되지만 큰 파일은 느려요. 다른 CAD 형식은 열 수 없으니, CAD 프로그램에서 먼저 STEP으로 내보내세요.
+
+4. **디자인 고치기**
+
+   채팅으로 수정을 요청하거나, 아티팩트의 도구를 써요.
+
+   | 하고 싶은 일 | 쓰는 도구 |
+   | --- | --- |
+   | 고칠 곳을 Claude에게 보여 주기 | **Change**를 누르고 그 지점을 클릭하거나 동그라미 친 뒤 설명 |
+   | 정확한 크기 입력 | **Parts**를 열고 부품을 고른 뒤 값 입력 |
+   | 직접 모양 그리기 | **Edit by hand** |
+   | 거리 재기 | **Measure** |
+   | 내부 보기 | **Section** 또는 **Explode** |
+   | 이전 버전으로 되돌리기 | 위쪽의 버전 번호(예: v3)를 누르고 버전을 고른 뒤 **Restore this version** |
+
+5. **시험하기: 추정치라는 점을 기억하세요**
+
+   **Try it**에서 물리 시뮬레이션 속 디자인을 움직여 볼 수 있어요. **응력 테스트**는 채팅에서 요청하면 추가돼요. 도움말은 시뮬레이션과 응력 테스트가 추정치이고, 통과한 디자인도 실패할 수 있다고 해요. 응력 테스트는 부품을 하나씩만 검사하고, 이음부, 넘어짐, 갑작스러운 충격을 고려하지 않으며, 채움(infill)을 완전히 반영하지 못할 수 있어요. 실패하면 사람이 다칠 수 있는 물건은 자격 있는 사람에게 검토받으세요.
+
+   <PromptBox label="응력 테스트와 그 한계를 함께 요청하기">
+   걸이 팔 끝에 500g 하중을 매단 응력 테스트를 추가해 줘. 가장 휘거나 부러지기 쉬운 곳을 알려 주고, 실제 출력물에서 확인할 수 있게 이 테스트가 고려하지 않는 것도 정리해 줘.
+   </PromptBox>
+
+6. **부품과 단계 받기(Build it)**
+
+   **Build it**을 열면 필요한 부품이 보여요. 조립 단계가 없으면 채팅에서 요청하세요. 디자인을 직접 고쳤다면 단계가 맞지 않을 수 있으니 **Update**를 눌러 Claude가 고치게 해요. 3D 프린터가 없어도 Claude가 출력용 템플릿 같은 다른 재료로 만드는 방법을 도와줄 수 있어요.
+
+7. **내보내기 또는 프린팅**
+
+   - **3D 프린팅:** **Build it**을 열고(프린트 베드가 안 보이면 **Parts**, 그다음 **View bed**), 프린터를 고르고, **Download 3MF**를 눌러 슬라이서에서 파일을 열어요. 설정을 확인하고, 필요하면 서포트를 켜요.
+   - **내보내기:** **Share**, **Export**를 차례로 누르고 STL, 3MF, STEP 중에서 골라요. STEP 파일에는 모양은 들어가지만 피처 기록(feature history)은 들어가지 않고, 스캔이나 조각한 형상 같은 메시는 STEP으로 내보낼 수 없어요.
+
+</Steps>
+
+## 프린트하기 전에 짧게 확인하기
+
+- **맞는지 재 보세요.** 책상 두께나 나사 구멍처럼 중요한 크기를 **Measure**로 재고 실제 물건과 비교해요.
+- **미리 보기보다 슬라이서를 보세요.** 방향, 서포트, 채움을 슬라이서에서 확인해요. 도움말도 설정을 확인하고 필요하면 서포트를 켜라고 해요.
+- **무게를 받치는 부품은 실제로 시험하세요.** 변경 기록은 무게를 받치거나 안전에 관련된 물건은 실제로도 시험하라고 해요. 작고 위험이 낮은 시험부터 시작하세요.
+- **기밀 부품은 STEP으로 보내지 마세요.** STEP 내보내기에는 지운 부품의 데이터가 조금 남을 수 있어요. 그 부품이 기밀이라면 STL이나 3MF 파일을 공유하세요.
+
+## Claude가 거절하는 것과 저작권
+
+- **무기:** Claude는 무기나 무기 부품을 거절하도록 설계됐어요. **복제품, 소품, 축소 모형도 포함**이에요. 블로그는 사용 정책이 무기를 허용하지 않는다고 해요.
+- **저작권 있는 캐릭터:** Claude는 이를 그대로 재현하는 요청을 거절하도록 설계됐고, 대신 독창적인 아이디어를 제안할 수 있어요. 이름 있는 캐릭터를 요청하기보다 원하는 디자인을 내 말로 설명하세요.
+- **내가 올리는 파일:** 가져온 파일의 권리 문제는 페이지에서 다루지 않아요. 내가 직접 만들었거나 쓰고 고칠 허락을 받은 모델만 가져오세요.
+
+## 디자인 공유하기
+
+**Share**를 눌러 다른 아티팩트처럼 공유해요([C6. 아티팩트](/ko/claude/c06-artifacts/) 참고). 보기 전용 권한이나 공개 링크로 보는 사람은 디자인을 직접 내보낼 수 없지만, 3D Builds를 쓸 수 있다면 복제한 뒤 자기 사본을 고치거나 내보낼 수 있어요. 공유는 디자인을 넘겨주는 것이라고 생각하세요.
+
+<Aside type="note" title="확인하지 못한 것">
+출처의 페이지들을 2026-12-25에 읽었고 3D Builds를 직접 써 보지 않았으므로, 버튼 이름은 도움말 기준이며 실제 화면은 다를 수 있어요. 읽은 페이지에 다음은 적혀 있지 않아요(확인하지 못함): Team이나 Enterprise에서 쓸 수 있는지, 쓸 수 있는 국가(한국 포함 여부), 디자인 하나가 쓰는 사용량, 쓰이는 모델, DXF로 내보낼 수 있는지(도움말은 DXF를 채팅에 첨부할 수 있는 파일로만 적고, 내보내기 형식은 STL, 3MF, STEP만 적어요). 베타 기능은 바뀔 수 있어요.
+</Aside>
+
+## 빠른 참조표
+
+| 하고 싶은 일 | 위치·방법 |
+| --- | --- |
+| 디자인 시작 | 채팅에서 "Use 3D Builds to..."처럼 요청하거나 Your library / Artifacts > + > 3D Builds |
+| 정확한 크기 입력 | Parts > 부품 선택 > 값 입력 |
+| 여러 수정 되돌리기 | 위쪽 버전 번호 > 버전 선택 > Restore this version |
+| 강도 확인 | 채팅에서 응력 테스트 요청(추정치) |
+| 프린트 | Build it > 프린터 선택 > Download 3MF > 슬라이서에서 열기 |
+| 다른 CAD에서 열기 | Share > Export > STEP |
+| 내 CAD 디자인 가져오기 | CAD 프로그램에서 STEP으로 내보낸 뒤 열린 디자인 위로 끌어다 놓기 |
+
+## 자주 막히는 지점
+
+### Claude가 디자인을 만들지 않아요
+
+- **원인**: Pro, Max, Ultra가 아니거나, Cloud code execution and file creation(Create and edit files)이 꺼져 있어요.
+- **해결**: 플랜을 확인하고 Settings > Capabilities에서 설정을 켜요.
+
+### CAD 파일이 열리지 않아요
+
+- **원인**: 3D Builds는 STEP, STL, 3MF, OBJ(채팅 첨부라면 DXF, SVG도)만 열고, 다른 CAD 형식은 열지 못해요.
+- **해결**: CAD 프로그램에서 먼저 STEP으로 내보내요. 아주 큰 STEP 파일은 느리고, 한도는 400MB예요.
+
+### 조립 단계가 모델과 맞지 않아요
+
+- **원인**: 단계가 만들어진 뒤 디자인을 직접 고쳤어요.
+- **해결**: Build it에서 **Update**를 눌러요.
+
+### 휴대폰에서 느리거나 열리지 않아요
+
+- **원인**: 큰 디자인은 특히 휴대폰에서 느리거나 열리지 않을 수 있어요.
+- **해결**: 3D Builds가 가장 잘 동작하는 웹이나 Claude Desktop을 써요.
+
+## 실전 팁
+
+- 크기는 한 단위로 말하고, 물건이 어디에 붙는지 알려 주면 질문이 한 번 줄어요.
+- 프린터와 재료를 일찍 알려 주면 Build it과 3MF가 내 환경에 맞춰져요.
+- 큰 수정 전에는 버전 번호를 적어 두면 되돌리기 쉬워요.
+- 디자인 하나가 일반 채팅보다 많이 쓰므로, 수정할 내용을 모아 한 메시지에 요청하세요. [C2. 요금제와 사용량 한도](/ko/claude/c02-plans-limits/)를 보세요.
+
+## 다음에 읽을 글
+
+- [C41. Claude Sheets·Whiteboards](/ko/claude/c41-sheets-whiteboards/) — 정식 출시된 다른 아티팩트 두 가지
+- [C6. 아티팩트](/ko/claude/c06-artifacts/) — 아티팩트가 동작하는 방식과 공유
+- [C25. 파일 만들고 고치기](/ko/claude/c25-file-creation/) — 3D Builds에 필요한 설정
+- [C2. 요금제와 사용량 한도](/ko/claude/c02-plans-limits/) — 내 플랜의 사용량 한도

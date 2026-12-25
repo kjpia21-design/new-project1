@@ -12,7 +12,7 @@ prerequisites:
   - "Claude Code 사용 환경 (터미널 또는 클라우드 세션)"
   - "서브에이전트 기본 개념 (C14 참고)"
 requires: ["claude/c14-claude-code-features"]
-lastVerified: 2026-12-22
+lastVerified: 2026-12-25
 sources:
   - title: "Claude Opus 5.6 and Claude Sonnet 5.6 (Claude changelog, 2026-12-21)"
     url: "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
@@ -28,6 +28,8 @@ sources:
     url: "https://code.claude.com/docs/en/sub-agents"
   - title: "Models overview"
     url: "https://platform.claude.com/docs/en/about-claude/models/overview"
+  - title: "Claude Code advisor turns off by default (Claude changelog, 2026-12-21)"
+    url: "https://claude.com/changelog/claude-code-advisor-turns-off-by-default"
   - title: "Escalate hard decisions with the advisor tool (Claude Code)"
     url: "https://code.claude.com/docs/en/advisor"
   - title: "Commands (Claude Code)"
@@ -52,7 +54,8 @@ import C15ModelSplit from '../../../../components/diagrams/C15ModelSplit.astro';
 - 모든 일에 가장 큰 모델을 쓸 필요는 없어요. **어려운 판단(기획·검토)은 Opus, 많은 작업(구현)은 Sonnet**으로 나누면 비용과 사용량을 아낄 수 있어요.
 - 가장 쉬운 방법은 `/model opusplan`이에요. 계획 모드에서는 Opus, 실행 단계에서는 Sonnet으로 자동 전환돼요.
 - 서브에이전트의 모델은 정해진 **네 단계 순서**로 결정돼요. `/model`로 Opus로 바꾸면 모델을 상속하는 서브에이전트도 Opus가 돼요.
-- API 가격은 Sonnet 5.6이 Opus 5.6의 절반이에요 (2026-12-22 기준, 아래 표).
+- API 가격은 Sonnet 5.6이 Opus 5.6의 절반이에요 (2026-12-25 기준, 아래 표).
+- `/advisor` 기능은 Claude 구독과 Console 계정에서 **2027-01-05**에 꺼져요. 더 강한 모델의 의견이 필요하면 대신 **그 모델로 도는 서브에이전트**를 쓰라고 Claude에게 요청하세요.
 - 이 사이트가 바로 이 방식으로 만들어졌어요. 아래 사례와 따라 해 볼 수 있는 명세 템플릿을 확인하세요.
 </Summary>
 
@@ -188,7 +191,7 @@ Claude Code 비용 가이드는 이렇게 권해요. "Sonnet은 대부분의 코
 5. **어려운 순간만 상위 모델에게 묻기: `/advisor` (선택, 지원 종료 예정)**
 
    <Aside type="caution" title="advisor는 곧 꺼져요">
-   Claude Code의 advisor는 이제 **지원 중단(deprecated)** 상태예요. Claude 구독과 Anthropic Console 계정에서는 2027-01-05(UTC)에 꺼지고(AWS Marketplace로 청구되는 Enterprise 조직은 2027-01-20), Claude Platform on AWS와 Claude Models on Google Cloud(Anthropic managed)에서는 Claude Code v2.1.353 이상 기준 2027-01-20에 꺼져요. 공식 문서는 대신 `/model`로 강한 모델 하나를 고르라고 권해요. 꺼진 뒤에도 계속 쓰려면 `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1`을 설정하고 다시 시작하세요(v2.1.353 이상, 2026-12-21 기준).
+   Claude Code의 advisor는 이제 **지원 중단(deprecated)** 상태예요. Claude 구독과 Anthropic Console 계정에서는 2027-01-05(UTC)에 꺼지고(AWS Marketplace로 청구되는 Enterprise 조직은 2027-01-20), Claude Platform on AWS와 Claude Models on Google Cloud(Anthropic managed)에서는 Claude Code v2.1.353 이상 기준 2027-01-20에 꺼져요. 공식 문서는 대신 `/model`로 강한 모델 하나를 고르라고 권해요. 꺼진 뒤에도 계속 쓰려면 `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1`을 설정하고 다시 시작하세요(v2.1.353 이상). 다시 켠 동안에도 advisor 호출은 사용 한도에 포함되거나 요금이 청구돼요. Claude 변경 이력은 이제 모델이 충분히 좋아져서 대부분의 작업에 두 번째 모델이 필요 없다고 설명하고, 더 강한 모델의 의견이 필요하면 **그 모델을 쓰는 서브에이전트를 쓰라고 Claude에게 요청**하라고 해요(서브에이전트 모델은 2단계 참고, 2026-12-25 기준).
    </Aside>
 
    메인 모델은 빠른 모델로 두고, 계획을 세우기 전이나 같은 오류가 반복될 때, 끝났다고 선언하기 전에만 더 강한 모델의 조언을 받는 방법이에요. 조언은 Anthropic 서버에서 도는 advisor 도구가 해 주고, 언제 부를지는 Claude가 정해요.
@@ -198,7 +201,7 @@ Claude Code 비용 가이드는 이렇게 권해요. "Sonnet은 대부분의 코
    ```
 
    - `/advisor`만 입력하면 선택 창이 열리고, `/advisor off`로 꺼요. 고른 모델은 `advisorModel` 설정에 저장돼요. 이번 세션만 쓰려면 `claude --advisor opus`로 시작해요.
-   - 조언 모델은 메인 모델과 같거나 더 높은 등급이어야 해요. 예를 들어 Sonnet 5.5 메인에는 Fable, Opus 5 이상, Sonnet 5.5를 쓸 수 있어요.
+   - 조언 모델은 메인 모델과 같거나 더 높은 등급이어야 해요. 예를 들어 Sonnet 5.5 메인에는 Fable, Opus 5 이상, Sonnet 5.5 이상을, Sonnet 5.6 메인에는 Fable, Opus 5 이상, Sonnet 5.6을 쓸 수 있어요.
    - Anthropic API에서 되고, Claude Code v2.1.300 이상이면 Claude Platform on AWS와 Claude Models on Google Cloud(Anthropic managed)에서도 돼요(Amazon Bedrock, Google Cloud의 Agent Platform, Microsoft Foundry에서는 안 돼요, 2026-11-16 기준). 메인 모델이 Fable 5.2면 조언 모델도 Fable 5.2만 받아요. 조언 호출은 조언 모델 요금으로 계산되고 구독 플랜에서는 한도에 합산돼요. 모델을 통째로 바꾸는 `/model`이나 `opusplan`과 달리 결정 순간에만 쓰는 방식이라, 공식 문서는 강한 모델을 계속 쓰는 것보다 보통 비용이 낮다고 안내해요.
 
 6. **사용량 점검하기**

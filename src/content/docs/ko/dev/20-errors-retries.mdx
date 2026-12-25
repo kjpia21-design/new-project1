@@ -12,7 +12,7 @@ prerequisites:
   - "Python 3.10 이상, pip install anthropic"
   - "Messages API를 한 번 이상 호출해 본 상태 (개발 1이나 개발 15가 좋아요)"
 requires: ["claude/c16-api", "dev/01-tool-use"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Claude API errors"
     url: "https://platform.claude.com/docs/en/api/errors"
@@ -22,6 +22,8 @@ sources:
     url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python"
   - title: "Claude Platform release notes"
     url: "https://platform.claude.com/docs/en/release-notes/overview"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
 status: published
 ---
 
@@ -58,7 +60,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 | **요청 ID** | `request-id` 헤더이자 오류 본문의 `request_id` 필드. 지원팀에 문의할 때 함께 보내세요. |
 
 <Aside type="note" title="이 편에서 확인한 것과 못 한 것">
-사실은 front matter에 적은 공식 페이지 3개를 2026-11-04에 읽은 내용이에요. 데모 스크립트는 컴파일하고 `decide` 함수만 지어낸 입력으로 실행했어요. 실제 요청은 **한 번도 보내지 못했고** 진짜 429나 529도 일으켜 보지 못했어요. 처음 실행할 때는 시험이라고 생각하세요. 문서 예제에는 모델 ID가 여러 가지 나오는데, 이 편은 Python SDK 페이지 예제에도 나오는 `claude-opus-5-5`를 써요.
+사실은 front matter에 적은 공식 페이지 3개를 2026-11-04에 읽은 내용이에요. 데모 스크립트는 컴파일하고 `decide` 함수만 지어낸 입력으로 실행했어요. 실제 요청은 **한 번도 보내지 못했고** 진짜 429나 529도 일으켜 보지 못했어요. 처음 실행할 때는 시험이라고 생각하세요. 문서 예제에는 모델 ID가 여러 가지 나오는데, 이 편은 Python SDK 페이지 예제가 쓰는 `claude-opus-5-6`을 써요(2026-12-25 기준). 이전 `claude-opus-5-5`도 같은 코드로 돼요.
 </Aside>
 
 ## 단계별 따라하기
@@ -121,7 +123,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
    client.with_options(max_retries=5).messages.create(
        max_tokens=1024,
        messages=[{"role": "user", "content": "Hello, Claude"}],
-       model="claude-opus-5-5",
+       model="claude-opus-5-6",
    )
    ```
 
@@ -180,7 +182,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
    import anthropic
 
-   MODEL = "claude-opus-5-5"
+   MODEL = "claude-opus-5-6"
 
    # The SDK already retries connection errors, 408, 409, 429 and >=500
    # 2 times by default (honoring retry-after). Here we turn that off.

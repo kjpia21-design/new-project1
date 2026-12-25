@@ -1,8 +1,8 @@
 ---
 title: "AI Service Deadlines and Changes, December 2026 to January 2027"
-description: "One page with the AI service dates coming up from December 2026 to January 2027: who each one affects, what to do before it, and the tutorial and official page for each, as of 2026-12-21"
+description: "One page with the AI service dates coming up from December 2026 to January 2027: who each one affects, what to do before it, and the tutorial and official page for each, as of 2026-12-25"
 seoTitle: "AI Deadlines Dec 2026 to Jan 2027: Gems, ChatGPT Voice, Claude"
-seoDescription: "AI service dates as of 2026-12-21: ChatGPT Advanced and Standard voice, claude.ai/design, Gemini Gems, Claude Team Projects, Korea's year-end tax consent, Opus 4.5 API."
+seoDescription: "AI service dates as of 2026-12-25: Gemini Gems, Claude Team Duet and Projects, Claude Code advisor, Enterprise defaults, Korea's year-end tax consent, Opus 4.5 API."
 sidebar:
   label: "25. AI deadlines, Dec to Jan"
 level: beginner
@@ -12,7 +12,7 @@ tools: ["Claude", "ChatGPT", "Gemini", "Claude API", "Hometax"]
 duration: "10 min"
 prerequisites:
   - "None. Each item links to a full tutorial"
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Claude changelog: Dispatch in Claude Cowork is now retired"
     url: "https://claude.com/changelog/dispatch-is-now-retired"
@@ -32,6 +32,22 @@ sources:
     url: "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&bbsId=1028&nttSn=1356610"
   - title: "Model deprecations (Claude Platform docs)"
     url: "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  - title: "Claude changelog: The experimental advisor in Claude Code turns off in January (2026-12-21)"
+    url: "https://claude.com/changelog/claude-code-advisor-turns-off-by-default"
+  - title: "Claude changelog: Claude Opus 5.6 and Claude Sonnet 5.6 (2026-12-21)"
+    url: "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
+  - title: "Claude changelog: Claude Sheets is now generally available (2026-12-17)"
+    url: "https://claude.com/changelog/claude-sheets-is-generally-available"
+  - title: "Claude changelog: Claude Whiteboards is now generally available (2026-12-17)"
+    url: "https://claude.com/changelog/claude-whiteboards-is-now-generally-available"
+  - title: "Claude changelog: Claude Motion is now generally available (2026-12-17)"
+    url: "https://claude.com/changelog/claude-motion-is-now-generally-available"
+  - title: "Claude changelog: Have Claude find verification codes on Team plans"
+    url: "https://claude.com/changelog/claude-finds-verification-codes"
+  - title: "Claude changelog: Skills from MCP servers are now generally available (2026-12-18)"
+    url: "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available"
+  - title: "Claude Code changelog"
+    url: "https://code.claude.com/docs/en/changelog"
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -39,14 +55,16 @@ import Summary from '../../../components/Summary.astro';
 import Checklist from '../../../components/Checklist.astro';
 import PromptBox from '../../../components/PromptBox.astro';
 
-<Aside type="caution" title="As of 2026-12-21. Dates can change">
-Every date below was checked once more on the official page on 2026-12-21. Rows marked "done" are past dates the official page now describes as having happened; for other past dates, the official page still describes the change as scheduled. Services move dates, so open the official link before you act.
+<Aside type="caution" title="As of 2026-12-25. Dates can change">
+Every date below was checked once more on the official page on 2026-12-25. Rows marked "done" are past dates the official page now describes as having happened; for other past dates, the official page still describes the change as scheduled. Services move dates, so open the official link before you act.
 </Aside>
 
 <Summary>
 - **December 11, 2026 (done):** ChatGPT Advanced and Standard voice retired; ChatGPT Voice now uses GPT-Live by default (confirmed 2026-12-14).
 - **December 14, 2026 (done):** the standalone Claude Design site (claude.ai/design) closed. Projects left there can still be moved or downloaded from Claude for now (confirmed 2026-12-21).
-- **December 17, 2026 (date passed):** Gems in personal Google Accounts are removed from Gemini Apps, Claude's new Projects start turning on by default in eligible Team organizations, and Claude Duet turns on for Team organizations in supported countries unless an owner keeps it off (added 2026-12-11). As of 2026-12-21 the official pages still describe these as scheduled, so check your own account.
+- **December 17, 2026 (date passed):** Gems in personal Google Accounts were removed from Gemini Apps, Claude's new Projects started turning on by default in eligible Team organizations, and Claude Duet turned on for Team organizations in supported countries unless an owner kept it off. The Duet help page now says it is on by default for most Team plans; the Gems and Projects pages still describe their dates as scheduled (checked 2026-12-25), so check your own account.
+- **January 5, 2027:** the experimental advisor in Claude Code turns off by default, and on Enterprise, access to and defaults for Opus 5.6 and Sonnet 5.6 update unless an owner opts out first.
+- **January 6, 19 and 21, 2027:** more Claude features turn on by default for organizations: Sheets, Whiteboards and Motion on Enterprise (Jan 6), Claude finding verification codes on Enterprise (Jan 19), and skills from MCP servers on Team and Enterprise (Jan 21).
 - **January 19, 2027:** last day for employees in Korea to consent to bulk provision of year-end tax data.
 - **January 22, 2027:** Opus 4.5 (`claude-opus-4-5-20251101`) retires on the Claude API.
 </Summary>
@@ -57,23 +75,30 @@ Every date below was checked once more on the official page on 2026-12-21. Rows 
 - Know the one thing to do before each date.
 - Jump to the tutorial and official page for the details.
 
-This page only collects dates that other tutorials on this site already cover with an official source. For how to do each step, follow the tutorial link.
+This page only collects dates from official pages. For how to do each step, follow the tutorial or official link.
 
-## The timeline (as of 2026-12-21)
+## The timeline (as of 2026-12-25)
 
 | Date | What happens | Who it affects | Do this before | Tutorial |
 | --- | --- | --- | --- | --- |
 | 2026-12-11 (done) | **Dispatch** in Claude Cowork retired (added 2026-12-14). You can no longer send Dispatch messages, and tasks scheduled in Dispatch don't run. Save options stay for at least 30 days after the notice | People who used Dispatch on Claude Desktop | On the computer you used, open **Settings > Desktop app** to download Dispatch memory, chats and the task list (where your organization allows it), or on Pro, Max and Ultra copy them to a private project | [Dispatch is now retired](https://claude.com/changelog/dispatch-is-now-retired) |
 | 2026-12-11 (done) | ChatGPT **Advanced** and **Standard** voice retired. ChatGPT Voice now uses **Live** (GPT-Live) by default, and you can no longer pick Advanced or Standard in Settings > Voice (confirmed 2026-12-14) | ChatGPT users who selected Advanced or Standard voice | Nothing to do for normal voice chats. Per OpenAI's retirement page, live video and screen sharing keep running on Advanced voice until GPT-Live supports them, past conversations stay in your history, and Read Aloud is not affected (checked 2026-12-11) | [Talk to AI by voice](/chat/56-voice-conversations/) |
 | 2026-12-14 (done) | The standalone Claude Design site (claude.ai/design) closed; going to claude.ai/design now opens Claude (confirmed 2026-12-21) | People with projects or design systems on claude.ai/design | Already past. To keep a project, open the **Artifacts** page in Claude (called **Your library** on Free, Pro, Max and Ultra), open the **…** menu on the project's row and choose **Move to Claude** or **Download project**. Chats and comments do not move, and what is left behind is deleted some time after the close, so do it soon | [Claude Design](/claude/c20-claude-design/) |
-| 2026-12-17 (date passed) | Gems are removed from Gemini Apps (Google's page still lists this as a timeline step, checked 2026-12-21) | Personal Google Accounts (read-only since November 17, 2026) | Download your Gem instructions and files, and recreate what you need as skills | [Move your Gems to skills](/chat/53-gems-to-skills/) |
-| 2026-12-17 (date passed) | The new version of Projects starts turning on by default (the help page still says "starts turning on", checked 2026-12-21) | Eligible Claude **Team** organizations (Enterprise stays off until turned on) | If you want it off, an Owner or Primary Owner clicks "Keep disabled" in **Organization settings > Projects** | [Projects](/claude/c05-projects/) |
-| 2026-12-17 (date passed) | Claude Duet turns on by default (added 2026-12-11; the help page still says "turns on", checked 2026-12-21) | Claude **Team** organizations in supported countries where no owner chose a setting (some, such as those with network egress off or trusted devices on, are not turned on automatically) | If you want it off, an owner selects **"Keep disabled"** in **Organization settings > Products > Claude Duet** | [C34. Claude Duet](/claude/c34-claude-duet/) |
+| 2026-12-17 (date passed) | Gems removed from Gemini Apps (Google's page still lists this as a timeline step, checked 2026-12-25) | Personal Google Accounts (read-only since November 17, 2026) | Already past. Look on your Skills page for the skills Google says it creates automatically, and rebuild missing Gems from any backup you kept | [After Gems were removed](/chat/53-gems-to-skills/) |
+| 2026-12-17 (date passed) | The new version of Projects starts turning on by default (the help page still says "starts turning on", checked 2026-12-25) | Eligible Claude **Team** organizations (Enterprise stays off until turned on) | If you want it off, an Owner or Primary Owner goes to **Organization settings > Projects** (the help page still describes "Keep disabled" as a step before December 17) | [Projects](/claude/c05-projects/) |
+| 2026-12-17 (done) | Claude Duet turned on by default. The help page now says it is on by default for most Team plans in supported countries (checked 2026-12-25) | Claude **Team** organizations in supported countries where no owner chose a setting (some, such as those with network egress off or trusted devices on, were not turned on automatically) | Owners can turn it on or off at any time with **Enable for your organization** in **Organization settings > Products > Claude Duet** | [C34. Claude Duet](/claude/c34-claude-duet/) |
+| 2027-01-04 | Claude Code on the web ends connections from cloud sessions to servers that support only DSA or the original Diffie-Hellman (on or after this date) | Developers whose cloud sessions connect to such servers | Update those servers | [Claude Code changelog](https://code.claude.com/docs/en/changelog) |
+| 2027-01-05 | The experimental **advisor** in Claude Code turns off in the CLI, Claude Desktop and VS Code when you use Claude Code through Anthropic's own API and apps | Claude Code users on Anthropic's API and apps (not Claude Enterprise in AWS Marketplace) | Nothing required. For a second opinion, ask Claude to use a subagent with a stronger model. For now an environment variable turns the advisor back on, and its calls count toward usage limits or are billed | [C15. Model division strategy](/claude/c15-model-division/) |
+| 2027-01-05 | Enterprise access to and defaults for **Opus 5.6** and **Sonnet 5.6** update based on current settings | Claude **Enterprise** organizations (the 5.6 models are off until an owner turns them on in **Organization settings > Models**) | Owners who don't want the update opt out before then | [C1. At a glance](/claude/c01-overview/) |
+| 2027-01-06 | Claude **Sheets**, **Whiteboards** and **Motion** turn on by default | Eligible Claude **Enterprise** organizations that haven't chosen a setting | Owners who want them off choose a setting before then | [C41. Sheets and Whiteboards](/claude/c41-sheets-whiteboards/) |
+| 2027-01-08 | Claude Opus 4.1 retires on Amazon Bedrock (per Claude Code's changelog) | People using Opus 4.1 through Bedrock, including in Claude Code | Switch models (in Claude Code, with `/model`) | [Model retirement and migration](/dev/25-model-retirement-migration/) |
+| 2027-01-19 | Claude finding two-step **verification codes** during browser tasks turns on by default | Claude **Enterprise** organizations (already on for Team, Pro, Max and Ultra) | Admins who want it off turn it off in Organization settings | [C11. Chrome and computer use](/claude/c11-chrome-computer-use/) |
 | 2027-01-19 | Bulk-provision consent closes (consent opened 2026-12-01) | Employees in Korea whose company uses the bulk-provision service for 2026 income | Ask payroll whether your company uses it, then consent on Hometax or mobile Hometax | [Organize year-end tax documents](/chat/55-year-end-tax-docs/) |
+| 2027-01-21 | **Skills from MCP servers** turn on by default | Eligible Claude **Team** and **Enterprise** members (already on for Pro, Max and Ultra) | Admins who want them off change two settings before then | [Skills from MCP servers](https://claude.com/changelog/skills-from-mcp-servers-are-generally-available) |
 | 2027-01-22 | Opus 4.5 retires on the Claude API (including the alias `claude-opus-4-5`) | Developers calling `claude-opus-4-5-20251101` | Find the model ID in your code and test the replacement `claude-opus-5-6` (or `claude-opus-5-5` if you can't meet Opus 5.6's 30-day data retention requirement; as of 2026-12-22) | [Model retirement and migration](/dev/25-model-retirement-migration/) |
 
 
-Later dates mentioned in the same official pages: Gems in work accounts (Workspace business, enterprise, non-profit) go in March 2027 and in education accounts in June 2027. See [Move your Gems to skills](/chat/53-gems-to-skills/).
+Later dates mentioned in the same official pages: Gems in work accounts (Workspace business, enterprise, non-profit) go in March 2027 and in education accounts in June 2027 (see [After Gems were removed](/chat/53-gems-to-skills/)), and Claude Code's auto mode needs updated Claude products by February 16, 2027 ([changelog](https://claude.com/changelog/auto-mode-changes-february-16)).
 
 ## How to use this page
 
@@ -92,7 +117,7 @@ I use these services: (list them, for example ChatGPT voice, Gemini Gems, Claude
 
 ### The date on the official page is different from this page
 - **Cause**: Services change dates after this page was checked.
-- **Fix**: Use the official page's date. This page is a snapshot as of 2026-12-21.
+- **Fix**: Use the official page's date. This page is a snapshot as of 2026-12-25.
 
 ### I am not sure the item applies to me
 - **Cause**: Most items depend on plan or account type (personal vs. work Google Account, Team vs. Enterprise).

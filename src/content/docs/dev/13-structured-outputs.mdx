@@ -14,7 +14,7 @@ prerequisites:
   - "Python 3.10 or later, pip install anthropic pydantic"
   - "A feel for the tool_use loop (Dev 1)"
 requires: ["claude/c16-api", "dev/01-tool-use"]
-lastVerified: 2026-12-22
+lastVerified: 2026-12-25
 sources:
   - title: "Structured outputs"
     url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
@@ -26,6 +26,10 @@ sources:
     url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models"
   - title: "Changelog: Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6 (2026-12-21)"
     url: "https://claude.com/changelog/structured-outputs-v2"
+  - title: "Troubleshooting structured outputs"
+    url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting"
+  - title: "What's new in Claude Sonnet 5.6"
+    url: "https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6"
 status: published
 ---
 
@@ -69,11 +73,11 @@ Which one to use: if you want the **final answer** as data (extract fields, clas
 - The Structured outputs page says the feature is available on every model, on the Messages API and on all listed cloud platforms (Claude API, Amazon Bedrock, Microsoft Foundry, and others), and is eligible for HIPAA readiness.
 - It is **not available** in Managed Agents (per the page's availability section).
 - Zero data retention: eligible, excluding Covered Models. Prompts and outputs aren't stored; only the JSON schema is cached, for up to 24 hours since last use.
-- The doc's examples now use `claude-opus-5-6` (as of 2026-12-22). This tutorial keeps `claude-sonnet-5-5`, a 5.5 model where the schema guarantee still applies. If you switch to a 5.6 model, read the next section first.
+- The doc's examples now use `claude-opus-5-6` (as of 2026-12-22, rechecked 2026-12-25). This tutorial keeps `claude-sonnet-5-5`, a 5.5 model where the schema guarantee still applies. If you switch to a 5.6 model, read the next section first.
 
 ### On Opus 5.6 and Sonnet 5.6 (models later than 5.5)
 
-From the official "Structured outputs on later models" page and the changelog (read 2026-12-22). A request runs on a later model only if you name it in `model` (or a `fallbacks` entry); an alias doesn't move it there.
+From the official "Structured outputs on later models" page and the changelog (read 2026-12-22). As of 2026-12-25 that page redirects to the main structured outputs page, and the details are on the main page and the troubleshooting page. A request runs on a later model only if you name it in `model` (or a `fallbacks` entry); an alias doesn't move it there.
 
 - **Output might never match.** The response can stop with `stop_reason: "schema_enforcement_failed"`, and you are still billed for it. On Amazon Bedrock you get a 400 error instead for now, so handle both. Update your SDK before you switch.
 - **Values.** Claude might make up a missing value: keep the property required and allow `null` (`"type": ["string", "null"]`). Optional properties might be skipped. `enum` and `const` values match exactly. Read values by key, not by position.

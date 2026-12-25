@@ -14,7 +14,7 @@ prerequisites:
   - "Python 3.10 or later, pip install anthropic"
   - "You've skimmed Dev 2 (cost optimization); this lesson goes deeper on its caching part"
 requires: ["claude/c16-api", "dev/02-cost-optimization"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Prompt caching"
     url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
@@ -22,6 +22,8 @@ sources:
     url: "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics"
   - title: "Pricing"
     url: "https://platform.claude.com/docs/en/about-claude/pricing"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
 status: published
 ---
 
@@ -34,8 +36,8 @@ import PromptBox from '../../../components/PromptBox.astro';
 - A cache stores the processed **prefix** of your prompt. The prefix is built in the order `tools`, then `system`, then `messages`, up to and including the block marked with `cache_control`. A hit needs the prefix to be 100 percent identical.
 - Two ways to turn it on: **automatic caching** (one top-level `cache_control` field; the breakpoint follows the last cacheable block as a conversation grows) or **explicit breakpoints** on content blocks (up to 4 per request). Cache writes happen only at a breakpoint.
 - Default lifetime is 5 minutes, refreshed free on every hit and measured from the start of the request. A 1-hour lifetime costs more to write (`"ttl": "1h"`).
-- Prices (as of 2026-11-16): a 5-minute write is 1.25x base input, a 1-hour write is 2x, and a read is 0.1x (0.05x on Claude Opus 5.5 and Claude Sonnet 5.5, 0.025x on Claude Fable 5.2 and Claude Fable 5.1). The docs say a 5-minute cache pays off after one read, a 1-hour cache after two.
-- Minimum cacheable prompt: 512 tokens on Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5 (other models differ). Shorter prompts are processed without caching and **no error is returned**.
+- Prices (as of 2026-12-25): a 5-minute write is 1.25x base input, a 1-hour write is 2x, and a read is 0.1x (0.05x on Claude Opus 5.6, Opus 5.5, Sonnet 5.6, and Sonnet 5.5, 0.025x on Claude Fable 5.2 and Claude Fable 5.1). The docs say a 5-minute cache pays off after one read, a 1-hour cache after two.
+- Minimum cacheable prompt: 512 tokens on Claude Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5 and Haiku 5.5 (other models differ). Shorter prompts are processed without caching and **no error is returned**.
 - Check `usage`: `cache_creation_input_tokens` (written), `cache_read_input_tokens` (read), `input_tokens` (only the part after the last breakpoint). Total input is the sum of all three.
 - On 2026-11-02 I read three official pages and ran only the local price calculator and a stub test of the demo script. **I did not call the real API** (no API key, no `anthropic` package), so cache hits are untested here.
 </Summary>
@@ -59,13 +61,15 @@ import PromptBox from '../../../components/PromptBox.astro';
 | **Cache read (hit)** | Reusing a stored prefix. It costs a fraction of normal input and refreshes the lifetime. |
 | **Lookback window** | When a breakpoint has no entry, the system checks earlier block positions, at most 20 including the breakpoint, for an entry that an earlier request wrote. |
 
-Prices per million tokens, from the pricing and caching pages (as of 2026-11-16). Always confirm on the [official pricing page](https://platform.claude.com/docs/en/about-claude/pricing):
+Prices per million tokens, from the pricing and caching pages (as of 2026-12-25). Always confirm on the [official pricing page](https://platform.claude.com/docs/en/about-claude/pricing):
 
 | Model | Base input | 5m write | 1h write | Read | Min. length |
 | --- | --- | --- | --- | --- | --- |
 | Claude Fable 5.2 (`claude-fable-5-2`) | $8 | $10 | $16 | $0.20 | 512 |
 | Claude Fable 5.1 (`claude-fable-5-1`, previous version) | $10 | $12.50 | $20 | $0.25 | 512 |
+| Claude Opus 5.6 (`claude-opus-5-6`, released 2026-12-21) | $4 | $5 | $8 | $0.20 | 512 |
 | Claude Opus 5.5 (`claude-opus-5-5`) | $4 | $5 | $8 | $0.20 | 512 |
+| Claude Sonnet 5.6 (`claude-sonnet-5-6`, released 2026-12-21) | $2 | $2.50 | $4 | $0.10 | 512 |
 | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | $2 | $2.50 | $4 | $0.10 | 512 |
 | Claude Haiku 5.5 (`claude-haiku-5-5`), prompt up to 100,000 tokens | $0.10 | $0.125 | $0.20 | $0.01 | 512 |
 
@@ -116,7 +120,7 @@ Facts come from the official pages listed in the front matter, read on 2026-11-0
 
    import anthropic
 
-   MODEL = "claude-opus-5-5"
+   MODEL = "claude-opus-5-6"
    # Long, unchanging text (a manual, a policy). It must be at least 512 tokens
    # for this model, or nothing is cached and no error is raised.
    MANUAL = Path("company_manual.txt").read_text(encoding="utf-8")
@@ -178,11 +182,11 @@ Facts come from the official pages listed in the front matter, read on 2026-11-0
    Save this as `cache_breakeven.py`. It only computes prices, so it needs no API key. It ignores new input and output and assumes the cache never expires between requests.
 
    ```python
-   # Prices in USD per million tokens, from the official pricing page (as of 2026-11-02).
+   # Prices in USD per million tokens, from the official pricing page (as of 2026-12-25).
    # (base input, 5m cache write, 1h cache write, cache read)
    PRICES = {
-       "claude-opus-5-5": (4.00, 5.00, 8.00, 0.20),
-       "claude-sonnet-5-5": (2.00, 2.50, 4.00, 0.10),
+       "claude-opus-5-6": (4.00, 5.00, 8.00, 0.20),  # claude-opus-5-5: same prices
+       "claude-sonnet-5-6": (2.00, 2.50, 4.00, 0.10),  # claude-sonnet-5-5: same prices
    }
 
 
@@ -198,14 +202,14 @@ Facts come from the official pages listed in the front matter, read on 2026-11-0
 
 
    if __name__ == "__main__":
-       model, tokens = "claude-opus-5-5", 20_000
+       model, tokens = "claude-opus-5-6", 20_000
        print(f"{model}, {tokens} cached tokens, prefix cost only")
        for n in (1, 2, 3, 5, 10):
            row = {mode: prefix_cost(model, tokens, n, mode) for mode in ("none", "5m", "1h")}
            print(f"requests={n:2d}  none=${row['none']:.4f}  5m=${row['5m']:.4f}  1h=${row['1h']:.4f}")
    ```
 
-   I ran it. Result for a 20,000-token prefix on Claude Opus 5.5:
+   I ran it. Result for a 20,000-token prefix on Claude Opus 5.6 (the same on Opus 5.5, which has the same prices):
 
    | Requests | No cache | 5-minute | 1-hour |
    | --- | --- | --- | --- |
@@ -236,7 +240,7 @@ Facts come from the official pages listed in the front matter, read on 2026-11-0
    Sending `max_tokens: 0` makes the API read the prompt and write the cache at your breakpoints, then return an empty `content` array with `stop_reason: "max_tokens"` and no output tokens billed. A write is still charged if the prefix was not cached. Put the breakpoint on the last block shared with the real requests (not on the placeholder user message such as `"warmup"`), and use the same thinking and `effort` settings. The request is rejected with `stream: true`, extended thinking, structured outputs, forced `tool_choice`, and inside a Message Batches request.
 
    <PromptBox>
-   Review my Claude API request for prompt caching. Tell me which blocks never change and which change on every request, where one cache_control breakpoint should go, whether the cached part is likely above the 512-token minimum for claude-opus-5-5, and which of my parameters (tools, tool_choice, images, thinking, effort) could silently break the cache. Do not invent token counts; tell me how to check them. Here is my request with secrets removed: (paste your request body)
+   Review my Claude API request for prompt caching. Tell me which blocks never change and which change on every request, where one cache_control breakpoint should go, whether the cached part is likely above the 512-token minimum for claude-opus-5-6, and which of my parameters (tools, tool_choice, images, thinking, effort) could silently break the cache. Do not invent token counts; tell me how to check them. Here is my request with secrets removed: (paste your request body)
    </PromptBox>
 
 </Steps>
@@ -249,8 +253,8 @@ Facts come from the official pages listed in the front matter, read on 2026-11-0
 | Prefix order | `tools`, `system`, `messages` |
 | Breakpoints | Up to 4 explicit per request; lookback 20 positions per breakpoint |
 | Lifetime | 5 minutes default, refreshed on each hit; 1 hour with `"ttl": "1h"` |
-| Write / read price | 5m 1.25x, 1h 2x, read 0.1x (0.05x on Opus 5.5 and Sonnet 5.5, 0.025x on Fable 5.2 and Fable 5.1) |
-| Minimum length | 512 tokens on Fable 5.2, Fable 5.1, Opus 5.5, Opus 5, Sonnet 5.5, Haiku 5.5; 1,024 on Sonnet 5 and Opus 4.8; larger for some older models |
+| Write / read price | 5m 1.25x, 1h 2x, read 0.1x (0.05x on Opus 5.6/5.5 and Sonnet 5.6/5.5, 0.025x on Fable 5.2 and Fable 5.1) |
+| Minimum length | 512 tokens on Fable 5.2, Fable 5.1, Opus 5.6, Opus 5.5, Opus 5, Sonnet 5.6, Sonnet 5.5, Haiku 5.5; 1,024 on Sonnet 5 and Opus 4.8; larger for some older models |
 | Cannot be cached directly | Thinking blocks (they can ride along in earlier assistant turns), sub-content such as citations (cache the top-level document), empty text blocks |
 | Data | Eligible for zero data retention (excludes Covered Models); KV cache and hashes held in memory for the lifetime |
 

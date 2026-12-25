@@ -1,0 +1,232 @@
+---
+title: "Claude Sheets and Whiteboards: spreadsheets and shared boards you edit with Claude"
+description: "An official-pages-only guide to Claude Sheets and Claude Whiteboards, generally available since 2026-12-17: plans and defaults, creating one, working with Claude and your team, sharing, importing and exporting, limits, and how they relate to artifacts"
+seoTitle: "Claude Sheets and Whiteboards: How to Use, Share and Export"
+seoDescription: "Claude Sheets and Whiteboards are generally available on all plans, including Free. Create, edit together, share, export (xlsx, CSV, PNG), limits and admin defaults."
+sidebar:
+  label: "C41. Sheets and Whiteboards"
+level: practical
+category: claude
+tools: ["Claude Sheets", "Claude Whiteboards", "Claude"]
+duration: "30 min"
+prerequisites:
+  - "Any Claude plan, including Free (both are still rolling out, so you may not see them yet)"
+  - "On Team or Enterprise, the feature turned on for your organization"
+lastVerified: 2026-12-25
+sources:
+  - title: "Claude Sheets is now generally available (Claude changelog, 2026-12-17)"
+    url: "https://claude.com/changelog/claude-sheets-is-generally-available"
+  - title: "Claude Whiteboards is now generally available (Claude changelog, 2026-12-17)"
+    url: "https://claude.com/changelog/claude-whiteboards-is-now-generally-available"
+  - title: "Get started with Claude Sheets (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets"
+  - title: "Get started with Claude Whiteboards (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards"
+  - title: "Introducing Claude Whiteboards, Claude Sheets, and Claude Data (Claude blog, updated 2026-12-17)"
+    url: "https://claude.com/resources/articles/sheets-whiteboards-data"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../components/Summary.astro';
+import Checklist from '../../../components/Checklist.astro';
+import PromptBox from '../../../components/PromptBox.astro';
+
+<Summary>
+- **Claude Sheets** is a spreadsheet built into Claude: ask for a tracker, budget or model and you get a working sheet with tabs and formulas that you, your team and Claude edit in the same cells. **Claude Whiteboards** is a shared board where you talk, type or sketch and Claude organizes ideas into diagrams, flows and groups.
+- Both became **generally available on 2026-12-17** (Whiteboards had been in beta since November) and are **rolling out on all plans, including Free**, so you may not see them yet. On **Free, boards are private** and can't be shared.
+- Both are **artifacts**: they are saved in the **Artifacts** tab and shared like other artifacts. See [C6. Artifacts](/claude/c06-artifacts/).
+- **Team:** on by default. **Enterprise:** for most organizations both turn on by default on **2027-01-06** unless an owner has already saved a setting; owners can choose "Keep disabled" in Organization settings > Artifacts. They stay off by default with CMEK or organization-wide ZDR and aren't available with a HIPAA-ready configuration.
+- Export a sheet as **.xlsx or CSV** (PDF export isn't available yet) and a board as **PNG**. Both count toward your plan's usage limits.
+</Summary>
+
+Sheets and Whiteboards keep work that used to leave Claude, a budget in a spreadsheet app or a brainstorm on a separate board, inside Claude where your team and Claude can keep editing it together. This guide follows the official changelog, blog post and help center articles, and says plainly where they are silent.
+
+## What you'll be able to do
+
+- Check whether Sheets and Whiteboards are available on your plan and organization.
+- Create a sheet or a board from a chat or from the Artifacts tab.
+- Work in a sheet with Claude (formulas in plain words, fixing errors, charts) and on your own.
+- Brainstorm on a board, focus Claude on one area, and turn the board into a doc or deck.
+- Share, import and export, and know the current limits.
+- As a Team or Enterprise owner, know the defaults and where to change them.
+
+## Concepts to know first
+
+| Term | Meaning |
+| --- | --- |
+| **Sheet** | A spreadsheet artifact that you and Claude edit in the same cells. Formulas stay in the cells, so you can check how each number was calculated. |
+| **Whiteboard** | A board artifact you, your team and Claude work on together. Claude draws with shapes, arrows and sections; anyone on the board can rearrange them. |
+| **Connected sheet** | A tab filled from a connector that you refresh with a click instead of exporting the data again. |
+| **Dynamic sheet** | A model where you test scenarios by moving sliders and trace any number back to its formula. |
+| **Send to** | Sends your sheet or board to another tool to keep working there. |
+| **Version history** | Restores an earlier version of a sheet; that also removes edits made after it. |
+
+## Who can use them (as of 2026-12-25)
+
+| Item | Claude Sheets | Claude Whiteboards |
+| --- | --- | --- |
+| Status | Generally available 2026-12-17, rolling out | Generally available 2026-12-17 (beta since November), rolling out |
+| Plans | All plans, including Free | Free, Pro, Max, Ultra, Team, Enterprise. On Free, boards can't be shared by link or invite |
+| Team | On by default | On by default |
+| Enterprise | Most organizations: on by default 2027-01-06 unless an owner saved a setting | Same |
+| Off by default | Organizations with CMEK or organization-wide ZDR | Same |
+| Not available | HIPAA-ready configurations | HIPAA-ready configurations, K-12 terms, hybrid deployments; not in Claude for Teachers yet |
+| Where | Web, desktop, Claude for iOS and Android | Web, Claude Desktop, Claude Mobile ("Ask Claude" on the board appears on the web and in Claude Desktop, not in Claude Mobile) |
+
+In organizations with zero data retention for Claude Code, both are available in chat and Cowork, aren't covered by zero data retention, and aren't available in Claude Code.
+
+## Step-by-step: Claude Sheets
+
+<Checklist items={[
+  'I can see the Sheets tile on the Artifacts tab, or I asked for a sheet in a chat',
+  'I gave Claude my own numbers and said what the sheet is for',
+  'I checked the formulas behind the key totals',
+  'I know how to undo one change and how to restore an earlier version',
+  'I checked who has access before sharing, and what a connected sheet shows to viewers',
+]} />
+
+<Steps>
+
+1. **Create a sheet**
+
+   **From a chat:** ask for a sheet, for example "Build a campaign tracker with owners, dates, and status." **From the Artifacts tab:** go to **Artifacts** (if you see your library, open it and select Artifacts; if there are no templates, click **New** in the top right), select the **Sheets** tile, then describe the sheet or start blank. Say what the sheet is for and what you want to track, and give Claude your numbers if you have them.
+
+   <PromptBox label="A budget built from your own numbers">
+   Make a hiring budget by team and quarter for next year. Teams: Sales, Support, Engineering. Use these salaries per role: Sales 60,000, Support 45,000, Engineering 80,000. Add a summary tab that totals each quarter, keep every total as a formula, and highlight any quarter over 500,000.
+   </PromptBox>
+
+2. **Work with Claude**
+
+   Ask for changes in the chat ("Add a column for budget remaining"), or select cells and ask about them ("Why is this total higher than last month?"). Inside the sheet, if you can edit it:
+
+   - Type **=** in a cell, describe what you want, and select **Write this formula**, then **Keep** or **Discard**.
+   - Select a cell with an error and choose **Fix with Claude**.
+   - Select data, choose **Insert chart**, describe the chart, and select **Make this chart**.
+   - In **Conditional formatting**, type a rule like "red if over budget" and select **Write rules**.
+   - Right-click a table cell, choose **Filter**, and type which rows to show ("overdue").
+   - Check **Send to Claude** when you write a comment.
+
+   Each edit Claude makes is outlined as it lands. When it finishes, a card says what changed; **Undo** takes back only that change while the card is shown. After that, use **Version history**.
+
+3. **Edit it yourself**
+
+   Sheets has more than 350 functions, plus sort (including Custom sort), filters you can save as views, find and replace (Ctrl+H, or Cmd+Shift+H on Mac), charts, conditional formatting, dropdowns, checkboxes and dates (right-click > Cell type), freezing and grouping rows and columns, merged cells and cell history (right-click > View history). On Team and Enterprise you can type **@** to add a person from your organization. Press Ctrl+/ (Cmd+/ on Mac) for shortcuts. The GA release added pivot tables, filter views, more functions and room for larger sheets.
+
+4. **Import, export and send**
+
+   Bring data in by importing a CSV file, from Google Sheets or from Excel, or paste from Excel or Google Sheets. Download a sheet as **.xlsx or CSV**. To keep working elsewhere, use **Send to** and choose Google Sheets, Airtable, Smartsheet, monday.com or Asana (you may need to connect the tool first).
+
+5. **Share**
+
+   Sheets start private to you. Click **Share**. People with **Can edit** access work alongside you and Claude. People outside your organization can't add comments, and can ask their own Claude to work on the sheet within the access you gave. With **Anyone with the link**, the sheet opens only for people signed in to Claude, and they can only view it.
+
+</Steps>
+
+<Aside type="caution" title="Connected sheets show their data to everyone who can open them">
+The help center says anyone who can open a sheet can see the data it has loaded from a connected app, even without access to the source. Check what a connected tab pulls in before you share the sheet.
+</Aside>
+
+## Step-by-step: Claude Whiteboards
+
+<Steps>
+
+1. **Start a board**
+
+   **From a chat:** for example "Start a whiteboard to plan our product launch." **From the Artifacts tab:** if there are no templates, click **New**, then **More templates** or **More**, and select the tile labeled **Whiteboard**. Describe what you want to work through.
+
+2. **Say it out loud**
+
+   Select the microphone in the message box of the chat beside the board and dictate a brain dump. Select the check mark to finish (your words stay in the box to send), or the X or Escape to discard. Claude groups related ideas, puts steps in order and connects the ones that depend on each other. Dictation uses your language settings in Claude.
+
+   <PromptBox label="Turn a messy plan into a board">
+   Put the options for choosing our new office on this whiteboard: stay, move downtown, or go fully remote. For each option, add the costs, risks and open questions as separate notes, group them by option, and add a section for what we still need to find out.
+   </PromptBox>
+
+3. **Work on it with Claude**
+
+   Ask Claude to regroup the board by theme or turn it into a timeline, or ask what's missing between two steps (Claude adds suggestions for you to check). To focus on one region, right-click an empty part of the board, select **Comment on an area…**, click two opposite corners, and send the comment to Claude. When you ask about a board, you ask in your own chat, so Claude can use the connected apps, web search and files available there, and **anything Claude adds is visible to everyone who can open the board**.
+
+4. **Work on it together**
+
+   Everyone on a board works live and can rearrange it; you can follow a teammate around the board. Click **Share** to bring people in. People outside your organization can join if you invite them by email; on Team and Enterprise, **Email invitations outside your organization** must be on in Organization settings > Artifacts. Most invited outsiders don't get "Ask Claude" on your board.
+
+5. **Turn it into something else**
+
+   Ask Claude to turn the board into a doc or deck ("Turn this board into a project plan"). **Send to** sends a board to Lucid, Miro or Zoho Vani. To save it as a file, click **Share**, go to **Export**, and choose **PNG**. You can add pictures and videos to a board, but you can't import a board from a file.
+
+</Steps>
+
+## How they relate to artifacts (C6)
+
+- Both are **artifacts**: every sheet and board you create is saved in the **Artifacts** tab, and they appear as templates (tiles) there alongside other artifact types. Sharing works as for other artifacts; see [C6. Artifacts](/claude/c06-artifacts/).
+- Admins control them in **Organization settings > Artifacts** (Sheets under **Templates**), and Artifacts must also be on for the organization.
+- They connect to other artifact types: Claude can turn a board into a doc or deck, and dashboards can use a sheet as a data source (docs and decks can't). The changelog says Claude Data can now read data in Claude Sheets.
+- **Sheets vs Claude for Excel and Google Workspace:** Sheets puts a spreadsheet inside Claude. If a file has to stay in Excel or Google Sheets, use [C21. Excel and PowerPoint](/claude/c21-office-agents/) or [C23. Claude with Google Workspace](/claude/c23-google-workspace/) there, or import it into Sheets and export it as .xlsx later.
+
+## For Team and Enterprise owners
+
+- **Team:** both are on by default. An Owner or Primary Owner can turn them off in **Organization settings > Artifacts** (for Sheets, under **Templates**).
+- **Enterprise:** for most organizations both turn on by default on **2027-01-06** unless an owner has already saved a setting. Since December 18, an owner can select **"Keep disabled"** in Organization settings > Artifacts to keep them off. Once Sheets is on, custom roles can limit it to specific groups.
+- **Data controls:** off by default with CMEK or organization-wide ZDR; not available with HIPAA-ready configurations (Whiteboards also not with K-12 terms or hybrid deployments). With ZDR for Claude Code, both work in chat and Cowork but aren't covered by ZDR.
+- For whiteboards with people outside the organization, decide whether to turn on **Email invitations outside your organization**.
+
+See [C29. Team and Enterprise admin basics](/claude/c29-team-admin-basics/) for the rest of the owner settings.
+
+## Current limits
+
+| | Claude Sheets | Claude Whiteboards |
+| --- | --- | --- |
+| Size | Up to 1 million filled cells | Up to 3,000 items (including arrows) and about 3.5 MB of content |
+| Export | .xlsx, CSV (PDF not yet) | PNG |
+| Not supported | Macros, VBA, Power Query, DAX, print layout | Importing a board from a file |
+| Charts | Bar, line and pie, plus other chart types Claude can generate | — |
+| Usage | Counts toward your plan's limits when Claude does the work | Counts toward your plan's limits |
+
+<Aside type="note" title="What we could not confirm">
+We read the pages in the sources on 2026-12-25 and did not try Sheets or Whiteboards ourselves, so menu names follow the help center and the screen may differ. The pages do not say (not confirmed): whether a Free sheet can be shared (only boards are described as unshareable on Free), how much usage a typical sheet or board takes, how long rollout to all accounts will take, or whether menus are available in Korean. The changelog says Enterprise organizations turn on "on January 6"; the help center gives the year as 2027.
+</Aside>
+
+## Quick reference
+
+| I want to... | Where / how |
+| --- | --- |
+| Create a sheet or board | Ask in a chat, or Artifacts tab > Sheets / Whiteboard tile |
+| Write a formula in plain words | Type = and describe it > Write this formula |
+| Undo Claude's last change | Undo on the card, or Version history |
+| Download a sheet | Export as .xlsx or CSV |
+| Save a board as an image | Share > Export > PNG |
+| Continue in another tool | Send to (Sheets: Google Sheets, Airtable, Smartsheet, monday.com, Asana; boards: Lucid, Miro, Zoho Vani) |
+| Turn it off for the organization (owners) | Organization settings > Artifacts |
+
+## Common sticking points
+
+### I can't see Sheets or Whiteboards
+
+- **Cause**: Both are still rolling out, or your organization has them off (Enterprise before 2027-01-06, "Keep disabled", CMEK/ZDR or HIPAA-ready).
+- **Fix**: Check again later, and on Team or Enterprise ask an owner to check Organization settings > Artifacts.
+
+### I can't share my board
+
+- **Cause**: On the Free plan, boards are private and can't be shared. On Team and Enterprise, outside invitations may be off.
+- **Fix**: Export a PNG to show it, or ask an owner about Email invitations outside your organization.
+
+### There's no "Ask Claude" on the board on my phone
+
+- **Cause**: It doesn't appear in Claude Mobile.
+- **Fix**: Ask in the chat beside the board, or use a phone browser or Claude Desktop.
+
+## Practical tips
+
+- Ask Claude to keep totals as formulas so you can check every number.
+- Before sharing a sheet with a connected tab, look at what it loaded.
+- Use a board while the plan is still messy, then ask Claude for a doc once the structure is settled.
+- Keep a .xlsx export of important sheets if your team also needs the file outside Claude.
+
+## What to read next
+
+- [C40. Claude 3D Builds](/claude/c40-3d-builds/) — Another new artifact type, for physical objects
+- [C6. Artifacts](/claude/c06-artifacts/) — Artifact types, sharing and storage
+- [C21. Excel and PowerPoint](/claude/c21-office-agents/) — When the file has to stay in Excel
+- [C23. Claude with Google Workspace](/claude/c23-google-workspace/) — When the file has to stay in Google Sheets
+- [C29. Team and Enterprise admin basics](/claude/c29-team-admin-basics/) — Owner settings, data and security

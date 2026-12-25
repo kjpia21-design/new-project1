@@ -13,7 +13,7 @@ prerequisites:
   - "C15. Model division strategy (a feel for choosing models)"
   - "Python 3.10 or later, pip install anthropic"
 requires: ["claude/c16-api", "claude/c15-model-division"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Structured outputs"
     url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
@@ -31,6 +31,10 @@ sources:
     url: "https://platform.claude.com/docs/en/release-notes/overview"
   - title: "Pricing"
     url: "https://platform.claude.com/docs/en/about-claude/pricing"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
+  - title: "What's new in Claude Opus 5.6"
+    url: "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6"
 status: published
 ---
 
@@ -46,7 +50,7 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 - When several tools are called, put **all the `tool_result` blocks in one user message**, and report failures with `is_error: true`.
 - Always set a cap on iterations and a cap on output tokens. Without caps, a loop can keep spending money.
 - Instead of a hand-written loop, you can build the same bot much more compactly with the SDK's **tool runner** (beta).
-- In Opus 5.5 examples, don't use `any`/`tool` for `tool_choice` (they return a 400 error). Use `auto`, prompt instructions, and `strict: true`.
+- The examples use Opus 5.6 (the latest as of 2026-12-25; Opus 5.5 is still available). On Opus 5.6 and 5.5, don't use `any`/`tool` for `tool_choice` (they return a 400 error). Use `auto`, prompt instructions, and `strict: true`.
 </Summary>
 
 ## What you'll be able to do after this tutorial
@@ -85,11 +89,11 @@ User question
   -> Response stop_reason == "end_turn"  -> final text
 ```
 
-Tool definitions, `tool_use` blocks, `tool_result` blocks, and the system prompt that's automatically added when you turn on tool use (286 tokens with `auto` for Opus 5.5, Sonnet 5.5, and Haiku 5.5) are all billed as input tokens. The more tools you have, the larger the input of every request. We cover ways to reduce this in [2. Cut API costs with prompt caching, batches, and effort](/dev/02-cost-optimization/).
+Tool definitions, `tool_use` blocks, `tool_result` blocks, and the system prompt that's automatically added when you turn on tool use (with `auto`: 285 tokens for Opus 5.6 and Sonnet 5.6, 286 for Opus 5.5, Sonnet 5.5, and Haiku 5.5; pricing page, as of 2026-12-25) are all billed as input tokens. The more tools you have, the larger the input of every request. We cover ways to reduce this in [2. Cut API costs with prompt caching, batches, and effort](/dev/02-cost-optimization/).
 
 ### Model-specific limit: tool_choice
 
-As the "request limits by model" table in C16 shows, for Opus 5.5, Sonnet 5.5, Fable 5.2, and Fable 5.1 (official tool docs, as of 2026-11-16), `tool_choice` set to `{"type": "any"}` or `{"type": "tool", "name": ...}` returns a **400 error**. If you want to "force the model to use a tool," do this instead.
+As the "request limits by model" table in C16 shows, for Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5, Fable 5.2, and Fable 5.1 (official tool docs, as of 2026-12-25), `tool_choice` set to `{"type": "any"}` or `{"type": "tool", "name": ...}` returns a **400 error**. If you want to "force the model to use a tool," do this instead.
 
 - Leave `tool_choice` at the default `auto`, and write something like "Always look up stock with the get_stock tool" in the prompt.
 - `auto` doesn't guarantee a call, so add code that asks again or retries once if the response has no `tool_use`.
@@ -181,7 +185,7 @@ The bot we'll build is a read-only bot that looks up internal **inventory** and 
 
    client = anthropic.Anthropic()  # Reads the ANTHROPIC_API_KEY environment variable automatically
 
-   MODEL = "claude-opus-5-5"
+   MODEL = "claude-opus-5-6"  # To stay on the previous model, use "claude-opus-5-5"
    MAX_TURNS = 8  # Infinite-loop guard: cap on round trips to the tools
    MAX_OUTPUT_TOKENS_TOTAL = 20_000  # Output token cap per question (cost safeguard)
 
@@ -258,6 +262,8 @@ The bot we'll build is a read-only bot that looks up internal **inventory** and 
                return "The request was declined by a safety policy."
            if response.stop_reason == "max_tokens":
                return "The response hit the length limit. Try raising max_tokens."
+           if response.stop_reason == "schema_enforcement_failed":
+               continue  # Rare on 5.6: the tool input didn't match the schema. Discard it and retry (capped by MAX_TURNS)
            if response.stop_reason != "tool_use":
                return "".join(b.text for b in response.content if b.type == "text")
            if output_tokens_used > MAX_OUTPUT_TOKENS_TOTAL:
@@ -290,7 +296,9 @@ The bot we'll build is a read-only bot that looks up internal **inventory** and 
        print(ask("Tell me the stock for A-100 and the schedule for 2026-10-12. Also check the stock for Z-999."))
    ```
 
-   Opus 5.5 can't turn thinking off, so we left out the `thinking` field entirely, and the default effort is `medium`, so we set `low` explicitly for simple lookups. Raise the effort for harder work.
+   Opus 5.6 (like Opus 5.5) can't turn thinking off, so we left out the `thinking` field entirely, and the default effort is `medium`, so we set `low` explicitly for simple lookups. Raise the effort for harder work.
+
+   Two things to know about Opus 5.6 (official "What's new in Claude Opus 5.6", as of 2026-12-25). First, with strict tools, a response can rarely stop with the new stop reason `schema_enforcement_failed`, which 5.5 doesn't return; the code above discards that response and retries. Update the SDK first (`pip install -U anthropic`). Second, Opus 5.6 requires 30-day data retention unless your organization is eligible to use it with zero data retention (ZDR); requests that don't meet this requirement return a 400 error. If that applies to you, keep `claude-opus-5-5`.
 
    When you run it, the output looks like this (the content is just an example).
 
@@ -320,8 +328,8 @@ The bot we'll build is a read-only bot that looks up internal **inventory** and 
 
    Always use `block.input` (an already-parsed dictionary) for input. If you read a serialized JSON string by string matching, differences in escaping can break it.
 
-   <Aside type="note" title="Opus 5.5 refusals">
-   When the safety classifier declines a request, Opus 5.5 reports it not as an error but as HTTP 200 with `stop_reason: "refusal"`. For production code, there's also a server-side fallback feature (beta) that hands the request to a different model on refusal. See the refusals and fallback page in the official docs for how to set it up.
+   <Aside type="note" title="Opus 5.6 and 5.5 refusals">
+   When the safety classifier declines a request, Opus 5.6 and Opus 5.5 report it not as an error but as HTTP 200 with `stop_reason: "refusal"`. For production code, there's also a server-side fallback feature (beta) that hands the request to a different model on refusal. See the refusals and fallback page in the official docs for how to set it up.
    </Aside>
 
 5. **Shorten it with the tool runner**
@@ -364,7 +372,7 @@ The bot we'll build is a read-only bot that looks up internal **inventory** and 
 
 
    runner = client.beta.messages.tool_runner(
-       model="claude-opus-5-5",
+       model="claude-opus-5-6",
        max_tokens=4096,
        max_iterations=8,  # Infinite-loop guard
        tools=[get_stock, get_schedule],
@@ -420,8 +428,8 @@ The bot we'll build is a read-only bot that looks up internal **inventory** and 
 
 | Model | `auto` | `none` | `any` / `tool` (forced) |
 | --- | --- | --- | --- |
-| Opus 5.5 | Supported | Supported | **400 error** |
-| Sonnet 5.5 | Supported | Supported | **400 error** |
+| Opus 5.6 / Opus 5.5 | Supported | Supported | **400 error** |
+| Sonnet 5.6 / Sonnet 5.5 | Supported | Supported | **400 error** |
 | Fable 5.2 | Supported | Supported | **400 error** |
 | Fable 5.1 (previous) | Supported | Supported | **400 error** |
 
@@ -442,9 +450,9 @@ The bot we'll build is a read-only bot that looks up internal **inventory** and 
 - **Cause**: There's a `tool_use`, but the matching `tool_result` is missing from the next user message. Often you sent only some of the results, or left a `tool_use` block out of the assistant message.
 - **Fix**: Send one `tool_result` for every `tool_use` `id`, and put the response `content` into the assistant message as is.
 
-### A tool_choice error on Opus 5.5
+### A tool_choice error on Opus 5.6 or 5.5
 
-- **Cause**: `any` and `tool` for `tool_choice` aren't supported on Opus 5.5.
+- **Cause**: `any` and `tool` for `tool_choice` aren't supported on Opus 5.6, Opus 5.5, Sonnet 5.6, or Sonnet 5.5.
 - **Fix**: Switch to `auto` and say in the prompt which tool to use. Protect the input format with `strict: true`.
 
 ### The model doesn't call the tool
@@ -472,7 +480,7 @@ The bot we'll build is a read-only bot that looks up internal **inventory** and 
 - Keep tools few and clear. Many similar tools confuse the model and also add to the input tokens of every request.
 - Return short tool results. If you hand back a big JSON blob whole, that input is billed again on every following turn. Trim it to the fields you need.
 - Fixed tool definitions and system prompts are good candidates for prompt caching. See [tutorial 02](/dev/02-cost-optimization/).
-- For simple lookup bots, try switching to Sonnet 5.5 or Haiku 5.5. When you change models, check [C16's request limits by model](/claude/c16-api/) first, and see [C15](/claude/c15-model-division/) for the division strategy.
+- For simple lookup bots, try switching to Sonnet 5.6 or Haiku 5.5. When you change models, check [C16's request limits by model](/claude/c16-api/) first, and see [C15](/claude/c15-model-division/) for the division strategy.
 - If you have dozens of tools at once, the official docs describe a way to load only the tools you need with tool search (a server tool). This tutorial doesn't cover it.
 - If you want to attach external tool servers in a standard way, look at MCP. We cover building your own server in tutorial 05 (MCP servers).
 

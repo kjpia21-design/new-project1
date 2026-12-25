@@ -14,7 +14,7 @@ prerequisites:
   - "Python 3.10 or later and pip install anthropic"
   - "(Optional) 7. Headless and GitHub Actions: if you want to attach evals to CI"
 requires: ["claude/c16-api", "claude/c15-model-division"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Define success criteria and build evaluations"
     url: "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
@@ -157,7 +157,7 @@ The official guide names three principles of eval design.
    client = anthropic.Anthropic()  # Reads the ANTHROPIC_API_KEY environment variable
 
    LABELS = ["billing", "bug", "feature", "other"]
-   JUDGE_MODEL = "claude-opus-5-5"  # Grade with a different model than the one that generates
+   JUDGE_MODEL = "claude-opus-5-6"  # Grade with a different model than the one that generates
    MAX_CASES = 50  # A cap to stop you from accidentally running a huge file and racking up cost
 
 
@@ -270,7 +270,7 @@ The official guide names three principles of eval design.
 
    Here's what to notice in the design.
 
-   - **The grading model is separate.** Generation uses `--model`, and grading uses `JUDGE_MODEL` (Opus 5.5). The official example code also has a comment saying that "evaluating with a different model than the one used for generation is a common best practice."
+   - **The grading model is separate.** Generation uses `--model`, and grading uses `JUDGE_MODEL` (Opus 5.6). If you already have scores graded by Opus 5.5, keep `claude-opus-5-5` as the judge until you re-grade the baseline, because changing the judge changes the scores. The official example code also has a comment saying that "evaluating with a different model than the one used for generation is a common best practice."
    - **It reads only `text` blocks.** Models with adaptive thinking on by default can start a response with a `thinking` block, so you shouldn't use `content[0].text` (see the C16 table).
    - **`max_tokens=2000`, `effort: low`**: Thinking tokens count toward the output limit. Setting the limit too small can cut answers off, so we left plenty of room, and for simple classification and grading we lowered effort to save tokens. We followed the C16 table for which parameters each model allows, and did not use sampling values like `temperature`.
    - **The grading prompt has a format constraint** ("just one number"), and a parse failure scores 0 so it stands out.
@@ -308,10 +308,10 @@ The official guide names three principles of eval design.
 
 5. **Change something, run again, and compare**
 
-   Change the model (`--model claude-sonnet-5-5`) or edit the `system` prompt in the script, then run the same set.
+   Change the model (`--model claude-sonnet-5-6`) or edit the `system` prompt in the script, then run the same set.
 
    ```sh
-   python3 eval.py run --model claude-sonnet-5-5 --out results/sonnet.json
+   python3 eval.py run --model claude-sonnet-5-6 --out results/sonnet.json
    python3 eval.py compare results/base.json results/sonnet.json
    ```
 
@@ -350,13 +350,13 @@ The official guide names three principles of eval design.
 | LLM ordinal | Attributes with levels | Use of conversation context, 1 to 5 | Similar to Likert |
 | Human | Establishing new criteria, verifying LLM grading | Expert rubric | Expensive and slow. Use it only on a sample |
 
-### Models used in this article's script (as of 2026-10-10, prices per 1M tokens input/output, US)
+### Models used in this article's script (as of 2026-12-25, prices per 1M tokens input/output, US)
 
 | Use | Model ID | Price |
 | --- | --- | --- |
 | Default eval target (cheap classification) | `claude-haiku-5-5` | From $0.10 / from $0.50 |
-| Comparison target | `claude-sonnet-5-5` | $2 / $10 |
-| Grading (judge) model | `claude-opus-5-5` | $4 / $20 |
+| Comparison target | `claude-sonnet-5-6` (`claude-sonnet-5-5` costs the same) | $2 / $10 |
+| Grading (judge) model | `claude-opus-5-6` (`claude-opus-5-5` costs the same) | $4 / $20 |
 
 ### Success criteria check
 
@@ -381,7 +381,7 @@ The official guide names three principles of eval design.
 
 ### I changed the model and got a 400 error
 
-- **Cause**: Each model allows different parameters. For example, Opus 5.5 can't turn thinking off, and Haiku 5.5 returns 400 for sampling parameters such as `temperature` and for `budget_tokens`.
+- **Cause**: Each model allows different parameters. For example, Opus 5.6, Opus 5.5, and Sonnet 5.6 can't turn thinking off, and Haiku 5.5 returns 400 for sampling parameters such as `temperature` and for `budget_tokens`.
 - **Fix**: Check the per-model request restrictions table in C16. The code in this article doesn't use `thinking` or sampling values, so it runs in the same form on all three models.
 
 ### The grading model is generous to its own model's answers

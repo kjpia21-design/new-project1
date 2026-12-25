@@ -12,7 +12,7 @@ prerequisites:
   - "자체 호스팅 릴리스 접근 권한 (Anthropic 계정 담당자에게 요청해요)"
   - "Docker와 YAML 설정 파일에 익숙할 것 (퀵스타트 스케치용)"
 requires: ["dev/04-managed-agents"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Self-hosted Claude Managed Agents"
     url: "https://platform.claude.com/docs/en/managed-agents/self-hosted"
@@ -28,6 +28,10 @@ sources:
     url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access"
   - title: "Claude Platform release notes"
     url: "https://platform.claude.com/docs/en/release-notes/overview"
+  - title: "Self-hosted inference provider feature support"
+    url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
 status: published
 ---
 
@@ -125,7 +129,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 | `foundry` | Microsoft Foundry | Foundry API 키 또는 Microsoft Entra ID |
 | `gateway` | 직접 운영하는 모델 게이트웨이 | 게이트웨이가 받는 키 또는 토큰 |
 
-에이전트는 계속 `claude-opus-5-5` 같은 Claude API ID로 모델을 지정해요. 서버가 ID를 번역하므로, 그 모델을 제공하는 제공자라면 에이전트 정의를 바꾸지 않아도 돼요. 제공자를 바꾸는 순서는 이래요. 제공자 섹션의 샘플을 서버 설정 파일에 넣고, 제공자의 자격 증명을 서버에 주고, 서버를 재시작하고, 로그를 확인해요.
+에이전트는 계속 `claude-opus-5-6` 같은 Claude API ID로 모델을 지정해요. 서버가 ID를 번역하므로, 그 모델을 제공하는 제공자라면 에이전트 정의를 바꾸지 않아도 돼요. Opus 5.6이나 Sonnet 5.6(2026-12-21 출시)처럼 서버 릴리스보다 새 모델이라면, 제공자 페이지에 따르면 `anthropic`과 `bedrock`은 보통 할 일이 없고, `vertex`와 `foundry`는 `model_id_overrides`에, 게이트웨이는 `model_map`에 모델을 추가해야 해요. 모델 항목을 추가했다면 `effort_default`도 정하세요(2026-12-25 기준). 제공자를 바꾸는 순서는 이래요. 제공자 섹션의 샘플을 서버 설정 파일에 넣고, 제공자의 자격 증명을 서버에 주고, 서버를 재시작하고, 로그를 확인해요.
 
 ### 문서의 예시 (자리표시자)
 
@@ -165,7 +169,7 @@ inference:
     format: bedrock-invoke
     # Quote every model_map value.
     model_map:
-      claude-opus-5-5: "us.anthropic.claude-opus-5-5"
+      claude-opus-5-6: "us.anthropic.claude-opus-5-6"
   credentials:
     supplier: env
     env: { var: LLM_GATEWAY_KEY }
@@ -218,7 +222,7 @@ Claude API가 제공자이면 각 호출에 세션·에이전트·환경 ID 헤�
 
 놓치기 쉬운 두 가지예요. 웹 도구가 꺼진 상태에서 툴셋에 웹 도구를 나열한 에이전트는 오류 없이 도구 없이 돌 수 있어요. 그리고 `anthropic` 제공자에서는 서버가 기본적으로 Claude API의 서버 측 폴백을 요청해서, 안전 분류기가 거절한 요청에 다른 Claude 모델이 답할 수 있어요. 끄려면 `inference.model_fallback: false`로 설정하세요. 차이 페이지는 서버가 Git 강제 푸시를 막지 않는다고도 하니, 브랜치 보호는 Git 호스트에서 설정하세요.
 
-빠른 모드는 2026-12-07에 다시 확인했어요. 서버의 모델 카탈로그는 기본적으로 Claude Opus 5.5, Opus 5, Opus 4.6을 빠른 모드 지원 모델로 적어 둬요(`foundry`는 Opus 5.5만, `vertex`와 `vertex-raw-predict` 게이트웨이는 하나도 없어요). Claude API는 2026-11-30부터 Claude Opus 4.8의 빠른 모드를 받지 않아서, 서버 릴리스 0.16.0 이하에서는 Opus 4.8에 빠른 모드를 켜고 저장한 에이전트의 모든 턴이 오류로 끝나요. 서버를 업그레이드하거나 그 에이전트에서 `speed`를 빼세요. 이 페이지에는 너무 큰 커스텀 도구 결과는 요청이 `200`으로 성공해도 세션이 `session.error`로 끝난다는 점, `rescheduling` 상태는 표시되지 않고 재시도는 이벤트 스트림에 나온다는 점도 새로 적혀 있어요.
+빠른 모드는 2026-12-07에 다시 확인했어요. 서버의 모델 카탈로그는 기본적으로 Claude Opus 5.5, Opus 5, Opus 4.6을 빠른 모드 지원 모델로 적어 둬요(`foundry`는 Opus 5.5만, `vertex`와 `vertex-raw-predict` 게이트웨이는 하나도 없어요). Claude API는 2026-11-30부터 Claude Opus 4.8의 빠른 모드를 받지 않아서, 서버 릴리스 0.16.0 이하에서는 Opus 4.8에 빠른 모드를 켜고 저장한 에이전트의 모든 턴이 오류로 끝나요. 서버를 업그레이드하거나 그 에이전트에서 `speed`를 빼세요. 2026-12-25 기준 기능 지원 페이지는 `anthropic`에서 기본으로 빠른 모드를 받는 모델로 Fable 5.2, Opus 5.5, Opus 5를 적고 있고 Opus 5.6은 목록에 없어요. 그러니 따로 확인하기 전까지 빠른 모드 에이전트는 `claude-opus-5-5`에 두세요. 이 페이지에는 너무 큰 커스텀 도구 결과는 요청이 `200`으로 성공해도 세션이 `session.error`로 끝난다는 점, `rescheduling` 상태는 표시되지 않고 재시도는 이벤트 스트림에 나온다는 점도 새로 적혀 있어요.
 
 2026-12-09 릴리스 이후 2026-12-14에 다시 확인하고 2026-12-21에 고친 내용이에요. <strong>비동기 도구(async tools)</strong>는 이제 내 서버에서도 동작하고, 에이전트가 스크립트를 쓰는 대신 각 호출을 직접 해요. 모델 게이트웨이나 AWS GovCloud의 Amazon Bedrock을 쓰면 비동기 도구 없이 세션을 만드세요(차이 페이지, 2026-12-21 기준. 2026-12-14에는 서버가 `async_tools` 필드를 거부했어요). Anthropic 발급자는 내 서버용 **워크로드 인가 그랜트**에 서명하지 않아요(릴리스 0.17.0 이하는 `wag` 자격 증명 유형을 거부해요). 대신 내 서버가 에이전트의 OAuth 액세스 토큰을 직접 받아 올 수 있고(셀프 호스팅 워크로드 인가 그랜트, 베타), 차이 페이지는 이것을 `mcp_oauth` 자격 증명의 대안으로도 적어 두었어요. 이제 관리자나 에이전트를 만든 사람이 **에이전트를 일시 중지**할 수 있어요. 중지 동안 끝나지 않은 세션의 `status`는 문자열이 아닌 객체로 오고, 새 세션·메시지·도구 확인은 `400` 오류를 받으니 두 형태의 상태를 모두 처리하세요.
 
@@ -263,7 +267,7 @@ Claude API가 제공자이면 각 호출에 세션·에이전트·환경 ID 헤�
 
    `docker compose` 명령은 첫 번째 터미널에서 실행하세요. 이 변수가 설정된 곳에서 `docker compose up`을 하면 서버가 Claude API 대신 자기 자신을 호출해요.
 
-5. **에이전트를 만들고 세션을 시작해요.** 문서는 에이전트 정의(이름, `model: claude-opus-5-5`, `agent_toolset_20260401` 도구 유형, 짧은 시스템 프롬프트)를 `quickstart-agent.md`로 저장하고 `ant apply --yes quickstart-agent.md`를 실행해요. 이어서 `ant beta:sessions create --agent <agent id> --environment-id <environment id>`로 세션을 만들고 `ant beta:sessions connect <session id>`로 열어요. 스택의 환경 이름은 `compose-sandbox`예요.
+5. **에이전트를 만들고 세션을 시작해요.** 문서는 에이전트 정의(이름, 2026-12-25 기준 `model: claude-opus-5-6`, `agent_toolset_20260401` 도구 유형, 짧은 시스템 프롬프트)를 `quickstart-agent.md`로 저장하고 `ant apply --yes quickstart-agent.md`를 실행해요. 이어서 `ant beta:sessions create --agent <agent id> --environment-id <environment id>`로 세션을 만들고 `ant beta:sessions connect <session id>`로 열어요. 스택의 환경 이름은 `compose-sandbox`예요.
 
 6. **도구가 샌드박스에서 돌았는지 확인해요.** 에이전트에게 bash 도구로 `hostname`을 실행하게 해요. 문서에 따르면 답은 샌드박스 컨테이너 이름인 `cma-sandbox-`로 시작해야 해요.
 

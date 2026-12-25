@@ -1,0 +1,232 @@
+---
+title: "Claude Sheets·Whiteboards: Claude와 함께 고치는 스프레드시트와 공유 보드"
+description: "2026-12-17 정식 출시된 Claude Sheets와 Claude Whiteboards를 공식 페이지만 근거로 안내해요. 플랜과 기본 설정, 만들기, Claude·팀과 함께 편집하기, 공유, 가져오기·내보내기, 제한, 아티팩트와의 관계를 다뤄요"
+seoTitle: "Claude Sheets·Whiteboards 사용법: 만들기·공유·내보내기"
+seoDescription: "클로드 시트(Sheets)와 화이트보드(Whiteboards)가 Free를 포함한 모든 플랜에 정식 출시됐어요. 만들기, 함께 편집, 공유, xlsx·CSV·PNG 내보내기, 제한, 관리자 기본값을 정리했어요."
+sidebar:
+  label: "C41. Claude Sheets·Whiteboards"
+level: practical
+category: claude
+tools: ["Claude Sheets", "Claude Whiteboards", "Claude"]
+duration: "30분"
+prerequisites:
+  - "Free를 포함한 모든 Claude 플랜(아직 순차 제공 중이라 안 보일 수 있어요)"
+  - "Team이나 Enterprise라면 조직에서 기능이 켜져 있어야 해요"
+lastVerified: 2026-12-25
+sources:
+  - title: "Claude Sheets is now generally available (Claude changelog, 2026-12-17)"
+    url: "https://claude.com/changelog/claude-sheets-is-generally-available"
+  - title: "Claude Whiteboards is now generally available (Claude changelog, 2026-12-17)"
+    url: "https://claude.com/changelog/claude-whiteboards-is-now-generally-available"
+  - title: "Get started with Claude Sheets (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets"
+  - title: "Get started with Claude Whiteboards (Claude Help Center)"
+    url: "https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards"
+  - title: "Introducing Claude Whiteboards, Claude Sheets, and Claude Data (Claude blog, updated 2026-12-17)"
+    url: "https://claude.com/resources/articles/sheets-whiteboards-data"
+status: published
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Summary from '../../../../components/Summary.astro';
+import Checklist from '../../../../components/Checklist.astro';
+import PromptBox from '../../../../components/PromptBox.astro';
+
+<Summary>
+- **Claude Sheets**는 Claude 안에 들어 있는 스프레드시트예요. 추적표, 예산, 모델을 요청하면 탭과 수식이 있는 시트가 만들어지고, 나와 팀, Claude가 같은 셀을 함께 고쳐요. **Claude Whiteboards**는 공유 보드예요. 말하거나 입력하거나 스케치하면 Claude가 아이디어를 도식, 흐름, 묶음으로 정리해요.
+- 둘 다 **2026-12-17에 정식 출시**됐고(Whiteboards는 11월부터 베타), **Free를 포함한 모든 플랜에 순차 제공 중**이라 아직 안 보일 수 있어요. **Free에서는 보드가 비공개**이고 공유할 수 없어요.
+- 둘 다 **아티팩트**예요. **Artifacts** 탭에 저장되고, 다른 아티팩트처럼 공유해요. [C6. 아티팩트](/ko/claude/c06-artifacts/)를 보세요.
+- **Team:** 기본으로 켜져 있어요. **Enterprise:** 대부분의 조직은 Owner가 이미 설정을 저장하지 않았다면 **2027-01-06**에 둘 다 기본으로 켜져요. Owner는 Organization settings > Artifacts에서 "Keep disabled"를 고를 수 있어요. CMEK나 조직 전체 ZDR을 쓰면 기본으로 꺼져 있고, HIPAA-ready 구성에서는 쓸 수 없어요.
+- 시트는 **.xlsx나 CSV**로(PDF는 아직 안 돼요), 보드는 **PNG**로 내보내요. 둘 다 플랜 사용량 한도에 포함돼요.
+</Summary>
+
+예산은 스프레드시트 앱으로, 브레인스토밍은 다른 보드로 옮기던 작업을 Sheets와 Whiteboards는 Claude 안에 남겨 둬요. 팀과 Claude가 거기서 계속 함께 고칠 수 있어요. 이 글은 공식 변경 기록, 블로그, 도움말을 따라가고, 공식 페이지가 말하지 않는 부분은 분명히 밝혀요.
+
+## 이 글을 마치면 할 수 있는 것
+
+- 내 플랜과 조직에서 Sheets와 Whiteboards를 쓸 수 있는지 확인해요.
+- 채팅이나 Artifacts 탭에서 시트와 보드를 만들어요.
+- 시트에서 Claude와 함께(말로 수식 쓰기, 오류 고치기, 차트) 또는 직접 작업해요.
+- 보드에서 브레인스토밍하고, 특정 영역에 Claude를 집중시키고, 보드를 문서나 덱으로 바꿔요.
+- 공유, 가져오기, 내보내기를 하고 현재 제한을 알아요.
+- Team·Enterprise Owner라면 기본값과 바꾸는 위치를 알아요.
+
+## 먼저 알아둘 개념
+
+| 용어 | 뜻 |
+| --- | --- |
+| **시트(sheet)** | 나와 Claude가 같은 셀을 고치는 스프레드시트 아티팩트예요. 수식이 셀에 남아 있어서 숫자가 어떻게 계산됐는지 확인할 수 있어요. |
+| **화이트보드(whiteboard)** | 나와 팀, Claude가 함께 작업하는 보드 아티팩트예요. Claude가 도형, 화살표, 구역으로 그리고, 보드에 있는 누구나 다시 배치할 수 있어요. |
+| **연결된 시트(connected sheet)** | 커넥터에서 데이터를 채운 탭이에요. 데이터를 다시 내보낼 필요 없이 클릭 한 번으로 새로 고쳐요. |
+| **동적 시트(dynamic sheet)** | 슬라이더를 움직여 시나리오를 시험하고, 숫자마다 수식을 따라가 볼 수 있는 모델이에요. |
+| **Send to** | 시트나 보드를 다른 도구로 보내 거기서 이어서 작업하게 해요. |
+| **Version history** | 시트의 이전 버전을 복원해요. 그 뒤에 한 편집도 함께 사라져요. |
+
+## 누가 쓸 수 있나요 (2026-12-25 기준)
+
+| 항목 | Claude Sheets | Claude Whiteboards |
+| --- | --- | --- |
+| 상태 | 2026-12-17 정식 출시, 순차 제공 중 | 2026-12-17 정식 출시(11월부터 베타), 순차 제공 중 |
+| 플랜 | Free를 포함한 모든 플랜 | Free, Pro, Max, Ultra, Team, Enterprise. Free에서는 링크나 초대로 공유할 수 없어요 |
+| Team | 기본으로 켜짐 | 기본으로 켜짐 |
+| Enterprise | 대부분의 조직: Owner가 설정을 저장하지 않았다면 2027-01-06 기본으로 켜짐 | 같음 |
+| 기본으로 꺼짐 | CMEK나 조직 전체 ZDR을 쓰는 조직 | 같음 |
+| 쓸 수 없음 | HIPAA-ready 구성 | HIPAA-ready 구성, K-12 약관, 하이브리드 배포. Claude for Teachers에서도 아직 안 돼요 |
+| 기기 | 웹, 데스크톱, iOS·Android용 Claude | 웹, Claude Desktop, Claude Mobile(보드의 "Ask Claude"는 웹과 Claude Desktop에만 있고 Claude Mobile에는 없어요) |
+
+Claude Code에 데이터 무보존(ZDR)을 적용한 조직에서는 둘 다 채팅과 Cowork에서 쓸 수 있지만, 데이터 무보존이 적용되지 않고 Claude Code에서는 쓸 수 없어요.
+
+## 단계별 따라하기: Claude Sheets
+
+<Checklist items={[
+  'Artifacts 탭에서 Sheets 타일을 찾았거나, 채팅에서 시트를 요청했어요',
+  '시트의 용도를 말하고 내 숫자를 Claude에게 줬어요',
+  '중요한 합계 뒤의 수식을 확인했어요',
+  '변경 하나를 되돌리는 법과 이전 버전을 복원하는 법을 알아요',
+  '공유 전에 접근 권한과, 연결된 시트가 열람자에게 보여 주는 내용을 확인했어요',
+]} />
+
+<Steps>
+
+1. **시트 만들기**
+
+   **채팅에서:** "담당자, 날짜, 상태가 있는 캠페인 추적표 만들어 줘"처럼 시트를 요청해요. **Artifacts 탭에서:** **Artifacts**로 가서(라이브러리가 보이면 열고 Artifacts를 골라요. 템플릿이 안 보이면 오른쪽 위 **New**를 눌러요) **Sheets** 타일을 고른 뒤, 원하는 시트를 설명하거나 빈 시트로 시작해요. 시트의 용도와 추적할 것을 말하고, 숫자가 있으면 Claude에게 주세요.
+
+   <PromptBox label="내 숫자로 만드는 예산">
+   내년 팀별·분기별 채용 예산을 만들어 줘. 팀은 영업, 고객지원, 개발이야. 직무별 연봉은 영업 6,000만 원, 고객지원 4,500만 원, 개발 8,000만 원으로 해 줘. 분기별 합계를 내는 요약 탭을 추가하고, 합계는 모두 수식으로 두고, 5억 원을 넘는 분기는 강조해 줘.
+   </PromptBox>
+
+2. **Claude와 함께 작업하기**
+
+   채팅에서 "남은 예산 열 추가해 줘"처럼 수정을 요청하거나, 셀을 골라 "이 합계가 지난달보다 왜 높아?"처럼 물어봐요. 편집 권한이 있으면 시트 안에서도 할 수 있어요.
+
+   - 셀에 <strong>=</strong>를 입력하고 원하는 것을 설명한 뒤 **Write this formula**를 고르고, **Keep**이나 **Discard**를 골라요.
+   - 오류가 난 셀을 고르고 **Fix with Claude**를 골라요.
+   - 데이터를 고르고 **Insert chart**에서 원하는 차트를 설명한 뒤 **Make this chart**를 골라요.
+   - **Conditional formatting**에 "예산 초과면 빨간색" 같은 규칙을 입력하고 **Write rules**를 골라요.
+   - 표 안의 셀을 오른쪽 클릭해 **Filter**를 고르고, 보여 줄 행("기한 지남")을 입력해요.
+   - 댓글을 쓸 때 **Send to Claude**에 체크해요.
+
+   Claude가 고치는 곳은 고칠 때마다 테두리로 표시돼요. 작업이 끝나면 무엇을 바꿨는지 카드로 알려 주고, 카드가 보일 때 **Undo**를 누르면 그 변경만 되돌려요. 그 뒤에는 **Version history**를 써요.
+
+3. **직접 편집하기**
+
+   Sheets에는 350개가 넘는 함수가 있고, 정렬(Custom sort 포함), 보기로 저장할 수 있는 필터, 찾기·바꾸기(Ctrl+H, Mac은 Cmd+Shift+H), 차트, 조건부 서식, 드롭다운·체크박스·날짜(오른쪽 클릭 > Cell type), 행·열 고정과 그룹, 셀 병합, 셀 기록(오른쪽 클릭 > View history)이 있어요. Team과 Enterprise에서는 <strong>@</strong>를 입력해 조직의 사람을 넣을 수 있어요. 단축키는 Ctrl+/(Mac은 Cmd+/)로 봐요. 정식 출시와 함께 피벗 테이블, 필터 보기, 더 많은 함수, 더 큰 시트가 추가됐어요.
+
+4. **가져오기, 내보내기, 보내기**
+
+   CSV 파일, Google Sheets, Excel에서 가져오거나 Excel·Google Sheets에서 붙여 넣어요. 시트는 **.xlsx나 CSV**로 내려받아요. 다른 곳에서 이어서 작업하려면 **Send to**에서 Google Sheets, Airtable, Smartsheet, monday.com, Asana 중에서 골라요(먼저 그 도구를 연결하라고 할 수 있어요).
+
+5. **공유하기**
+
+   시트는 처음에 나만 볼 수 있어요. **Share**를 눌러요. **Can edit** 권한을 받은 사람은 나, Claude와 함께 작업해요. 조직 밖의 사람은 댓글을 달 수 없고, 내가 준 권한 안에서 자기 Claude에게 시트 작업을 시킬 수 있어요. **Anyone with the link**로 공유하면 Claude에 로그인한 사람만 열 수 있고, 보기만 할 수 있어요.
+
+</Steps>
+
+<Aside type="caution" title="연결된 시트의 데이터는 시트를 여는 모두에게 보여요">
+도움말에 따르면 시트를 열 수 있는 사람은 연결된 앱에서 불러온 데이터를, 그 원본에 접근 권한이 없어도 볼 수 있어요. 공유하기 전에 연결된 탭이 무엇을 불러왔는지 확인하세요.
+</Aside>
+
+## 단계별 따라하기: Claude Whiteboards
+
+<Steps>
+
+1. **보드 시작하기**
+
+   **채팅에서:** "제품 출시 계획을 세울 화이트보드를 시작해 줘"처럼 요청해요. **Artifacts 탭에서:** 템플릿이 안 보이면 **New**를 누르고 **More templates**나 **More**를 고른 뒤, **Whiteboard**라고 적힌 타일을 골라요. 함께 정리하고 싶은 것을 설명해요.
+
+2. **말로 쏟아내기**
+
+   보드 옆 채팅의 입력창에서 마이크를 고르고 생각나는 대로 말해요. 체크 표시를 고르면 끝나고(말한 내용이 입력창에 남아서 보낼 수 있어요), X를 고르거나 Escape를 누르면 버려요. Claude가 관련된 아이디어를 묶고, 단계를 순서대로 놓고, 서로 의존하는 것을 연결해요. 받아쓰기는 Claude의 언어 설정을 따라요.
+
+   <PromptBox label="어수선한 계획을 보드로 정리하기">
+   새 사무실을 정하는 선택지를 이 화이트보드에 정리해 줘. 지금 자리에 남기, 도심으로 옮기기, 완전 원격 근무, 세 가지야. 선택지마다 비용, 위험, 남은 질문을 각각 메모로 달고, 선택지별로 묶고, 아직 알아봐야 할 것을 모은 구역도 만들어 줘.
+   </PromptBox>
+
+3. **Claude와 함께 다듬기**
+
+   보드를 주제별로 다시 묶거나 타임라인으로 바꿔 달라고 하거나, 두 단계 사이에 빠진 것을 물어봐요(Claude가 제안을 보드에 더하고, 내가 확인해요). 특정 영역에 집중하려면 보드의 빈 곳을 오른쪽 클릭해 <strong>Comment on an area…</strong>를 고르고, 마주 보는 두 모서리를 클릭한 뒤 댓글을 Claude에게 보내요. 보드에 대해 묻는 것은 내 채팅에서 묻는 것이라, Claude는 그 채팅에서 쓸 수 있는 연결된 앱, 웹 검색, 파일을 쓸 수 있어요. 그리고 **Claude가 보드에 더한 내용은 보드를 열 수 있는 모두에게 보여요.**
+
+4. **함께 작업하기**
+
+   보드에 있는 모두가 실시간으로 작업하고 배치를 바꿀 수 있어요. 동료를 따라다니며 그 사람이 보는 곳을 볼 수도 있어요. **Share**를 눌러 사람을 초대해요. 조직 밖의 사람은 이메일로 초대하면 들어올 수 있어요. Team과 Enterprise에서는 Organization settings > Artifacts의 **Email invitations outside your organization**이 켜져 있어야 해요. 초대받은 조직 밖 사람 대부분은 내 보드에서 "Ask Claude"를 쓸 수 없어요.
+
+5. **다른 결과물로 바꾸기**
+
+   생각이 정리되면 Claude에게 보드를 문서나 덱으로 바꿔 달라고 해요("이 보드를 프로젝트 계획서로 바꿔 줘"). **Send to**로 Lucid, Miro, Zoho Vani에 보낼 수 있어요. 파일로 저장하려면 **Share**, **Export**를 차례로 누르고 **PNG**를 골라요. 보드에 그림과 동영상을 넣을 수는 있지만, 파일에서 보드를 가져올 수는 없어요.
+
+</Steps>
+
+## 아티팩트(C6)와의 관계
+
+- 둘 다 **아티팩트**예요. 만든 시트와 보드는 모두 **Artifacts** 탭에 저장되고, 거기서 다른 아티팩트 종류와 함께 템플릿(타일)으로 보여요. 공유는 다른 아티팩트와 같아요. [C6. 아티팩트](/ko/claude/c06-artifacts/)를 보세요.
+- 관리자는 **Organization settings > Artifacts**에서 관리해요(Sheets는 **Templates** 아래). 조직에서 Artifacts 자체도 켜져 있어야 해요.
+- 다른 아티팩트와도 이어져요. Claude는 보드를 문서나 덱으로 바꿀 수 있고, 대시보드는 시트를 데이터 원본으로 쓸 수 있어요(문서와 덱은 안 돼요). 변경 기록은 Claude Data가 이제 Claude Sheets의 데이터를 읽을 수 있다고 해요.
+- **Sheets와 Claude for Excel·Google Workspace의 차이:** Sheets는 Claude 안에 스프레드시트를 두는 거예요. 파일이 Excel이나 Google Sheets에 있어야 한다면 그쪽에서 [C21. Excel·PowerPoint](/ko/claude/c21-office-agents/)나 [C23. Claude와 Google Workspace](/ko/claude/c23-google-workspace/)를 쓰거나, Sheets로 가져왔다가 나중에 .xlsx로 내보내세요.
+
+## Team·Enterprise Owner용
+
+- **Team:** 둘 다 기본으로 켜져 있어요. Owner나 Primary Owner가 **Organization settings > Artifacts**에서 끌 수 있어요(Sheets는 **Templates** 아래).
+- **Enterprise:** 대부분의 조직은 Owner가 이미 설정을 저장하지 않았다면 **2027-01-06**에 둘 다 기본으로 켜져요. 12월 18일부터 Owner가 Organization settings > Artifacts에서 <strong>"Keep disabled"</strong>를 골라 끈 상태로 둘 수 있어요. Sheets를 켠 뒤에는 사용자 지정 역할로 특정 그룹에만 쓰게 할 수 있어요.
+- **데이터 관리:** CMEK나 조직 전체 ZDR이면 기본으로 꺼져 있고, HIPAA-ready 구성에서는 쓸 수 없어요(Whiteboards는 K-12 약관, 하이브리드 배포에서도 안 돼요). Claude Code에 ZDR을 적용한 조직에서는 채팅과 Cowork에서 쓸 수 있지만 ZDR이 적용되지 않아요.
+- 조직 밖 사람과 화이트보드를 쓸지 정하고, 그에 맞게 **Email invitations outside your organization**을 켜거나 꺼요.
+
+Owner 설정 전반은 [C29. Team·Enterprise 관리자 기본](/ko/claude/c29-team-admin-basics/)을 보세요.
+
+## 현재 제한
+
+| | Claude Sheets | Claude Whiteboards |
+| --- | --- | --- |
+| 크기 | 채워진 셀 100만 개까지 | 항목 3,000개(화살표 포함), 내용 약 3.5MB까지 |
+| 내보내기 | .xlsx, CSV(PDF는 아직 안 돼요) | PNG |
+| 지원 안 함 | 매크로, VBA, Power Query, DAX, 인쇄 레이아웃 | 파일에서 보드 가져오기 |
+| 차트 | 막대, 선, 원형과 Claude가 만들 수 있는 다른 여러 차트 | — |
+| 사용량 | Claude가 작업하면 플랜 한도에 포함 | 플랜 한도에 포함 |
+
+<Aside type="note" title="확인하지 못한 것">
+출처의 페이지들을 2026-12-25에 읽었고 Sheets와 Whiteboards를 직접 써 보지 않았으므로, 메뉴 이름은 도움말 기준이며 실제 화면은 다를 수 있어요. 읽은 페이지에 다음은 적혀 있지 않아요(확인하지 못함): Free에서 시트를 공유할 수 있는지(Free에서 공유가 안 된다고 적힌 것은 보드뿐이에요), 시트나 보드 하나가 쓰는 사용량, 모든 계정에 제공되기까지 걸리는 기간, 메뉴의 한국어 지원 여부. 변경 기록은 Enterprise 조직이 "1월 6일"에 켜진다고만 쓰고, 연도(2027년)는 도움말에 나와요.
+</Aside>
+
+## 빠른 참조표
+
+| 하고 싶은 일 | 위치·방법 |
+| --- | --- |
+| 시트나 보드 만들기 | 채팅에서 요청하거나 Artifacts 탭 > Sheets / Whiteboard 타일 |
+| 말로 수식 쓰기 | = 입력 후 설명 > Write this formula |
+| Claude의 마지막 변경 되돌리기 | 카드의 Undo, 또는 Version history |
+| 시트 내려받기 | .xlsx나 CSV로 내보내기 |
+| 보드를 이미지로 저장 | Share > Export > PNG |
+| 다른 도구에서 이어서 작업 | Send to(시트: Google Sheets, Airtable, Smartsheet, monday.com, Asana / 보드: Lucid, Miro, Zoho Vani) |
+| 조직에서 끄기(Owner) | Organization settings > Artifacts |
+
+## 자주 막히는 지점
+
+### Sheets나 Whiteboards가 안 보여요
+
+- **원인**: 아직 순차 제공 중이거나, 조직에서 꺼져 있어요(2027-01-06 이전의 Enterprise, "Keep disabled", CMEK·ZDR, HIPAA-ready).
+- **해결**: 나중에 다시 확인하고, Team이나 Enterprise라면 Owner에게 Organization settings > Artifacts를 확인해 달라고 해요.
+
+### 보드를 공유할 수 없어요
+
+- **원인**: Free 플랜에서는 보드가 비공개이고 공유할 수 없어요. Team과 Enterprise에서는 조직 밖 초대가 꺼져 있을 수 있어요.
+- **해결**: PNG로 내보내 보여 주거나, Owner에게 Email invitations outside your organization 설정을 물어봐요.
+
+### 휴대폰 앱의 보드에 "Ask Claude"가 없어요
+
+- **원인**: Claude Mobile에는 나타나지 않아요.
+- **해결**: 보드 옆 채팅에서 묻거나, 휴대폰 브라우저나 Claude Desktop을 써요.
+
+## 실전 팁
+
+- 합계는 수식으로 두라고 하면 숫자마다 확인할 수 있어요.
+- 연결된 탭이 있는 시트는 공유 전에 불러온 내용을 보세요.
+- 계획이 아직 어수선할 때 보드를 쓰고, 구조가 잡히면 Claude에게 문서로 바꿔 달라고 하세요.
+- 팀이 Claude 밖에서도 파일이 필요하다면 중요한 시트는 .xlsx로 내보내 두세요.
+
+## 다음에 읽을 글
+
+- [C40. Claude 3D Builds](/ko/claude/c40-3d-builds/) — 실제 물건을 설계하는 새 아티팩트
+- [C6. 아티팩트](/ko/claude/c06-artifacts/) — 아티팩트 종류, 공유, 저장소
+- [C21. Excel·PowerPoint](/ko/claude/c21-office-agents/) — 파일이 Excel에 있어야 할 때
+- [C23. Claude와 Google Workspace](/ko/claude/c23-google-workspace/) — 파일이 Google Sheets에 있어야 할 때
+- [C29. Team·Enterprise 관리자 기본](/ko/claude/c29-team-admin-basics/) — Owner 설정, 데이터, 보안
