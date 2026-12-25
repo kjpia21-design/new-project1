@@ -14,10 +14,14 @@ prerequisites:
   - "Python 3.10 or later, pip install anthropic"
   - "You've read Dev 2 (cost basics) and Dev 14 (token counting)"
 requires: ["claude/c16-api", "dev/02-cost-optimization", "dev/14-token-counting"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Batch processing"
     url: "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  - title: "Pricing"
+    url: "https://platform.claude.com/docs/en/about-claude/pricing"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
 status: published
 ---
 
@@ -109,7 +113,7 @@ The docs list the Message Batches API as **not eligible for zero data retention*
            Request(
                custom_id=cid,
                params=MessageCreateParamsNonStreaming(
-                   model="claude-opus-5-5",
+                   model="claude-opus-5-6",
                    max_tokens=200,
                    messages=[{
                        "role": "user",
@@ -173,23 +177,25 @@ The docs list the Message Batches API as **not eligible for zero data retention*
    Prompt caching works in batches and the discounts can stack, but cache hits are **best effort** because requests run concurrently and in any order; the docs say hit rates typically range from 30 to 98 percent. They advise identical `cache_control` blocks in every request and, since batches can take longer than 5 minutes, the 1-hour cache duration. See [Dev 2](/dev/02-cost-optimization/) for caching basics.
 
    <PromptBox>
-   I have [N] items in [CSV/JSON/database] and I want Claude to [task] for each one. Write a Python script with the anthropic SDK that builds one Message Batch with a unique custom_id per item, polls until it ends, then writes results to a file keyed by custom_id and lists every item that errored or expired. Use only features documented on the official batch processing page and use the model claude-opus-5-5.
+   I have [N] items in [CSV/JSON/database] and I want Claude to [task] for each one. Write a Python script with the anthropic SDK that builds one Message Batch with a unique custom_id per item, polls until it ends, then writes results to a file keyed by custom_id and lists every item that errored or expired. Use only features documented on the official batch processing page and use the model claude-opus-5-6.
    </PromptBox>
 
 </Steps>
 
-## What a batch saves (as of 2026-11-02)
+## What a batch saves (as of 2026-12-25)
 
 The docs say batch usage is charged at **50 percent of standard prices**, for input tokens, output tokens, and special tokens. Batch prices from the docs' table, per million tokens:
 
 | Model | Standard input / output (Dev 2) | Batch input / output |
 | --- | --- | --- |
-| Opus 5.5 (`claude-opus-5-5`) | $4 / $20 | $2 / $10 |
-| Sonnet 5.5 (`claude-sonnet-5-5`) | $2 / $10 | $1 / $5 |
+| Opus 5.6 (`claude-opus-5-6`) or Opus 5.5 (`claude-opus-5-5`) | $4 / $20 | $2 / $10 |
+| Sonnet 5.6 (`claude-sonnet-5-6`) or Sonnet 5.5 (`claude-sonnet-5-5`) | $2 / $10 | $1 / $5 |
 | Haiku 5.5, prompts up to 100,000 tokens | $0.10 / $0.50 | $0.05 / $0.25 |
 | Haiku 5.5, prompts over 100,000 tokens | $0.50 / $2.50 | $0.25 / $1.25 |
 
-**Worked example (our arithmetic, not an API result):** 10,000 requests, each about 1,000 input tokens and 200 output tokens, on Sonnet 5.5. That is 10 million input and 2 million output tokens. Standard: 10 x $2 + 2 x $10 = **$40**. Batch: 10 x $1 + 2 x $5 = **$20**. Use [Dev 14](/dev/14-token-counting/) for real token counts. Prices change; check the official pricing page (the batch page itself points to claude.com/pricing) before you rely on them. We did not open the separate pricing pages.
+**Worked example (our arithmetic, not an API result):** 10,000 requests, each about 1,000 input tokens and 200 output tokens, on Sonnet 5.6 (the same on Sonnet 5.5). That is 10 million input and 2 million output tokens. Standard: 10 x $2 + 2 x $10 = **$40**. Batch: 10 x $1 + 2 x $5 = **$20**. Use [Dev 14](/dev/14-token-counting/) for real token counts. Prices change; check the official pricing page (the batch page itself points to claude.com/pricing) before you rely on them. We rechecked the official pricing page on 2026-12-25.
+
+The extended output beta (`output-300k-2026-03-24`, up to 300,000 output tokens per batch request) works on models such as Opus 5.5, but on Opus 5.6 and Sonnet 5.6 a request for more than 128,000 output tokens fails even with the header, and you might not see the error until the batch ends (official batch processing page, as of 2026-12-25).
 
 ## Quick reference
 

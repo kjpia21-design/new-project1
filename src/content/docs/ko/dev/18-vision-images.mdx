@@ -12,12 +12,14 @@ prerequisites:
   - "Python 3.10 이상, pip install anthropic"
   - "개발 9(Files API와 인용)와 개발 14(토큰 세기)를 읽은 상태"
 requires: ["claude/c16-api", "dev/09-rag-files-citations", "dev/14-token-counting"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-25
 sources:
   - title: "Vision"
     url: "https://platform.claude.com/docs/en/build-with-claude/vision"
   - title: "PDF support"
     url: "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
 status: published
 ---
 
@@ -153,7 +155,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
        client = anthropic.Anthropic()
        message = client.messages.create(
-           model="claude-opus-5-5",
+           model="claude-opus-5-6",
            max_tokens=1024,
            messages=[{"role": "user", "content": content}],
        )
@@ -170,7 +172,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
    ```
 
 
-   요청 모양(`base64` 소스의 `image`·`document` 블록, 모델 `claude-opus-5-5`)은 문서의 예제를 따랐어요. `File 1:` 이름표는 여러 이미지에 "Image 1:", "Image 2:"를 붙이라는 문서의 권고를 따른 거예요. `visual_tokens` 함수는 문서의 공식 그대로예요. 이미지 크기 검사를 10,000,000바이트로 둔 것은 "10 MB (base64-encoded)"를 보수적으로 읽은 것이고, 문서는 MB가 10^6인지 2^20바이트인지 밝히지 않았어요(확인하지 못함).
+   요청 모양(`base64` 소스의 `image`·`document` 블록, 모델 `claude-opus-5-6`)은 문서의 예제를 따랐어요(2026-12-25 기준, `claude-opus-5-5`도 같은 요청 모양을 받아요). `File 1:` 이름표는 여러 이미지에 "Image 1:", "Image 2:"를 붙이라는 문서의 권고를 따른 거예요. `visual_tokens` 함수는 문서의 공식 그대로예요. 이미지 크기 검사를 10,000,000바이트로 둔 것은 "10 MB (base64-encoded)"를 보수적으로 읽은 것이고, 문서는 MB가 10^6인지 2^20바이트인지 밝히지 않았어요(확인하지 못함).
 
    먼저 C16처럼 `ANTHROPIC_API_KEY`를 설정한 뒤 `python vision_demo.py chart.png report.pdf`로 실행해요. 실제 API로는 실행하지 못했어요.
 
@@ -185,7 +187,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
    문서 표의 예: 1000x1000px는 두 등급 모두 1,296토큰이에요(스텁 실행에서 우리 `visual_tokens(1000, 1000)`도 1,296이 나와 일치했어요). 1920x1080 이미지는 표준 등급에서 1456x819로 줄어 1,560토큰이고, 고해상도 등급에서는 줄지 않아 2,691토큰이에요. 문서는 고해상도 이미지가 최대 세 배 가까이 토큰을 쓸 수 있으니, 추가 디테일이 필요 없으면(예: 분류만 하는 사진) 보내기 전에 줄이라고 경고해요. 정확한 축소 규칙은 좌표 가이드에 있다고 하는데 그 페이지는 열어 보지 않았어요(세부 내용은 확인하지 못함).
 
-   금액은 토큰 수에 공식 가격 페이지의 모델별 토큰 단가를 곱해요. Vision 페이지에 예가 있어요(Opus 5.5 입력 100만 토큰당 4달러, 고해상도 등급에서 1000x1000 이미지 1,000장에 약 5.18달러). 가격은 바뀌니 페이지를 확인하세요. 가격 페이지 자체는 열어 보지 않았어요.
+   금액은 토큰 수에 공식 가격 페이지의 모델별 토큰 단가를 곱해요. Vision 페이지에 예가 있어요(Opus 5.6 입력 100만 토큰당 4달러, 고해상도 등급에서 1000x1000 이미지 1,000장에 약 5.18달러. Opus 5.5도 입력 가격이 같아요). 가격은 바뀌니 페이지를 확인하세요. 공식 가격 페이지는 2026-12-25에 다시 확인했어요.
 
 5. **PDF 토큰 어림하기**
 
@@ -201,7 +203,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
    - **대량 처리**: PDF 페이지에 Message Batches 요청 안에 document 블록을 넣는 예가 있어요. 배치 흐름은 [개발 16](/ko/dev/16-batch-api/)을 보세요.
 
    <PromptBox>
-   anthropic SDK용 Python 함수를 써 줘. 파일 경로 목록(png, jpg, webp, gif, pdf)과 질문을 받아서, 파일마다 앞에 짧은 텍스트 이름표를 붙인 사용자 메시지 하나를 만들고, 질문은 맨 끝에 두고, claude-opus-5-5로 보내서 답과 입력·출력 토큰 수를 출력해야 해. 공식 Vision, PDF support 페이지에 나온 콘텐츠 블록 모양만 쓰고, 문서에 나온 크기 한도를 넘는 파일은 거부해 줘.
+   anthropic SDK용 Python 함수를 써 줘. 파일 경로 목록(png, jpg, webp, gif, pdf)과 질문을 받아서, 파일마다 앞에 짧은 텍스트 이름표를 붙인 사용자 메시지 하나를 만들고, 질문은 맨 끝에 두고, claude-opus-5-6으로 보내서 답과 입력·출력 토큰 수를 출력해야 해. 공식 Vision, PDF support 페이지에 나온 콘텐츠 블록 모양만 쓰고, 문서에 나온 크기 한도를 넘는 파일은 거부해 줘.
    </PromptBox>
 
 </Steps>
