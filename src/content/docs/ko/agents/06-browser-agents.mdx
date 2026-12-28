@@ -12,7 +12,7 @@ prerequisites:
   - "개인 AI 에이전트가 무엇인지 알고 있기 (1편)"
   - "에이전트 안전 점검표 읽어 보기 (5편)"
 requires: ["agents/01-agents-compared", "agents/05-agent-safety"]
-lastVerified: 2026-12-14
+lastVerified: 2026-12-28
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
@@ -45,7 +45,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 <Summary>
 - **브라우저 에이전트**는 웹페이지를 읽고, 클릭하고, 입력하고, 이동하며 일을 대신 해 주는 AI예요. 세 회사 모두 만들고 있지만 **이름과 구성이 서로 달라요.**
 - 큰 갈래는 둘이에요. **내 브라우저를 쓰는 방식**(로그인된 내 사이트를 그대로 쓰지만 위험도 같이 커져요)과 **클라우드의 별도 브라우저를 쓰는 방식**(내 로그인과 분리되지만, 로그인할 때 내가 직접 끼어들어야 해요).
-- 모두 2026-10-15 기준 공식 문서에서 직접 읽은 내용이고, 2026-12-14에 다시 확인했어요(Claude in Chrome, ChatGPT Browser, Gemini 태스크). 제공 플랜과 지역은 **문서에 적힌 것만** 썼고, 품질 순위는 매기지 않아요. 확인하지 못한 칸은 그렇게 적었어요.
+- 모두 2026-10-15 기준 공식 문서에서 직접 읽은 내용이고, 2026-12-14와 2026-12-28에 다시 확인했어요(Claude in Chrome, ChatGPT Browser, Gemini 태스크). 제공 플랜과 지역은 **문서에 적힌 것만** 썼고, 품질 순위는 매기지 않아요. 확인하지 못한 칸은 그렇게 적었어요.
 - 공통 원칙은 같아요. **결제·메시지 발송·삭제는 내가 승인하고, 로그인과 비밀번호는 채팅에 쓰지 않고, 웹페이지 속 지시는 믿지 않아요.**
 </Summary>
 
@@ -112,7 +112,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 | 항목 | Claude in Chrome | ChatGPT | Gemini |
 | --- | --- | --- | --- |
 | **방식** | Chrome 확장. 내 브라우저에서 읽기·클릭·입력·이동·양식 작성. Cowork 기반 사이드 패널은 순차 제공 중이고, 도움말에 베타 표기는 없어요(2026-11-16 기준) | 데스크톱 앱의 **내장 브라우저**(내 일반 브라우저와 별도 프로필), **브라우저 확장**(내 브라우저 사용), **ChatGPT Work**(클라우드의 별도 브라우저) | <strong>작업(Tasks)</strong>이 내 데스크톱 **Chrome(auto browse)** 또는 클라우드 **원격 브라우저**를 사용 |
-| **제공 플랜** | 모든 유료 플랜 (Pro, Max, Ultra, Team, Enterprise). Cowork 시작 가이드(2026-10-31 기준)는 Chrome 사이드 패널을 모든 유료 플랜으로 안내해요 | Browser는 웹과 데스크톱 앱에서 제공(플랜 조건은 해당 페이지에 없음). Work의 사이트 로그인은 웹·모바일의 Plus와 Pro. 클라우드 브라우징은 Free와 Go를 뺀 유료 플랜 | 현재 도움말은 필요한 요금제를 따로 적지 않아요. 개인 Google 계정(회사·학교 계정 불가), 만 18세 이상, 기록 켜짐이 필요하고, 상위 Google AI 요금제일수록 사용 한도가 높아요(2026-12-14 기준. 예전에는 Google AI Pro 또는 Ultra가 필요했어요) |
+| **제공 플랜** | 모든 유료 플랜 (Pro, Max, Ultra, Team, Enterprise). Cowork 시작 가이드(2026-10-31 기준)는 Chrome 사이드 패널을 모든 유료 플랜으로 안내해요 | Browser는 웹과 데스크톱 앱에서 제공(플랜 조건은 해당 페이지에 없음). 웹사이트 로그인은 웹·모바일의 Plus·Pro·Business(Enterprise·Edu 제외, 2026-12-28 기준). 클라우드 브라우징은 Free와 Go를 뺀 유료 플랜 | 현재 도움말은 필요한 요금제를 따로 적지 않아요. 개인 Google 계정(회사·학교 계정 불가), 만 18세 이상, 기록 켜짐이 필요하고, 상위 Google AI 요금제일수록 사용 한도가 높아요(2026-12-14 기준. 예전에는 Google AI Pro 또는 Ultra가 필요했어요) |
 | **지역** | Anthropic 제공 국가 목록에 South Korea가 있어요 | 클라우드 브라우징은 "유료 플랜에서 모든 지역"이라고 문서에 적혀 있어요. 확장·내장 브라우저의 지역 조건은 해당 문서에 없어요 | Gemini 앱이 지원되는 곳 중 EEA·나이지리아·스위스·영국은 제외. Gemini 웹앱 지원 국가 목록에 South Korea가 있어요 |
 | **기기** | Chrome 데스크톱. 모바일과 다른 Chromium 브라우저는 불가지만, 사이드 패널 세션은 Claude 모바일 앱에서 이어 갈 수 있어요(2026-12-14 기준). Claude Cowork·Claude Code에서도 연결 | 내장 브라우저: 웹·데스크톱 앱. 확장: 데스크톱 앱과 Chrome, Edge, Brave, Opera, Vivaldi. Work: 웹·모바일 | 작업: Gemini 모바일 앱, Mac 앱, 웹. Chrome auto browse는 데스크톱만 |
 | **승인 방식** | Manually approve, Automatically approve, Skip all approvals. 도움말에 따르면 사이드 패널 기본값은 Automatically approve라서(2026-12-14 기준), 처음 작업은 Manually approve로 바꿔 시작하세요. 사이트별 Allow this action, Always allow, Decline | 새 사이트마다 묻는 것이 기본. 확장: Allow once, Allow for this site, Allow for all sites, Decline. Work: Always ask, Auto approve, Always allow | 장치에서 처음 쓸 때 Chrome이 연결 허락을 묻고, 이후 브라우징 작업마다 확인을 물어요 |

@@ -146,3 +146,7 @@
 - **변경 1(모델):** dots 페이지는 이제 "expanding the family of frontier models that power dots to include GPT-6.1 Terra", "Your dot can draw on different models for different parts of its work", GPT-6 Astra는 "uses safeguards developed for GPT-6 Astra"로만 언급. 본문의 "공식 문서상 dot은 GPT-6 Astra로 움직이고"를 고침(영/한).
 - **변경 2(이메일):** channels 문서 "On eligible ChatGPT Plus, Pro, and Business accounts, your dot can receive emails and replies from other people", 주소 설정과 따로 순차 제공, Enterprise는 내 메시지만. 빠른 참조 연락 채널 행에 반영(영/한). Microsoft Teams는 channels 페이지에 언급 없음(표 유지).
 - help.openai.com(지원 국가·릴리스 노트)은 이번에도 자동 접근 거부로 재확인 못 함. lastVerified 2026-12-21.
+
+## 2026-12-28 재점검
+- 제공·플랜 변동 없음(learn.chatgpt.com/docs/dots). 한국 언급 없음, 지원 국가 목록에 South Korea.
+- 변경: (1) Enterprise 과금: 관리자 가이드는 결제 조건을 도움말로 넘김. https://help.openai.com/en/articles/20001641-pricing-and-billing-for-dots-in-chatgpt-enterprise "There's no fee for dots through January 13, 2027", "Billing for enabled dots begins January 14, 2027", dot이 시작한 Work·Codex 스레드는 기존 사용량·요율. UAE는 워크스페이스 관리 도움말(20001554) "not available for workspaces with UAE inference residency". (2) 릴리스 노트 12-15 Plus 이메일 주소, 12-17 Apple Watch(channels 문서: Plus·Pro·Business, 만 18세 이상 지원 지역, watchOS 26+). 출처 추가. lastVerified 2026-12-28.

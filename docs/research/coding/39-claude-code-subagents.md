@@ -35,3 +35,7 @@
 - 읽은 URL: https://code.claude.com/docs/en/sub-agents (.md 원문), https://code.claude.com/docs/en/changelog (2.1.347~2.1.353)
 - 바뀐 것: 동시 서브에이전트 행의 "문서에는 아직 '최소 20개'" 기준일을 2026-12-21로 갱신(sub-agents 문서 "Concurrent subagent limit" 절은 여전히 "at least 20", changelog 2.1.349는 기본 64/32).
 - 그대로: name 256자, 설명 합계 15,000토큰 경고, 모델 선택 순서 4단계, 중첩 3단계(`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`), 플러그인 서브에이전트의 hooks·mcpServers·permissionMode 무시, `/agents` 마법사 v2.1.197 이하, `does not recognize or apply` v2.1.296, 백그라운드 기본 실행과 작은 도구 세트.
+
+## 2026-12-28 재점검
+- 바뀐 것: 동시 서브에이전트 한도 — 문서가 이제 "v2.1.349부터 메모리 4GB 초과 64개, 4GB 이하 32개"로 changelog와 일치("최소 20개" 문구 삭제). 한도에 닿으면 실행 중인 것이 끝난 뒤 더 띄울 수 있고, changelog 2.1.354(2026-12-21)는 "요청 수가 한도보다 많으면 멈춰서 묻지 않고 끝나는 대로 나머지를 시작"하도록 고침 → 표 행 수정. 출처 https://code.claude.com/docs/en/sub-agents , https://code.claude.com/docs/en/changelog
+- 그대로: `model` 값(sonnet·opus·haiku·fable·전체 ID·inherit), `/agents`는 안내만 출력(v2.1.197 이하 마법사), 폴더 감시 몇 초, `claude --debug` 로그 경로와 `does not recognize`.

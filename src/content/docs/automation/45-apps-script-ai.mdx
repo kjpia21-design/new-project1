@@ -13,7 +13,7 @@ prerequisites:
   - "A Google account and a spreadsheet filled with made-up practice data (no real customer or payroll information)"
   - "To try the Claude API part: a Claude Console account and an API key (API usage is billed separately from a Claude subscription; see C16)"
   - "It helps to have read 'Adding AI to Excel and Google Sheets' (automation 6) first"
-lastVerified: 2026-12-21
+lastVerified: 2026-12-28
 sources:
   - title: "Extend Google Sheets (Apps Script guide)"
     url: "https://developers.google.com/apps-script/guides/sheets"
@@ -154,7 +154,7 @@ Prepare a sheet with a header in row 1 and about 10 made-up customer reviews in 
    This function follows the request format in Anthropic's Messages API documentation (`POST https://api.anthropic.com/v1/messages` with the `x-api-key`, `anthropic-version`, and `content-type` headers) and the `UrlFetchApp.fetch` options from Google's reference (`method`, `contentType`, `headers`, `payload`, `muteHttpExceptions`).
 
    ```javascript
-   const MODEL = 'claude-sonnet-5-5'; // check the current model list before use
+   const MODEL = 'claude-sonnet-5-6'; // check the current model list before use
 
    function askClaude_(prompt) {
      const key = PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY');
@@ -184,7 +184,7 @@ Prepare a sheet with a header in row 1 and about 10 made-up customer reviews in 
    Notes from the official documents (as of 2026-11-01):
 
    - The Claude API requires the `anthropic-version` header. The versions page recommends the latest version, `2026-10-21`. Its migration notes say the `temperature`, `top_p`, and `top_k` parameters are removed in that version, so this code doesn't send them.
-   - The model ID `claude-sonnet-5-5` is listed on the models overview. Model lineups change, so check that page before you rely on an ID.
+   - The model ID `claude-sonnet-5-6` (Claude Sonnet 5.6) is listed under Latest models on the models overview (as of 2026-12-28). The earlier `claude-sonnet-5-5` is still listed under All models. Model lineups change, so check that page before you rely on an ID.
    - The reply is in `content`, a list of blocks; for a plain text answer the first block's `text` holds it.
    - `muteHttpExceptions: true` makes `fetch` return the response instead of throwing, so the code can show a readable error message.
 

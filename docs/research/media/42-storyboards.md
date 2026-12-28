@@ -16,3 +16,8 @@ Fetched one page at a time with plain curl (default options, -L, no UA change).
 
 ## 재점검 2026-12-14
 - Nano Banana 3 반영: Gemini 표 3행·해상도, 문제 해결 제목·해결에서 Redo with Pro 삭제. 출처에 NB3 블로그 추가. 상세: recheck-2026-12-14.md
+
+## 2026-12-28 재점검
+- 읽은 URL: support.google.com/gemini/answer/14286560; blog.google Nano Banana 3 두 글; support.claude.com 9487310·17153992(아티팩트).
+- 바뀐 것(EN/KO): 아티팩트 도움말의 디자인 내보내기 형식이 .zip, PDF, PNG, 독립 HTML로 바뀜(PowerPoint 빠짐) → Claude 아티팩트 행 수정.
+- 그대로: 다운로드 1K/2K, Docs로 내보내기, subject consistency·여러 이미지 업로드.

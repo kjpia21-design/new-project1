@@ -49,3 +49,7 @@
 - 다시 읽음: plans, billing(individuals), use-plan-mode, chat-in-ide, quickstart, install-copilot-extension, add-repository-instructions, use-agent-mode.
 - 바뀐 것: 플랜 표에 'Copilot access' 행 추가(자격 있는 기업용, GitHub Enterprise Cloud 사용자 $0 / Copilot Standalone 사용자당 월 $10, 포함 크레딧 없음·첫 사용부터 과금, 기능·모델은 Enterprise와 같음). 표 기준일 2026-12-07. 근거: https://docs.github.com/en/copilot/get-started/plans
 - 그대로: Free/Student 무료, Pro $10(1,000+500), Pro+ $39(3,900+3,100), Max $100(10,000+10,000), Business $19(1,900), Enterprise $39(3,900), Free 완성 월 2,000회·Student 무제한, 매월 1일 00:00:00 UTC 초기화·이월 없음, 계획 모드(VS Code·JetBrains, Xcode·Eclipse 공개 프리뷰, Visual Studio 불가), 단축키(Ctrl+Alt+I는 퀵스타트에 있음), 모델 표(Pro: Haiku·Sonnet, Pro+·Max: Opus·Fable까지), 개인 플랜 content exclusion 없음.
+
+## 2026-12-28 재점검
+- 바뀐 것: 채팅 창 열기 단축키(`Ctrl+Alt+I` / `Control+Command+I`)가 공식 chat-in-ide 페이지에서 사라짐. 페이지는 제목 표시줄의 채팅 아이콘(안 보이면 제목 표시줄 우클릭 > Command Center)만 안내 → 4단계 본문과 단축키 표의 "채팅 열기" 행을 "채팅 아이콘(2026-12-28 기준 단축키 안내 없음)"으로 고침. 인라인 `Ctrl+I`/`Command+I`, 빠른 채팅 `Ctrl+Shift+Alt+L`/`Shift+Option+Command+L`은 그대로. 출처 https://docs.github.com/en/copilot/how-tos/chat-with-copilot/chat-in-ide
+- 그대로: 가격·크레딧(Pro $10 1,000+500, Pro+ $39 3,900+3,100, Max $100 10,000+10,000, Business $19 1,900, Enterprise $39 3,900, Copilot access $0/$10), Free 완성 2,000회, 1 크레딧 = 1센트, 매월 1일 00:00:00 UTC 초기화, 완성·NES 무제한(유료), 계획 모드 VS Code·JetBrains·Xcode·Eclipse(Xcode·Eclipse 공개 프리뷰, Visual Studio 없음), JetBrains 설치 순서, content exclusion 개인 플랜 미포함, 모델 표(Pro에 Sonnet 5.6, Pro+·Max에 Opus 5.6 추가로 보임 — 본문은 계열만 적어 수정 없음).

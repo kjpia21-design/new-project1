@@ -41,3 +41,11 @@
 - "Enterprise는 음성 모드를 끄려면 Support 문의" → Team·Enterprise Owner/Primary Owner가 Organization settings > Capabilities에서 끔(Claude Code 음성 통화도 꺼지고, 받아쓰기·read aloud는 유지).
 - Cowork·Claude Code 문장 정리(Cowork는 받아쓰기만).
 - 휴대폰 첨부 메뉴: 업로드 문서가 이제 "+ > Camera/Photos/Files(iOS 일부 'Add files')"를 안내 → '휴대폰 메뉴 설명 없음' 문구 삭제. Enterprise 업로드 검사 조직은 30MB 이하일 수 있음 추가.
+
+## 2026-12-28 재점검
+
+읽은 URL: support 9266462, 9612887, 11101966, 10065434, 10263469, 11869629, 8241126, 18704443, 17631495; changelog claude-comes-to-apple-watch, home-screen-widgets-from-claude, voice-conversations-in-claude-code.
+
+바뀐 것(두 언어): 개인 위젯 변경 이력의 2026-12-21 업데이트 반영 — iPhone·iPad에서 위젯을 잠금 화면에 넣고 주요 동작을 제어 센터·잠금 화면 버튼·동작 버튼에서 실행, 잠금 화면 버전이나 제어 항목이 없으면 Claude에게 추가 요청.
+
+그대로 확인: iOS·iPadOS 18.0+, Android 8.0+, Claude for Intune, 받아쓰기 60개 언어(한국어 포함, 영어 외 베타), 음성 모드 언어 목록에 한국어 포함(영어 외 베타), Fable 음성 모드 불가, 음성 작업 맡기기 Pro·Max·Ultra·Team, 업로드 500MB·20개·1,000쪽, Android 앱 연동·Health Connect(미국, Android 14+), 모바일 제한(12-09부터 모바일 브라우저·Duet 모바일 포함), Apple Watch(12-01, 모든 플랜, Enterprise 기본 꺼짐), Claude Code 음성(12-15, 베타).

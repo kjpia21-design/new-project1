@@ -51,3 +51,9 @@
 - 바뀐 것: Copilot Adaptive 리뷰 effort의 "(공개 프리뷰)" 표기 삭제 — 문서에 preview 표시가 없어짐(정식 출시 여부는 단정하지 않고 "표시가 빠졌다"로만 적음). 기준일 2026-12-21.
 - 그대로: `/review` 별칭, 대상 표, `--fix`·`--comment`, 백그라운드 리뷰의 `--fix`는 체크포인트 밖, REVIEW.md v2.1.333·v2.1.334, 관리형 Code Review(Team·Enterprise, Quick/Standard/Deep, 체크 런 "Claude Code Review", ZDR·HIPAA 불가, 읽기 전용), GitHub Actions 예시, Copilot(30초 미만, High/Medium/Low, Comment 리뷰 기본, Lite/Balanced/Max 기본 Balanced, AGENTS.md·CLAUDE.md·GEMINI.md·REVIEW.md, head 브랜치, Free는 Review selection만).
 - 참고(본문 미반영): 2.1.352 `/code-review --stack`(code-review-local 문서에는 아직 없음), 2.1.347 결과에서 "Important" 라벨 삭제(문서 심각도 표에는 아직 Important 있음) — 문서와 changelog가 엇갈려 본문에 넣지 않음.
+
+## 2026-12-28 재점검
+- 바뀐 것: 관리형 Code Review를 켜는 사람이 "Owner" → "Owner 또는 Claude Ship 관리자"(code-review 문서). 요약·비교표·4단계 세 곳 수정.
+- 바뀐 것: "비용 페이지는 읽지 못함" → code-review-costs를 읽고 반영. 토큰 사용량만큼 추가 사용량(usage credits)으로 조직에 청구(플랜 포함 사용량과 별도), 관리자가 claude.ai/admin-settings/usage에서 정하기 전까지 Code Review 월 지출 한도 없음(조직 전체 적용), 한도·잔액 소진 시 리뷰를 건너뛰고 PR에 댓글. changelog 2.1.354(2026-12-21)의 저장소별 월 지출 한도(선택) 추가. sources에 Code Review costs and usage 추가. 출처 https://code.claude.com/docs/en/code-review-costs , https://code.claude.com/docs/en/changelog
+- 그대로: `/code-review` 기본 비교 대상, Graphite·git-town(v2.1.347), Opus 5 medium/high는 upstream, Fable·Opus 5.5 이상 max 미만에서 nit·pre-existing 숨김, `--include-nits --include-pre-existing`(v2.1.339), REVIEW.md v2.1.333·v2.1.334, GitHub Actions 예시 YAML, Copilot 리뷰(30초 미만, High/Medium/Low, Fix with Copilot 조건, Lite/Balanced/Max 기본 Balanced, Adaptive, 지시 파일, head 브랜치).
+- 참고: changelog 2.1.354는 `/code-review --base <branch>`가 자기 변경 대신 그 브랜치를 리뷰하던 회귀(2.1.349)를 고침 — 본문은 `--base`를 다루지 않아 미반영.

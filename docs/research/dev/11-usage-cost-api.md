@@ -49,3 +49,8 @@ curl로 한 페이지씩 열었다 (platform.claude.com/docs/en/... 의 `.md` �
 - 확인하고 그대로 둔 것: 베타 헤더 `analytics-usage-cost-2026-08-24`, 데이터 4시간/최대 24시간, 2026-01-01 이후·365일·31일, `1m`은 24시간, `limit` 1~1,000(기본 20), 레거시 분당 1회 폴링.
 - 참고: 공식 예시는 `anthropic-version: 2026-10-21`을 쓰지만 본문 예시의 `2023-06-01`도 유효한 버전이라 그대로 둠.
 - 확인 못 한 것: 실제 Admin 키 호출 없음. Console 조직의 요청 한도 수치는 여전히 문서에 없음.
+
+## 2026-12-28 재점검
+- 다시 읽은 URL: manage-claude/usage-cost-analytics-api, usage-cost-api, usage-cost-analytics-api/projects-and-project-tags, admin-api-keys, release-notes/overview
+- 바뀐 것: 2026-12-22 릴리스 노트 내용 추가 — Claude Enterprise 비용·사용량 보고서에서 2026-11-01(UTC)부터 데이터의 `model`·`product`·`context_window`가 `null`일 수 있음, 일부 비용을 월 중에 보여 주게 바뀌어 2026년 11·12월 합계가 예전 저장 값보다 클 수 있으니 두 달 다시 요청(영/한).
+- 확인하고 그대로 둔 것: 베타 헤더 `analytics-usage-cost-2026-08-24`, 4시간(최대 24시간) 갱신, 레거시 30분/비용 일 단위, 365일·31일 범위, `group_by[]` 5개, 프로젝트 태그 베타, Admin 키 만들기 경로.

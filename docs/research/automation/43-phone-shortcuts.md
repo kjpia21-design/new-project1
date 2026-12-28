@@ -42,3 +42,7 @@
 - 변경(en/ko): 10263469에 "Claude에게 나만의 홈 화면 위젯(물 마시기 기록, 여행 D-day 등)을 만들어 달라고 할 수 있음, Pro·Max·Ultra 베타, iOS 26.4 이상" 추가 → 3단계에 한 문장 추가(https://support.claude.com/en/articles/10263469-use-claude-app-intents-shortcuts-and-widgets-on-ios).
 - 그대로: iOS 18 이상 Ask Claude(Siri·Spotlight·Share·단축어), 위젯 3버튼, Open Claude 컨트롤, Android 8.0 위젯, 동작 버튼 iPhone 15 Pro 이상, Use Model(On-Device/Cloud/Cloud Pro/Extension Model).
 - 미확인: Apple 가이드 Siri·제어 센터·Back Tap·welcome 4건은 다시 읽지 않음.
+
+## 2026-12-28 재점검
+- https://support.claude.com/en/articles/10534883-use-the-claude-widget-on-android: 나만의 위젯 만들기(물 마시기 기록·여행 카운트다운) Pro·Max·Ultra 베타, Android 12 이상 → Android 위젯 단계에 추가(en/ko).
+- 그대로: iOS 18+, iOS 커스텀 위젯 iOS 26.4+, Android 8.0+, Android 앱 연동(메시지·이메일·캘린더·알람), Action button iPhone 15 Pro+, Use Model(On-Device·Cloud·Cloud Pro·Extension Model).

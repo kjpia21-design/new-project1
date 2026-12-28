@@ -114,3 +114,9 @@ Platform 릴리스 노트를 직접 열어 확인한 항목(https://platform.cla
 - 읽은 URL: https://platform.claude.com/docs/en/get-started (예제 모델이 `claude-opus-5-6`로 바뀜), https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6, https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6, https://platform.claude.com/docs/en/about-claude/models/overview, https://claude.com/pricing
 - 바꾼 것: 예제 모델 ID를 `claude-opus-5-6`·`claude-sonnet-5-6`로, 가격 표에 5.6 추가(5.5는 "이전"), 캐시 읽기 5% 대상에 5.6 추가, 요청 제한 표에 Opus 5.6(Opus 5.5와 같은 thinking·effort·tool choice 설정 + 30일 보존 400, 이전 턴 수정 400, 비표준 스키마 키워드 400, `schema_enforcement_failed`)과 Sonnet 5.6(`between_tools` 400, 기본 effort medium 등) 행 추가.
 - 확인 못 한 것: Sonnet 5.6의 샘플링·prefill·tool_choice 제한 여부(What's new에 변경으로 나오지 않음).
+
+## 2026-12-28 재점검
+
+- Rate limits 문서: Start 티어 "Claude Sonnet 5.6 and Claude Sonnet 5.5"가 한 줄(4,000 RPM / 2,000,000 ITPM / 400,000 OTPM)을 공유. Opus 5.6·5.5도 같은 수치로 한 줄 공유. 월 지출 상한 Start $500·Build $1,000·Scale $200,000, Evaluation 티어 그대로. C16 예시 문장을 5.6 기준으로 고침.
+- 모델 개요·가격·deprecations·quickstart(`anthropic-version: 2026-10-21`, `claude-opus-5-6`)·Get API key 절차·결제 도움말(8977456)·Pro 도움말(8325606)·Opus 5.6/Sonnet 5.6 What's new 모두 C16과 일치.
+- 릴리스 노트 12-22: Resumable Messages 베타(`resumption-2026-10-08`), Claude Tag API 자격 증명·도메인 관리 베타. 12-21: thinking titles 베타(`thinking-display-titles-2026-12-01`), Google Cloud 두 플랫폼에서 Opus 5.6 fast mode. C16 본문 대상 아님(뉴스용).

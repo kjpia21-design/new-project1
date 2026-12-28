@@ -11,3 +11,9 @@ Fetched one page at a time with plain curl (default options, -L, no UA change).
 ## 2026-12-07 재확인
 - 다시 연 출처: Claude Design 도움말(14604416), 아티팩트(17153992), Claude 변경 기록 'Claude Design has moved into Claude'(2026-12-01).
 - 변경(EN/KO): 출처에 변경 기록 추가. '독립 버전' 행에 아티팩트 유형으로 이동, 12/14 종료, 'Move to Claude'(유료 플랜 단계적 제공)·ZIP 다운로드, 채팅·댓글 미이전 추가. '내보내기' 행을 Design 도움말 기준(.zip, PDF, PPTX, Google Slides, 독립 HTML, 다른 도구로 보내기)으로 수정. 한도 미확인 문구를 '같은 사용 한도에 포함'으로 수정. 'Claude Design이 안 보여요' 해결에 독립 사이트 대신 Claude 안(Output > Design, Artifacts 탭)에서 찾으라는 안내 추가.
+
+## 2026-12-28 재점검
+- 읽은 URL: support.claude.com 14604416(curl), 9487310; claude.com/changelog 2건; support.google.com/gemini/answer/19038835; canva.dev list-brand-kits, brand-templates; apps.apple.com Canva.
+- 바뀐 것(EN/KO): Claude Design 내보내기 행을 Share > Export의 HTML·PDF·PNG·ZIP("More formats")과 Canva·Gamma·Miro 등 다른 도구 보내기로 수정(PPTX·Google Slides 빠짐).
+- 그대로: 스타일(18세 이상, History 켜기, Library > Styles, @스타일 이름, 공유는 개인 계정), Brand Kit은 Canva Pro·Business·Enterprise(canva.dev), 독립판 종료·이동 안내.
+- 확인 못 함: canva.com 도움말(403).

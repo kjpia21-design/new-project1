@@ -37,3 +37,7 @@
 - 다시 읽음: Apps Script quotas, guides/gemini, platform.claude.com versioning(최신 2026-10-21, temperature·top_p·top_k 제거), models overview(claude-sonnet-5-5 유지).
 - 변경(en/ko): Apps Script 편집기 Gemini 사이드 패널 페이지에 Gemini Beta 프로그램 언급이 없어지고 라이선스(Workspace Business Standard·Plus, Enterprise Standard·Plus, Gemini 애드온, Google AI Pro·Ultra 등)와 관리자 설정만 남음 → Aside 수정(https://developers.google.com/apps-script/guides/gemini).
 - 그대로: 실행 6분, 커스텀 함수 30초, URL Fetch 하루 20,000(개인)/100,000(Workspace), 응답 50MB.
+
+## 2026-12-28 재점검
+- https://platform.claude.com/docs/en/about-claude/models/overview: Latest models = Fable 5.2(claude-fable-5-2)·Opus 5.6·Sonnet 5.6(claude-sonnet-5-6)·Haiku 5.5. 예제 MODEL을 claude-sonnet-5-6으로 바꾸고, claude-sonnet-5-5는 All models 표에 아직 있음을 병기(en/ko).
+- 그대로: anthropic-version 2026-10-21(temperature·top_p·top_k 제거), quotas(6분·30초·20,000/100,000·50MB·90분/6시간), Gemini 편집기 라이선스 목록.

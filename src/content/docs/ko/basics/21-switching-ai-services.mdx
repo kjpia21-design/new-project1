@@ -9,7 +9,7 @@ status: published
 tools: ["Claude", "ChatGPT", "Gemini"]
 duration: "30분"
 prerequisites: ["떠날 서비스와 옮겨 갈 서비스의 계정", "컴퓨터 (아래 내보내기·가져오기 화면은 웹이나 데스크톱 앱 기준)"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-28
 sources:
   - title: "Claude 지원센터: Claude 메모리 가져오기·내보내기 (영문)"
     url: "https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude"
@@ -39,7 +39,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - **메모리**는 복사·붙여넣기로 옮겨요. 새 서비스가 주는 프롬프트를 예전 서비스에서 실행하고, 나온 답을 새 서비스에 붙여 넣어요. Claude와 Gemini가 모두 안내해요.
 - **예전 대화**는 내보낸 파일로 옮겨요. Gemini는 ChatGPT나 Claude에서 내보낸 `.zip`을 가져오는 방법을 안내해요. Claude는 내보내기를 안내하지만, 내보낸 데이터를 다른 개인 Claude 계정으로 가져올 수는 없다고 밝혀요.
 - **내보내기는 복사본**이에요. 예전 계정이 지워지지 않아요. 새 서비스를 확인한 뒤에 지우세요.
-- 요금제와 화면은 바뀌어요. 아래 내용은 출처에 적은 공식 페이지 기준 2026-12-21 현재예요. 가져오기는 실험적이거나 제한이 있다고 안내되니 직접 백업을 따로 두세요.
+- 요금제와 화면은 바뀌어요. 아래 내용은 출처에 적은 공식 페이지 기준 2026-12-28 현재예요. 가져오기는 실험적이거나 제한이 있다고 안내되니 직접 백업을 따로 두세요.
 </Summary>
 
 ## 이 튜토리얼로 할 수 있게 되는 것
@@ -60,14 +60,14 @@ import PromptBox from '../../../../components/PromptBox.astro';
 | **가져오기** | 다른 서비스의 메모리나 대화를 이 서비스로 불러오는 것 |
 | **이전용 프롬프트** | 예전 서비스에 붙여 넣어, 나에 대해 기억하는 것을 목록으로 받는 프롬프트 |
 
-공식 페이지가 말하는 내용 (2026-12-21 기준, 개인 계정이며 플랜·지역에 따라 다를 수 있어요):
+공식 페이지가 말하는 내용 (2026-12-28 기준, 개인 계정이며 플랜·지역에 따라 다를 수 있어요):
 
 | | Claude | Gemini | ChatGPT |
 | --- | --- | --- | --- |
 | **다른 서비스의 메모리 가져오기** | 가능: 설정 > Your Claude > Import (웹·Claude Desktop, Free·Pro·Max·Ultra·Team·Enterprise). 실험적 기능이라고 안내 | 가능: 설정 > Import memory to Gemini (개인 Google 계정, 만 18세 이상, EEA·스위스·영국은 제외) | 확인하지 못함 |
 | **예전 대화 가져오기** | 확인하지 못함 | 가능: ChatGPT·Claude에서 내보낸 `.zip` 업로드 (파일당 최대 5GB, 하루 5개) | 대화 기록으로는 불가. OpenAI는 내보낸 ChatGPT 대화 파일을 다른 개인 ChatGPT 계정의 새 대화에 참고 자료로 올릴 수 있지만, 대화가 다시 만들어지지는 않는다고 안내 (아래 안내 참고) |
-| **메모리 내보내기** | 가능: 설정 > Your Claude에서 Export memory 옆 **Export**를 누르면 마크다운 파일 묶음(.zip)을 내려받아요(웹·Claude Desktop, Team·Enterprise는 조직이 본인 데이터 내보내기를 허용한 경우만, 2026-12-21 기준). 또는 Claude에게 그대로 적어 달라고 요청 | 확인하지 못함 | 내보내기 절차는 안내 없음. 설정 > Personalization > Memory에서 보거나 ChatGPT에게 무엇을 기억하는지 물어보기 |
-| **대화 내보내기** | 가능: 설정 > Privacy > Export data (웹·Claude Desktop, iOS·Android 앱은 불가), 링크는 24시간 뒤 만료 | 가능: Google Takeout | 가능: 설정 > Data controls > Export data > Export (Free·Go·Plus·Pro), 링크는 받은 뒤 24시간이 지나면 만료 |
+| **메모리 내보내기** | 가능: 설정 > Your Claude에서 Export memory 옆 **Export**를 누르면 마크다운 파일 묶음(.zip)을 내려받아요(웹·Claude Desktop, Team·Enterprise는 조직이 본인 데이터 내보내기를 허용한 경우만, 2026-12-28 기준). 또는 Claude에게 그대로 적어 달라고 요청 | 확인하지 못함 | 내보내기 절차는 안내 없음. 설정 > Personalization > Memory에서 보거나 ChatGPT에게 무엇을 기억하는지 물어보기 |
+| **대화 내보내기** | 가능: 설정 > Privacy > Export data (웹·Claude Desktop, iOS·Android 앱은 불가), 링크는 만들어진 뒤 24시간 후 만료, 한 번만 열릴 수 있음 | 가능: Google Takeout | 가능: 설정 > Data controls > Export data > Export (Free·Go·Plus·Pro), 링크는 받은 뒤 24시간이 지나면 만료 |
 
 <Aside type="caution" title="확인하지 못한 점">
 다른 서비스의 메모리를 ChatGPT로 가져오는 OpenAI 도움말은 찾지 못했어요. OpenAI의 옮기기 안내는 ChatGPT 계정끼리 내보낸 파일을 옮기는 내용뿐이고, 메모리는 옮겨지지 않는다고 밝혀요. 열 수 있었던 ChatGPT 문서(learn.chatgpt.com 가져오기)는 **Claude Code, Claude Cowork, Cursor**의 설정과 대화를 ChatGPT 데스크톱 앱이나 Codex CLI로 가져오는 내용이에요. 코딩 에이전트용이고, 일반 Claude·Gemini 대화 기록을 ChatGPT로 옮기는 내용은 아니에요. Claude가 예전 대화를 가져올 수 있는지, Gemini 메모리를 한 번에 내보낼 수 있는지도 확인하지 못했어요. 실제 계정으로 가져오기를 직접 시험해 보지는 않았어요.
@@ -117,7 +117,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 6. **예전 대화 내보내기 (선택)**
 
-   - **Claude**: 웹이나 Claude Desktop에서 설정 > Privacy > Export data. 다운로드 링크가 이메일로 오고, 전달 후 24시간 뒤 만료돼요. iOS·Android 앱에서는 내보내기를 시작할 수 없어요.
+   - **Claude**: 웹이나 Claude Desktop에서 설정 > Privacy > Export data. 다운로드 링크가 이메일로 와요. 링크는 만들어진 뒤 24시간이 지나면 만료되고 한 번만 열릴 수도 있으니 바로 내려받으세요(2026-12-28 기준). iOS·Android 앱에서는 내보내기를 시작할 수 없어요.
    - **Gemini**: Google Takeout(takeout.google.com)을 쓰세요. Gemini 데이터만 고르고 받는 방법과 파일 형식을 선택하세요. Google은 다운로드해도 활동 기록이 삭제되지는 않는다고 안내해요.
    - **ChatGPT**: 웹에서 설정 > **Data controls** > Export data의 **Export** > **Confirm export**. 준비되면 이메일이나 문자가 오고(최대 7일), **Download data export** 링크는 받은 뒤 24시간이 지나면 만료돼요. Business, Enterprise, ChatGPT for Healthcare 워크스페이스에서는 직접 내보낼 수 없어요.
 
@@ -168,7 +168,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 
 ### 내보내기 링크가 안 열려요
 
-- **원인**: Claude 링크는 전달 후 24시간 뒤 만료되고, Gemini Takeout은 이메일로 받을 때 링크가 7일간 유효해요.
+- **원인**: Claude 링크는 만들어진 뒤 24시간이 지나면 만료되고 한 번만 열릴 수도 있으며, Gemini Takeout은 이메일로 받을 때 링크가 7일간 유효해요.
 - **해결**: 내보내기를 다시 요청하세요.
 
 ### 예전 대화를 Claude로 가져오고 싶어요

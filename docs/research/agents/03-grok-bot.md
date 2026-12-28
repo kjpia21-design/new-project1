@@ -167,3 +167,8 @@
 - 한국 App Store: 19+, KO 외 36개 언어, Pro ₩44,000 / Pro+ ₩129,000 / Ultra ₩449,000, 크레딧 $5 ₩9,900 · $20 ₩44,000 · $50 ₩99,000 · $100 ₩229,000 — 동일.
 - **새로 반영:** grok.com/news/grok-bot-1-0(2026-11-11) "Grok Bot 1.0 is available starting today", "Since introducing Grok Bot in beta" — 베타 종료를 직접 말하지는 않음. Team Bots는 Team·Enterprise, Meetings는 Team·Enterprise·Ultra. 03 요약·출시 행·"확인 못 함"(베타 종료 항목) 수정, 01 출시 행·기준일 상자 수정, 출처 추가. lastVerified 2026-12-21.
 - 확인 못 함: Google Play 목록, Legacy plans·Security 페이지, SuperGrok·X Premium+ 원화 가격. grok.com/news 12월 글(Salesforce 연동 12-18 등)은 제목만 봄.
+
+## 2026-12-28 재점검
+- 플랜 포함·X Subscription 가격·@bot 제외 지역·승인 만료 30분·루틴 한도·legacy 가격 변동 없음. get-started·FAQ에 셀프서비스 Grok Business 좌석 로그인 문구(본문 표에 이미 있음).
+- 변경: 한국 App Store 언어 "한국어 외 36개(37개)" → "KO + 40개 언어"(41개). 인앱 가격 동일. 본문에 문서 FAQ 38개 병기. "확인한 것" 날짜 2026-12-28.
+- 한국 Google Play는 이번에 본문까지 읽힘: 개발자 SpaceX Super Intelligence, 3세 이상, 500만+ 다운로드. lastVerified 2026-12-28.

@@ -56,3 +56,10 @@
 - 바꾼 것: 커넥터 디렉터리 주소가 Claude Marketplace 플러그인 페이지로 리다이렉트되고 "2198 plugins"만 표시(커넥터 개수 없음) → 본문·출처 URL 갱신. Notion 페이지도 marketplace 주소로 갱신(Made by Notion, Verified, Sign-in required, https://mcp.notion.com/mcp, Listed November 2025 그대로).
 - 본문에 반영하지 않은 새 소식: 커넥터로 파일 보내기·받기 GA(2026-12-18, Team/Enterprise는 Owner가 켜야 함), MCP 서버가 주는 스킬 GA(Pro/Max/Ultra 기본, Team/Enterprise 2027-01-21 기본 켜짐). C7·C8에 "베타" 표기가 없어 고치지 않음.
 - 확인 못 한 것: Salesforce in Claude, CC mcp 문서는 다시 읽지 않아 lastVerified 유지.
+
+## 2026-12-28 재점검
+
+- 커스텀 커넥터(11175166): 표준 HTTPS 포트 443만, 8443 등 다른 포트 불가. 예외로 MCP 터널은 Enterprise 전용(HIPAA 조직 제외). C7 문제 해결 항목에 반영.
+- 커넥터(11176164): Team·Enterprise에서 파일을 커넥터로 보내기/받기("File uploads to connectors", "File downloads from connectors")는 기본 꺼짐, Owner·Primary Owner가 Organization settings > Connectors에서 켬. Google Drive·Gmail·M365처럼 커넥터 자체 도구로 옮기는 파일은 해당 없음. (changelog files-now-work-with-connectors 2026-12-18 GA) C7 1단계에 반영. 2026-11월 일부 기존 Team 조직에 커넥터 추가 언급.
+- Marketplace 플러그인 수: "2429 plugins"(2026-12-28). 예전 2198.
+- Notion 커넥터 페이지: Made by Notion, Verified, Listed November 2025, `https://mcp.notion.com/mcp`, Sign-in Required, 도구 69개. 플랜 언급 없음.

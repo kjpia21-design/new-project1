@@ -23,3 +23,7 @@
 ## 2026-12-21 점검
 - 재열람: Claude 11817273·8230524·9450526, Gemini 13278892·16920332·18560919, learn.chatgpt.com/llms-full.txt, OpenAI 10056348·8809935·7260999.
 - 수정: Claude 도움말 8230524에 여러 대화 삭제 시 라이브러리에 탭이 있으면 Chats 탭(또는 Type=Chats)을 먼저 골라 "Select all"이 아티팩트까지 고르지 않게 하라는 안내가 추가됨 → 본문 반영. 기준일 → 2026-12-21.
+
+## 2026-12-28 재점검
+- 수정: Claude 내보내기 링크가 "받은 뒤 24시간" → "만들어진 뒤 24시간, 한 번만 열릴 수 있음"(https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data, 24편과 표현 일치). en·ko 본문·문제 해결 두 곳.
+- 나머지(검색 유료 플랜, Settings > Your Claude, OpenAI 10056348·8809935·7260999, Gemini 13278892·16920332) 변동 없음.

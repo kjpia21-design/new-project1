@@ -99,3 +99,8 @@
 - 바뀐 것: 2단계 `limited` 네트워킹 설명에 한 줄 추가 — 2026-12-15부터 limited 샌드박스 안의 코드가 Claude API를 직접 부르는 일부 호출(다른 조직 키, 에이전트·세션 생성 등)이 400/403/404("Access restricted by network policy")로 거부됨, 샌드박스 밖으로 옮기고 세션 조직 키로 바꿔 끼우지 말 것(영/한). 출처에 limited-sandbox-api-calls 추가.
 - 확인하고 그대로 둔 것: 베타 헤더 `managed-agents-2026-04-01`, ZDR/HIPAA 불가(셀프 호스팅 Legacy ZDR 예외), 세션 런타임 $0.08/세션-시간, 웹 검색 $10/1,000회, 권한 정책 기본값(agent toolset·custom tool `always_allow`, MCP `always_ask`), Bedrock 리전에 `ap-northeast-2` 포함, async tools 베타.
 - 확인 못 한 것: 실제 API 호출 없음.
+
+## 2026-12-28 재점검
+- 다시 읽은 URL: managed-agents/overview, quickstart, migration, limited-sandbox-api-calls(+ /rejected-calls), budgets, async-tools, amazon-bedrock, permission-policies, multiagent-orchestration, workflow-runs, tools-web-restrictions, reference, self-hosted, build-with-claude/claude-in-amazon-bedrock, about-claude/pricing, release-notes/overview (모두 .md, curl 기본 옵션, 200)
+- 바뀐 것: 2단계 limited 샌드박스 문장 — "2026-12-15부터" → 문서 페이지 기준 "2026-12-14부터 단계적으로 적용(릴리스 노트 발표는 2026-12-15)", 지금 되는 호출도 나중에 실패할 수 있음(영/한). 출처: https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls/rejected-calls ("Before December 14, 2026, only the errors marked 'already fails' apply. The other errors reach sandboxes in stages from that date").
+- 확인하고 그대로 둔 것: 베타(`managed-agents-2026-04-01`), Claude API·Bedrock·Platform on AWS·Google Cloud(Anthropic managed) 베타, Bedrock 리전에 ap-northeast-2 포함, ZDR 예외(셀프 호스팅 Legacy ZDR), 퀵스타트 모델 `claude-opus-5-6`, 권한 정책 기본값, `multiagent_20261001` 기본 켜짐, 세션 런타임 $0.08/시간.

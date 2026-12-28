@@ -62,3 +62,16 @@ C29 점검.
 
 그대로 확인: Team $20/$25, Enterprise $20·20석, 초대 21일, SSO·JIT·SCIM, 세션 1/7/14/28일, 보관 최소 30일, 조직 지침 3,000자.
 참고: 추론 훅 도움말은 "generally available"이고 Claude Duet에서도 동작한다고 적음(본문에 베타 표기 없음, 수정 안 함).
+
+## 2026-12-28 재점검 (C29)
+
+읽은 URL: support 9267276, 13133750, 13132885, 10276682, 13133195, 13163631, 10440198, 9970975, 18246629, 16059458, 18232924, 14546867, 14625619, 13200993, 9265372, 18704443, 18549037, 15537633, 17631495; claude.com/pricing; changelog security-center-is-generally-available, centralized-management-is-generally-available, new-menu-in-organization-settings. support 12138966(Release notes)은 claude.com/changelog로 302 리다이렉트됨.
+
+바뀐 것(두 언어):
+- 도메인 캡처 주의 문단: "30일 안에 이전하지 않은 계정은 비활성화" → 클레임 시작 후 30일 안에 이전하지 않은 개인 계정은 데이터와 함께 닫히고 삭제, Anthropic에서 직접 산 Pro·Max·Ultra 구독은 일할 환불로 취소(App Store는 Apple ID에서 직접 취소)(14625619).
+- 빠른 참조 세션 길이 경로: "Organization and access > Session security" → "Organization and access > Security > Shortened session length"(13163631).
+- 데이터 보관 설정 권한: Owner → Owner·Primary Owner 또는 Privacy 권한이 "Can manage"인 사용자 지정 역할(10440198).
+- 조직 지침이 Claude for Excel·PowerPoint·Word·Outlook에는 적용되지 않는다는 문장 추가(14546867).
+
+그대로 확인: 역할 4종, 초대 21일, Sign out everywhere 베타, SSO 플랜·IdP 목록·경고, JIT(Team·Enterprise·Console)·SCIM(Enterprise), 세션 1/7/14/28일, 보관 최소 30일·제외 기능, 감사 로그 Enterprise, 보안 센터 GA(12-09), 중앙 관리 GA(12-08), 조직 지침 3,000자·1시간, IP 허용 목록 공개 베타, 추론 훅 GA, 라벨 차단 HIPAA 불가, Duet Team 기본 켜짐.
+참고: 중앙 관리 도움말은 Enterprise·Team·Claude Platform 제공이라고 적지만 변경 이력(12-08)은 Enterprise GA로만 적음.

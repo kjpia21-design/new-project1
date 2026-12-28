@@ -47,3 +47,6 @@
 - 읽은 곳: learn.chatgpt.com/docs/whats-new/chat-and-work(2026-12-14), get-started-with-chatgpt, artifacts-viewer, visualizations, help.openai.com 8555545, Claude 12111783·8241126·8325621·claude.com/pricing, Gemini 14903178·13594961
 - 바뀐 것(영어·한국어 동일): ChatGPT의 'Work 모드/Chat·Work 전환' 표현을 고침: OpenAI가 2026-12-14부터 예전 Work 탭 도구를 모든 대화에서 쓰게 바꾸는 중(Plus·Pro·Business 순차, Enterprise는 베타)이라고 안내. 'ChatGPT 한도: 찾지 못함'을 OpenAI 도움말 수치(스프레드시트·CSV 약 50MB, 3시간 80개, 무료 하루 3개)로 바꿈. 출처에 8555545와 chat-and-work 추가, use-chatgpt → get-started-with-chatgpt.
 - 확인 못 한 것: ChatGPT 행 수 한도는 여전히 없음. Claude 요금 페이지의 'EEA·영국 14일 철회' 문구는 이번 WebFetch 결과(잘림)에서 찾지 못함(05편 관련).
+
+## 2026-12-28 재점검
+- OpenAI 도움말 Data Controls FAQ(https://help.openai.com/en/articles/7730893-data-controls-faq)를 출처에 추가. 개인 Free·Plus·Pro는 데이터 공유 기본 켜짐("Improve the model for everyone"), 임시 채팅은 안전 목적으로 최대 30일 보관, 채팅 기록·모델 개선 제외. "찾지 못했다"던 문장을 이 내용으로 바꿈. 나머지(12111783 30MB, 8241126 500MB, 8555545 약 50MB·80개/3시간, chat-and-work rolling out)는 그대로.

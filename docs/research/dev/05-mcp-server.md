@@ -79,3 +79,9 @@
 - 바뀐 것: SDK 버전 안내 상자에 "PyPI 최신 2.4.0, 여전히 Python 3.11 이상(2026-12-21 기준)" 추가(영/한).
 - 확인하고 그대로 둔 것: v2 `MCPServer`, TS v2 `@modelcontextprotocol/server`(Node.js 20 이상, ESM), v1은 `v1.x` 브랜치, 커스텀 커넥터 추가 흐름(+ Add > Add custom connector > URL > Continue > Sign-in method OAuth/API key/No sign-in > Add), 공용 자격 증명 경고, 443 포트.
 - 확인 못 한 것: 커넥터 화면의 정확한 메뉴 경로("Customize > Connectors")는 도움말 본문이 "connectors page" 링크로만 적어서 문구로는 재확인 못 함. 서버 코드 재실행 안 함.
+
+## 2026-12-28 재점검
+- 다시 읽은 URL: https://pypi.org/pypi/mcp/json, https://py.sdk.modelcontextprotocol.io/, raw.githubusercontent.com의 python-sdk·typescript-sdk README와 first-server.md, https://code.claude.com/docs/en/mcp, https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp, https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices
+- 바뀐 것 1: PyPI 최신 2.4.0 → 2.4.1(2026-12-23 업로드, Python 3.11 이상 그대로)(영/한).
+- 바뀐 것 2: 도움말 문서에 새로 보이는 내용 반영 — OAuth 선택 시 클라이언트 방식 3가지(Claude's OAuth client (CIMD), Automatic registration (DCR), Your own OAuth client; 마지막은 리디렉션 URL `https://claude.ai/api/mcp/auth_callback` 등록), Enterprise는 MCP 터널로 인바운드 포트 없이 연결 가능(HIPAA 대응 조직 불가, 계정 팀에 신청), Enterprise에서는 Manage access to Libraries가 든 사용자 지정 역할도 조직 커넥터 추가 가능(영/한).
+- 확인하고 그대로 둔 것: 443 포트만, 사설망·VPN 불가, Free 1개, 편집은 제거 후 재추가, `MCPServer`, Python 3.11 이상.

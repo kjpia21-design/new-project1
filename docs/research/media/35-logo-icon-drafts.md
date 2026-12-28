@@ -14,3 +14,8 @@ Fetched one page at a time with curl.
 
 ## 재점검 2026-12-14
 - Nano Banana 3 반영(글자 표현 문장, 다운로드 해상도 1K/2K, 18세 조건). Claude Design 도움말·변경 기록 동일. 상세: recheck-2026-12-14.md
+
+## 2026-12-28 재점검
+- 읽은 URL: support.claude.com 14604416(curl로 원문 확인), 9487310·17153992; claude.com/changelog 2건; support.google.com/gemini/answer/14286560; learn.chatgpt.com/docs/image-generation(.md); uspto.gov what-trademark.
+- 바뀐 것(EN/KO): ① Claude Design 내보내기가 Share > Export의 HTML·PDF·PNG·ZIP("More formats")과 다른 도구 보내기(Canva·Gamma·Miro 등), "Hand off to Claude Code"로 바뀜(PPTX·Google Slides 없음) → 표 '결과 꺼내기' 수정, 'PNG 없음' 문장 수정. ② Gemini 이미지 도움말이 투명 배경 요청 시 투명 PNG로 내려받아진다고 안내(벡터는 언급 없음) → 표 '로고, SVG, 투명 배경' 행, 설명 문단, 아이콘 단계, 문제 해결 원인·해결 수정.
+- 그대로: Claude Design 플랜 Free~Enterprise, 같은 사용 한도 공유, 독립판 2026-12-14 종료; Gemini 다운로드 1K/2K, 18세 이상 편집·NB3.

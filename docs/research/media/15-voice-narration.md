@@ -57,3 +57,9 @@ Aside("확인 중인 튜토리얼"): 핵심 사실(가격·동의·메뉴 경로
 - 다시 연 출처: elevenlabs.io/pricing(Free $0·10,000 / Starter $6·30,000, 첫 달 $1 프로모션 12/15까지 / Creator $22·121,000, 첫 달 $11 / Pro $99·600,000, 이월 최대 2개월), elevenlabs.io/docs/overview/models(.md).
 - 변경: 모델 문서의 글자 수 한도가 Eleven v4 100,000자(약 100분)로 표시됨(본문은 Multilingual v2와 같은 10,000자라고 했음) → 6단계 수정(EN/KO). 가격 문단에 '2026-12-07 재확인' 추가.
 - 미확인(재열람 안 함): 약관, 음성 복제 문서들, Canva TTS, OpenAI custom voices/TTS 문서.
+
+## 2026-12-28 재점검
+- 읽은 URL: elevenlabs.io/pricing, docs/overview/models, playground/text-to-speech, voice-library, IVC, PVC, voice-cloning, terms-of-use(2026-10-09), use-policy(2026-10-09); developers.openai.com text-to-speech, custom-voices, deprecations.
+- 바뀐 것(EN/KO): Text to Speech 문서가 웹사이트 글자 한도를 Eleven v4 100,000자, 그 밖의 모델 5,000자로 따로 안내(모델 문서 숫자는 API 기준) → 3단계에 2026-12-28 기준 문장 추가.
+- 그대로: Free $0/10k, Starter $6/30k(첫 달 할인), Creator $22/121k(첫 달 $11), Pro $99/600k, 이월 최대 2개월; 무료 비상업·유료 상업 가능; OpenAI 동의 문구(한국어 포함)·prompt-to-voice·AI 음성 고지 의무.
+- 확인 못 함: help.elevenlabs.io(403).

@@ -83,3 +83,8 @@ code.claude.com/docs/en/skills(앞 100,000자), /plugins, /plugin-marketplaces(�
 - 확인하고 그대로 둔 것: `claude plugin eval` Claude Code 2.1.269 이상·git 2.31 이상, 기본 케이스당 3회+기준선, `--ablation none`·`--runs`·`--max-cost-usd`, 종료 코드 0/1/2, `validate --strict`, `version`을 두면 올려야 업데이트됨, 디렉터리 제출은 claude.ai/directory/manage·유료 플랜, 자체 마켓플레이스 자동 업데이트 기본 꺼짐, `claude plugin tag`(`{name}--v{version}`).
 - 바뀐 것 없음. lastVerified 2026-12-14(영/한).
 - 다시 읽지 않은 출처: skills, plugins, plugins/create, plugin-marketplaces, claude.com submit 문서, changelog.
+
+## 2026-12-28 재점검
+- 다시 읽은 URL: code.claude.com/docs/en/plugins, plugins/create, plugins/publish, plugins/org, plugins/loading(추가로 읽음), plugin-marketplaces, plugin-evals, skills, changelog, https://claude.com/docs/plugins/submit
+- 바뀐 것: 관리 `extraKnownMarketplaces` 자동 업데이트 기본 켜짐 변경 — "2026-12-01 기준 v2.1.333에 아직 없음" → "2026-12-28 기준 최신 v2.1.358(2026-12-24)에도 아직 없음"(변경 기록에 해당 항목 없음, plugins/loading의 'Which marketplaces and plugins auto-update'는 여전히 설정 없으면 기본값, 대부분의 서드파티는 꺼짐)(영/한).
+- 확인하고 그대로 둔 것: `claude plugin eval` Claude Code 2.1.269 이상·git 2.31 이상, 기준선 비교.

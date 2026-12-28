@@ -54,3 +54,7 @@
 - 읽은 곳: learn.chatgpt.com/docs/web-search(.md), help.openai.com 9237897, Claude 10684626·11088861, Perplexity 10352895·10352901·11187416·13645819, get-started-with-chatgpt
 - 바뀐 것(영어·한국어 동일): ChatGPT Deep research 위치를 'Work의 + 메뉴'에서 '웹: 대화의 + 메뉴 > Deep research / 데스크톱 앱: Plugins > Deep research > Try now'로 고침(본문·표). Claude 웹 검색의 팀·기업 설명을 '대부분의 새 Team·Enterprise 플랜은 기본 켜짐, 예전 Team 플랜은 소유자가 켜야 함, 기존 Enterprise 대부분은 2027-01-15에 켜짐'으로 고침(10684626). 출처 use-chatgpt → get-started-with-chatgpt.
 - 확인 못 한 것: Perplexity Pro 월 요금은 여전히 도움말에 없음(무료 Pro Search 하루 3회·Research 월 1회·Education Pro $10 그대로).
+
+## 2026-12-28 재점검
+- Perplexity 도움말 4개(10352895, 13645819, 11187416, 10352901)를 WebFetch로 읽음. Standard Pro Search 하루 3번·Research 한 달 1번, 실시간 검색·번호 인용, Research 2~4분·수십 번 검색 그대로 → 날짜만 2026-12-28로 갱신. Pro 월 가격은 여전히 이 페이지들에 없음. 팁 문서는 Deep Research를 Pro·Max·Enterprise Pro·Enterprise Max용으로 적어 요금제 비교 문서와 어긋남(본문은 요금제 비교 기준).
+- OpenAI 9237897(Free·Go·Plus·Pro·Business·Enterprise·Edu, 로그아웃 사용 가능), Claude 10684626·11088861 그대로.

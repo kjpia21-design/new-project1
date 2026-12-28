@@ -71,3 +71,7 @@
 - 그대로: Business·Enterprise 포함, Starter 제한(Gmail만), 300명 상한, 연 약정 16% 할인, 14일 체험, Gmail Help me write 8개 언어(한국어 포함)·개인 계정 미국만, Docs Help me write 한국어 없음·Help me create 한국어 있음, 관리 콘솔 AI and agents > Settings > Gemini app > Service status.
 - 참고(미반영): 포함 안내 페이지에 "Workspace 서비스의 Gemini 접근 관리는 Enterprise 에디션에서만" 문구.
 - 미확인: 에디션별 금액(페이지가 화면에서 계산).
+
+## 2026-12-28 재점검
+- https://workspace.google.com/pricing 비교표(curl): 'Chat with Gemini on web or mobile' 네 에디션 모두 체크, Gemini Notebook은 Starter Basic(오디오 개요 하루 3개)·Standard/Plus/Enterprise Expanded(하루 20개), 'Google's most capable AI models for complex tasks'는 Starter 미포함. 기존 'Gemini 어시스턴트 Starter Basic/나머지 Expanded'(2026-10-19) 문장 교체(en/ko).
+- 그대로: Gemini in Workspace apps Starter Limited, Docs·Sheets Starter 미포함, 300명, 연 16%, Admin console AI and agents > Settings > Gemini app, 언어 목록(Docs Help me write 한국어 없음, Gmail Proofread 한국어 없음).

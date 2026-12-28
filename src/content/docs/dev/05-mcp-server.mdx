@@ -15,7 +15,7 @@ prerequisites:
   - "Python 3.11 or later and a terminal. Claude Code must be installed."
   - "(If you also connect to the Claude app) An environment where you can create an HTTPS address reachable from the public internet"
 requires: ["claude/c07-connectors", "claude/c14-claude-code-features"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-28
 sources:
   - title: "MCP Python SDK (README)"
     url: "https://github.com/modelcontextprotocol/python-sdk"
@@ -82,7 +82,7 @@ The server doesn't call a model; it only provides tools. So the example code in 
 | Claude app custom connector (claude.ai, Desktop, Cowork) | HTTP | **The public internet, reachable from Anthropic's cloud** |
 
 <Aside type="caution" title="The SDK version has changed">
-The official Python SDK is now in the v2 line (the version we installed while writing this was 2.3.0; PyPI lists 2.4.0 as the latest, still requiring Python 3.11 or later, as of 2026-12-21). The server class is `MCPServer`, imported with `from mcp.server import MCPServer`. This may differ from the `FastMCP` examples in older tutorials, so if code you found by searching doesn't run, check the SDK version first. For TypeScript too, v2 (`@modelcontextprotocol/server`) is on main, and v1 (`@modelcontextprotocol/sdk`) is maintained on a separate branch.
+The official Python SDK is now in the v2 line (the version we installed while writing this was 2.3.0; PyPI lists 2.4.1 (released 2026-12-23) as the latest, still requiring Python 3.11 or later, as of 2026-12-28). The server class is `MCPServer`, imported with `from mcp.server import MCPServer`. This may differ from the `FastMCP` examples in older tutorials, so if code you found by searching doesn't run, check the SDK version first. For TypeScript too, v2 (`@modelcontextprotocol/server`) is on main, and v1 (`@modelcontextprotocol/sdk`) is maintained on a separate branch.
 </Aside>
 
 ## Step by step
@@ -286,17 +286,17 @@ The official Python SDK is now in the v2 line (the version we installed while wr
    A custom connector in the Claude app reaches your server **from Anthropic's cloud,** not from your device. So there are requirements.
 
    - The server must be reachable **over HTTPS from the public internet.** A server on `127.0.0.1`, an internal network, or behind a VPN won't work. It must also use the standard HTTPS port (443); Claude can't connect to a URL with a custom port (support center, as of 2026-12-14).
-   - To keep a private server behind a firewall, you have to allow Anthropic's IP ranges (the list of ranges is at platform.claude.com/docs/en/api/ip-addresses).
+   - To keep a private server behind a firewall, you have to allow Anthropic's IP ranges (the list of ranges is at platform.claude.com/docs/en/api/ip-addresses). On Enterprise plans, an **MCP tunnel** is another option that needs no inbound ports; it isn't available to HIPAA-ready organizations, and you get access through your Anthropic account team (support center, as of 2026-12-28).
    - Write the server address including the MCP path, like `https://your-domain/mcp`.
 
    Once the requirements are met, here's what to do on a Pro/Max personal account (per the support center docs as of 2026-12-14; the on-screen wording may change).
 
    1. In Customize > Connectors, click **+ Add** > **Add custom connector**
    2. Enter the server URL and click **Continue**, then check the connector name
-   3. Choose a sign-in method: **OAuth**, **API key**, or **No sign-in**. With OAuth, the **Sign in when needed** option is in the three-dot menu under **Other options**. With an API key, choose how it's sent under **Send as**, and add headers under **Add extra header** if needed.
+   3. Choose a sign-in method: **OAuth**, **API key**, or **No sign-in**. With OAuth, also choose how Claude identifies itself to your server: **Claude's OAuth client (CIMD)**, **Automatic registration (DCR)**, or **Your own OAuth client** (only if your server requires a client you register; then register `https://claude.ai/api/mcp/auth_callback` as its redirect URL). The **Sign in when needed** option is in the three-dot menu under **Other options**. With an API key, choose how it's sent under **Send as**, and add headers under **Add extra header** if needed.
    4. Click **Add**, then turn it on from **+** > **Connectors** in the chat window.
 
-   On Team/Enterprise, an Owner (or Primary Owner) adds it under Organization settings > Connectors with Add > Custom > Web, and members click **Connect** in Customize > Connectors. To edit one, you remove it and add it again. The Free plan allows up to 1 custom connector.
+   On Team/Enterprise, an Owner (or Primary Owner; on Enterprise also anyone with a custom role that includes Manage access to Libraries, as of 2026-12-28) adds it under Organization settings > Connectors with Add > Custom > Web, and members click **Connect** in Customize > Connectors. To edit one, you remove it and add it again. The Free plan allows up to 1 custom connector.
 
    <ScreenshotPlaceholder caption="The Add custom connector dialog (name, server URL, choosing authentication)" officialUrl="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" officialLabel="View in the Anthropic Help Center" />
 

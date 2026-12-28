@@ -2,7 +2,7 @@
 title: 이번 주 AI 변경점
 description: 매주 월요일에 올리는 짧은 소식지예요. Claude, ChatGPT, Gemini에서 실무자가 알아야 할 변화와 해야 할 일을 정리해요.
 seoTitle: "이번 주 AI 변경점: Claude·ChatGPT·Gemini 소식"
-lastVerified: 2026-12-21
+lastVerified: 2026-12-28
 ---
 
 매주 월요일에 한 호씩 올려요. 각 항목은 무엇이 바뀌었는지, 그래서 무엇을 하면 되는지, 더 읽을 곳(사이트 튜토리얼과 공식 출처)을 알려 줘요. 최신 호가 맨 위에 있고, 지난 호는 아래에 보관해요.
@@ -13,6 +13,63 @@ lastVerified: 2026-12-21
 - [최근 업데이트](/ko/updates/)는 이 사이트의 튜토리얼이 언제 다시 확인되고 바뀌었는지 보여 줘요. 이 페이지는 도구 자체의 변화를 다뤄요.
 
 [RSS 피드](/ko/rss.xml)로도 받아볼 수 있어요.
+
+## 2026년 12월 21일~27일
+
+아래 날짜는 각 공식 페이지를 읽은 시점 기준("as of")이에요. 세부 내용은 링크한 출처를 확인한 뒤 따라 주세요.
+
+### Claude Opus 5.6·Sonnet 5.6 출시
+
+12월 21일 Anthropic이 Claude Opus 5.6(큰 코드베이스 점검처럼 길고 복잡한 일에 맞고, 차트·도식·3D 디자인을 더 잘 읽어요)과 Claude Sonnet 5.6(일상적인 코딩, 보고서, 양식 작업용)을 내놓았어요. 두 모델 모두 유료 플랜의 Claude 앱과 Claude Code에서 쓸 수 있고, Sonnet 5.6은 Free에도 있어요. API 가격은 5.5와 같아요(입력/출력 100만 토큰당 Opus 5.6 $4/$20, Sonnet 5.6 $2/$10). Claude Code 2.1.354부터 대부분의 플랜에서 기본 Opus·Sonnet이 되었고, effort는 `medium`에서 시작해요. Enterprise에서는 소유자가 켜기 전까지 꺼져 있고, 1월 5일에 소유자가 미리 거부하지 않으면 Enterprise의 이용 범위와 기본값이 바뀌어요.
+
+**할 일:** Claude Code에서 effort를 바꿔 두었다면 `/effort`로 다시 설정하세요. Enterprise 소유자는 1월 5일 전에 Organization settings > Models를 확인하세요. [Claude 한눈에 보기](/ko/claude/c01-overview/), [모델 분담 전략](/ko/claude/c15-model-division/)을 보세요. 출처: [발표](https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6), [모델 개요](https://platform.claude.com/docs/en/about-claude/models/overview).
+
+### 1월 3일까지 Claude 사용량이 두 배로 늘어나요
+
+12월 21일 오전 11시(PT)부터 2027년 1월 3일 오후 4시(PT)까지 Pro·Max·Ultra·Team·좌석 기반 Enterprise 플랜에서 쓴 양이 5시간 한도와 주간 한도에 절반만 반영돼요(12월 21일 오전 10시(PT) 전에 만든 개인 계정이나 조직 대상). Max·Ultra와 Premium 좌석에서는 Fable도 절반만 반영되지만, Pro와 Standard 좌석에서는 Fable이 여전히 추가 사용량(usage credits)으로 돌아가고 이 혜택은 적용되지 않아요. Free, API, 추가 사용량, 클라우드 플랫폼을 통한 Claude에는 적용되지 않아요.
+
+**할 일:** 1월 3일 전에 긴 작업을 해 두기 좋은 때예요. [요금제와 사용량 한도](/ko/claude/c02-plans-limits/)를 보세요. 출처: [Holiday 2026 usage promotion](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion).
+
+### Claude 앱: 3D Builds, Duet 모델 선택, 잠금 화면 위젯, 프로젝트 간 메시지
+
+- **Claude 3D Builds**(베타, Pro·Max·Ultra): 만들 물건을 설명하거나 사진·스케치·CAD 파일에서 시작해 다듬고, 시뮬레이션으로 시험해 보고, STL·3MF·STEP으로 내보내요. 강도 시험은 추정일 뿐이에요. [Claude 3D Builds](/ko/claude/c40-3d-builds/)를 보세요. 출처: [변경 이력](https://claude.com/changelog/design-3d-parts-in-claude).
+- **Claude Duet**에서 Pro·Max·Ultra는 설정(Settings)에서 모델과 effort를 고를 수 있어요. Team은 조직이 허용하면 돼요. [Duet 활용법](/ko/claude/c39-duet-playbook/)을 보세요. 출처: [변경 이력](https://claude.com/changelog/choose-claude-duet-model-on-more-plans).
+- **iPhone·iPad 위젯**을 이제 잠금 화면에도 둘 수 있고, 위젯의 주요 동작을 제어 센터, 잠금 화면 버튼, 동작 버튼에서 실행할 수 있어요. [모바일 앱](/ko/claude/c26-mobile-app/)을 보세요. 출처: [변경 이력](https://claude.com/changelog/home-screen-widgets-from-claude).
+- **Claude Code 프로젝트끼리 메시지를 주고받을 수 있어요**(베타, Pro·Max·Ultra, 12월 22일). 프로젝트마다 첫 메시지는 직접 허용해요. [클라우드 세션](/ko/claude/c13-cloud-sessions/)을 보세요. 출처: [변경 이력](https://claude.com/changelog/projects-can-message-each-other).
+
+**할 일:** Gmail이나 Drive를 연결했다면, Auto 모드에서는 자동 검사가 걸러 내거나 조직이 승인을 요구하지 않는 한 Claude가 묻지 않고 보내기·답장·공유·이동·휴지통 이동을 할 수 있다는 점을 알아 두세요. 걱정되면 더 엄격한 승인 설정을 고르세요. [Google Workspace](/ko/claude/c23-google-workspace/)를 보세요. 출처: [Google Workspace connectors](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors).
+
+### 마감: 앞으로 4주
+
+- **12월 31일:** Microsoft Copilot Business 첫해 할인 종료([Microsoft 365 Copilot](/ko/automation/24-m365-copilot/)).
+- **1월 3일:** Claude 사용량 2배 혜택 종료.
+- **1월 5일:** 구독·Console 계정에서 Claude Code 어드바이저 꺼짐, Enterprise의 Opus 5.6·Sonnet 5.6 이용 범위 변경, Google 생성형 AI 금지 사용 정책 개정판 시행.
+- **1월 6일:** 설정을 고르지 않은 Enterprise 조직에서 Claude Sheets·Whiteboards·Motion 켜짐, OpenAI의 예전 음성 합성 API 모델(`tts-1`, `tts-1-hd`, `gpt-4o-mini-tts`) 종료.
+- **1월 14일:** Enterprise에서 OpenAI Dots 과금 시작.
+- **1월 22일:** API에서 Claude Opus 4.5 종료.
+
+**할 일:** [12월~1월 AI 서비스 마감 일정](/ko/basics/25-ai-deadlines-dec-jan/)과 [모델 종료와 이전](/ko/dev/25-model-retirement-migration/)을 보세요. 출처: [Claude Code advisor](https://code.claude.com/docs/en/advisor), [Google 정책 개정](https://policies.google.com/terms/generative-ai/use-policy/update), [OpenAI 지원 중단 목록](https://developers.openai.com/api/docs/deprecations), [Dots for Enterprise](https://help.openai.com/en/articles/20001641).
+
+### 다른 도구: Gmail '글쓰기 도우미' 전 세계 제공, ChatGPT Wallet 일시 중단, Gemini 요금제 모델 이름 변경
+
+- <strong>Gmail "Help me write"(글쓰기 도우미)</strong>가 이제 지원 언어로 전 세계에서 제공되고, 개인 Google 계정도 써요(미국 한정이 풀렸어요). [이메일·메시지 쓰기](/ko/chat/42-emails-and-messages/), [AI로 이메일 처리하기](/ko/automation/38-email-ai/)를 보세요. 출처: [Gmail 도움말](https://support.google.com/mail/answer/13955415).
+- **ChatGPT Wallet**(Dots가 결제에 쓰는 기능, 미국 한정, 매번 승인)이 일시적으로 쓸 수 없는 상태예요. [AI 쇼핑 에이전트](/ko/agents/15-agent-shopping/), [OpenAI Dots](/ko/agents/04-openai-dots/)를 보세요. 출처: [OpenAI 도움말](https://help.openai.com/en/articles/20001654).
+- **Google AI 요금제** 페이지가 모델 이름을 Gemini Helium·Neon·Carbon으로 바꿨고, 모든 유료 등급의 영상 모델을 Omni Flash로 표시해요. 가격은 그대로예요. [AI 요금과 무료 한도](/ko/basics/22-ai-pricing-free-limits/), [홍보 영상](/ko/media/13-promo-video/)을 보세요. 출처: [Google AI 요금제](https://gemini.google/subscriptions/).
+- **Claude Design**의 내보내기 형식은 이제 HTML, PDF, PNG, ZIP이에요(Share > Export). 디자인에서는 PowerPoint와 Google Slides가 목록에 없어요. [Claude Design](/ko/claude/c20-claude-design/)을 보세요. 출처: [Get started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design).
+- **Codex 클라우드**를 쓰려면 ChatGPT 계정에 다단계 인증(MFA)을 켜야 해요. [OpenAI Codex](/ko/coding/36-openai-codex/)를 보세요. 출처: [Codex 인증](https://learn.chatgpt.com/docs/auth).
+
+### 개발자용: 5.6 이전, Resumable Messages, Terraform 0.5.1
+
+5.5보다 새 모델에서는 구조화된 출력과 strict 도구 호출이 스키마 일치를 보장하지 않고, `schema_enforcement_failed`로 멈출 수 있어요. 사고 요약은 추론이 끝난 뒤에 오고, Sonnet 5.6은 사고가 항상 켜져 있어요. 12월 22일 Resumable Messages가 베타로 나왔고(`resumption-2026-10-08`), Enterprise 비용·사용량 보고서는 11월 1일 데이터부터 `model`, `product`, `context_window`가 `null`일 수 있어요. Terraform 공급자는 0.5.1이 되었어요(목록 데이터 소스가 1,000개에서 멈추지 않아요).
+
+**할 일:** 모델 ID를 바꾸기 전에 모델별 이전 점검표를 따라가고, 11월·12월 비용 데이터는 다시 받아 오세요. [구조화된 출력](/ko/dev/13-structured-outputs/), [스트리밍](/ko/dev/15-streaming/), [사용량·비용 API](/ko/dev/11-usage-cost-api/), [Terraform 공급자](/ko/dev/24-terraform-provider/)를 보세요. 출처: [릴리스 노트](https://platform.claude.com/docs/en/release-notes/overview), [공급자 변경 이력](https://github.com/anthropics/terraform-provider-anthropic/blob/main/CHANGELOG.md).
+
+### 이번 주 사이트에 새로 올라온 것
+
+- 새 튜토리얼: [Claude 3D Builds](/ko/claude/c40-3d-builds/), [Claude Sheets와 Whiteboards](/ko/claude/c41-sheets-whiteboards/)(12월 25일).
+- Opus 5.6·Sonnet 5.6을 Claude, Claude Code, 개발 페이지 전반에 반영하고 지난 마감일을 정리했어요(12월 25일).
+- [Claude 최신 소식](/ko/claude-news/)은 평일마다 업데이트했어요.
+- 주간 사실 확인(12월 28일): [요금제](/ko/claude/c02-plans-limits/)의 Team 공유 한도와 연말 혜택, [아티팩트](/ko/claude/c06-artifacts/)의 링크 공유, Design 내보내기 형식, [Team 관리 기초](/ko/claude/c29-team-admin-basics/)의 관리자 설정, 코딩 분야의 Claude Code 권한·계획 모드 세부 내용, 개발 분야의 Resumable Messages·Terraform, 에이전트 분야의 ChatGPT Wallet·Dots 과금, 그리고 기초·대화·미디어·자동화 분야의 작은 수정이 있었어요.
 
 ## 2026년 12월 14일~20일
 

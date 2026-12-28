@@ -58,3 +58,8 @@ Aside: "확인 중인 튜토리얼" 제거 대신 "Canva 공식 도움말 원문
 - 바뀐 것(EN/KO): Firefly 출처 제목에서 '원문 미확인, 검색 결과 기준'을 '2026-12-21 원문 확인(Firefly 모델 commercially safe, 베타 기능 안내는 이 페이지에 없음)'으로 바꿈.
 - 그대로: Omni 1.2 Flash, 3~10초·Ultra 15초, 연장 최대 10초, 이미지 5장+영상 1개, 개인 계정 Google AI 플랜 필요·18세 미만 불가, 검증 도구(파일 1개·100MB·영상 90초 미만, 24시간 영상 약 10회·총 5분), 구독 $4.99/$19.99/$99.99/$199.99, Sora 종료(웹·앱 2026-04-26, API 2026-09-24).
 - 확인 못 함: canva.com 도움말·AI 약관(curl 403), openai.com/index/sora-2·creating-with-sora-safely(이번에 열지 않음).
+
+## 2026-12-28 재점검
+- 읽은 URL: support.google.com/gemini/answer/16126339, 16275805, 16722517; gemini.google/overview/video-generation/, gemini.google/subscriptions/(curl로 비교표·FAQ 원문 확인); developers.openai.com/api/docs/deprecations; help.openai.com 20001152; openai.com/index/sora-2, creating-with-sora-safely(둘 다 "As of April 26, 2026, the Sora product is no longer available"); adobe.com Firefly; apps.apple.com Canva(미국, 4.240.0).
+- 바뀐 것(EN/KO): ① 구독 페이지 비교표가 "Video generation model access"를 Plus·Pro·Ultra 5x·Ultra 20x 모두 "Omni Flash"로 표시(무료 칸 없음), FAQ의 Pro Veo 3.1 Lite 체험 문구가 사라짐 → 모델 이름 Aside 수정. ② Canva App Store 설명에 Veo 3·Beat Sync 언급이 더는 없고 "the new Canva Video"(정리된 타임라인)를 소개 → 67행 설명에 2026-12-28 기준 문장 추가.
+- 그대로: Omni 1.2 Flash, 3~10초·Ultra 15초, 연장 최대 10초, 검증(파일 100MB·영상 90초 미만, 24시간 영상 10회·총 5분), 구독 $4.99/$19.99/$99.99/$199.99, Sora 종료일(웹·앱 2026-04-26, API 2026-09-24).

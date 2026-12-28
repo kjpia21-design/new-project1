@@ -42,3 +42,7 @@
 - 읽은 문서: https://platform.claude.com/docs/en/build-with-claude/structured-outputs , https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models , https://claude.com/changelog/structured-outputs-v2 , https://platform.claude.com/docs/en/release-notes/overview (2026-12-21 항목).
 - 바뀐 것(영/한): 요약에 "5.5보다 나중 모델은 스키마 일치를 보장하지 않음, `schema_enforcement_failed`(Bedrock은 당분간 400)" 추가. 새 절 "On Opus 5.6 and Sonnet 5.6"(값 지어냄→required+null, 서버 도구는 마지막 text 블록·parse 도우미는 첫 블록, max_tokens 약 2배, ping 30초, 비표준 키워드 400, 스키마 컴파일 429/529, 실패 응답도 과금). 문서 예시 모델이 `claude-opus-5-6`으로 바뀐 점 반영, 튜토리얼 코드는 `claude-sonnet-5-5` 유지. "JSON이 스키마와 안 맞아요"에 새 중단 이유 추가. 출처 2개 추가, lastVerified 2026-12-22.
 - 확인 못 한 것: strict tool use 페이지(https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use)와 schema-rules 페이지는 이번에 다시 읽지 않음.
+
+## 2026-12-28 재점검
+- 다시 읽은 URL: build-with-claude/structured-outputs(+ /troubleshooting, /schema-rules, /later-models는 여전히 기본 페이지와 같은 내용), 새로 읽은 /earlier-models, agents-and-tools/tool-use/strict-tool-use, https://claude.com/changelog/structured-outputs-v2, models/sonnet-5-6/whats-new-sonnet-5-6
+- 바뀐 것: 기본 페이지가 이제 5.5 이하 모델은 "Structured outputs on Claude 5.5 and earlier"(https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models)를 보라고 안내 → 이 튜토리얼 모델(`claude-sonnet-5-5`)에 해당하는 규칙(enum 대소문자, 속성 순서, 20/24/16 한도, 24시간 문법 캐시)이 그 페이지에 있다는 문장과 출처 추가(영/한). 페이지 내용(5.5 이하는 `schema_enforcement_failed` 없음, 20/24/16 한도)은 본문과 일치.

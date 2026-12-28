@@ -11,7 +11,7 @@ prerequisites:
   - "ChatGPT 계정 (무료 플랜도 있지만 제공 범위는 플랜마다 달라요)"
   - "터미널을 열 수 있는 컴퓨터와 연습용 프로젝트 폴더 (복사본 권장)"
   - "Git을 쓰고 있으면 좋아요 (작업 전후 되돌리기용)"
-lastVerified: 2026-12-21
+lastVerified: 2026-12-28
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
@@ -63,7 +63,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 | **Codex** | OpenAI의 코딩 에이전트예요. 코드를 읽고, 수정하고, 명령을 실행해요. 제공 형태가 여러 가지예요. |
 | **Codex CLI** | 터미널에서 `codex`를 실행해서 쓰는 형태예요. |
 | **IDE 확장** | VS Code 같은 에디터 안에서 쓰는 형태예요. 열린 파일과 선택 영역을 프롬프트에 가져올 수 있어요. |
-| **데스크톱 앱** | 공식 문서에는 "ChatGPT desktop app"으로 소개되고, 시작할 때 ChatGPT와 Codex 중 고르는 구조예요. |
+| **데스크톱 앱** | 공식 문서에는 "ChatGPT desktop app"으로 소개되고, 코딩 작업은 사이드바에서 Codex를 고르는 구조예요(2026-12-28 기준). |
 | **Codex Cloud** | 클라우드의 격리된 작업 공간에서 작업을 돌리고, 결과를 검토해 커밋이나 PR(풀 리퀘스트)로 가져오는 형태예요. |
 | **샌드박스** | Codex가 접근할 수 있는 범위를 기술적으로 제한하는 장치예요. |
 | **승인 정책** | Codex가 어떤 행동 전에 나에게 물어야 하는지 정하는 규칙이에요. |
@@ -230,6 +230,8 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
      { where: '작업 입력', action: 'Start a new task로 작업을 보내고 결과 검토', result: '변경과 테스트 결과를 보고 커밋 또는 PR로 이어가요' },
    ]} />
 
+   시작하기 전에 알아 둘 점이 있어요. 공식 인증 문서(2026-12-28 기준)에 따르면 Codex 클라우드는 ChatGPT 로그인이 필요하고(API 키로는 안 돼요), 계정에 다중 인증(MFA)이 켜져 있어야 해요.
+
    클라우드 작업에는 GitHub 저장소 접근 권한을 줘요. 개인 저장소나 회사 코드라면 권한 범위와 회사 정책을 먼저 확인하세요. 네트워크 설정, 비밀 값 처리는 공식 문서의 환경 설정 항목을 따로 읽어야 해요. 이 편에서는 클라우드를 직접 실행해 보지 않았어요.
 
 </Steps>
@@ -275,7 +277,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
 ### 클라우드 메뉴가 보이지 않아요
 
 - **원인**: 클라우드는 ChatGPT 로그인이 필요하고, 플랜별 제공 범위가 달라요. Free·Go에서의 제공 여부는 확인하지 못했어요.
-- **해결**: ChatGPT 로그인 상태와 내 플랜의 가격 페이지 항목을 확인하세요.
+- **해결**: ChatGPT 로그인 상태, 계정의 다중 인증(MFA) 설정(인증 문서 기준 클라우드에 필요, 2026-12-28 기준), 내 플랜의 가격 페이지 항목을 확인하세요.
 
 ### 사용량이 생각보다 빨리 줄어요
 

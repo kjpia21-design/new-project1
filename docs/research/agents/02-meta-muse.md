@@ -160,3 +160,8 @@
 - **새로 반영:** (1) 카카오페이 연동 발표(2026-12-15): Muse 앱 '지갑'에 카카오페이 연결, 국내 카카오페이 가맹점에서 결제까지. "카카오페이 결제 기능은 수일 내 적용될 예정입니다." 주문 확인·결제 승인·결제 수단 선택·비밀번호(PIN) 인증은 이용자가 직접, 연동은 언제든 변경 가능. 플랜·가격 언급 없음. (2) 인도 출시(2026-12-15, 12-16 갱신): 만 18세 이상, iOS·WhatsApp, Android "coming soon", 대부분 무료 + 유료 구독, 가격 없음.
 - 반영: agents/02 요약·연표(2행 추가)·한국 섹션 결제 수단·이전 출시 지역·빠른 참조(제공 지역·결제 행), Duet 비교 문장(Link 지역 확대) 양쪽 언어. 출처에 카카오페이·인도 글 추가. agents/01·05에도 반영. lastVerified 2026-12-21.
 - 확인 못 함: Meta 도움말센터 "About Muse subscriptions"(curl로 열면 자바스크립트만 와서 본문 없음) — Power $20 / Maximum $100은 2026-10-10 기준 그대로 둠. muse.ai 첫 화면에는 가격·지역·언어 정보 없음. 카카오페이 실제 적용 여부(계정 확인 불가). 12/16 이미지·영상 기능 글, 12/18 연간 정리 글은 이번에 읽지 않음.
+
+## 2026-12-28 재점검
+- 한국 제공 변동 없음(12-10 출시, 만 18세 이상, 기본 무료 + 유료 구독). 카카오페이는 "수일 내 적용 예정"(12-15) 이후 적용 공지 없음.
+- 변경: (1) 연표에 Muse Network(2026-12-21, https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/, "will be available everywhere Muse is", 플랜·한국 언급 없음) 추가. (2) muse.ai/terms가 2026-12-22 시행판으로 바뀜: 추가 AI 사용량 크레딧은 "not legal tender or currency", "no equivalent value in fiat currency", "Nothing in this provision affects any cancellation, withdrawal, refund or other statutory rights". 프로모션 크레딧은 "not redeemable, refundable, or exchangeable", 만료 가능 → "크레딧은 환불·현금 교환 불가" 문장 수정. 만 18세·책임 한도 $250/12개월은 그대로. 개인정보(2026-12-22 갱신) AI 학습 기본 켜짐·Data controls에서 끄기 그대로.
+- 도움말센터 구독 페이지는 이번에도 본문 없음. lastVerified 2026-12-28.

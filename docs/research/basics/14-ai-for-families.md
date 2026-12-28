@@ -10,3 +10,7 @@
 - 재열람: consumer-terms(18세 이상, 2025-10-08 시행), 15171100(나이 확인 업체 Yoti **또는 Persona**), 13117299(앱스토어 18세 미만 신호로 차단, 주별 단계 적용), families 16109150(Controls > Gemini > Gemini Apps, EEA·스위스·영국 제외), Gemini 13278668(개인·학교 13세, 업무 18세), 16448384, 16275805, learn llms-full.
 - 수정: 나이 확인 업체 Yoti → Yoti 또는 Persona (https://support.claude.com/en/articles/15171100-age-assurance-on-claude). 기준일 2026-11-01 → 2026-12-14.
 - 확인 못 함: ChatGPT 최소 연령(openai.com 약관은 이번에도 읽지 않음).
+
+## 2026-12-28 재점검
+- 수정: Gemini 학습 도구 도움말(https://support.google.com/gemini/answer/16448384)에서 "영어·미국 한정, 18세 미만·업무/학교 계정 불가" 문구가 사라지고 "모바일 앱에 순차 제공, 로그인 필요"만 남음 → 본문 문장을 "도움말에 언어·국가·나이 제한이 더 이상 적혀 있지 않음"으로 교체(en·ko). 영상 생성 18세 미만 불가 문장은 media/34 기준이라 유지.
+- 나머지(consumer-terms 18세·2025-10-08 시행, 15171100 Yoti·Persona, 13117299, families 16109150, Gemini 13278668 13세/업무 18세) 변동 없음.

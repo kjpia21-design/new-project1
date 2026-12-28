@@ -9,7 +9,7 @@ category: claude
 tools: ["Claude", "Claude Code"]
 duration: "15 min"
 prerequisites: ["A Claude account (a free account works)", "A browser where you can log in to claude.ai"]
-lastVerified: 2026-12-25
+lastVerified: 2026-12-28
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
@@ -29,6 +29,8 @@ sources:
     url: "https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans"
   - title: "Claude Fable models on your plan"
     url: "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan"
+  - title: "Holiday 2026 usage promotion"
+    url: "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
   - title: "Manage costs effectively (Claude Code)"
     url: "https://code.claude.com/docs/en/costs"
   - title: "Use Claude Code in the cloud"
@@ -89,8 +91,12 @@ It depends on conversation length and complexity, the features you use, the mode
 ### How far are limits shared?
 
 - Claude (web and apps), Claude Code, the desktop app, and Claude Duet **share the same limit**. Usage from Claude Code in VS Code, Cursor, or JetBrains counts toward it too. Duet's proactive work, like the morning brief and check-ins, counts toward your weekly limit but not your 5-hour limit (per the help center article "How do usage and length limits work?", as of 2026-12-21).
-- Team limits are **per member**, not for the whole team.
+- Team limits are **per member**: one member hitting their limit doesn't affect others. But some Team plans also have **shared daily and weekly limits on the whole team's total usage**. If your team reaches one, you continue on usage credits if they're turned on; otherwise you wait for the reset, even if you still have room on your own limits (per the help center articles "How do usage and length limits work?" and "What is the Team plan?", as of 2026-12-28).
 - Cloud sessions also count toward your plan usage with no separate VM charge. See [C13. Cloud sessions](/claude/c13-cloud-sessions/) for details.
+
+<Aside type="tip" title="Holiday 2026 usage promotion (until 2027-01-03)">
+From 2026-12-21 11am PT to 2027-01-03 4pm PT, usage counts **half as much** toward your five-hour and weekly limits on Pro, Max, Ultra, Team, and seat-based Enterprise plans (for personal accounts or organizations created before 2026-12-21 10am PT). On Max, Ultra, and Premium seats, Fable use counts half too; on Pro and Standard seats, Fable still runs on usage credits, which the offer doesn't cover. It doesn't apply to Free, usage-based Enterprise, HIPAA-enabled organizations, the API, usage credits, or cloud platforms such as Bedrock. The one-time limit reset that came with it had to be used by 2026-12-24 (per the help center article "Holiday 2026 usage promotion", as of 2026-12-28).
+</Aside>
 
 ### Absolute numbers are not published
 
@@ -203,7 +209,7 @@ I plan to use Claude for [document summaries / writing / coding / my kind of wor
 | **Pro** | $17/month billed annually ($200 upfront), $20/month billed monthly<br />More usage than Free (every 5 hours and every week, per the pricing page); the pricing FAQ says at least 5x Free per 5-hour session (as of 2026-12-25) | Claude Code, unlimited Projects, more models such as Opus, Claude in Chrome, Microsoft 365 integration, task handoff and scheduling, Claude Data, Claude Science (per the pricing page, as of 2026-12-21), [Claude Duet](/claude/c34-claude-duet/) (availability depends on your billing country, per the pricing page as of 2026-12-14), usage credits available | Includes Claude Code<br />Cloud sessions available |
 | **Max** | $100/month (monthly billing)<br />5x Pro for both the 5-hour limit and the weekly limit | Fable included (up to 50% of the weekly limit), $100/month in Claude Platform API credits, early access to new features, priority access at busy times | Includes Claude Code<br />Cloud sessions available |
 | **Ultra** | $200/month (monthly billing)<br />10x Pro weekly usage; no 5-hour limit for verified accounts | Everything in Max, plus Fable included (up to 50% of the weekly limit) and $200/month in Claude Platform API credits | Includes Claude Code<br />Cloud sessions available |
-| **Team** (2 to 150 people, minimum 2) | Standard seat: $20/month billed annually, $25/month billed monthly<br />Premium seat: $100/month billed annually, $125/month billed monthly<br />Per session, Standard is 1.25x Pro and Premium is 6.25x Pro (per-member limits) | Cowork, Projects, Claude Design/Slides/Docs/Sheets/Whiteboards/Motion/Data and Claude Science (per the pricing page, as of 2026-12-21), Claude Duet (availability depends on your billing country, as of 2026-12-14), central billing, SSO, admin connector controls, no model training on content by default, monthly pooled API credits (up to $500/month) | Includes Claude Code<br />Cloud sessions available |
+| **Team** (2 to 150 people, minimum 2) | Standard seat: $20/month billed annually, $25/month billed monthly<br />Premium seat: $100/month billed annually, $125/month billed monthly<br />Per session, Standard is 1.25x Pro and Premium is 6.25x Pro (per-member limits; some Team plans also have shared team-wide daily and weekly limits, as of 2026-12-28) | Cowork, Projects, Claude Design/Slides/Docs/Sheets/Whiteboards/Motion/Data and Claude Science (per the pricing page, as of 2026-12-21), Claude Duet (availability depends on your billing country, as of 2026-12-14), central billing, SSO, admin connector controls, no model training on content by default, monthly pooled API credits (up to $500/month) | Includes Claude Code<br />Cloud sessions available |
 | **Enterprise** | $20/seat/month billed annually (minimum 20 seats) + usage billed at API rates<br />No fixed multiplier (usage-based) | Spend limits, role-based access, SCIM, audit logs, Compliance API, custom data retention, IP allowlisting, HIPAA readiness, Claude Security (beta), Claude Duet (private beta, on request; as of 2026-12-21) | Claude Code depends on seat type (Premium or Chat + Claude Code seats)<br />Cloud sessions available on the same seat types |
 
 - Claude Sheets and Claude Whiteboards became generally available on 2026-12-17 and are rolling out on every plan, including Free; the pricing page no longer marks them beta. Claude Motion (also GA on 2026-12-17) is only on Team and Enterprise (as of 2026-12-21).
@@ -281,8 +287,8 @@ Since 2026-10-07, Max and Team plans (and the new Ultra plan) include monthly AP
 
 ### I'm worried my teammates' heavy use drained my limit
 
-- **Cause**: Team limits are per member, not for the whole team.
-- **Fix**: Your limit goes down based on your own usage. Check your own screen in Settings > Usage.
+- **Cause**: Team limits are per member, so your own limit goes down only with your own usage. However, some Team plans also have shared daily and weekly limits on the whole team's total usage (as of 2026-12-28).
+- **Fix**: Check your own screen in Settings > Usage. If you're blocked even though your own limit has room, your team may have hit a shared limit: ask an admin whether usage credits are on, or wait for the reset.
 
 ## Practical tips
 

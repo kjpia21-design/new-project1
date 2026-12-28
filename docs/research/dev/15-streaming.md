@@ -32,3 +32,8 @@ Opened one page with `curl -sL -m 60 <url>.md` (the first request also fetched t
 - 읽은 문서: https://platform.claude.com/docs/en/build-with-claude/streaming , https://claude.com/changelog/thinking-summaries-no-longer-stream , https://platform.claude.com/docs/en/build-with-claude/thinking/titles , https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models .
 - 바뀐 것(영/한): 요약에 5.6 모델의 생각 요약 비스트리밍 추가. 5단계에 "생각이 끝난 뒤 요약이 한 번에 옴, 그 사이 thinking_delta는 빈 값, 다른 진행 표시(thinking titles 베타 등)" 추가. 6단계에 "5.5보다 나중 모델에서 구조화 출력·strict 도구 스트림이 끊기면 부분 출력 버리고 재요청, strict 도구 입력이 끝에 한 번에 오거나 tool_use 블록이 열린 채 남을 수 있음" 추가. 출처 3개 추가, lastVerified 2026-12-22.
 - 확인 못 한 것: 변경 이력이 말하는 "streamed token count (beta)"의 구체적 사용법 — 문서 위치를 이번에 찾지 못해 본문에 넣지 않음.
+
+## 2026-12-28 재점검
+- 다시 읽은 URL: build-with-claude/streaming, thinking/titles, https://claude.com/changelog/thinking-summaries-no-longer-stream, release-notes/overview
+- 바뀐 것: Resumable Messages(2026-12-22 베타, `resumption-2026-10-08`)를 켜면 `content_block_stop`에 `incomplete: true`가 붙을 수 있고 그 블록은 최종 content가 아니라는 문장 추가(스트리밍 문서 기준)(영/한).
+- 확인하고 그대로 둔 것: 이벤트 흐름, 델타 종류, 예시 모델 `claude-opus-5-6`, thinking titles 베타 헤더 `thinking-display-titles-2026-12-01`.

@@ -37,3 +37,8 @@
 - 바뀐 것 3: 비동기 도구 — 2026-12-14엔 서버가 `async_tools`를 거부했으나 이제 내 서버에서도 동작(에이전트가 각 호출을 직접 수행). 모델 게이트웨이나 AWS GovCloud의 Bedrock에서는 비동기 도구 없이 세션 생성.
 - 바뀐 것 4: 0.20.0 업그레이드 주의 상자 추가(0.20.0 이전이면 업그레이드, 중간 릴리스 불필요, 동적 워크플로 기본 켜짐·첫 실행 뒤 백업 복원으로만 롤백, `workflows.enabled: false` 권장, 워크플로 실행당 최대 1,000 에이전트, 턴의 500 응답 제한 없어짐 → 세션 예산, 이벤트 50개 초과 요청 실패). 요약의 "없는 기능" 목록과 "앱이 실패해요" 원인 문장도 같이 수정. 출처에 upgrade 페이지 추가(영/한).
 - 확인 못 한 것: "제공자에 따라 다름" 행(web_search/web_fetch/inference_geo/빠른 모드)은 이제 inference-provider/feature-support 하위 페이지에 있어 이번에 읽지 않았음. 서버를 실제로 실행하지 않음.
+
+## 2026-12-28 재점검
+- 다시 읽은 URL: managed-agents/self-hosted, self-hosted/differences, self-hosted/upgrade, self-hosted/quickstart, self-hosted/inference-provider(+ /feature-support), self-hosted-data-and-access, about-claude/pricing
+- 바뀐 것: "다르게 동작" 행에 differences 페이지 항목 추가 — 게이트웨이 토큰용으로 넘기는 세션 metadata 키는 생성 뒤 변경 불가(400), 세션 예산은 서버 가격(기본은 릴리스 시점 Anthropic 정가), 워커의 `url` 소스 도구 결과는 400, 시크릿 매니저 사용 시 보관한 볼트·자격 증명의 비밀이 남을 수 있음(영/한). 표 기준일 2026-12-28.
+- 확인하고 그대로 둔 것: 최신 업그레이드 대상 0.20.0, 빠른 모드 기본 목록 Fable 5.2·Opus 5.5·Opus 5(Opus 5.6 없음), 사용 불가 기능 목록, 서버 설정 필요 기능 목록.
