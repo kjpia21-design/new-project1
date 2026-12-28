@@ -12,7 +12,7 @@ prerequisites:
   - "Python 3.10 이상, pip install anthropic"
   - "tool_use / tool_result 루프를 아는 상태(개발 1)"
 requires: ["claude/c16-api", "dev/01-tool-use"]
-lastVerified: 2026-12-25
+lastVerified: 2026-12-28
 sources:
   - title: "Streaming messages"
     url: "https://platform.claude.com/docs/en/build-with-claude/streaming"
@@ -36,7 +36,7 @@ import PromptBox from '../../../../components/PromptBox.astro';
 - 이벤트 흐름: `message_start`, 그다음 콘텐츠 블록마다 `content_block_start`, 하나 이상의 `content_block_delta`, `content_block_stop`, 이어서 하나 이상의 `message_delta`, 마지막에 `message_stop`이에요. `ping`은 어디서든 나올 수 있어요. `message_delta`의 `usage` 토큰 수는 **누적값**이에요.
 - 델타 종류: `text_delta`, `input_json_delta`(도구 입력을 **부분 JSON 문자열**로 전달), `thinking_delta`, `signature_delta`예요. 새 이벤트 종류가 나중에 추가될 수 있으니 모르는 이벤트는 무시하세요.
 - **Opus 5.6·Sonnet 5.6(2026-12-21):** 생각 요약이 더 이상 스트리밍되지 않고 생각이 끝난 뒤 한 번에 와요. 다른 진행 표시를 마련하세요. strict 도구 입력과 구조화 출력도 더 큰 덩어리로, 또는 한 번에 올 수 있어요(5·6단계 참고).
-- 도구를 쓰면 입력이 부분 JSON으로 와요. 문자열을 모았다가 `content_block_stop` 뒤에 파싱하세요. 모델이 작업하는 동안 이벤트 사이에 지연이 있을 수 있다고 공식 문서가 알려줘요.
+- 도구를 쓰면 입력이 부분 JSON으로 와요. 문자열을 모았다가 `content_block_stop` 뒤에 파싱하세요. 모델이 작업하는 동안 이벤트 사이에 지연이 있을 수 있다고 공식 문서가 알려줘요. Resumable Messages(2026-12-22부터 베타, 베타 헤더 `resumption-2026-10-08`)를 켜면 `content_block_stop`에 `incomplete: true`가 붙을 수 있어요. 그 블록은 최종 `content`에 들어가지 않으니, 그 도구 입력을 파싱하거나 thinking 서명을 기다리지 마세요(2026-12-28 기준).
 - 오류가 스트림 **안에서** 올 수 있어요(예: `overloaded_error`). 끊긴 스트림의 복구 방법도 문서에 있고, Claude 4.5 이하와 4.6 이상이 서로 달라요.
 - 2026-11-02에 공식 스트리밍 페이지를 읽었고, 문서의 예시 이벤트로 작은 SSE 파서를 로컬에서 실행했어요. 하지만 **실제 API 호출은 하지 못했어요**(API 키와 `anthropic` 패키지가 없었어요). SDK 코드는 "문서대로"이지 끝까지 실행해 본 것이 아니에요.
 </Summary>

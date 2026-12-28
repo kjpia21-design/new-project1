@@ -25,3 +25,9 @@
 - 바뀐 것 4: "Terraform이냐 Admin API냐" 표 기준일에 "2026-12-21에는 다시 확인 못 함" 표시 — "Developer API 키·초대·사용량 보고서는 provider가 관리하지 않는다"는 문장을 현재 provider 페이지에서 찾지 못함(반박하는 내용도 없음).
 - 확인하고 그대로 둔 것: 요구 사항 Terraform 1.11 이상·ant CLI, 공식 소스 `anthropics/anthropic`, 자격 증명 조회 순서 6단계, 리소스별 자격 증명 표, 삭제 보호 기본 켜짐, 워크스페이스 destroy 시 Developer API 키까지 보관 처리, 상태 파일 평문, import·`-generate-config-out`, `TF_LOG_PROVIDER=DEBUG`.
 - 확인 못 한 것: Terraform Registry 페이지는 자바스크립트 앱이라 curl로 내용을 읽지 못함(`anthropic_workspace` 인자 목록 등 Registry 기반 문장은 재확인 못 함). Terraform 실행 안 함.
+
+## 2026-12-28 재점검
+- 다시 읽은 URL: cli-sdks-libraries/sdks/terraform(+ /authentication, /operations, /behavior), https://raw.githubusercontent.com/anthropics/terraform-provider-anthropic/main/CHANGELOG.md, https://registry.terraform.io/v1/providers/anthropics/anthropic (Registry API JSON, 최신 0.5.1, 2026-12-22 게시)
+- 바뀐 것 1: 요약 "0.4.0까지" → "0.5.1(2026-12-22)까지"(영/한).
+- 바뀐 것 2: 5단계 주의 상자에 0.5.0(2026-12-21: Google Cloud에서 provider 블록 `betas`가 요청 베타와 함께 전송, 같이 못 쓰는 값은 실패; Admin API 키 삭제 엔드포인트 제거 항목)과 0.5.1(2026-12-22: 목록 데이터 소스가 1,000개에서 멈추던 문제 수정, `for_each`/`count`가 나머지까지 계획할 수 있음, 256 MB 초과 실패, `max_items`) 추가(영/한).
+- 확인하고 그대로 둔 것: 베타 상태, 잠금 파일 커밋, 페더레이션 규칙 `oauth_scope`는 API로 `workspace:developer`/`workspace:inference`만, 자격 증명 조회 순서.

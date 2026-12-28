@@ -42,3 +42,7 @@
 - 그대로: 편집/계획/채팅 모드·기본 편집·오른쪽 아래 아이콘·iPad 채팅+계획/iPhone 채팅/Android 채팅, AutoSave 필요, Claude for Excel 빌드·미지원(iPad, Android, 2016/2019). 본문 수정 없음.
 - 보고: Claude for Excel 문서는 여전히 "Pro, Max, Team, Enterprise"로 적고 Ultra를 언급하지 않음(본문은 Ultra 포함). claude.com/pricing에는 Excel 항목이 없고 "Claude Sheets (beta)"가 Pro·Max·Ultra·Team·Enterprise로 표시. 공식 근거가 엇갈려 본문 유지, 리드에게 보고.
 - 참고: Claude for Excel 문서 상단에 "2026년 9·10월 Windows M365 업데이트 후 일부 사용자의 채팅 기록·스킬 누락" 경고.
+
+## 2026-12-28 재점검
+- https://claude.com/docs/office-agents/excel: 'Claude for Excel on Mac also needs macOS 13.3 or later. On earlier versions of macOS, use Excel on the web' 추가(en/ko).
+- 그대로: GA Pro·Max·Team·Enterprise, Windows 빌드 16.0.13127.20296+, Mac 16.46+, iPad·Android·2016/2019 미지원, 2026-09·10 업데이트 경고. Excel Copilot 플랫폼 표, COPILOT 함수 2026-09-14 종료, claude.com/pricing M365 Ultra 포함.

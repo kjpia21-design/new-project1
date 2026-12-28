@@ -13,7 +13,7 @@ prerequisites:
   - "A claude.ai account"
   - "A Google account (use practice data first, not confidential mail or files)"
   - "(Team/Enterprise) Your organization Owner has turned the Google connectors on"
-lastVerified: 2026-12-21
+lastVerified: 2026-12-28
 sources:
   - title: "Use Google Workspace connectors"
     url: "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors"
@@ -33,7 +33,7 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 
 <Summary>
 - The Google Workspace connectors (Gmail, Google Calendar, Google Drive) are described as **available for all users** on Claude and Claude Desktop (as of 2026-11-02). On Team and Enterprise, many new organizations start with them enabled; otherwise an Owner must enable them for the organization first (as of 2026-12-14).
-- Claude can **read** (search mail, view events, read Drive files) and **act** (draft, send, reply, forward; create, update and delete events; share, move and trash files). By default it **asks for your approval** before sending, replying, forwarding, sharing, moving or trashing.
+- Claude can **read** (search mail, view events, read Drive files) and **act** (draft, send, reply, forward; create, update and delete events; share, move and trash files). By default it **asks for your approval** before sending, replying, forwarding, sharing, moving or trashing. In Auto mode those actions can run without asking unless an automated check flags them as risky or your organization requires approval, and the help notes the check can miss risky actions (as of 2026-12-28).
 - Separate **Docs, Sheets and Slides** connectors let Claude edit those files live in a pane beside the chat, on Claude on the web in Chrome or on Claude Desktop with the built-in browser turned on.
 - Claude mirrors your Google permissions and sees only the account(s) you connected. On Free, Pro and Max, you can connect more than one Gmail, Calendar or Drive account (beta, as of 2026-12-21). Retrieved data stays with its chat, and Anthropic says it does not train on Gmail, Drive or Calendar connector data.
 - Start with read-only requests and ask for **drafts, not sends**. Claude can open Gmail attachments up to about 12 MB each (in chat, code execution and file creation must be on; some organizations block it) (as of 2026-12-14).
@@ -124,7 +124,7 @@ The help article says the Google Workspace connectors are available for all user
      { where: 'Picker', action: 'Search recent documents or paste the document URL', result: 'Claude reads it when you send your message' },
    ]} />
 
-   You can add several files if they fit within the conversation's context window. For projects, the Drive option appears under Files in **private** projects only; it is disabled for shared projects. Docs added this way sync with the latest version in Drive. Claude extracts text only; images embedded in documents are not processed. See [C5. Projects](/claude/c05-projects/).
+   You can add several files if they fit within the conversation's context window. For projects, the Drive option appears under Files in **private** projects only; it is disabled for shared projects. Docs added this way sync with the latest version in Drive (in large projects, changes can take a few hours to show, as of 2026-12-28). Claude extracts text only; images embedded in documents are not processed. See [C5. Projects](/claude/c05-projects/).
 
    <PromptBox>
    Read the attached Google Doc and give me a 5-bullet summary, then list any open comments or suggestions and what each one asks for.

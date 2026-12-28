@@ -52,3 +52,9 @@
 - 수정: Gemini Plus 카드·비교표 모델명이 "Gemini Helium"(혜택 목록은 아직 "Gemini 4 Hydrogen")으로 표기 → 두 표기를 함께 적음. Pro·Ultra 카드도 "Gemini Neon/Carbon"(4 없이) 표기지만 혜택 목록은 "Gemini 4 Neon/Carbon"이라 본문 유지.
 - 수정(코디네이터 요청): 무료 플랜 코딩 도구 칸을 "Limited Codex access on desktop"으로 구체화, "Work and Codex 가격 페이지" 표현을 "ChatGPT and Codex pricing page"로(페이지 제목 "Compare ChatGPT and Codex plans…").
 - 확인 못 함: 원화 웹 가격, 무료 메시지 수(변동 없음).
+
+## 2026-12-28 재점검
+- 기본 curl로 재열람: claude.com/pricing, chatgpt.com/pricing, learn.chatgpt.com/docs/pricing, gemini.google/subscriptions/(United States), support.google.com/gemini/answer/16275805.
+- 가격 변동 없음: Claude $0/$17(연 $200)·$20/$100/$200, ChatGPT $0/$8/$20/$100·$200·$500/Business $20·$25, Gemini $0/$4.99/$19.99/$99.99·$199.99. Pro FAQ "at least 5x more usage per 5-hour session than Free" 그대로. claude/C2 가격·배수·API 크레딧과 일치.
+- 수정: Gemini 구독 페이지 혜택 목록도 이제 "Gemini Helium/Neon/Carbon"(숫자 4 없음)으로 표기, "Gemini 4 Hydrogen" 문구 사라짐 → Plus 칸 괄호 설명 삭제, Pro "Gemini 4 Neon" → "Gemini Neon", Ultra "Gemini 4 Carbon" → "Gemini Carbon" (https://gemini.google/subscriptions/). 페이지 제목은 아직 "Gemini 4 Neon", 한국 App Store 설명은 "Gemini 4 Carbon/Argon".
+- 기준일 2026-12-21(·12-25) → 2026-12-28.

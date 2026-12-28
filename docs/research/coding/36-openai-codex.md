@@ -65,3 +65,9 @@
 - 바뀐 것: "Codex를 Free·Go·Plus·Pro·Business·Edu·Enterprise 모든 플랜에서 쓸 수 있다"는 문장도 페이지에 없음 → "Free, Go, Plus, Pro, Business, Enterprise & Edu 플랜 카드가 있다(모든 플랜 문장은 이제 없음)"로 고침.
 - 그대로: Free $0, Go $8, Plus $20, Pro $100/$200/$500·Ultrafast (on eligible tiers)·Pro 5시간 제한 없음, Business $20(연)/$25(월), API Key 클라우드 기능 없음, 5시간 추정치 GPT-6.1 Sol 15-160, GPT-5.5 종료 공지는 여전히 없음, 인증(클라우드는 ChatGPT 필수, Device Code 베타 `codex login --device-auth`), 네트워크 기본 꺼짐, `untrusted` 중단, AGENTS.md 32 KiB, IDE(VS Code·Cursor·Windsurf, Xcode·JetBrains 별도), 앱 macOS·Windows·Linux, 클라우드 시작 3단계(Work in > Cloud, 환경, 첫 작업), GitHub·GitLab.
 - 확인 못 함: CLI 페이지 Windows·npm·Homebrew 탭 명령 문자열(정적 HTML에 macOS/Linux만), 한국 제공·원화 가격, Free/Go의 클라우드 제공 여부.
+
+## 2026-12-28 재점검
+- 바뀐 것: 인증 문서에 "Codex cloud는 ChatGPT 로그인 필요(API 키 불가)이고 계정에 MFA(다중 인증)를 켜야 한다"가 있어 8단계 클라우드 단락과 문제 해결 "클라우드 메뉴가 보이지 않아요"에 추가. 출처 https://learn.chatgpt.com/docs/auth
+- 바뀐 것: 데스크톱 앱 설명 "시작할 때 ChatGPT와 Codex 중 고름" → "코딩 작업은 사이드바에서 Codex를 고름"(문서: "For coding tasks, choose Codex in the sidebar."). 출처 https://learn.chatgpt.com/docs/app
+- 그대로: Free $0·Go $8(둘 다 GPT-6 Luna, 데스크톱 앱, 롤아웃에 따름), Plus $20, Pro $100/$200/$500·5시간 제한 없음, Business $20(연)/$25(월), API Key 클라우드 기능 없음, 5시간 추정치 GPT-6.1 Sol 15-160 유지, 공유 한도 문장, 네트워크 기본 꺼짐, Auto 프리셋, `untrusted` 중단, AGENTS.md 32 KiB, IDE(VS Code·Cursor·Windsurf, Xcode·JetBrains 별도), Device Code 베타 `codex login --device-auth`, 클라우드 시작 순서, macOS/Linux 설치 명령.
+- 확인 못 함: CLI 페이지 Windows·npm·Homebrew 탭 명령(본문에 안 나옴), 한국 제공·원화, Free/Go 클라우드 제공 여부.

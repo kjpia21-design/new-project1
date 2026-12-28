@@ -14,7 +14,7 @@ prerequisites:
   - "Python 3.10 or later, pip install anthropic"
   - "A feel for the tool_use loop (Dev 1) and for citations (Dev 9)"
 requires: ["claude/c16-api", "dev/01-tool-use", "dev/09-rag-files-citations"]
-lastVerified: 2026-12-25
+lastVerified: 2026-12-28
 sources:
   - title: "Web search tool"
     url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool"
@@ -170,7 +170,7 @@ The official docs warn that enabling web fetch where Claude handles untrusted in
    )
    ```
 
-   We did not run this snippet either. `max_content_tokens` truncates large text content (it does not apply to PDFs and is approximate). There is no default `max_uses`, so set one. Citations are optional for fetch and **disabled by default**. Domain matching for fetch is on the domain only: an entry with a path never matches a fetch URL.
+   We did not run this snippet either. `max_content_tokens` truncates large text content (it does not apply to PDFs and is approximate). There is no default `max_uses`, so set one. With Resumable Messages (beta since 2026-12-22), `max_uses` applies to each request, so a turn you resume with a resumption token can make more calls than `max_uses` (web search and web fetch pages, as of 2026-12-28). Citations are optional for fetch and **disabled by default**. Domain matching for fetch is on the domain only: an entry with a path never matches a fetch URL.
 
    For rough budgeting the docs give: an average web page (10 kB) is about 2,500 tokens, a large documentation page (100 kB) about 25,000, and a research paper PDF (500 kB) about 125,000.
 

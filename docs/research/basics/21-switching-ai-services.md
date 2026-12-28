@@ -29,3 +29,7 @@ Unconfirmed:
 - 재열람: Claude 12123587·9450526, Gemini 16868299·16920332, learn.chatgpt.com/docs/import.md, OpenAI 7260999·8590148·9106926.
 - 수정: Claude 메모리 가져오기 버튼 이름 "Start import" → "Import". 메모리 내보내기: Settings > Your Claude에서 Export memory 옆 "Export"로 마크다운 .zip 다운로드(웹·Desktop, Team·Enterprise는 'Allow members to export their own data'일 때만, 소유자는 안 보임)가 새로 안내됨 → "Manage" 대신 반영 (https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude).
 - 변동 없음: Gemini 가져오기(18세 이상, EEA·스위스·영국 제외, .zip 5GB, 하루 5개).
+
+## 2026-12-28 재점검
+- 수정: Claude 내보내기 링크 "24시간 뒤/전달 후 24시간" → "만들어진 뒤 24시간, 한 번만 열릴 수 있음"(https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data). 표·단계·문제 해결 세 곳, en·ko.
+- 나머지(Claude 메모리 가져오기·내보내기 12123587, Gemini 16868299 5GB·하루 5개·18세·EEA 제외, OpenAI 9106926·8590148, learn import.md) 변동 없음.

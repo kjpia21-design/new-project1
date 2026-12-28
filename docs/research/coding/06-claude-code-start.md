@@ -40,3 +40,7 @@
 - Claude Code changelog 최신 2.1.337(2026-12-04)까지 확인(2.1.326~2.1.337 Added/Changed 읽음).
 - 다시 읽음: quickstart, overview, permission-modes, best-practices, claude.com/pricing. v2.1.283 이상 auto 기본 시작, 계획 승인 선택지 3개, Pro $17(연간)/$20·Max $100·Ultra $200, Claude Code는 Pro부터 그대로. quickstart #step-2·#step-4 제목 그대로.
 - 바뀐 것 없음.
+
+## 2026-12-28 재점검
+- 바뀐 것: 계획 모드 단계에 예외 한 문장 추가 — permission-modes 문서의 "Plan in a sidebar": v2.1.346 이상에서 폭 110칸 이상 터미널의 전체 화면 모드로 시작한 세션은 `/plan`이 계획을 사이드바에 열고 현재 권한 모드를 유지(계획 중에도 편집 가능). 그럴 때는 `claude --permission-mode plan`. 출처 https://code.claude.com/docs/en/permission-modes
+- 그대로: Shift+Tab 순환(auto→default→acceptEdits→plan), v2.1.283 이상 터미널 기본 auto, 계획 승인 선택지 3개, 체크포인트 100개·약 30일·Esc 두 번, `claude -c`/`-r`, claude.com/pricing(Free는 Claude Code 없음, Pro $17/$20·Max $100·Ultra $200).

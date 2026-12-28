@@ -27,3 +27,7 @@ Unconfirmed (stated in the page)
 ## 재점검 2026-12-14
 - 재열람: OpenAI 7260999·7730893·8809935, Claude 9450526(링크 24시간·1회, 업로드 원본 미포함)·8230524, privacy 10023548·12109829, Gemini 16920332·13278892·13594961.
 - 변경 없음(12-07에 이미 Gemini History·약 2개월 반영됨). lastVerified만 갱신.
+
+## 2026-12-28 재점검
+- 추가: Claude 내보내기 도움말에 새 안내 — `manifest.json`만 내려받아지면 그 안의 링크를 같은 계정 로그인 상태에서 하나씩 열기, 최근 대화 일부는 별도 ZIP으로 오고 긴 도구 결과가 줄여질 수 있음(https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data) → Claude 단계에 한 줄 추가(en·ko).
+- 나머지(OpenAI 7260999 index.html 뷰어·7일·24시간, 8809935 30일, Gemini 16920332·13278892, Claude 8230524·10023548 5년) 변동 없음.

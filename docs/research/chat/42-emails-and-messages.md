@@ -14,3 +14,6 @@
 
 ## 2026-12-07 재확인
 - 다시 읽음: Claude 8114491, Gmail 13955415(Help me write: 자격 있는 Workspace·Google AI 플랜은 전 세계, 개인 계정은 미국만). 변경 없음.
+
+## 2026-12-28 재점검
+- Gmail 도움말 13955415(제목 "Draft emails with Gemini in Gmail"): "Help me write is available globally in supported languages if you have: An eligible Google Workspace or Google AI plan / A personal Google Account" (curl로 원문 확인). 예전 "개인 계정은 미국만" 문구가 사라져 요약 문장을 고침. Claude 8114491 팁(Start simple / Be specific / Iterate / Explore) 그대로.

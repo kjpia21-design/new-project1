@@ -59,3 +59,7 @@
 - 그대로: 15분~8시간, Drive Google Meet 폴더, 녹화 동의 기본 꺼짐, Zoom 플랜·Start Zoom AI·소회의실 불가·지역 제한 문구·한국어 지원, Teams 라이선스·외부 주최 회의 불가·5분 지각 요약·3가지 옵션.
 - 참고(미반영): Claude Meetings 회의 중 만든 문서·화이트보드는 2027-02-10까지 무료, 외부 게스트 허용 설정(Team 기본 허용, Enterprise는 Owner 허용 필요).
 - 미확인: Claude Meetings 지원 언어·지역, Google Meet 외 서비스.
+
+## 2026-12-28 재점검
+- https://support.claude.com/en/articles/18325154-use-claude-meetings: 베타 기간 제외 조직에 ZDR 외 HIPAA 대응 구성·CMEK 명시, 회의 중 문서·화이트보드 2027-02-10까지 무료 → Aside에 추가(en/ko).
+- 그대로: Google Meet만, Team·Enterprise, 최대 8시간, 오디오 미저장, Team 기본 켜짐·Enterprise Owner가 켬. Meet 25개 언어·한국어, Zoom Workplace Pro 이상·한국어.

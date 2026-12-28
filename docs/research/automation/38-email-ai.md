@@ -40,3 +40,7 @@
 - 변경(en/ko): Claude Google Workspace 커넥터 도움말이 Gmail 첨부를 하나당 약 12MB까지 열 수 있다고 안내(채팅은 코드 실행·파일 생성 필요, 조직에 따라 막힘/승인 필요) → 4단계 설명과 '첨부 파일 내용을 못 읽어요' 문제 해결 항목을 수정(https://support.claude.com/en/articles/10166901-use-google-workspace-connectors).
 - 그대로: AI Inbox 베타·미국·영어 한정·2027년 확대 예정·Google AI Plus/Pro/Ultra, AI Overview 전 사용자·일부 언어, Help me write 개인 계정 미국만·Formalize/Friendly/Shorten·Sources, M365 커넥터 전 플랜·쓰기 도구 첨부 불가, 개인 Microsoft 계정은 Free·Pro·Max·Ultra(Outlook·OneDrive).
 - 참고(미반영): M365 커넥터는 2026-11-09 이후 추가한 조직은 쓰기 도구가 기본 켜짐, 이전 조직은 2026-12-09 이후 11개 도구 제한 해제(미설정 도구는 Always ask).
+
+## 2026-12-28 재점검
+- https://support.google.com/mail/answer/13955415 (curl 확인): '"Help me write" is available globally in supported languages if you have: A personal Google Account ... [or eligible Workspace/Google AI plan]'. 기존 '개인 계정은 미국에서만'을 요약·요구 사항 표·주의 Aside·문제 해결 4곳에서 수정(en/ko). 14925782에서 Gmail Help me write 한국어 지원 확인.
+- 그대로: AI Overview 모든 사용자, AI Inbox 베타·미국·영어·2027 확대, Claude M365 커넥터(개인 계정은 Free·Pro·Max·Ultra), Gmail 첨부 약 12MB.

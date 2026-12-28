@@ -11,7 +11,7 @@ prerequisites:
   - "구글 계정과 연습용 가상 데이터를 넣은 스프레드시트 (실제 고객·급여 정보는 쓰지 마세요)"
   - "Claude API 부분을 따라 해 보려면 Claude Console 계정과 API 키 (API 사용료는 Claude 구독과 따로 청구돼요. C16 참고)"
   - "'엑셀·구글 시트에 AI 붙이기'(자동화 6편)를 먼저 읽어 두면 좋아요"
-lastVerified: 2026-12-21
+lastVerified: 2026-12-28
 sources:
   - title: "Extend Google Sheets (Apps Script guide)"
     url: "https://developers.google.com/apps-script/guides/sheets"
@@ -154,7 +154,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
    이 함수는 Anthropic Messages API 문서의 요청 형식(`POST https://api.anthropic.com/v1/messages`, `x-api-key`·`anthropic-version`·`content-type` 헤더)과 구글 레퍼런스의 `UrlFetchApp.fetch` 옵션(`method`, `contentType`, `headers`, `payload`, `muteHttpExceptions`)을 따라요.
 
    ```javascript
-   const MODEL = 'claude-sonnet-5-5'; // 사용 전에 현재 모델 목록을 확인하세요
+   const MODEL = 'claude-sonnet-5-6'; // 사용 전에 현재 모델 목록을 확인하세요
 
    function askClaude_(prompt) {
      const key = PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY');
@@ -184,7 +184,7 @@ import ScreenshotPlaceholder from '../../../../components/ScreenshotPlaceholder.
    공식 문서에서 확인한 점(2026-11-01 기준)이에요.
 
    - Claude API는 `anthropic-version` 헤더가 필요해요. 버전 페이지는 가능하면 최신인 `2026-10-21`을 쓰라고 권해요. 이 버전에서는 `temperature`, `top_p`, `top_k` 매개변수가 제거됐다고 안내해서, 코드에 넣지 않았어요.
-   - 모델 ID `claude-sonnet-5-5`는 모델 개요 페이지에 나와 있어요. 모델 라인업은 바뀌니 쓰기 전에 그 페이지를 확인하세요.
+   - 모델 ID `claude-sonnet-5-6`(Claude Sonnet 5.6)은 모델 개요 페이지의 최신 모델(Latest models) 표에 나와 있어요(2026-12-28 기준). 이전 `claude-sonnet-5-5`도 전체 모델(All models) 표에 아직 있어요. 모델 라인업은 바뀌니 쓰기 전에 그 페이지를 확인하세요.
    - 응답은 블록 목록인 `content`에 들어 있고, 글로 된 답이면 첫 블록의 `text`에 있어요.
    - `muteHttpExceptions: true`로 두면 `fetch`가 예외를 던지지 않고 응답을 돌려줘서, 읽기 쉬운 오류 메시지를 만들 수 있어요.
 

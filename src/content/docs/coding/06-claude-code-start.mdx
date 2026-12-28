@@ -13,7 +13,7 @@ prerequisites:
   - "Claude Code installed (see C12 for installation)"
   - "One empty folder and a web browser"
 requires: ["claude/c12-claude-code-overview"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-28
 sources:
   - title: "Claude Code overview"
     url: "https://code.claude.com/docs/en/overview"
@@ -98,7 +98,7 @@ This time you'll build a **"one-page web page for a meeting announcement"**. It 
 
 2. **Switch to plan mode and get a plan first**
 
-   Press `Shift+Tab` to switch the permission mode to plan mode. If you started in auto mode, the modes cycle in the order Manual → Auto-accept edits → Plan mode, so you may need to press it several times. The current mode is shown in the status bar at the bottom of the screen. You can also start with `claude --permission-mode plan` from the beginning, or put `/plan` in front of your request. In plan mode, Claude only proposes a plan and doesn't change files.
+   Press `Shift+Tab` to switch the permission mode to plan mode. If you started in auto mode, the modes cycle in the order Manual → Auto-accept edits → Plan mode, so you may need to press it several times. The current mode is shown in the status bar at the bottom of the screen. You can also start with `claude --permission-mode plan` from the beginning, or put `/plan` in front of your request. In plan mode, Claude only proposes a plan and doesn't change files. One exception in the permission modes docs (as of 2026-12-28): on Claude Code v2.1.346 or later, if your session started in fullscreen mode in a terminal at least 110 columns wide, `/plan` opens the plan in a sidebar and you stay in your current mode, so Claude can still edit while it plans. If that happens, restart with `claude --permission-mode plan`.
 
    <PromptBox>
    I want to make a one-page web page for a meeting announcement. I know nothing about coding. The page should show the meeting title, date and time, location, 3 agenda items, and things to bring. First tell me, in plain language, which files you'll create and how the screen will look. Please make it as a single index.html file only.

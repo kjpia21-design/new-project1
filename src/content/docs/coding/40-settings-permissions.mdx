@@ -14,7 +14,7 @@ prerequisites:
   - "A practice project folder (a copy is best, ideally a git repository)"
   - "A first look at permission modes and hooks in C14 and Coding 10"
 requires: ["coding/06-claude-code-start", "claude/c14-claude-code-features", "coding/37-claude-code-hooks"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-28
 sources:
   - title: "Settings files and precedence"
     url: "https://code.claude.com/docs/en/settings"
@@ -240,7 +240,7 @@ Specificity does not change the order, so `Bash(aws *)` in deny also blocks `aws
 
 ### Things Claude Code does not auto-approve
 
-Writes to **protected paths** are never auto-approved except in `bypassPermissions`. The docs list directories such as `.git`, `.vscode`, `.idea`, `.husky` and `.claude`, and files such as `.gitconfig`, `.bashrc`, `.zshrc`, `.npmrc`, `.mcp.json` and `.claude.json`. An allow rule such as `Edit(.claude/**)` does not pre-approve them. See the permission-modes page for the full list and per-mode behavior.
+Writes to **protected paths** get a per-mode rule (permission modes docs, as of 2026-12-28): Manual and `acceptEdits` prompt you, auto mode sends them to the classifier to decide, `dontAsk` denies them, and only `bypassPermissions` allows them outright. The docs list directories such as `.git`, `.vscode`, `.idea`, `.husky` and `.claude`, and files such as `.gitconfig`, `.bashrc`, `.zshrc`, `.npmrc`, `.mcp.json` and `.claude.json`. An allow rule such as `Edit(.claude/**)` does not pre-approve them. See the permission-modes page for the full list and per-mode behavior.
 
 ## Common sticking points
 

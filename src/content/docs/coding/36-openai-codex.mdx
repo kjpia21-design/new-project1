@@ -13,7 +13,7 @@ prerequisites:
   - "A ChatGPT account (there's a free plan, but what's offered varies by plan)"
   - "A computer where you can open a terminal, and a practice project folder (a copy is recommended)"
   - "Using Git is helpful (for undoing before and after a task)"
-lastVerified: 2026-12-21
+lastVerified: 2026-12-28
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
@@ -65,7 +65,7 @@ import ScreenshotPlaceholder from '../../../components/ScreenshotPlaceholder.ast
 | **Codex** | OpenAI's coding agent. It reads code, edits it, and runs commands. It's offered in several forms. |
 | **Codex CLI** | The form you use by running `codex` in the terminal. |
 | **IDE extension** | The form you use inside an editor like VS Code. It can bring the open file and your selection into the prompt. |
-| **Desktop app** | Introduced in the official docs as the "ChatGPT desktop app", where you choose between ChatGPT and Codex at startup. |
+| **Desktop app** | Introduced in the official docs as the "ChatGPT desktop app", where you choose Codex in the sidebar for coding tasks (as of 2026-12-28). |
 | **Codex Cloud** | A form where tasks run in an isolated workspace in the cloud, and you review the results and bring them in as a commit or PR (pull request). |
 | **Sandbox** | A mechanism that technically limits what Codex can access. |
 | **Approval policy** | Rules that decide which actions Codex must ask you about first. |
@@ -232,6 +232,8 @@ When choosing a tool, it's more realistic to base it not on rankings but on **th
      { where: 'Task input', action: 'Send a task with Start a new task and review the result', result: 'Look at the changes and test results, then continue with a commit or PR' },
    ]} />
 
+   Before you start, note that the official authentication docs (as of 2026-12-28) say Codex cloud requires a ChatGPT sign-in (an API key won't work) and multi-factor authentication (MFA) turned on for your account.
+
    Cloud tasks are given access to your GitHub repository. For personal repositories or company code, check the scope of access and company policy first. For network settings and handling of secret values, you need to read the environment settings section of the official docs separately. We didn't run the cloud ourselves in this tutorial.
 
 </Steps>
@@ -277,7 +279,7 @@ When choosing a tool, it's more realistic to base it not on rankings but on **th
 ### I don't see the cloud menu
 
 - **Cause**: The cloud requires a ChatGPT login, and what's offered varies by plan. We couldn't confirm whether it's offered on Free and Go.
-- **Fix**: Check that you're logged in to ChatGPT and the entry for your plan on the pricing page.
+- **Fix**: Check that you're logged in to ChatGPT, that multi-factor authentication (MFA) is on for your account (required for the cloud, per the authentication docs as of 2026-12-28), and the entry for your plan on the pricing page.
 
 ### My usage drops faster than expected
 

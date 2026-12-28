@@ -82,3 +82,10 @@
 - 가격 변동 없음: Pro $20(연 $200, 월 $17), Max $100(API 크레딧 $100), Ultra $200($200), Team 스탠더드 $25/$20·프리미엄 $125/$100·풀링 크레딧 최대 $500, Enterprise 좌석 $20+API 요율·최소 20석.
 - 바꾼 것: 가격 페이지에서 Sheets·Whiteboards가 Free 포함 모든 플랜으로 표시되고 베타 표기 없음 → Free 행에 Sheets/Whiteboards 추가, Pro 행의 "Sheets and Whiteboards (beta)" 삭제, Team 행에 Sheets/Whiteboards/Motion/Data 추가, Motion은 Team/Enterprise 전용이라는 설명 추가. Enterprise 행에 Claude Security(베타) 추가. Duet의 선제 작업(아침 브리핑·체크인)은 주간 한도에만 잡히고 5시간 한도에는 안 잡힌다는 내용 추가(11647753). API 크레딧 위치를 Console Billing 페이지(platform.claude.com/spending/billing)의 Promotional credits 영역으로 갱신. 날짜 표기 2026-12-21.
 - 참고: support 12138966(Apps release notes)은 이제 claude.com/changelog로 302 리다이렉트됨. 출처 URL은 그대로 둠.
+
+## 2026-12-28 재점검
+
+- Team 공동 한도: 도움말 "How do usage and length limits work?"(11647753)와 "What is the Team plan?"(9266767)이 "일부 Team 플랜은 팀 전체 사용량에 대한 일간·주간 공동 한도도 있다. 팀이 닿으면 usage credits가 켜져 있을 때만 계속, 아니면 내 한도가 남아도 리셋까지 대기"라고 새로 적음. 구성원별 한도 설명은 유지(한 사람이 닿아도 다른 사람에겐 영향 없음). C2 본문 "한도는 어디까지 공유될까요?", 플랜 표 Team 행, "팀원이 많이 써서…" 항목에 반영.
+- 연말 프로모션: 도움말 "Holiday 2026 usage promotion"(https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion). 2026-12-21 11am PT~2027-01-03 4pm PT, Pro·Max·Ultra·Team·좌석제 Enterprise에서 5시간·주간 한도에 사용량이 절반만 반영(2026-12-21 10am PT 이전 생성 계정·조직). Max·Ultra·프리미엄 좌석은 Fable도 절반, Pro·스탠더드 좌석 Fable은 usage credits(대상 아님). Free·사용량 기반 Enterprise·HIPAA·정부/공립 교육 Enterprise, API·usage credits·클라우드 플랫폼 제외. 1회 리셋은 2026-12-24까지. C2에 팁 상자 추가, 출처 추가.
+- 가격 페이지(claude.com/pricing): Pro $20/연 $200(월 $17), Max $100·API 크레딧 $100, Ultra $200·$200·인증 계정 5시간 한도 없음, Team 스탠더드 $25/$20·프리미엄 $125/$100·풀링 크레딧 최대 $500, Enterprise $20/석·최소 20석 — 변동 없음. Free 카드에 "Connect your apps and tools", Pro~Ultra 비교표에 "Claude 3D Builds (beta)" 표기(C40 담당).
+- Fable 도움말(15424964): Enterprise "관리자가 켜기 전까지 꺼짐" 문구는 이제 없고 "Team·Enterprise에서는 owner가 사용 가능한 모델을 관리"라고만 씀. 스탠더드 좌석(좌석제 Enterprise)은 조직이 usage credits를 켰을 때만 Fable 사용. Fable 5.2 런치 오퍼: Pro·Team 스탠더드 2026-11-16 종료, 기타 플랜 리셋은 2027-03-08 만료. C2 본문 Enterprise 문장은 "2026-12-07 기준" 표기가 있어 이번엔 손대지 않음(다음 점검에서 문구 정리 검토).

@@ -37,3 +37,12 @@
 바뀐 것(두 언어): 일대일 DM 조건 추가 — Claude Code 포함 좌석 또는 Enterprise의 Standard 좌석 Cowork 접근·사용량 기반 Chat 좌석 필요, Claude 계정을 연결하지 않은 구성원의 DM은 한동안 조직에 청구될 수 있음.
 
 그대로 확인: Team·Enterprise 정식(2026-12-08), 개인 플랜 제외, 명령어 목록(!help·!status·!mute·!unmute·!restart·!configure·!fast·!feedback·!fork·!scheduled).
+
+## 2026-12-28 재점검
+
+읽은 URL: changelog claude-tag-in-slack-is-generally-available, support 15594475, claude.com/docs/claude-tag overview, users/getting-started.md, good-habits.md, commands.md, when-claude-responds.md, memory.md, troubleshooting.md, concepts/security-and-data.md.
+
+바뀐 것(두 언어): "쓸 수 없는 조직"에 HIPAA 구성을 Claude Code(로컬 모드)·Cowork(로컬 모드)에 적용한 조직 추가(security-and-data).
+
+그대로 확인: Team·Enterprise 정식(2026-12-08), 개인 플랜·서드파티 배포 제외, DM 좌석 조건, 첨부 한도(이미지 약 3.75MB, PDF 5MB, 기타 100MB, 메시지당 5개), 명령어 목록, How Claude participates 옵션, 채널 메모리·워크스페이스 메모, 샌드박스 파일 비영속.
+참고: support 15594475는 Claude in Slack이 2026-08-03에 Claude Tag로 전환됐다고 적음.

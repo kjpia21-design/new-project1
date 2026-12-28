@@ -13,7 +13,7 @@ prerequisites:
   - "Claude Code installed and signed in for the /code-review part (see Getting started with Claude Code)"
   - "A GitHub account; Copilot code review needs Copilot access"
 requires: ["coding/06-claude-code-start"]
-lastVerified: 2026-12-25
+lastVerified: 2026-12-28
 sources:
   - title: "Review code locally (/code-review)"
     url: "https://code.claude.com/docs/en/code-review-local"
@@ -23,6 +23,8 @@ sources:
     url: "https://code.claude.com/docs/en/github-actions"
   - title: "Using GitHub Copilot code review"
     url: "https://docs.github.com/en/copilot/using-github-copilot/code-review/using-copilot-code-review"
+  - title: "Code Review costs and usage"
+    url: "https://code.claude.com/docs/en/code-review-costs"
   - title: "Claude Code changelog"
     url: "https://code.claude.com/docs/en/changelog"
 status: published
@@ -35,7 +37,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 
 <Summary>
 - AI review is a **first pass**, not a replacement for a human reviewer. The official Claude docs say it "may miss bugs, security vulnerabilities, or other issues", and a review with no findings does not mean the code is error-free or secure. The merge decision stays with your team.
-- Four routes are covered: `/code-review` in your own Claude Code session (any plan), the managed **Code Review** service (Team and Enterprise plans, GitHub repositories, an Owner turns it on), your own **GitHub Actions** workflow, and **GitHub Copilot code review** on a pull request.
+- Four routes are covered: `/code-review` in your own Claude Code session (any plan), the managed **Code Review** service (Team and Enterprise plans, GitHub repositories, an Owner or Claude Ship admin turns it on), your own **GitHub Actions** workflow, and **GitHub Copilot code review** on a pull request.
 - Where your code goes differs by route. The managed Code Review runs on Anthropic infrastructure; a GitHub Actions run uses GitHub runners plus the Claude API; Copilot code review runs through GitHub. Check your company's rules and never put secrets in code you send for review.
 - You can steer reviews with files in the repository: `CLAUDE.md` and `REVIEW.md` for Claude, `.github/copilot-instructions.md` and others for Copilot.
 - We read the official pages on 2026-11-02. We did not run `/code-review`, set up a workflow, or request a Copilot review, so every command and behavior below comes from the docs.
@@ -57,7 +59,7 @@ A **pull request** (PR) is a proposal to merge your branch into another one, and
 | Route | What starts it | Where it runs | Who can use it |
 | --- | --- | --- | --- |
 | `/code-review` | You type it in Claude Code | Your own Claude Code session | Anyone, on any plan |
-| Code Review (managed) | PR activity as set per repository, or an `@claude review` comment | Anthropic infrastructure | Team or Enterprise plan, GitHub repositories, after an Owner turns it on |
+| Code Review (managed) | PR activity as set per repository, or an `@claude review` comment | Anthropic infrastructure | Team or Enterprise plan, GitHub repositories, after an Owner or Claude Ship admin turns it on |
 | Claude in your own CI | Your pipeline's events, such as every PR | Your own CI runners (for example GitHub Actions) | Anyone with a Claude API key or cloud provider credentials |
 | Copilot code review | You request Copilot as a reviewer on the PR, or it is set to run automatically | GitHub | People with Copilot access (details in step 5) |
 
@@ -128,7 +130,7 @@ The managed Code Review posts comments and a check run, and the docs say a revie
 
 4. **Use Claude's managed review or your own workflow for every pull request**
 
-   *Managed Code Review.* An Owner of your Claude organization sets it up; it is for Team and Enterprise plans with GitHub-hosted repositories. Per the docs, each repository can run reviews once when a PR opens, after every push, or only on request, and anyone with write access can comment `@claude review` to start one. Findings appear as inline comments ranked by severity, plus a check run named "Claude Code Review" that does not conclude as a failure. Review depth has three levels (Quick, Standard as the default, Deep), and a deeper review costs more. It does not build or run your code. It reads `REVIEW.md` from the base or default branch, never from the PR's own changes. Costs and spend limits are on the official costs page; we did not read it.
+   *Managed Code Review.* An Owner or Claude Ship admin of your Claude organization sets it up (as of 2026-12-28); it is for Team and Enterprise plans with GitHub-hosted repositories. Per the docs, each repository can run reviews once when a PR opens, after every push, or only on request, and anyone with write access can comment `@claude review` to start one. Findings appear as inline comments ranked by severity, plus a check run named "Claude Code Review" that does not conclude as a failure. Review depth has three levels (Quick, Standard as the default, Deep), and a deeper review costs more. It does not build or run your code. It reads `REVIEW.md` from the base or default branch, never from the PR's own changes. Per the official costs page (as of 2026-12-28), reviews are billed to the organization on token usage through usage credits, separately from your plan's included usage, and there is no monthly spend limit for Code Review until an admin sets one at claude.ai/admin-settings/usage (it applies to the whole organization). Claude Code 2.1.354 (2026-12-21) also added optional monthly spend limits per repository in the Code Review admin settings, so one busy repository doesn't use up the budget. When a limit or the credit balance runs out, reviews are skipped and the PR gets a comment.
 
    *Your own GitHub Actions workflow.* Run `/install-github-app` in Claude Code (github.com repositories, repository admin access needed) to install the Claude GitHub App, store an authentication secret, and open a pull request that adds the workflow files. The docs' review example installs the `code-review` plugin and runs it when a PR is opened, updated, reopened or marked ready for review. Two lines matter: `--comment` in the prompt makes Claude post on the PR (without it, findings appear only in the workflow log), and `claude_args` must keep the `--allowedTools` line that names the inline-comment tool.
 

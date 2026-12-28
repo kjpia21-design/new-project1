@@ -15,3 +15,6 @@
 - **변경:** (1) Muse: 인도 출시(2026-12-15)·카카오페이 "수일 내" 적용 예정(2026-12-15) 요약·결제 칸에 추가. (2) Grok Bot: 출시 칸에 Grok Bot 1.0(2026-11-11), 기준일 상자 문구 수정. (3) Gemini: 새 Gemini 에이전트(2026-12-14, 미국·한국·캐나다·호주, 무료, Windows 앱 포함, Google Pay 결제·Text with Gemini 미국 전용) 요약·출시·플랫폼·한국 제공·제품 소개·추천표에 추가. (4) **Claude Duet 결제 지역 확대:** Link가 "US, Brazil, Canada, Japan, Mexico, and Singapore"(Pro·Max·Ultra), Shop Pay는 US. "미국 전용" 표현을 "한국 제외(Link 6개국, Shop Pay 미국)"로 고침(요약·한국 제공 칸·결제 칸·제품 소개·추천표·막히는 지점·안내 상자). Mac 캘린더·미리 알림은 여전히 미국 Pro·Max·Ultra. "US payment method" 문구는 Link·Shop Pay 도움말에서 찾지 못해 뺐어요. (5) 한국어판 요약에 영어판에 있던 Gemini 태스크 항목이 빠져 있어 추가.
 - 출처 추가: 카카오페이 글, 인도 글, Grok Bot 1.0, Gemini 에이전트 도움말 19051148, 구글 한국 블로그. lastVerified 2026-12-21(제공 지역·플랜·가격 칸 기준. Muse EU·영국·일본·호주 글, legacy Cursor 가격, Dots controls, Duet 제품 페이지·안전 글은 이번에 다시 읽지 않음).
 - 범위 밖 불일치(보고만): claude/c38-duet-purchases(및 c34 등 Duet 결제 언급)가 Link·Shop Pay "US only", "A US payment method" 전제로 적혀 있음 — 도움말 기준 Link는 미국·브라질·캐나다·일본·멕시코·싱가포르.
+
+## 2026-12-28 재점검
+- 변경: Dots 결제 칸 "결제 기능 확인 못 함 [미확인]" → ChatGPT Wallet(대상 Plus·Pro, 미국 거주 만 18세 이상, 미국 발급 카드, 매번 승인)이 있고 도움말상 "temporarily unavailable"(https://help.openai.com/en/articles/20001654-making-purchases-with-chatgpt-wallet) [공식]. 출처 추가. 나머지 제공 지역·플랜·가격 칸은 recheck-2026-12-28.md의 "한국 제공·플랜 포함"과 같고 변동 없음. lastVerified 2026-12-28.

@@ -11,7 +11,7 @@ duration: "20 min"
 prerequisites:
   - "Know what a personal AI agent is (Part 1)"
 requires: ["agents/01-agents-compared"]
-lastVerified: 2026-12-14
+lastVerified: 2026-12-28
 sources:
   - title: "Meta launches its personal AI agent Muse in Korea (Meta Newsroom Korea, 2026-12-10, Korean)"
     url: "https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/"
@@ -39,6 +39,8 @@ sources:
     url: "https://grok.com/help/grok-bot/plans"
   - title: "Control your dot (OpenAI developer docs)"
     url: "https://learn.chatgpt.com/docs/dots/controls"
+  - title: "Making purchases with ChatGPT Wallet (OpenAI Help Center)"
+    url: "https://help.openai.com/en/articles/20001654-making-purchases-with-chatgpt-wallet"
   - title: "Tasks and memory (OpenAI developer docs)"
     url: "https://learn.chatgpt.com/docs/dots/tasks-and-memory"
   - title: "Connect computers and apps to your dot"
@@ -108,11 +110,11 @@ All as of 2026-10-10 (the Claude Duet column as of 2026-12-14), and all read dir
 | Item | Meta Muse | Grok Bot | ChatGPT Dots | Claude Duet | Claude |
 | --- | --- | --- | --- | --- | --- |
 | Approval | Human approval for sensitive actions like sending email and purchases. Scope can be chosen from one time to permanent | Approval cards (Allow once, Always allow, Deny) and model-based Auto Review | Four levels of custom rules: act without asking, act when I say so, confirm before acting, hand off to me | An approval card with its recommendation shows the action, the destination and the content, including every recipient ("Allow once"). Standing rules in Settings > Rules. Paying, deleting an order and creating an account can never be put on "don't ask me again." Routines won't always ask first | Connectors ask for approval before sending, replying, deleting, and so on. Chrome has Manual, Auto, and Skip modes |
-| Payments | Stripe Link one-time cards hide your real card details from merchants and the agent. Sites with a saved payment method need human approval every time | A card saved in the Bot's Vault fills in at checkout without a separate approval each time, so don't save the card if you want to approve every payment (as of 2026-11-16). Steps like bank card verification are done by you taking over the computer. No spending cap found in the docs | No payment-specific feature found in the docs | Not in Korea (Pro, Max, Ultra; Link in the US, Brazil, Canada, Japan, Mexico and Singapore, Shop Pay in the US, as of 2026-12-21): Link or Shop Pay. You approve each purchase in the Link app or Shop Pay, and a one-time card works once, up to the approved amount. Duet sees only the last four digits. Trading securities and moving money between accounts are off-limits even with approval | Chrome doesn't make purchases or handle card details, regardless of permissions |
+| Payments | Stripe Link one-time cards hide your real card details from merchants and the agent. Sites with a saved payment method need human approval every time | A card saved in the Bot's Vault fills in at checkout without a separate approval each time, so don't save the card if you want to approve every payment (as of 2026-11-16). Steps like bank card verification are done by you taking over the computer. No spending cap found in the docs | ChatGPT Wallet: the dot pays with a saved card only after you approve each purchase with Face ID or Touch ID (eligible US Plus and Pro users). OpenAI's help says Wallet is temporarily unavailable (as of 2026-12-28) | Not in Korea (Pro, Max, Ultra; Link in the US, Brazil, Canada, Japan, Mexico and Singapore, Shop Pay in the US, as of 2026-12-21): Link or Shop Pay. You approve each purchase in the Link app or Shop Pay, and a one-time card works once, up to the approved amount. Duet sees only the last four digits. Trading securities and moving money between accounts are off-limits even with approval | Chrome doesn't make purchases or handle card details, regardless of permissions |
 | Passwords | Direct input goes to a secure store that Muse can't see. The agent sees only a proxy token | You enter passwords, two-factor authentication, CAPTCHAs, and payment confirmation yourself. Don't send them in chat | Site login information is passed through a private flow outside the conversation. Reusing a saved login needs your confirmation | You type passwords into a separate sign-in form in the app (or approve in 1Password), designed so the model doesn't see them. The real form only appears in the app during a sign-in you asked for, never as a link | In 1Password login requests (macOS beta), Claude can't see the password |
 | Logs | An activity log (audit trail) shows what it did and will do | The docs describe a routine run history (last 20 per routine) | The Activity screen shows delegated tasks | The Tasks tab shows active tasks, saved tasks and history. Ask it which email or file a number came from | Cloud sessions apply results after you review the diff |
 | Stopping and revoking | You can change access and disconnect. The agent stops while you're operating the browser directly | The docs lay out an access revocation procedure (stop routines, log out, disconnect connectors, delete files) | Pause, stop delegated tasks, delete recurring tasks, delete the dot (can't be undone) | "Pause all scheduled tasks" stops background work and keeps data. Disconnect apps in Claude settings; delete Duet data separately | Computer use can be stopped at any time. Connectors can be disconnected |
-| Official warning | "Muse will make mistakes" | "Auto Review doesn't replace least privilege and explicit approval" | "Your dot can make mistakes" | It can misread a thread or misjudge what's urgent, and no defense against prompt injection is perfect | Warns that risk remains in Chrome even with safety classifiers |
+| Official warning | "Muse can and will still make mistakes" | "Auto Review doesn't replace least privilege and explicit approval" | "Your dot can make mistakes" | It can misread a thread or misjudge what's urgent, and no defense against prompt injection is perfect | Warns that risk remains in Chrome even with safety classifiers |
 
 <Aside type="note" title="Muse launched in Korea on 2026-12-10">
 Meta's Korean newsroom announced that Muse is available to users 18 and older in Korea from 2026-12-10, on iOS, Android, and muse.ai. On 2026-12-15 it added that Kakao Pay payments are coming "within a few days," with you approving the order, the payment, and your Kakao Pay PIN yourself (as of 2026-12-21). Check the Muse column above before you connect accounts or turn on payments. For details, see [Part 2](/agents/02-meta-muse/), and for comparison, [Part 1](/agents/01-agents-compared/).
@@ -164,7 +166,7 @@ Claude routines run without anyone watching. Commits and PRs are made under your
 ### 4. Pay with a limited method, and approve every time
 
 <Aside type="caution" title="Agent-side spending caps aren't confirmed">
-In the Grok Bot docs we couldn't confirm a spending cap feature (a card saved in its Vault fills in at checkout without a separate approval each time, as of 2026-11-16), and in the Dots docs we couldn't confirm a payment feature at all. Muse has Stripe Link one-time cards and approval before purchases, but Meta says this protection is limited to "eligible purchases." This checklist is written on the premise that **you create the spending cap yourself**.
+In the Grok Bot docs we couldn't confirm a spending cap feature (a card saved in its Vault fills in at checkout without a separate approval each time, as of 2026-11-16), and Dots pays only through ChatGPT Wallet (US only, approval each time, temporarily unavailable per OpenAI's help as of 2026-12-28). Muse has Stripe Link one-time cards and approval before purchases, but Meta says this protection is limited to "eligible purchases." This checklist is written on the premise that **you create the spending cap yourself**.
 </Aside>
 
 - For the card you use with an agent, use **a separate card with a low limit, or a one-time card**. Don't connect your main card.

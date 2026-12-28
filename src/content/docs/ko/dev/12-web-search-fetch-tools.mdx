@@ -12,7 +12,7 @@ prerequisites:
   - "Python 3.10 이상, pip install anthropic"
   - "tool_use 루프(개발 1)와 인용(개발 9)에 대한 감"
 requires: ["claude/c16-api", "dev/01-tool-use", "dev/09-rag-files-citations"]
-lastVerified: 2026-12-25
+lastVerified: 2026-12-28
 sources:
   - title: "Web search tool"
     url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool"
@@ -168,7 +168,7 @@ import FlowSteps from '../../../../components/FlowSteps.astro';
    )
    ```
 
-   이것도 실행해 보지 못했어요. `max_content_tokens`는 큰 텍스트를 잘라 줘요(PDF에는 적용되지 않고 대략적인 값이에요). `max_uses`는 기본 한도가 없으니 직접 정하세요. 가져오기의 인용은 선택 사항이고 **기본이 꺼져 있어요**. 가져오기의 도메인 매칭은 도메인만 봐요. 경로가 들어간 항목은 가져오기 URL과 일치하지 않아요.
+   이것도 실행해 보지 못했어요. `max_content_tokens`는 큰 텍스트를 잘라 줘요(PDF에는 적용되지 않고 대략적인 값이에요). `max_uses`는 기본 한도가 없으니 직접 정하세요. Resumable Messages(2026-12-22부터 베타)를 쓰면 `max_uses`가 요청마다 적용돼서, 재개 토큰으로 이어 간 턴은 `max_uses`보다 많이 호출할 수 있어요(웹 검색·웹 가져오기 문서, 2026-12-28 기준). 가져오기의 인용은 선택 사항이고 **기본이 꺼져 있어요**. 가져오기의 도메인 매칭은 도메인만 봐요. 경로가 들어간 항목은 가져오기 URL과 일치하지 않아요.
 
    예산을 잡을 때 문서의 대략값은 이래요. 평균 웹페이지(10 kB)는 약 2,500 토큰, 큰 문서 페이지(100 kB)는 약 25,000 토큰, 연구 논문 PDF(500 kB)는 약 125,000 토큰이에요.
 

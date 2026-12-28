@@ -34,3 +34,7 @@
 - 그대로: Copilot in the designer·Describe it to design it 2026-11-30 종료, My flows > Create from blank, 플러그인(Node.js 18+, Azure CLI, /setup·/create-flow·/build-flow·/debug-flow, 중지 상태로 생성), Trial 90일, Korea South 지역.
 - 참고(미반영): 비관리 개발자 환경은 2026-12-15 정지, 2027-01-15부터 삭제.
 - 미확인: fix-flow-failures 페이지는 이번에 다시 읽지 않음.
+
+## 2026-12-28 재점검
+- https://learn.microsoft.com/en-us/power-platform/important-changes-coming (2026-12-14 갱신, curl): 대안 문구가 'use the Power Automate plugin in a supported AI assistant that your organization approves, such as GitHub Copilot' — Claude Code 직접 언급 없음. 본문 '종료 안내가 GitHub Copilot CLI·Claude Code용 플러그인을 권한다'를 '예: GitHub Copilot'으로 바로잡고, CLI·Claude Code는 플러그인 문서(power-automate-plugin-external-tools)가 다룬다고 구분(en/ko).
+- 그대로: 2026-11-30 종료, 모바일 앱 2026-08-31 종료, Node.js 18+, 600개 흐름, 28일 기록, Trial 90일, Korea South.

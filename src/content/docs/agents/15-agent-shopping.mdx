@@ -1,6 +1,6 @@
 ---
 title: "Letting AI Shop for You: From Comparing to Paying, Safely"
-description: "What ChatGPT, Gemini, Google Search, and Claude Duet can actually buy for you as of 2026-12-14, which features work in Korea, how confirmation and payment limits work, who handles returns, and how to avoid fake stores"
+description: "What ChatGPT, Gemini, Google Search, and Claude Duet can actually buy for you as of 2026-12-28, which features work in Korea, how confirmation and payment limits work, who handles returns, and how to avoid fake stores"
 seoTitle: "AI shopping agents: ChatGPT and Gemini checkout"
 seoDescription: "What ChatGPT, Gemini and Claude Duet can buy for you, which shopping features work in Korea, how purchase confirmation works, and who handles refunds. Official pages only."
 sidebar:
@@ -13,7 +13,7 @@ requires: ["agents/05-agent-safety"]
 prerequisites:
   - "Read 5. Using Personal AI Agents Safely first"
   - "A ChatGPT or Gemini account (shopping search and comparison work on free plans; buying features have extra conditions listed below)"
-lastVerified: 2026-12-14
+lastVerified: 2026-12-28
 sources:
   - title: "Shopping with ChatGPT Search (OpenAI Help Center)"
     url: "https://help.openai.com/en/articles/11128490-improved-shopping-results-from-chatgpt-search"
@@ -53,8 +53,8 @@ import PromptBox from '../../../components/PromptBox.astro';
 
 <Summary>
 - AI shopping comes in two layers: **finding and comparing** products (widely available) and **paying for you** (agentic checkout, mostly US-only). Keep them apart in your head.
-- **From Korea, as of 2026-12-14:** every "AI buys it for you" feature we checked is limited to the US (or the US and Australia), including Claude Duet's. Gemini's shopping help lists 21 countries and regions, and **South Korea is not one of them**. We don't explain any workaround.
-- **ChatGPT:** shopping results and shopping research help you compare, and you buy on the store's site. Instant Checkout (US, 2025) was scaled back in March 2026 so merchants can use their own checkout. **ChatGPT Wallet** lets a dot pay after you approve each purchase, but only for eligible US users.
+- **From Korea, as of 2026-12-28:** none of the "AI buys it for you" features we checked includes Korea. Most are US-only (Google Pay agentic checkout adds Australia; Claude Duet's Link adds Brazil, Canada, Japan, Mexico and Singapore). Gemini's shopping help lists 21 countries and regions, and **South Korea is not one of them**. We don't explain any workaround.
+- **ChatGPT:** shopping results and shopping research help you compare, and you buy on the store's site. Instant Checkout (US, 2025) was scaled back in March 2026 so merchants can use their own checkout. **ChatGPT Wallet** lets a dot pay after you approve each purchase, but only for eligible US users, and OpenAI's help page says it is temporarily unavailable (as of 2026-12-28).
 - **Gemini and Google:** Gemini tasks can make a purchase within a budget you set (up to $1,000), with **Purchase confirmation** on by default. Google Search's agentic checkout buys from eligible merchants when a tracked price drops, and asks first.
 - **Claude Duet:** pays with **Link** (Stripe) or **Shop Pay** only after you approve in the Link app or Shop Pay, using a one-time card up to the amount you approved. Only on Pro, Max and Ultra, with Link in the **US, Brazil, Canada, Japan, Mexico and Singapore** and Shop Pay in the **US** (as of 2026-12-21). Korea isn't included, even though Duet itself is available in Korea.
 - **Returns and refunds are handled by the merchant**, not by OpenAI, Google or Anthropic. Card problems go to your card issuer.
@@ -67,7 +67,7 @@ import PromptBox from '../../../components/PromptBox.astro';
 - Set up the confirmation step, payment method, and budget so nothing is bought without you.
 - Know whom to contact for a wrong item, a refund, or an unrecognized charge.
 
-This guide is based on OpenAI's, Google's and Anthropic's own pages, read on 2026-12-07 and rechecked on 2026-12-14. Sections headed "official" state what the company says. Sections headed "our advice" are this site's suggestions.
+This guide is based on OpenAI's, Google's and Anthropic's own pages, read on 2026-12-07 and rechecked on 2026-12-14 and 2026-12-28. Sections headed "official" state what the company says. Sections headed "our advice" are this site's suggestions.
 
 ## Concepts to know first
 
@@ -88,7 +88,7 @@ This guide is based on OpenAI's, Google's and Anthropic's own pages, read on 202
 | Shopping with ChatGPT Search | Shows product options, comparisons, virtual try-on for clothes and accessories, and lets you save products to your Library | "Available in ChatGPT on mobile and web." No country list on the page |
 | Shopping research | Asks clarifying questions, searches the web, and builds a buyer's guide. Doesn't buy | Signed-in Free, Go, Plus, and Pro users (2025-11-24 announcement). No country list |
 | Instant Checkout | Buying single items inside ChatGPT from US Etsy sellers and some Shopify merchants | Announced 2025-09-29 for **US** users. In March 2026 OpenAI said it is "allowing merchants to use their own checkout experiences while we focus our efforts on product discovery" |
-| ChatGPT Wallet | Your **dot** pays on your behalf with a saved card, after you approve each transaction | Eligible Plus and Pro users with a dot, **US residents 18+ with a US billing address and a US-issued card** |
+| ChatGPT Wallet | Your **dot** pays on your behalf with a saved card, after you approve each transaction | Eligible Plus and Pro users with a dot, **US residents 18+ with a US billing address and a US-issued card**. The help page says "ChatGPT Wallet is temporarily unavailable" (as of 2026-12-28) |
 | Cloud browser (ChatGPT Work) | ChatGPT uses its own browser to fill forms and click buttons | Paid plans in supported regions; asks in chat before payments |
 
 OpenAI's help says product results "are not ads," and that product descriptions, labels, and review summaries are generated by the model and not verified by OpenAI. It tells you to confirm the final price, availability, and return and warranty policies with the merchant before buying. OpenAI's shopping research announcement adds that it "might make mistakes about product details like price and availability."
@@ -111,11 +111,11 @@ Tasks in Gemini itself is available in Korea (see [14. Gemini Tasks](/agents/14-
 | Feature | What it does | Who can use it |
 | --- | --- | --- |
 | Purchases with Link by Stripe | Duet asks before each purchase and can't submit the payment until you approve the maximum amount in the Link app or app.link.com. Each purchase uses a one-time card that works once, up to that amount. No recurring payments with Link | **Pro, Max and Ultra in the US, Brazil, Canada, Japan, Mexico and Singapore** (as of 2026-12-21). Only in Claude Duet, not in Claude, Cowork or Claude Code |
-| Purchases with Shop Pay | Duet asks before each purchase; you select "Review in Shop Pay" and approve there. A one-time card up to the approved amount | Pro, Max and Ultra in the US only (as of 2026-12-21) |
+| Purchases with Shop Pay | Duet asks before each purchase; you select "Review in Shop Pay" and approve there. A one-time card up to the approved amount | Pro, Max and Ultra in the US only, and a US payment method is required (as of 2026-12-28) |
 
 Duet sees only the last four digits of your saved payment methods and your billing address. Some steps can never be put on "don't ask me again": paying or sending money, deleting an order and creating an account. Trading securities and moving money between accounts are off-limits even with your approval. Claude Duet itself lists South Korea among its supported countries, but its payment features don't include Korea per these pages. Details are in [C38. Claude Duet purchases](/claude/c38-duet-purchases/).
 
-## Can I use it in Korea? (official, as of 2026-12-14)
+## Can I use it in Korea? (official, as of 2026-12-28)
 
 <Aside type="caution" title="Paying-for-you features: not in Korea">
 ChatGPT Instant Checkout and ChatGPT Wallet are US-only. Gemini purchases in tasks are US-only. Google Pay agentic checkout is US and Australia. Claude Duet's Link purchases cover the US, Brazil, Canada, Japan, Mexico and Singapore, and Shop Pay the US only (as of 2026-12-21). Gemini shopping lists 21 countries and regions without South Korea. We don't explain how to get around region limits with a VPN or a foreign address. It can break the terms of service, and if a payment goes wrong you may have little protection.

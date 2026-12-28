@@ -13,7 +13,7 @@ prerequisites:
   - "A GitHub account and one practice repository"
   - "Experience with Tutorials 1 and 3 (or C12 and C13)"
 requires: ["coding/06-claude-code-start", "coding/08-cloud-github"]
-lastVerified: 2026-12-21
+lastVerified: 2026-12-28
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
@@ -169,11 +169,11 @@ This scenario is **"Every Friday afternoon, gather the week's notes and make a w
 
 5. **Push it to the repository**
 
-   A routine clones the repository in the cloud and runs there. For the skill and subagent files to be visible to the cloud session, **they must be committed and pushed to the repository.** Ask Claude Code, "Commit the new `.claude` folder and `notes/` and push them," or use the approach from Tutorial 3. The official docs explain that routines use skills committed to the repository, and that skills in your computer's personal skills folder (`~/.claude/skills`) show up as "not found" in cloud scheduled tasks (desktop scheduled tasks do read them). For subagents, the cloud sessions docs say they "automatically recognize subagents defined in the repository's `.claude/agents/`", and routines run as cloud sessions. Even so, check that it works locally first, then look at the routine's run history to see whether they were actually used.
+   A routine clones the repository in the cloud and runs there. For the skill and subagent files to be visible to the cloud session, **they must be committed and pushed to the repository.** Ask Claude Code, "Commit the new `.claude` folder and `notes/` and push them," or use the approach from Tutorial 3. The official docs explain that routines use skills committed to the repository, and that skills in your computer's personal skills folder (`~/.claude/skills`) show up as "not found" in cloud scheduled tasks (desktop scheduled tasks do read them). For subagents, the cloud sessions docs say (as of 2026-12-28) that "Subagents defined in your repo's `.claude/agents/` directory load automatically", and routines run as cloud sessions. Even so, check that it works locally first, then look at the routine's run history to see whether they were actually used.
 
 6. **Create a scheduled routine**
 
-   At [claude.ai/code/routines](https://claude.ai/code/routines), click **New task** to open the **New scheduled task** window (depending on your account, the button may be **New routine** and open a full-page form). In the terminal, you can create one interactively with `/schedule` (for example, `/schedule daily PR review at 9am`). The fields on the web form are as follows.
+   At [claude.ai/code/routines](https://claude.ai/code/routines), click **New task** or **New** to open the **New scheduled task** dialog (depending on your account, a full-page **New scheduled task** form may open instead; as of 2026-12-28 the docs say the **New routine** label remains only in some desktop app versions with a third-party provider). In the terminal, you can create one interactively with `/schedule` (for example, `/schedule daily PR review at 9am`). The fields on the web form are as follows.
 
    - **Name**: Weekly report draft
    - **Prompt**: A routine runs autonomously, so the prompt must be **self-contained with clear success criteria**.
@@ -190,7 +190,7 @@ This scenario is **"Every Friday afternoon, gather the week's notes and make a w
    Finally, click **Create**.
 
    <FlowSteps title="Creating a routine and test-running it" officialUrl="https://code.claude.com/docs/en/routines#create-from-the-web" steps={[
-     { where: 'claude.ai/code/routines', action: 'Click New task (New routine, depending on your account)', result: 'The window or form for creating a scheduled task (routine) opens' },
+     { where: 'claude.ai/code/routines', action: 'Click New task or New', result: 'The window or form for creating a scheduled task (routine) opens' },
      { where: 'Form', action: 'Enter the name, prompt, repository, environment, trigger, and connectors, then click Create', result: 'The routine is created' },
      { where: 'Routine detail screen', action: 'Click Run now', result: 'A new session is created and you can view the run history' },
    ]} />
@@ -266,7 +266,7 @@ The official docs include routine examples such as a docs drift check (a routine
 
 ### I typed `/schedule` and it says it's an unknown command
 
-- **Cause**: According to the official docs, it's hidden if you logged in with a Console API key or a cloud provider rather than a claude.ai subscription login. It can't be used inside a cloud session, and routines or cloud sessions may be turned off by organization policy (Team and Enterprise Owners turn them off with the "Scheduled tasks (Was Routines)" toggle in organization settings).
+- **Cause**: According to the official docs, it's hidden if you logged in with a Console API key or a cloud provider rather than a claude.ai subscription login. It can't be used inside a cloud session, and routines or cloud sessions may be turned off by organization policy (Team and Enterprise Owners turn them off with the **Scheduled tasks** toggle at Organization settings > Capabilities > Remote sessions; on Enterprise plans with custom roles, you also need a role that includes the scheduled tasks permission, as of 2026-12-28).
 - **Fix**: Log in to your claude.ai subscription account with `/login`. If that still doesn't work, create it on the web (claude.ai/code/routines), and if it's organization policy, contact your Owner.
 
 ### It runs later than the scheduled time

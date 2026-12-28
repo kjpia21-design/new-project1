@@ -31,3 +31,7 @@
 - 변경(en/ko): (1) 커스텀 스킬 도움말의 description 최대 길이가 1,024자로 표기됨(본문은 200자) → 수정(https://support.claude.com/en/articles/12512198-how-to-create-custom-skills). (2) 스킬 사용 도움말이 업로드 경로를 "사이드바 Plugins(claude.ai/plugins) > Add > Upload plugin → Your plugins", 예전 화면은 Customize > Skills > + > + Create skill > Upload a skill로 안내 → 요약과 6단계 수정(https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 - 그대로: Projects 전 사용자·무료 5개, 새 버전(베타) 공유 불가·Project coordinator 끄면 클래식, Skills 전 플랜·코드 실행 필요, Docs 템플릿 갤러리(일부 기능 직장·학교 계정).
 - 범위 밖 보고: claude/c08-skills는 description '200자 이하'로 적혀 있음(도움말은 1,024자).
+
+## 2026-12-28 재점검
+- https://support.claude.com/en/articles/12512180-use-skills-in-claude: 개인 플랜 사용자 지정 스킬은 내 계정에만 저장되고 공유 기능 없음, 개인 계정을 Team·Enterprise로 옮기면 이전되지 않으니 먼저 다운로드 → 공유 표의 '스킬(개인 플랜)' 행 수정(en/ko).
+- 그대로: skill.md name 64자·description 1,024자, ZIP 루트 폴더, Plugins > Add > Upload plugin(또는 Customize > Skills), 프로젝트 무료 5개, 새 버전(베타) 프로젝트 공유 불가.

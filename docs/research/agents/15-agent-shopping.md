@@ -41,3 +41,7 @@
 - 읽은 곳: support.claude.com Link by Stripe with Claude Duet(17666484), Shop Pay with Claude Duet, Get started with Claude Duet(17631495).
 - **변경(영/한):** Link는 "available in Claude Duet on Pro, Max, and Ultra plans in the US, Brazil, Canada, Japan, Mexico, and Singapore", Shop Pay는 "on Pro, Max, and Ultra plans in the US". 요약·표 2행·본문·지역 제한 문단의 "미국 전용, 미국 결제 수단 필요"를 고침. 두 도움말 모두 "US payment method" 요건 문구가 없어 뺌. 한국은 여전히 제외.
 - Gemini·ChatGPT 쇼핑 출처는 다시 읽지 않아 lastVerified 유지.
+
+## 2026-12-28 재점검
+- 읽은 곳: help.openai.com 쇼핑 결과·Wallet·클라우드 브라우저, openai.com buy-it-in-chatgpt·shopping-research·powering-product-discovery, Gemini 16730149·18891937, Google Pay 16421147, 구글 블로그 에이전트 결제, Claude Link·Shop Pay·Duet 시작·안전 글.
+- 변경: (1) Wallet 도움말 "ChatGPT Wallet is temporarily unavailable. We're working to get it back up and running as soon as possible." 요약·표에 반영. (2) Shop Pay 도움말에 "A US payment method is required." 다시 있음 → 표에 추가. (3) 요약의 "Duet까지 모두 미국(또는 미국·호주)" → 한국 포함 기능 없음, Google Pay 호주, Duet Link 5개국 추가. 기준일 2026-12-28. lastVerified 2026-12-28.

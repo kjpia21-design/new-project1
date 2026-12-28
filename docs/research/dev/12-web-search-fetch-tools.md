@@ -29,3 +29,8 @@
 
 ## 2026-12-07 재확인
 - 다시 읽은 페이지: web-search-tool, web-fetch-tool, server-tools, release notes. 도구 버전(web_search_20250305/20260209/20260318, web_fetch_20250910/20260209/20260309/20260318), 검색 $10/1,000회, fetch 추가 비용 없음, 오류 코드, url_sources, 자격 증명 URL 거부, Console Capabilities 설정 모두 일치. 변경 없음. lastVerified 2026-12-07.
+
+## 2026-12-28 재점검
+- 다시 읽은 URL: agents-and-tools/tool-use/web-search-tool, web-fetch-tool, server-tools, about-claude/pricing, release-notes/overview
+- 바뀐 것: Resumable Messages(2026-12-22 베타) 사용 시 `max_uses`가 요청마다 적용되어 재개한 턴은 `max_uses`보다 많이 호출할 수 있다는 문장 추가(웹 검색 문서 "If you resume a turn with a resumption token, max_uses applies to each request", 웹 가져오기 문서 같은 취지)(영/한).
+- 확인하고 그대로 둔 것: 도구 버전(web_search_20250305/20260209/20260318, web_fetch_20250910/20260209/20260309/20260318), 웹 검색 $10/1,000회, 웹 가져오기 추가 요금 없음, Console Capabilities에서 web fetch 끄기.

@@ -68,3 +68,10 @@
 - 그대로: 연구 프리뷰, Pro·Max·Ultra·Team·Enterprise, New task → New scheduled task, 프리셋+Custom cron(UTC)+One-time, 1시간보다 잦은 식 거부, 시간당 100(계정)/30(작업별) 등 한도 표, 72시간, `claude/` 브랜치, Default 환경 Limited+Allow package managers. `/agents`는 v2.1.197 이하에서만 마법사.
 - changelog 2.1.332: `/schedule`·권한 프롬프트 문구가 "routine"에서 "cloud scheduled task"로 바뀜(`/routines`는 계속 동작) - 본문이 이미 '예약 작업(구 루틴)'을 안내해 수정 없음. 2.1.330의 /loop 30일은 본문에 없음.
 - 바뀐 것 없음.
+
+## 2026-12-28 재점검
+- 바뀐 것: 만들기 버튼을 "New task (계정에 따라 New routine)" → "New task 또는 New"로 고침. 문서상 "New routine" 표기는 서드파티 제공자를 쓰는 일부 데스크톱 앱 버전에만 남음. 전체 페이지 양식 제목도 "New scheduled task".
+- 바뀐 것: 조직 토글 이름 "Scheduled tasks (Was Routines)" → Organization settings > Capabilities > Remote sessions의 **Scheduled tasks** 토글. Enterprise 사용자 지정 역할이면 예약 작업 권한이 든 역할도 필요하다는 문장 추가.
+- 바뀐 것: 클라우드 세션 문서의 서브에이전트 인용문이 "Subagents defined in your repo's `.claude/agents/` directory load automatically."로 바뀌어 인용 교체(claude-code-on-the-web).
+- 그대로: 연구 프리뷰, Pro·Max·Ultra·Team·Enterprise, 예약 실행 계정당 시간당 100회, 작업별 Run now·API·재실행 합산 시간당 30회, 1시간보다 잦은 cron 거부, 정각 지연, `claude/` 브랜치, Default=Limited, 클라우드 auto 모드 시작, 개인 스킬 "not found"(skills 문서), 추가 사용량 안내로 꺼짐, `/routines` 별칭.
+- 출처: https://code.claude.com/docs/en/routines , https://code.claude.com/docs/en/claude-code-on-the-web , https://code.claude.com/docs/en/skills

@@ -59,3 +59,7 @@
 - 바뀐 것: acceptEdits 행의 "권한 모드 문서에는 아직 `mv`가 자동 승인 목록에 있음" 기준일 2026-12-14 → 2026-12-21(문서 그대로).
 - 그대로: 설정 우선순위(관리형 > 명령줄 > 로컬 > 공유 프로젝트 > 사용자), deny→ask→allow, 엄격한 JSON·Settings Error, `/status`의 Setting sources, `Write(path)` 규칙 불일치, `.claudeignore` 무효, v2.1.283 auto 기본, `manual mode on`, v2.1.341 샌드박스 자격 증명 숨김.
 - 참고(본문 미반영): 2.1.347 `Bash(rm *)`·`Bash(sed *)` allow 규칙이 `xargs` 실행은 덮지 않음(breaking), 2.1.352 MCP 도구 파라미터 하나에 대한 deny·ask 규칙 지원(`mcp__github__create_pull_request(repo:acme*)`), 2.1.353 user 설정의 `disableAllHooks` 등이 프로젝트 `.claude/settings.json`보다 우선(permissions 문서 900행은 아직 예전 설명). 본문이 다루는 범위 밖이라 그대로 둠.
+
+## 2026-12-28 재점검
+- 바뀐 것: 보호 경로 문장 "bypassPermissions 말고는 자동 승인되지 않음" → 문서의 모드별 표대로 "수동·acceptEdits는 물어봄, auto는 분류기가 판단, dontAsk는 거부, bypassPermissions만 허용"으로 고침. 출처 https://code.claude.com/docs/en/permission-modes#protected-paths
+- 그대로: acceptEdits 자동 승인 명령(mkdir·touch·rm·rmdir·mv·cp·sed, 문서는 여전히 mv 포함), Read 거부가 Edit·Write도 막음, @file은 best-effort, cat·head·tail·sed·tee, v2.1.283 이상 auto 시작, 2027-02-16 auto 모드 서버 측 검사(2.1.345·Desktop 19.9903.1).

@@ -13,7 +13,7 @@ prerequisites:
   - "A claude.ai account (the free plan works)"
   - "Turn on code execution and file creation in Settings"
   - "(If using organization sharing) A Team or Enterprise plan"
-lastVerified: 2026-12-18
+lastVerified: 2026-12-28
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
@@ -122,14 +122,14 @@ The sharing/publishing terminology is in transition, so the UI wording may diffe
 
    | Type | Export |
    | --- | --- |
-   | Docs | Word, PDF, Markdown, Google Docs |
+   | Docs | Word, PDF, Markdown, HTML, plain text, Google Docs |
    | Slides | PowerPoint, PDF, Google Slides |
-   | Design | zip, PDF, PowerPoint, HTML |
-   | Animation | MP4 |
+   | Design | zip, PDF, PNG, HTML |
+   | Animation | MP4, GIF |
 
 5. **Share**
 
-   Use the Share button to set the access level. On Pro/Max/Ultra/Team/Enterprise you can share by link (Anyone with the link) and also invite specific people by email (beta). On Free you can share only docs, slides, and sheets, by link ("Only you" or "Anyone with the link"), and your account must be at least 30 days old; Free has no email invites (per the Publish and share artifacts help, as of 2026-12-14). Team/Enterprise stays inside the organization by default, and link sharing requires an Owner to turn on External sharing. Most artifacts shared with "Anyone with the link" open without a Claude account, but Claude Docs open only for people signed in to Claude (view only), and some artifacts show their content only after sign-in.
+   Use the Share button to set the access level. On Pro/Max/Ultra/Team/Enterprise you can share by link (Anyone with the link) and also invite specific people by email (beta). On Free you can share only docs, slides, and sheets, by link ("Only you" or "Anyone with the link"), and your account must be at least 30 days old; Free has no email invites (per the Publish and share artifacts help, as of 2026-12-14). On Team/Enterprise, link sharing outside the organization requires External sharing, which an Owner controls: on Team it starts off unless the Team was created by upgrading a Pro, Max, or Ultra account in place. Email invitations outside the organization start on for Team and off for Enterprise (Organization settings > Artifacts, as of 2026-12-28). Most artifacts shared with "Anyone with the link" open without a Claude account, and so do most docs created after 4 PM PT on 2026-12-14; older docs and all sheets open only for people signed in to Claude (view only), and some artifacts show their content only after sign-in (as of 2026-12-28).
 
    <ScreenshotPlaceholder caption="Choosing an access level (Viewer / Commenter / Editor) in the Share menu" officialUrl="https://support.claude.com/en/articles/9547008-publish-and-share-artifacts" />
 
@@ -159,7 +159,7 @@ The sharing/publishing terminology is in transition, so the UI wording may diffe
 | --- | --- | --- |
 | Free | Link sharing for docs, slides, and sheets only (account must be at least 30 days old). No email invites | Publish |
 | Pro / Max / Ultra | Link sharing, email invites (beta) | Publish |
-| Team | Sharing within the organization, email invites (beta). External links require an Owner to turn on External sharing | Share & copy link |
+| Team | Sharing within the organization, email invites (beta; outside invites on by default). External links require External sharing, which starts off unless the Team was upgraded in place from Pro/Max/Ultra | Share & copy link |
 | Enterprise | Same as Team + group sharing | Share & copy link |
 
 ### Permissions and limits
@@ -168,7 +168,7 @@ The sharing/publishing terminology is in transition, so the UI wording may diffe
 | --- | --- |
 | Permissions | Viewer / Commenter / Editor |
 | Email invites (beta) | Up to 50 invitees outside the organization per artifact; pending invites expire after 30 days |
-| Email invites not allowed | Claude Docs, artifacts that connect to outside sites, artifacts with uploaded files that are being scanned or failed the scan |
+| Email invites not allowed | Artifacts that connect to outside sites, artifacts with uploaded files that are being scanned or failed the scan (as of 2026-12-28) |
 | Link sharing not allowed | Artifacts that connect to other websites, and artifacts with an uploaded file that is still being checked or failed the check (as of 2026-11-16) |
 | Mobile | View and edit; sharing settings only on web/desktop |
 
@@ -200,7 +200,7 @@ The sharing/publishing terminology is in transition, so the UI wording may diffe
 
 ### I shared it but the other person can't open it
 
-- **Cause**: Most artifacts shared by link open without signing in, but Claude Docs and some other artifacts need the person to be signed in to Claude, and people invited by email need a Claude account. If the owner is on Pro, Max, or Ultra, the invitee can accept with their existing Claude account even if it uses a different email address (since 2026-12-10); if the owner is on Team or Enterprise, the invitee must sign in with the invited address (as of 2026-12-14). AI features require the other person to have a Claude account.
+- **Cause**: Most artifacts shared by link open without signing in, but older docs, all sheets, and some other artifacts need the person to be signed in to Claude, and people invited by email need a Claude account. Invitees can accept with their existing Claude account even if it uses a different email address; if they see "This invitation isn't available," they should sign in with the address the invitation was sent to. On Enterprise, if the organization allows invitations only within its parent organization, only people in that parent organization can accept (as of 2026-12-28). AI features require the other person to have a Claude account.
 - **Fix**: Check that they're logged in, and consider email invites.
 
 ### I unpublished it and can't put it back up

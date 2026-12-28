@@ -75,3 +75,7 @@
 - 그대로: Free 100 tasks·2단계·15분, Professional 2분(연 $19.99/월 $29.99), Team 1분, KRW 없음, 트리거·폴링 task 미사용, Make 1 operation=1 credit, 해지 시 Free 월 1,000 크레딧, 기본 15분·최소 간격 플랜별.
 - 참고: Zapier 가격 페이지에 "Zapier MCP 도구 호출은 2027-01-05 12시(ET)까지 0 task, 이후 1 task" 문구. 본문과 무관해 미반영.
 - 미확인: www.make.com 가격 페이지(자동 접근 차단).
+
+## 2026-12-28 재점검
+- 출처 https://help.make.com/credits 가 404 → https://help.make.com/how-features-use-credits 로 교체(en/ko sources). 내용: 대부분 앱 1 operation = 1 credit, Make Code 초당 2 credits, 라우터·필터 등 0 credit, Make AI Toolkit·AI Agents는 1 credit + 토큰 기반. 본문 사실 변경 없음.
+- 그대로: Zapier Free 100 tasks·2단계·15분, Pro 연 $19.99/월 $29.99, MCP 0 task 2027-01-05 정오 ET까지, 12월 체험(12/1~16 30일, 12/17~31 14일), Make Free 월 1,000 크레딧, 기본 15분.

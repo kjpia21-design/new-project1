@@ -54,3 +54,14 @@
 - 읽은 URL: https://claude.com/changelog/claude-sheets-is-generally-available, https://claude.com/changelog/claude-whiteboards-is-now-generally-available, https://claude.com/changelog/claude-motion-is-now-generally-available, https://claude.com/pricing
 - 바꾼 것: "Sheets는 유료 플랜에서 베타" → Sheets도 2026-12-17 정식 출시, Free 포함 모든 플랜에 순차 적용. Enterprise는 설정 안 한 대상 조직에서 Sheets·Whiteboards·Motion 모두 1월 6일 기본 켜짐. 출처에 Sheets GA 변경 기록 추가.
 - lastVerified는 그대로(2026-12-18): 나머지 도움말(17153992, 9547008)은 이번에 다시 읽지 않음.
+
+## 2026-12-28 재점검
+
+출처: https://support.claude.com/en/articles/9547008-publish-and-share-artifacts, https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them
+
+- 로그인 요구: "Older docs and all sheets open only for people signed in to Claude." 2026-12-14 4PM PT 이후 만든 문서는 대부분 로그인 없이 열림. (예전 "Claude Docs는 로그인 필요" 수정)
+- 초대 수락: 플랜 구분 없이 다른 이메일의 기존 계정으로 수락 가능. "This invitation isn't available"이면 초대받은 주소로 로그인. Enterprise는 상위 조직 내 초대만 허용 설정 가능(베타). (예전 "Team·Enterprise는 초대 주소로 로그인 필요" 삭제)
+- 이메일 초대 불가 목록에서 Claude Docs 빠짐(외부 사이트 연결, 검사 중/실패 파일만).
+- Team: External sharing은 Pro·Max·Ultra를 그대로 업그레이드한 Team이 아니면 처음에 꺼짐. 조직 밖 이메일 초대(Organization settings > Artifacts)는 Team 기본 켜짐, Enterprise 기본 꺼짐.
+- 새 권한 Contributor(Team·Enterprise, 공유 데이터 저장 아티팩트 전용)는 본문 표에 아직 없음(다음 점검 때 추가 검토).
+- 템플릿: Sheets·Whiteboards·Motion Enterprise 기본 켜짐 2027-01-06, 3D Builds 베타 Pro·Max·Ultra — 본문과 일치.

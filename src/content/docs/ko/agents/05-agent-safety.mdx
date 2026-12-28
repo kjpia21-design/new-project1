@@ -10,7 +10,7 @@ duration: "20분"
 prerequisites:
   - "개인 AI 에이전트가 무엇인지 알고 있기 (1편)"
 requires: ["agents/01-agents-compared"]
-lastVerified: 2026-12-14
+lastVerified: 2026-12-28
 sources:
   - title: "Meta의 개인 AI 에이전트 'Muse' 한국 출시 (Meta 뉴스룸 한국, 2026-12-10)"
     url: "https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/"
@@ -38,6 +38,8 @@ sources:
     url: "https://grok.com/help/grok-bot/plans"
   - title: "Control your dot (OpenAI 개발자 문서)"
     url: "https://learn.chatgpt.com/docs/dots/controls"
+  - title: "Making purchases with ChatGPT Wallet (OpenAI 도움말, 영문)"
+    url: "https://help.openai.com/en/articles/20001654-making-purchases-with-chatgpt-wallet"
   - title: "Tasks and memory (OpenAI 개발자 문서)"
     url: "https://learn.chatgpt.com/docs/dots/tasks-and-memory"
   - title: "Connect computers and apps to your dot"
@@ -107,11 +109,11 @@ import PromptBox from '../../../../components/PromptBox.astro';
 | 항목 | Meta Muse | Grok Bot | ChatGPT Dots | Claude Duet | Claude |
 | --- | --- | --- | --- | --- | --- |
 | 승인 | 이메일 발송·구매 같은 민감 작업은 사람 승인. 범위는 1회~영구 중에서 선택 | 승인 카드(Allow once, Always allow, Deny)와 모델 기반 Auto Review | 사용자 규칙 4단계: 묻지 않고 실행, 내가 말할 때 실행, 실행 전 확인, 나에게 넘기기 | 추천을 담은 승인 카드에 행동, 대상, 내용(받는 사람 전원 포함)을 보여 줌("Allow once"). 상시 규칙은 Settings > Rules. 결제, 주문 삭제, 계정 생성은 "다시 묻지 않기"로 바꿀 수 없음. 루틴은 매번 묻지 않을 수 있음 | 커넥터는 전송·답장·삭제 등 전에 승인. Chrome은 Manual·Auto·Skip 모드 |
-| 결제 | Stripe Link 일회용 카드로 실제 카드 정보를 판매자와 에이전트에게 숨김. 저장된 결제 수단 사이트는 매번 사람이 승인 | Bot의 Vault에 저장한 카드는 결제 단계에서 매번 따로 승인받지 않고 입력되니, 매번 승인하려면 카드를 저장하지 마세요(2026-11-16 기준). 은행 카드 인증 같은 단계는 사용자가 직접 컴퓨터를 인수해 처리. 지출 상한은 문서에서 못 찾음 | 결제 전용 기능은 문서에서 못 찾음 | 한국 제외(Pro·Max·Ultra. Link는 미국·브라질·캐나다·일본·멕시코·싱가포르, Shop Pay는 미국, 2026-12-21 기준): Link 또는 Shop Pay. 구매마다 Link 앱이나 Shop Pay에서 내가 승인하고, 일회용 카드는 승인한 금액까지 한 번만 쓰임. Duet에는 카드 끝 네 자리만 보임. 증권 거래, 계좌 간 이체는 승인해도 하지 않음 | Chrome은 권한과 상관없이 구매·카드 정보 처리를 하지 않음 |
+| 결제 | Stripe Link 일회용 카드로 실제 카드 정보를 판매자와 에이전트에게 숨김. 저장된 결제 수단 사이트는 매번 사람이 승인 | Bot의 Vault에 저장한 카드는 결제 단계에서 매번 따로 승인받지 않고 입력되니, 매번 승인하려면 카드를 저장하지 마세요(2026-11-16 기준). 은행 카드 인증 같은 단계는 사용자가 직접 컴퓨터를 인수해 처리. 지출 상한은 문서에서 못 찾음 | ChatGPT Wallet: 구매마다 Face ID나 Touch ID로 승인해야 dot이 저장한 카드로 결제해요(대상 미국 Plus·Pro). OpenAI 도움말은 Wallet이 일시적으로 이용할 수 없다고 밝혀요(2026-12-28 기준) | 한국 제외(Pro·Max·Ultra. Link는 미국·브라질·캐나다·일본·멕시코·싱가포르, Shop Pay는 미국, 2026-12-21 기준): Link 또는 Shop Pay. 구매마다 Link 앱이나 Shop Pay에서 내가 승인하고, 일회용 카드는 승인한 금액까지 한 번만 쓰임. Duet에는 카드 끝 네 자리만 보임. 증권 거래, 계좌 간 이체는 승인해도 하지 않음 | Chrome은 권한과 상관없이 구매·카드 정보 처리를 하지 않음 |
 | 비밀번호 | 직접 입력은 보안 저장소로 가고 Muse는 못 봄. 에이전트에는 대리 토큰만 보임 | 비밀번호·2단계 인증·CAPTCHA·결제 확인은 사용자가 직접 입력. 채팅에 보내지 말 것 | 사이트 로그인 정보는 대화 밖 비공개 흐름으로 전달. 저장된 로그인 재사용은 사용자 확인 필요 | 비밀번호는 앱 안의 별도 로그인 양식에 입력(또는 1Password에서 승인)하고, 모델이 보지 못하도록 설계됨. 진짜 양식은 내가 요청한 로그인 중에 앱 안에서만 나오고 링크로 오지 않음 | 1Password 로그인 요청(macOS 베타)에서 Claude는 비밀번호를 볼 수 없음 |
 | 기록 | 활동 로그(audit trail)로 한 일과 할 일 확인 | 문서에 루틴 실행 기록(루틴당 최근 20개) | Activity 화면에서 위임 작업 확인 | Tasks 탭에서 진행 중인 작업, 저장한 작업, 기록 확인. 숫자가 어느 메일·파일에서 왔는지 물어볼 수 있음 | 클라우드 세션은 결과 diff 검토 후 반영 |
 | 중단·회수 | 접근 변경·연결 해제 가능. 직접 브라우저 조작 중에는 에이전트가 멈춤 | 접근 회수 절차(루틴 중지, 로그아웃, 커넥터 해제, 파일 삭제)를 문서에 정리 | Pause, 위임 작업 중지, 반복 작업 삭제, dot 삭제(되돌릴 수 없음) | "Pause all scheduled tasks"로 백그라운드 작업 중지(데이터 유지). 앱 연결 해제는 Claude 설정에서, Duet 데이터 삭제는 따로 | 컴퓨터 사용은 언제든 중단 가능. 커넥터는 연결 해제 |
-| 공식 경고 | "Muse는 실수를 할 것이다" | "Auto Review는 최소 권한과 명시적 승인을 대체하지 않는다" | "Your dot can make mistakes" | 스레드를 잘못 읽거나 급한 일을 잘못 판단할 수 있고, 프롬프트 인젝션 방어는 완벽하지 않음 | Chrome은 안전 분류기가 있어도 위험이 남는다고 경고 |
+| 공식 경고 | "Muse는 여전히 실수할 수 있고 실수할 것이다" | "Auto Review는 최소 권한과 명시적 승인을 대체하지 않는다" | "Your dot can make mistakes" | 스레드를 잘못 읽거나 급한 일을 잘못 판단할 수 있고, 프롬프트 인젝션 방어는 완벽하지 않음 | Chrome은 안전 분류기가 있어도 위험이 남는다고 경고 |
 
 <Aside type="note" title="Muse는 2026-12-10에 한국에 출시됐어요">
 Meta 한국 뉴스룸은 2026-12-10부터 한국의 만 18세 이상 이용자가 iOS, Android, muse.ai에서 Muse를 쓸 수 있다고 발표했어요. 2026-12-15에는 카카오페이 결제가 "수일 내" 적용될 예정이고, 주문 확인·결제 승인·비밀번호(PIN) 인증은 이용자가 직접 한다고 덧붙였어요(2026-12-21 기준). 계정을 연결하거나 결제를 켜기 전에 위 표의 Muse 열을 확인하세요. 자세한 내용은 [2편](/ko/agents/02-meta-muse/), 비교 정보는 [1편](/ko/agents/01-agents-compared/)에 있어요.
@@ -163,7 +165,7 @@ Claude 루틴은 사람이 지켜보지 않는 상태로 돌아요. 커밋과 PR
 ### 4. 결제는 한도 있는 수단으로, 매번 승인
 
 <Aside type="caution" title="에이전트 쪽 지출 상한은 확인되지 않았어요">
-Grok Bot 문서에서는 지출 상한 기능을 확인하지 못했고(Vault에 저장한 카드는 결제 단계에서 매번 따로 승인받지 않고 입력돼요, 2026-11-16 기준), Dots 문서에서는 결제 기능 자체를 확인하지 못했어요. Muse는 Stripe Link 일회용 카드와 구매 전 승인이 있지만, 이 보호는 "적격 구매"에 한정된다고 Meta가 밝혀요. 이 점검표는 **지출 상한을 내가 직접 만든다**는 전제로 쓰였어요.
+Grok Bot 문서에서는 지출 상한 기능을 확인하지 못했고(Vault에 저장한 카드는 결제 단계에서 매번 따로 승인받지 않고 입력돼요, 2026-11-16 기준), Dots는 ChatGPT Wallet으로만 결제해요(미국 한정, 매번 승인, OpenAI 도움말 기준 2026-12-28 현재 일시 중단). Muse는 Stripe Link 일회용 카드와 구매 전 승인이 있지만, 이 보호는 "적격 구매"에 한정된다고 Meta가 밝혀요. 이 점검표는 **지출 상한을 내가 직접 만든다**는 전제로 쓰였어요.
 </Aside>
 
 - 에이전트에게 쓰는 카드는 **한도가 낮은 별도 카드나 일회용 카드**로 하세요. 주 카드는 연결하지 마세요.
